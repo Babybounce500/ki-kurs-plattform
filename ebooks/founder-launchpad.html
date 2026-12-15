@@ -1,98 +1,283 @@
-<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Founder Launchpad · E-Books</title><style>
-:root{--bg:#202633;--card:#2a3145;--line:#3b4358;--blue:#6aa9f4;--hell:#8fbdf7;--text:#d5d9e2;--mute:#9aa3b8;--dark:#141927;--amber:#e0a64a;--fs:19px;--w:720px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}
-a{color:var(--hell)}h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;color:var(--blue);line-height:1.25}
-.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--dark);border-bottom:1px solid var(--line)}
-.bar b{font-family:Georgia,serif;font-weight:400;color:var(--blue);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar a,.bar button{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 11px;font-size:14px;text-decoration:none;cursor:pointer}
-.bar button:hover,.bar a:hover{border-color:var(--blue)}
-#fort{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:30}
-.wrap{display:flex;max-width:1200px;margin:0 auto}
-aside{width:290px;flex:none;position:sticky;top:55px;align-self:flex-start;max-height:calc(100vh - 55px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
-aside h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-family:Arial}
-aside a{display:block;padding:6px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
-aside a:hover,aside a.on{background:var(--card);color:var(--hell)}
-main{flex:1;min-width:0;padding:30px 26px 80px}
-article{max-width:var(--w);margin:0 auto;font:var(--fs)/1.7 Georgia,serif}
-article h2{font-size:1.7em;margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:.8em}article h3{font-size:1.3em;margin:1.6em 0 .4em}article h4{font-size:1.1em;margin:1.3em 0 .3em;color:var(--hell)}
-article section:first-of-type h2{border-top:0;margin-top:.5em}
-article p,article li{margin:.7em 0}article blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid var(--blue);background:var(--card);border-radius:0 8px 8px 0}
-pre{position:relative;background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;font:15px/1.5 Consolas,monospace;color:#e9edf5}
-code{font-family:Consolas,monospace;font-size:.9em;background:var(--dark);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
-.cp{position:absolute;top:6px;right:6px;font:12px Arial;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
-.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font:15px/1.45 Arial,sans-serif;min-width:100%}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--hell)}
-.titel{max-width:var(--w);margin:0 auto 10px}.titel h1{font-size:2.3em;margin:.1em 0}.titel p{color:var(--mute);font:18px/1.5 Georgia,serif;margin:.2em 0}
-.meta{color:var(--mute);font:14px Arial;margin-top:10px}
-.cta{max-width:var(--w);margin:40px auto 0;background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:22px 24px;font-family:Arial}
-.cta h2{margin:0 0 8px;font-size:22px;border:0;padding:0}.cta a.btn{display:inline-block;margin:6px 8px 0 0;background:var(--blue);color:#0f1626;border-radius:8px;padding:9px 16px;text-decoration:none;font-weight:700}
-.hinweis{max-width:var(--w);margin:36px auto 0;color:var(--mute);font:13px/1.5 Arial}
-.nxt{max-width:var(--w);display:flex;justify-content:space-between;gap:10px;margin:36px auto 0}.nxt a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none}
-@media(max-width:860px){aside{position:fixed;left:0;top:50px;bottom:0;width:82%;max-width:320px;background:var(--bg);z-index:25;transform:translateX(-105%);transition:.2s;max-height:none}aside.open{transform:none}main{padding:20px 16px 70px}}
-@media(min-width:861px){#menu{display:none}}
-@media print{.bar,aside,#fort,.cp,.nxt{display:none}body{background:#fff;color:#000}article{font-size:12pt;color:#000}h1,h2,h3,h4{color:#000}}
-</style></head>
-<body data-slug="founder-launchpad"><div id="fort"></div>
-<div class="bar"><button id="menu" aria-label="Inhaltsverzeichnis">☰</button><a href="index.html" target="_self">← E-Books</a><b>Founder Launchpad</b>
-<button id="minus" aria-label="Schrift kleiner">A−</button><button id="plus" aria-label="Schrift größer">A+</button><button id="weiter" hidden>Zuletzt gelesen</button></div>
-<div class="wrap"><aside aria-label="Inhaltsverzeichnis"><h2>Inhalt</h2><a href="#k1">Idee oder echtes Problem?</a><a href="#k2">Der Businessplan auf einer Seite</a><a href="#k3">MVP in 30 Tagen</a><a href="#k4">Die häufigsten Startup-Fehler</a><a href="#k5">Pricing als Hypothese</a><a href="#k6">Cold Outreach mit Respekt</a><a href="#k7">Solo-Gründer-OS</a><a href="#k8">Der Investor-Pitch</a><a href="#k9">Preis verhandeln</a><a href="#k10">Side-Hustle zu Vollzeit</a><a href="#k11">Skalieren ohne zu verbrennen</a><a href="#k12">Der 90-Tage-Launchplan</a></aside>
-<main><div class="titel"><h1>Founder Launchpad</h1><p>INDEA-Reihe</p><div class="meta">12 Kapitel · ca. 8 Min. Lesezeit</div></div>
-<article><section id="k1"><h2>Idee oder echtes Problem?</h2> <p>Eine Idee ist eine Vermutung. Ein Problem zeigt sich in Verhalten, Aufwand oder bereits ausgegebenem Geld.</p> <p>Beginne nicht mit dem Namen des Produkts. Beginne mit der Situation, in der jemand heute Zeit verliert, Risiko trägt oder eine Aufgabe nur mühsam erledigt.</p>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Von der Idee zum überprüfbaren Angebot — ohne Hype und ohne den Beweis zu überspringen"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='#a7d94a'/%3E%3Ccircle cx='16' cy='16' r='7' fill='#171d22'/%3E%3C/svg%3E"><title>Founder Launchpad — INDEA Edition</title><style>
+    :root {
+      --ink: #20252b; --paper: #fbfcf8; --navy: #171d22;
+      --accent: #a7d94a; --accent-2: #ef9b43; --hot: #d9635b; --soft: #eff6df;
+      --reader-font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 5.4rem 1rem 7rem; color: var(--ink); background: var(--paper); font: calc(16px * var(--reader-font-scale))/1.72 Georgia, 'Times New Roman', serif; }
+    body.reader-ready > :not(#reader-shell):not(#reader-pagination) { width: min(100%, 56rem); margin-inline: auto; }
+    body.reader-ready > hr { width: min(100%, 56rem); margin-block: 2.6rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+    h1 { max-width: 50rem; margin: 1rem auto .3rem; color: var(--navy); font: 800 clamp(2.3rem, 7vw, 5.8rem)/.92 Inter, system-ui, sans-serif; letter-spacing: -.07em; text-align: center; }
+    h2 { margin: 1rem 0 .7rem; padding-bottom: .4rem; color: var(--navy); border-bottom: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); font: 800 clamp(1.65rem, 4vw, 2.6rem)/1.05 Inter, system-ui, sans-serif; letter-spacing: -.04em; text-align: center; scroll-margin-top: 5.5rem; }
+    h3 { color: var(--accent); font-family: Inter, system-ui, sans-serif; }
+    p { max-width: 70ch; margin: .95rem auto; text-align: center; }
+    .center { text-align: center; }
+    .subtitle { max-width: 48rem; margin: .9rem auto 1rem; color: var(--accent); font: 650 clamp(1.05rem, 2vw, 1.4rem)/1.35 Inter, system-ui, sans-serif; text-align: center; }
+    .byline { max-width: 42rem; margin: 0 auto 2rem; color: color-mix(in srgb, var(--ink) 65%, transparent); font-style: italic; text-align: center; }
+    .book-cover { width: min(100%, 56rem); min-height: 29rem; margin: 0 auto 2rem; padding: clamp(2rem, 7vw, 5.5rem) clamp(1.25rem, 7vw, 5rem); display: grid; align-content: end; justify-items: center; position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 78% 16%, color-mix(in srgb, var(--accent-2) 90%, transparent), transparent 22%), linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 44%, var(--navy))); border-radius: 2rem; box-shadow: 0 24px 70px color-mix(in srgb, var(--navy) 28%, transparent); text-align: center; }
+    .book-cover::before, .book-cover::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb, white 35%, transparent); border-radius: 50%; transform: rotate(-20deg) scaleY(.35); }
+    .book-cover::before { width: 23rem; height: 23rem; right: -4rem; top: 3rem; box-shadow: 0 0 0 1.7rem color-mix(in srgb, white 8%, transparent), 0 0 0 3.4rem color-mix(in srgb, white 5%, transparent); }
+    .book-cover::after { width: 10rem; height: 10rem; right: 6rem; top: 9rem; border-color: var(--accent-2); box-shadow: 0 0 40px color-mix(in srgb, var(--accent-2) 70%, transparent); }
+    .cover-tag { position: absolute; top: 1.25rem; left: 1.35rem; color: color-mix(in srgb, white 75%, transparent); font: 750 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; }
+    .book-cover h1 { position: relative; z-index: 1; max-width: 11ch; margin: 0 auto; color: #fff; text-align: center; text-shadow: 0 4px 24px rgba(0,0,0,.2); }
+    .book-cover .cover-subtitle { position: relative; z-index: 1; max-width: 34rem; margin: 1rem auto 0; color: color-mix(in srgb, white 85%, transparent); font: 500 1.05rem/1.4 Inter, system-ui, sans-serif; text-align: center; }
+    .toc { margin: 2rem auto; padding: 1.25rem clamp(1rem, 4vw, 2rem); background: color-mix(in srgb, var(--soft) 78%, white); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 1.25rem; }
+    .toc h2 { margin-top: 0; border-bottom: 0; font-size: 1.45rem; }
+    .toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+    .toc a { display: flex; gap: .6rem; padding: .48rem .55rem; color: var(--ink); border-radius: .55rem; text-decoration: none; font: 650 .88rem/1.3 Inter, system-ui, sans-serif; }
+    .toc a:hover { color: var(--navy); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .toc a span { min-width: 1.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chapter { padding-block: 1rem; text-align: center; }
+    .chapter-kicker { color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-align: center; }
+    .chapter-lead { max-width: 58rem; margin: 1.1rem auto 1.4rem; color: var(--navy); font: 700 clamp(1.2rem, 2.4vw, 1.65rem)/1.32 Inter, system-ui, sans-serif; text-align: center; }
+    .check-card, .takeaway, .exercise, .prompt-card, .deep-dive { margin: 1.5rem auto; padding: 1.15rem 1.35rem; border-radius: 1rem; text-align: center; }
+    .check-card { background: var(--soft); border-left: .35rem solid var(--accent); }
+    .check-card strong, .takeaway strong, .exercise strong { display: block; margin-bottom: .35rem; color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .check-card ul { width: fit-content; max-width: 100%; margin: .35rem auto 0; padding-left: 1.25rem; text-align: left; }
+    .check-card li { margin: .3rem 0; }
+    .takeaway { color: #fff; background: linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 42%, var(--navy))); box-shadow: 0 14px 32px color-mix(in srgb, var(--navy) 18%, transparent); }
+    .takeaway strong { color: var(--accent-2); }
+    .exercise { background: color-mix(in srgb, var(--accent-2) 13%, transparent); border: 1px dashed color-mix(in srgb, var(--accent-2) 68%, transparent); }
+    .exercise p { margin-bottom: 0; }
+    .deep-dive { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, white), color-mix(in srgb, var(--accent-2) 12%, white)); border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent); }
+    .deep-dive h3 { margin: .3rem 0 .55rem; color: var(--navy); font: 800 1.28rem/1.2 Inter, system-ui, sans-serif; }
+    .deep-label, .diagnostic strong { color: var(--accent); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+    .diagnostic { margin: 1rem auto 0; padding-top: .85rem; border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .diagnostic strong { display: block; margin-bottom: .3rem; color: var(--hot); }
+    .prompt-card { overflow: auto; color: #eff8ff; background: #101820; border-left: .35rem solid var(--accent-2); }
+    .prompt-label { margin-bottom: .55rem; color: var(--accent-2); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; }
+    .prompt-card pre { margin: 0 auto; white-space: pre-wrap; font: 500 .88rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; text-align: left; }
+    .data-table { overflow-x: auto; margin: 1.4rem auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 32rem; font-size: .94em; }
+    th, td { padding: .65rem .75rem; border: 1px solid color-mix(in srgb, var(--accent) 20%, #ccd4d0); text-align: center; vertical-align: middle; }
+    th { color: var(--navy); background: var(--soft); font-family: Inter, system-ui, sans-serif; }
+    .book-footer { width: min(100%, 56rem); margin: 3rem auto 0; padding-top: 1rem; display: flex; justify-content: space-between; gap: .8rem; color: color-mix(in srgb, var(--ink) 54%, transparent); border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); font: 700 .68rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .09em; }
+    .footer-dot { width: .35rem; height: .35rem; margin-top: .25rem; background: var(--accent); border-radius: 50%; }
+    #reader-shell { position: relative; z-index: 50; color: #f6f4ed; font: 400 16px/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .topbar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: .6rem; min-height: 3.7rem; padding: .45rem max(.6rem, env(safe-area-inset-left)); color: #fff; background: linear-gradient(120deg, var(--navy), color-mix(in srgb, var(--accent) 30%, var(--navy))); border-bottom: 2px solid var(--accent); box-shadow: 0 5px 18px rgba(0,0,0,.24); }
+    #reader-shell button { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+    #reader-shell .burger { min-width: 2.7rem; min-height: 2.7rem; font-size: 1.25rem; }
+    #reader-shell .brand { display: flex; align-items: center; gap: .5rem; min-width: 0; color: #fff; text-decoration: none; }
+    #reader-shell .orbit { width: 1.8rem; height: 1.8rem; flex: 0 0 auto; border: 1.5px solid var(--accent-2); border-radius: 50%; transform: rotate(-25deg) scaleY(.45); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+    #reader-shell .wordmark { max-width: min(43vw, 27rem); overflow: hidden; font: 800 .9rem/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+    #reader-shell .tag { padding: .18rem .48rem; color: color-mix(in srgb, white 78%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 65%, transparent); border-radius: .3rem; font-size: .6rem; letter-spacing: .08em; }
+    #reader-shell .actions { display: flex; gap: .3rem; margin-left: auto; }
+    #reader-shell .actions button { min-width: 2.4rem; min-height: 2.1rem; }
+    #reader-shell .overlay { position: fixed; inset: 0; z-index: 1; background: rgba(0,0,0,.58); opacity: 0; pointer-events: none; transition: opacity .24s ease; }
+    #reader-shell .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; width: min(24rem, 91vw); padding: 5.3rem .75rem 1rem; overflow-y: auto; background: linear-gradient(160deg, color-mix(in srgb, var(--navy) 96%, black), color-mix(in srgb, var(--accent) 20%, var(--navy))); border-right: 1px solid rgba(255,255,255,.15); box-shadow: 12px 0 36px rgba(0,0,0,.3); transform: translateX(-105%); transition: transform .28s cubic-bezier(.22,.8,.26,1); }
+    body.menu-open #reader-shell .sidebar { transform: translateX(0); }
+    body.menu-open #reader-shell .overlay { opacity: 1; pointer-events: auto; }
+    #reader-shell .sidebar-title { margin: 0 .25rem .7rem; color: var(--accent-2); font: 800 1.02rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-shell .search { min-height: 44px; margin-bottom: .65rem; padding: .65rem .7rem; color: #fff; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.18); border-radius: .45rem; }
+    #reader-shell .list { display: grid; gap: .14rem; margin: 0; padding: 0; list-style: none; }
+    #reader-shell .list a { display: flex; align-items: baseline; gap: .55rem; min-height: 44px; padding: .58rem .55rem; color: #f7f5ed; border-radius: .45rem; text-decoration: none; font: 650 .86rem/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .list a:hover, #reader-shell .list a.active { color: var(--navy); background: var(--accent-2); }
+    #reader-shell .index { min-width: 1.8rem; color: var(--accent-2); font-size: .7rem; }
+    #reader-shell .list a:hover .index, #reader-shell .list a.active .index { color: var(--navy); }
+    #reader-pagination { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: .35rem; max-width: calc(100vw - 2rem); padding: .35rem; color: #fff; background: rgba(13,17,24,.95); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; box-shadow: 0 14px 36px rgba(9,12,18,.3), 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent); backdrop-filter: blur(16px); font: 700 .78rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-pagination button { display: inline-grid; min-width: 2.8rem; min-height: 2.8rem; place-items: center; color: var(--navy); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 70%, white), var(--accent-2)); border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
+    #reader-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+    #reader-pagination .status { min-width: 4.8rem; color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+    #reader-pagination .progress { position: fixed; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; pointer-events: none; }
+    #reader-pagination .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s ease; }
+    @media (max-width: 680px) {
+      body { padding-top: 5rem; padding-bottom: 6.5rem; }
+      .book-cover { min-height: 25rem; border-radius: 1.25rem; }
+      #reader-shell .tag { display: none; }
+      #reader-shell .wordmark { max-width: 48vw; font-size: .78rem; }
+      #reader-pagination { right: 50%; bottom: max(.65rem, env(safe-area-inset-bottom)); transform: translateX(50%); }
+      .book-footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    @media print { body { padding: 0; } #reader-shell, #reader-pagination { display: none !important; } }
+  #reader-shell .back { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; padding: .7rem .75rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+#reader-shell .back:hover { background: rgba(255,255,255,.12); }
+</style></head><body>
+    <main class="book-cover"><div class="cover-tag">BUILDER BUSINESS · INDEA EDITION</div><h1>Founder Launchpad</h1><p class="cover-subtitle">Von der Idee zum überprüfbaren Angebot — ohne Hype und ohne den Beweis zu überspringen</p></main>
+    <p class="byline">Ein Praxisbuch über Problemfindung, MVP, Pricing, Outreach und nachhaltiges Wachstum</p>
+    <div class="toc" id="toc"><h2>Inhaltsverzeichnis</h2><ol><li><a href="#k1"><span>01</span>Idee oder echtes Problem?</a></li><li><a href="#k2"><span>02</span>Der Businessplan auf einer Seite</a></li><li><a href="#k3"><span>03</span>MVP in 30 Tagen</a></li><li><a href="#k4"><span>04</span>Die häufigsten Startup-Fehler</a></li><li><a href="#k5"><span>05</span>Pricing als Hypothese</a></li><li><a href="#k6"><span>06</span>Cold Outreach mit Respekt</a></li><li><a href="#k7"><span>07</span>Solo-Gründer-OS</a></li><li><a href="#k8"><span>08</span>Der Investor-Pitch</a></li><li><a href="#k9"><span>09</span>Preis verhandeln</a></li><li><a href="#k10"><span>10</span>Side-Hustle zu Vollzeit</a></li><li><a href="#k11"><span>11</span>Skalieren ohne zu verbrennen</a></li><li><a href="#k12"><span>12</span>Der 90-Tage-Launchplan</a></li></ol></div>
+    <hr><div class="takeaway"><strong>Leitgedanke</strong><p>Beschleunige erst, wenn du weißt, welcher Teil deines Angebots bereits trägt.</p></div><hr>
+    
+    <section class="chapter" id="k1">
+      <div class="chapter-kicker">01 · VALIDIERUNG</div>
+      <h2>Idee oder echtes Problem?</h2>
+      <p class="chapter-lead">Eine Idee ist eine Vermutung. Ein Problem zeigt sich in Verhalten, Aufwand oder bereits ausgegebenem Geld.</p>
+      <p>Beginne nicht mit dem Namen des Produkts. Beginne mit der Situation, in der jemand heute Zeit verliert, Risiko trägt oder eine Aufgabe nur mühsam erledigt.</p>
 <p>Gute Validierung ist kein höfliches „klingt interessant“. Sie sucht nach konkreten Beispielen: Wie wird das Problem heute gelöst? Was kostet es? Was wurde bereits ausprobiert?</p>
-<strong>Arbeitsraster</strong><ul><li>Situation statt Zielgruppe beschreiben.</li><li>Bestehende Workarounds suchen.</li><li>Verhalten höher gewichten als Lob.</li></ul>
-DEEP DIVE<h3>Probleme zeigen sich im Aufwand</h3><p>Menschen beschreiben Probleme oft höflich, aber ihr Kalender und ihr Budget sind konkreter. Frage nach dem letzten Vorfall: Wann ist es passiert? Wie wurde es gelöst? Wer war beteiligt? Was kostete die Lösung? Ein Problem wird belastbar, wenn eine Person bereits Aufwand aufbringt, um es zu umgehen.</p><strong>Diagnosefrage</strong><p>Welchen aktuellen Workaround deiner Zielgruppe kannst du direkt beobachten oder dokumentieren?</p> <hr> 02 · MODELL </section><section id="k2"><h2>Der Businessplan auf einer Seite</h2> <p>Ein Businessplan ist zuerst ein Denkwerkzeug, nicht ein langer Text.</p> <p>Formuliere Problem, Zielperson, Lösung, Vertriebsweg, Kosten, Einnahmequelle und größtes Risiko auf einer Seite. Wenn eine dieser Boxen nur aus Allgemeinplätzen besteht, ist das eine offene Forschungsfrage.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Situation statt Zielgruppe beschreiben.</li><li>Bestehende Workarounds suchen.</li><li>Verhalten höher gewichten als Lob.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Probleme zeigen sich im Aufwand</h3><p>Menschen beschreiben Probleme oft höflich, aber ihr Kalender und ihr Budget sind konkreter. Frage nach dem letzten Vorfall: Wann ist es passiert? Wie wurde es gelöst? Wer war beteiligt? Was kostete die Lösung? Ein Problem wird belastbar, wenn eine Person bereits Aufwand aufbringt, um es zu umgehen.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welchen aktuellen Workaround deiner Zielgruppe kannst du direkt beobachten oder dokumentieren?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k2">
+      <div class="chapter-kicker">02 · MODELL</div>
+      <h2>Der Businessplan auf einer Seite</h2>
+      <p class="chapter-lead">Ein Businessplan ist zuerst ein Denkwerkzeug, nicht ein langer Text.</p>
+      <p>Formuliere Problem, Zielperson, Lösung, Vertriebsweg, Kosten, Einnahmequelle und größtes Risiko auf einer Seite. Wenn eine dieser Boxen nur aus Allgemeinplätzen besteht, ist das eine offene Forschungsfrage.</p>
 <p>Die Seite wird nicht einmal geschrieben und abgeheftet. Sie wird nach jedem Gespräch aktualisiert.</p>
-<div class="tw"><table><tr><th>Baustein</th><th>Frage</th></tr><tr><td>Problem</td><td>Was tut heute weh?</td></tr><tr><td>Versprechen</td><td>Was wird konkret besser?</td></tr><tr><td>Beweis</td><td>Warum sollte man dir glauben?</td></tr><tr><td>Risiko</td><td>Welche Annahme kann alles kippen?</td></tr></table></div>
-DEEP DIVE<h3>Das Modell braucht eine schmerzhafte Annahme</h3><p>Ein One-Pager ist nur dann nützlich, wenn mindestens eine Aussage riskant ist: dass diese Zielgruppe bezahlt, dass der Kanal funktioniert, dass die Lieferung profitabel bleibt oder dass ein bestimmter Zeitpunkt Druck erzeugt. Markiere diese Aussage rot und plane den nächsten Test genau dafür.</p><strong>Diagnosefrage</strong><p>Welche Annahme müsste falsch sein, damit dein gesamtes Modell unattraktiv wird?</p> <hr> 03 · PRODUKT </section><section id="k3"><h2>MVP in 30 Tagen</h2> <p>Ein MVP ist die kleinste Version, die eine wichtige Annahme testen kann.</p> <p>Ein MVP ist kein unfertiges Produkt ohne Ziel. Es ist ein begrenztes Experiment. Der Scope wird nicht durch alle Wünsche der Zukunft bestimmt, sondern durch die eine Frage, die du jetzt beantworten musst.</p>
+<div class="data-table"><table><tr><th>Baustein</th><th>Frage</th></tr><tr><td>Problem</td><td>Was tut heute weh?</td></tr><tr><td>Versprechen</td><td>Was wird konkret besser?</td></tr><tr><td>Beweis</td><td>Warum sollte man dir glauben?</td></tr><tr><td>Risiko</td><td>Welche Annahme kann alles kippen?</td></tr></table></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Das Modell braucht eine schmerzhafte Annahme</h3><p>Ein One-Pager ist nur dann nützlich, wenn mindestens eine Aussage riskant ist: dass diese Zielgruppe bezahlt, dass der Kanal funktioniert, dass die Lieferung profitabel bleibt oder dass ein bestimmter Zeitpunkt Druck erzeugt. Markiere diese Aussage rot und plane den nächsten Test genau dafür.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Annahme müsste falsch sein, damit dein gesamtes Modell unattraktiv wird?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k3">
+      <div class="chapter-kicker">03 · PRODUKT</div>
+      <h2>MVP in 30 Tagen</h2>
+      <p class="chapter-lead">Ein MVP ist die kleinste Version, die eine wichtige Annahme testen kann.</p>
+      <p>Ein MVP ist kein unfertiges Produkt ohne Ziel. Es ist ein begrenztes Experiment. Der Scope wird nicht durch alle Wünsche der Zukunft bestimmt, sondern durch die eine Frage, die du jetzt beantworten musst.</p>
 <p>Plane zuerst den Lerngewinn. Danach die Technik. Eine manuelle Leistung mit einfacher Oberfläche kann ein besseres MVP sein als eine elegante Automatisierung ohne Nutzer.</p>
-<strong>Arbeitsraster</strong><ul><li>Eine Annahme.</li><li>Ein Nutzerweg.</li><li>Ein messbares Signal.</li><li>Ein kurzer Lernzyklus.</li></ul>
-DEEP DIVE<h3>MVP heißt Beweis, nicht Miniatur</h3><p>Ein MVP darf manuell sein, solange es den Kernnutzen testet. Wenn du eine Plattform bauen willst, kann ein Concierge-Prozess zeigen, ob Menschen das Ergebnis überhaupt wollen. Dokumentiere dabei die Schritte, die später teuer würden. So lernst du zugleich Nachfrage und Automationspotenzial.</p><strong>Diagnosefrage</strong><p>Welchen Teil deines geplanten Produkts könntest du in einer Woche manuell liefern?</p> <hr> 04 · RISIKO </section><section id="k4"><h2>Die häufigsten Startup-Fehler</h2> <p>Viele frühe Projekte scheitern nicht an fehlender Arbeit, sondern an falsch eingesetzter Arbeit.</p> <p>Zu früh skalieren, zu breit bauen, Feedback mit Zustimmung verwechseln, Kosten unterschätzen und Vertrieb als spätere Aufgabe behandeln: Diese Muster sehen professionell aus, verschieben aber nur den Moment der Wahrheit.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Eine Annahme.</li><li>Ein Nutzerweg.</li><li>Ein messbares Signal.</li><li>Ein kurzer Lernzyklus.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>MVP heißt Beweis, nicht Miniatur</h3><p>Ein MVP darf manuell sein, solange es den Kernnutzen testet. Wenn du eine Plattform bauen willst, kann ein Concierge-Prozess zeigen, ob Menschen das Ergebnis überhaupt wollen. Dokumentiere dabei die Schritte, die später teuer würden. So lernst du zugleich Nachfrage und Automationspotenzial.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welchen Teil deines geplanten Produkts könntest du in einer Woche manuell liefern?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k4">
+      <div class="chapter-kicker">04 · RISIKO</div>
+      <h2>Die häufigsten Startup-Fehler</h2>
+      <p class="chapter-lead">Viele frühe Projekte scheitern nicht an fehlender Arbeit, sondern an falsch eingesetzter Arbeit.</p>
+      <p>Zu früh skalieren, zu breit bauen, Feedback mit Zustimmung verwechseln, Kosten unterschätzen und Vertrieb als spätere Aufgabe behandeln: Diese Muster sehen professionell aus, verschieben aber nur den Moment der Wahrheit.</p>
 <p>Ein kleines Projekt darf unfertig sein. Es darf nur nicht unklar sein, welche Frage es beantwortet.</p>
-<strong>Arbeitsraster</strong><ul><li>Scope vor Status.</li><li>Gespräche vor Ausbau.</li><li>Kosten sichtbar vor Wachstum.</li></ul>
-DEEP DIVE<h3>Feature-Liste gegen Lernliste</h3><p>Eine Feature-Liste fragt: Was könnten wir bauen? Eine Lernliste fragt: Was müssen wir wissen, bevor wir bauen? Sortiere jede Funktion einer Unsicherheit zu. Wenn sie keine Unsicherheit reduziert und keinen direkten Nutzen liefert, gehört sie wahrscheinlich nicht in den ersten Zyklus.</p><strong>Diagnosefrage</strong><p>Welche geplante Funktion ist eigentlich nur Komfort für dich als Gründer?</p> <hr> 05 · GELD </section><section id="k5"><h2>Pricing als Hypothese</h2> <p>Der Preis ist eine Aussage über Nutzen, Risiko, Vergleich und Zahlungsbereitschaft.</p> <p>Beginne mit einer klaren Leistung und einem klaren Ergebnis. Vergleiche nicht nur Wettbewerberpreise, sondern auch den Aufwand, den dein Kunde heute mit dem Problem hat. Preise werden durch Gespräche gelernt, nicht durch eine Tabellenkalkulation allein.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Scope vor Status.</li><li>Gespräche vor Ausbau.</li><li>Kosten sichtbar vor Wachstum.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Feature-Liste gegen Lernliste</h3><p>Eine Feature-Liste fragt: Was könnten wir bauen? Eine Lernliste fragt: Was müssen wir wissen, bevor wir bauen? Sortiere jede Funktion einer Unsicherheit zu. Wenn sie keine Unsicherheit reduziert und keinen direkten Nutzen liefert, gehört sie wahrscheinlich nicht in den ersten Zyklus.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche geplante Funktion ist eigentlich nur Komfort für dich als Gründer?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k5">
+      <div class="chapter-kicker">05 · GELD</div>
+      <h2>Pricing als Hypothese</h2>
+      <p class="chapter-lead">Der Preis ist eine Aussage über Nutzen, Risiko, Vergleich und Zahlungsbereitschaft.</p>
+      <p>Beginne mit einer klaren Leistung und einem klaren Ergebnis. Vergleiche nicht nur Wettbewerberpreise, sondern auch den Aufwand, den dein Kunde heute mit dem Problem hat. Preise werden durch Gespräche gelernt, nicht durch eine Tabellenkalkulation allein.</p>
 <p>Eine Preisänderung ist ein Experiment. Beobachte, welche Einwände entstehen, wo der Wert verstanden wird und welche Kunden tatsächlich kaufen.</p>
-<strong>Arbeitsraster</strong><ul><li>Ergebnis definieren.</li><li>Zahlungsbereitschaft testen.</li><li>Preis nicht heimlich über Arbeit subventionieren.</li></ul>
-DEEP DIVE<h3>Pricing über Wert und Risiko</h3><p>Ein Preis wird verständlich, wenn du das Ergebnis, die Dauer bis zum Ergebnis und das Risiko der Umsetzung beschreibst. Bei B2B-Angeboten kann außerdem der vermiedene Aufwand oder die verkürzte Durchlaufzeit wichtig sein. Teste unterschiedliche Pakete, aber ändere nicht gleichzeitig Zielgruppe, Scope und Preis — sonst lernst du nichts.</p><strong>Diagnosefrage</strong><p>Welchen wirtschaftlichen oder zeitlichen Verlust reduziert dein Angebot konkret?</p> <hr> 06 · VERTRIEB </section><section id="k6"><h2>Cold Outreach mit Respekt</h2> <p>Kalte Ansprache funktioniert nicht durch Lautstärke, sondern durch Relevanz.</p> <p>Eine gute Nachricht zeigt, warum du diese Person anschreibst, welche konkrete Beobachtung du gemacht hast und welchen kleinen nächsten Schritt du anbietest. Sie zwingt niemanden in einen langen Call.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Ergebnis definieren.</li><li>Zahlungsbereitschaft testen.</li><li>Preis nicht heimlich über Arbeit subventionieren.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Pricing über Wert und Risiko</h3><p>Ein Preis wird verständlich, wenn du das Ergebnis, die Dauer bis zum Ergebnis und das Risiko der Umsetzung beschreibst. Bei B2B-Angeboten kann außerdem der vermiedene Aufwand oder die verkürzte Durchlaufzeit wichtig sein. Teste unterschiedliche Pakete, aber ändere nicht gleichzeitig Zielgruppe, Scope und Preis — sonst lernst du nichts.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welchen wirtschaftlichen oder zeitlichen Verlust reduziert dein Angebot konkret?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k6">
+      <div class="chapter-kicker">06 · VERTRIEB</div>
+      <h2>Cold Outreach mit Respekt</h2>
+      <p class="chapter-lead">Kalte Ansprache funktioniert nicht durch Lautstärke, sondern durch Relevanz.</p>
+      <p>Eine gute Nachricht zeigt, warum du diese Person anschreibst, welche konkrete Beobachtung du gemacht hast und welchen kleinen nächsten Schritt du anbietest. Sie zwingt niemanden in einen langen Call.</p>
 <p>Personalisierung bedeutet nicht, den Vornamen einzusetzen. Sie bedeutet, das Problem so präzise zu beschreiben, dass die Nachricht nicht austauschbar wirkt.</p>
-<strong>Arbeitsraster</strong><ul><li>Beobachtung statt Floskel.</li><li>Kleiner nächster Schritt.</li><li>Kein falscher Druck.</li></ul>
-DEEP DIVE<h3>Outreach mit Evidenz</h3><p>Eine gute Erstnachricht enthält eine überprüfbare Beobachtung, keine erfundene Nähe. Verweise auf ein Produktdetail, einen Prozess oder eine veröffentlichte Aussage und formuliere eine Hypothese dazu. Bitte dann um eine kleine Reaktion, nicht sofort um eine große Entscheidung. Das erhöht die Qualität der Antworten und schützt vor Spam.</p><strong>Diagnosefrage</strong><p>Welche konkrete Beobachtung macht deine Nachricht für diese Person relevant?</p> <hr> 07 · BETRIEB </section><section id="k7"><h2>Solo-Gründer-OS</h2> <p>Ein Solo-Business braucht nicht weniger Systeme als ein Team. Es braucht weniger unnötige Systeme.</p> <p>Teile deine Woche in Produkt, Vertrieb, Lieferung, Support und Lernen. Halte jede Woche einen Block für Finanzen und ein Review frei. Was nicht in eine dieser Funktionen passt, verdient einen bewussten Grund, bevor es Zeit bekommt.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Beobachtung statt Floskel.</li><li>Kleiner nächster Schritt.</li><li>Kein falscher Druck.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Outreach mit Evidenz</h3><p>Eine gute Erstnachricht enthält eine überprüfbare Beobachtung, keine erfundene Nähe. Verweise auf ein Produktdetail, einen Prozess oder eine veröffentlichte Aussage und formuliere eine Hypothese dazu. Bitte dann um eine kleine Reaktion, nicht sofort um eine große Entscheidung. Das erhöht die Qualität der Antworten und schützt vor Spam.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche konkrete Beobachtung macht deine Nachricht für diese Person relevant?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k7">
+      <div class="chapter-kicker">07 · BETRIEB</div>
+      <h2>Solo-Gründer-OS</h2>
+      <p class="chapter-lead">Ein Solo-Business braucht nicht weniger Systeme als ein Team. Es braucht weniger unnötige Systeme.</p>
+      <p>Teile deine Woche in Produkt, Vertrieb, Lieferung, Support und Lernen. Halte jede Woche einen Block für Finanzen und ein Review frei. Was nicht in eine dieser Funktionen passt, verdient einen bewussten Grund, bevor es Zeit bekommt.</p>
 <p>Der Vorteil des Solo-Modells ist Geschwindigkeit. Der Preis ist, dass Engpässe nicht unsichtbar an andere Rollen delegiert werden können.</p>
-<strong>Arbeitsraster</strong><ul><li>Ein Angebot.</li><li>Ein Hauptkanal.</li><li>Ein Delivery-Prozess.</li><li>Ein Review.</li></ul>
-DEEP DIVE<h3>Der Solo-Engpass</h3><p>Als Solo-Gründer bist du gleichzeitig Produkt, Vertrieb und Support. Deshalb muss jede Woche ein Engpass sichtbar sein. Wenn Lieferung alles blockiert, nützt mehr Vertrieb wenig. Wenn Nachfrage fehlt, ist weiteres Polieren ein Ausweichmanöver. Ein kurzer Wochenbericht mit Zeitanteilen macht diese Verschiebung sichtbar.</p><strong>Diagnosefrage</strong><p>Welche Funktion verbraucht aktuell zu viel deiner Zeit im Verhältnis zum Lerngewinn?</p> <hr> 08 · STORY </section><section id="k8"><h2>Der Investor-Pitch</h2> <p>Ein Pitch ist keine Theateraufführung. Er ist eine geordnete Antwort auf Risiko.</p> <p>Problem, Zielgruppe, Lösung, Beweis, Markt, Geschäftsmodell, Go-to-Market, Wettbewerb, Team, Zahlen, Risiko und Ask: Die Reihenfolge hilft, die Fragen des Gegenübers nicht zu überspringen.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Ein Angebot.</li><li>Ein Hauptkanal.</li><li>Ein Delivery-Prozess.</li><li>Ein Review.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Der Solo-Engpass</h3><p>Als Solo-Gründer bist du gleichzeitig Produkt, Vertrieb und Support. Deshalb muss jede Woche ein Engpass sichtbar sein. Wenn Lieferung alles blockiert, nützt mehr Vertrieb wenig. Wenn Nachfrage fehlt, ist weiteres Polieren ein Ausweichmanöver. Ein kurzer Wochenbericht mit Zeitanteilen macht diese Verschiebung sichtbar.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Funktion verbraucht aktuell zu viel deiner Zeit im Verhältnis zum Lerngewinn?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k8">
+      <div class="chapter-kicker">08 · STORY</div>
+      <h2>Der Investor-Pitch</h2>
+      <p class="chapter-lead">Ein Pitch ist keine Theateraufführung. Er ist eine geordnete Antwort auf Risiko.</p>
+      <p>Problem, Zielgruppe, Lösung, Beweis, Markt, Geschäftsmodell, Go-to-Market, Wettbewerb, Team, Zahlen, Risiko und Ask: Die Reihenfolge hilft, die Fragen des Gegenübers nicht zu überspringen.</p>
 <p>Eine gute Präsentation behauptet nicht, dass Unsicherheit verschwunden ist. Sie zeigt, welche Unsicherheit du bereits reduziert hast und wie du die nächste reduzieren willst.</p>
-<div class="tw"><table><tr><th>Frage</th><th>Beweis</th></tr><tr><td>Warum jetzt?</td><td>Veränderung oder Druck</td></tr><tr><td>Warum du?</td><td>Erfahrung oder Zugang</td></tr><tr><td>Warum dieses Modell?</td><td>Zahlungslogik</td></tr><tr><td>Was fehlt noch?</td><td>Konkreter Lernplan</td></tr></table></div>
-DEEP DIVE<h3>Pitch als Risikokarte</h3><p>Investoren, Kunden und Partner hören nicht nur auf die Vision. Sie suchen nach den Stellen, an denen das Modell brechen kann. Benenne diese Stelle selbst und zeige deinen Testplan. Ein ehrliches Risiko mit klarer Lernbewegung wirkt stärker als eine Präsentation, die jede Unsicherheit als gelöst darstellt.</p><strong>Diagnosefrage</strong><p>Welches Risiko würdest du im Pitch selbst nennen, bevor es jemand anderes tut?</p> <hr> 09 · GESPRÄCH </section><section id="k9"><h2>Preis verhandeln</h2> <p>Verhandlung beginnt nicht beim Rabatt. Sie beginnt bei Scope, Ergebnis und Risiko.</p> <p>Wenn ein Preis zu hoch wirkt, kläre zuerst, ob die Leistung unklar, das Ergebnis unwichtig oder der Umfang zu groß ist. Drei saubere Optionen sind besser als ein spontaner Rabatt: kleinerer Scope, längere Laufzeit oder andere Leistung.</p>
+<div class="data-table"><table><tr><th>Frage</th><th>Beweis</th></tr><tr><td>Warum jetzt?</td><td>Veränderung oder Druck</td></tr><tr><td>Warum du?</td><td>Erfahrung oder Zugang</td></tr><tr><td>Warum dieses Modell?</td><td>Zahlungslogik</td></tr><tr><td>Was fehlt noch?</td><td>Konkreter Lernplan</td></tr></table></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Pitch als Risikokarte</h3><p>Investoren, Kunden und Partner hören nicht nur auf die Vision. Sie suchen nach den Stellen, an denen das Modell brechen kann. Benenne diese Stelle selbst und zeige deinen Testplan. Ein ehrliches Risiko mit klarer Lernbewegung wirkt stärker als eine Präsentation, die jede Unsicherheit als gelöst darstellt.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welches Risiko würdest du im Pitch selbst nennen, bevor es jemand anderes tut?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k9">
+      <div class="chapter-kicker">09 · GESPRÄCH</div>
+      <h2>Preis verhandeln</h2>
+      <p class="chapter-lead">Verhandlung beginnt nicht beim Rabatt. Sie beginnt bei Scope, Ergebnis und Risiko.</p>
+      <p>Wenn ein Preis zu hoch wirkt, kläre zuerst, ob die Leistung unklar, das Ergebnis unwichtig oder der Umfang zu groß ist. Drei saubere Optionen sind besser als ein spontaner Rabatt: kleinerer Scope, längere Laufzeit oder andere Leistung.</p>
 <p>Dokumentiere nach jedem Gespräch, welcher Einwand tatsächlich kam. Das macht Pricing von einem emotionalen Thema zu einer Lernschleife.</p>
-<strong>Arbeitsraster</strong><ul><li>Leistung sichtbar machen.</li><li>Alternativen anbieten.</li><li>Rabatt nicht als erste Antwort.</li></ul>
-DEEP DIVE<h3>Einwand ist oft Scope</h3><p>„Zu teuer“ ist häufig eine verkürzte Aussage über Umfang, Vertrauen oder Priorität. Frage, was genau zu groß wirkt: Investition, Implementierung, Bindung oder Entscheidung. Danach kannst du sauber reagieren: kleiner Pilot, anderer Scope, anderer Zeitpunkt oder ehrliches Nein. So wird Verhandlung zu Diagnose.</p><strong>Diagnosefrage</strong><p>Welche einzelne Komponente deines Angebots könnte ein Pilot sichtbar kleiner machen?</p> <hr> 10 · ÜBERGANG </section><section id="k10"><h2>Side-Hustle zu Vollzeit</h2> <p>Der Übergang sollte auf Signalen beruhen, nicht auf einem motivierten Abend.</p> <p>Achte auf wiederholbare Nachfrage, verlässliche Lieferung, tragfähige Marge, einen finanziellen Puffer und eine realistische Kapazitätsplanung. Ein Umsatzsprung ohne System kann mehr Risiko als Freiheit erzeugen.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Leistung sichtbar machen.</li><li>Alternativen anbieten.</li><li>Rabatt nicht als erste Antwort.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Einwand ist oft Scope</h3><p>„Zu teuer“ ist häufig eine verkürzte Aussage über Umfang, Vertrauen oder Priorität. Frage, was genau zu groß wirkt: Investition, Implementierung, Bindung oder Entscheidung. Danach kannst du sauber reagieren: kleiner Pilot, anderer Scope, anderer Zeitpunkt oder ehrliches Nein. So wird Verhandlung zu Diagnose.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche einzelne Komponente deines Angebots könnte ein Pilot sichtbar kleiner machen?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k10">
+      <div class="chapter-kicker">10 · ÜBERGANG</div>
+      <h2>Side-Hustle zu Vollzeit</h2>
+      <p class="chapter-lead">Der Übergang sollte auf Signalen beruhen, nicht auf einem motivierten Abend.</p>
+      <p>Achte auf wiederholbare Nachfrage, verlässliche Lieferung, tragfähige Marge, einen finanziellen Puffer und eine realistische Kapazitätsplanung. Ein Umsatzsprung ohne System kann mehr Risiko als Freiheit erzeugen.</p>
 <p>Plane einen Übergang mit Meilensteinen und einer Rückfalloption. Vorsicht ist kein Mangel an Mut; sie schützt die Möglichkeit, langfristig weiterzubauen.</p>
-<strong>Arbeitsraster</strong><ul><li>Nachfrage.</li><li>Marge.</li><li>Puffer.</li><li>Lieferfähigkeit.</li></ul>
-DEEP DIVE<h3>Übergang mit Schwellenwerten</h3><p>Der Schritt aus einem Job sollte an mehreren Signalen hängen: wiederholbare Nachfrage, ausreichende Marge, planbare Lieferkapazität und Liquidität für den Übergang. Kein einzelner Umsatzmonat beweist ein Geschäftsmodell. Definiere mindestens zwei aufeinanderfolgende Perioden und einen Plan für den Fall, dass ein Signal wieder sinkt.</p><strong>Diagnosefrage</strong><p>Welche Schwelle müsste drei Monate stabil sein, bevor du deinen Übergang wagst?</p> <hr> 11 · WACHSTUM </section><section id="k11"><h2>Skalieren ohne zu verbrennen</h2> <p>Skalierung bedeutet nicht nur mehr Nachfrage. Sie bedeutet, dass Qualität, Lieferung und Entscheidungsfähigkeit mitwachsen.</p> <p>Standardisiere wiederkehrende Schritte, dokumentiere Entscheidungen und prüfe, welche Arbeit wirklich automatisiert oder delegiert werden kann. Wachstum, das nur auf deiner persönlichen Mehrarbeit basiert, ist kein stabiles System.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Nachfrage.</li><li>Marge.</li><li>Puffer.</li><li>Lieferfähigkeit.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Übergang mit Schwellenwerten</h3><p>Der Schritt aus einem Job sollte an mehreren Signalen hängen: wiederholbare Nachfrage, ausreichende Marge, planbare Lieferkapazität und Liquidität für den Übergang. Kein einzelner Umsatzmonat beweist ein Geschäftsmodell. Definiere mindestens zwei aufeinanderfolgende Perioden und einen Plan für den Fall, dass ein Signal wieder sinkt.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Schwelle müsste drei Monate stabil sein, bevor du deinen Übergang wagst?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k11">
+      <div class="chapter-kicker">11 · WACHSTUM</div>
+      <h2>Skalieren ohne zu verbrennen</h2>
+      <p class="chapter-lead">Skalierung bedeutet nicht nur mehr Nachfrage. Sie bedeutet, dass Qualität, Lieferung und Entscheidungsfähigkeit mitwachsen.</p>
+      <p>Standardisiere wiederkehrende Schritte, dokumentiere Entscheidungen und prüfe, welche Arbeit wirklich automatisiert oder delegiert werden kann. Wachstum, das nur auf deiner persönlichen Mehrarbeit basiert, ist kein stabiles System.</p>
 <p>Schütze außerdem die Lernschleife. Mehr Tempo ohne Feedback macht Fehler nur schneller.</p>
-<strong>Arbeitsraster</strong><ul><li>Prozess vor Personal.</li><li>Qualität vor Reichweite.</li><li>Puffer vor maximaler Auslastung.</li></ul>
-DEEP DIVE<h3>Skalierung verändert das Produkt</h3><p>Mehr Kunden bringen nicht nur mehr Umsatz, sondern mehr Varianz: Fragen, Sonderfälle, Support und Qualitätsrisiken. Prüfe vor Wachstum, welche Teile deines Versprechens standardisiert werden können und wo persönliche Betreuung wirklich Differenzierung ist. Sonst verkaufst du eine Qualität, die dein System nicht liefern kann.</p><strong>Diagnosefrage</strong><p>Welcher Teil deiner heutigen Lieferung würde bei zehn Kunden zuerst brechen?</p> <hr> 12 · UMSETZUNG </section><section id="k12"><h2>Der 90-Tage-Launchplan</h2> <p>Neunzig Tage reichen für einen überprüfbaren Start, nicht für die endgültige Wahrheit über ein Unternehmen.</p> <p>Monat eins: Problemgespräche und ein enger Scope. Monat zwei: MVP, erste Lieferung und Preislernen. Monat drei: wiederholbare Akquise, Delivery-Dokumentation und Entscheidung über den nächsten Engpass.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Prozess vor Personal.</li><li>Qualität vor Reichweite.</li><li>Puffer vor maximaler Auslastung.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Skalierung verändert das Produkt</h3><p>Mehr Kunden bringen nicht nur mehr Umsatz, sondern mehr Varianz: Fragen, Sonderfälle, Support und Qualitätsrisiken. Prüfe vor Wachstum, welche Teile deines Versprechens standardisiert werden können und wo persönliche Betreuung wirklich Differenzierung ist. Sonst verkaufst du eine Qualität, die dein System nicht liefern kann.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welcher Teil deiner heutigen Lieferung würde bei zehn Kunden zuerst brechen?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k12">
+      <div class="chapter-kicker">12 · UMSETZUNG</div>
+      <h2>Der 90-Tage-Launchplan</h2>
+      <p class="chapter-lead">Neunzig Tage reichen für einen überprüfbaren Start, nicht für die endgültige Wahrheit über ein Unternehmen.</p>
+      <p>Monat eins: Problemgespräche und ein enger Scope. Monat zwei: MVP, erste Lieferung und Preislernen. Monat drei: wiederholbare Akquise, Delivery-Dokumentation und Entscheidung über den nächsten Engpass.</p>
 <p>Am Ende zählt nicht, ob die Präsentation groß aussieht. Es zählt, ob du eine echte Nachfrage besser verstehst als vor 90 Tagen.</p>
-<strong>Arbeitsraster</strong><ul><li>30 Tage verstehen.</li><li>30 Tage liefern.</li><li>30 Tage wiederholen.</li></ul>
-DEEP DIVE<h3>90 Tage mit Entscheidungspunkten</h3><p>Plane nicht nur Aktivitäten, sondern Gates: Nach Tag 30 muss ein Problem wiederholt bestätigt sein; nach Tag 60 muss jemand den Kernnutzen annehmen oder bezahlen; nach Tag 90 brauchst du eine begründete Entscheidung über Fokus, Preis oder Stopp. Diese Gates schützen vor monatelanger Bewegung ohne Erkenntnis.</p><strong>Diagnosefrage</strong><p>Welche Beobachtung würde dich nach 90 Tagen ehrlich zum Stopp oder Pivot bewegen?</p>
-<strong>Kernidee</strong><p>Erst Beweis, dann Beschleunigung.</p> Lesefortschritt</section></article>
-<div class="hinweis">Allgemeine Information zu Bildungszwecken, keine Rechts-, Steuer-, Anlage- oder sonstige Fachberatung. Angaben zu Produkten und Diensten können veralten; prüfe wichtige Punkte bei der offiziellen Quelle. Herausgeber: Domvs Avrea O.P.N GmbH, Düsseldorf.</div></main></div><script>
-(function(){
-var K='ebk.v1.'+document.body.dataset.slug,mem={};
-function ld(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
-var root=document.documentElement,fs=parseInt(ld(K+'.fs')||'19',10);
-function setFs(n){fs=Math.max(15,Math.min(28,n));root.style.setProperty('--fs',fs+'px');sv(K+'.fs',fs)}setFs(fs);
-document.getElementById('plus').onclick=function(){setFs(fs+1)};document.getElementById('minus').onclick=function(){setFs(fs-1)};
-document.getElementById('menu').onclick=function(){document.querySelector('aside').classList.toggle('open')};
-document.querySelectorAll('aside a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('aside').classList.remove('open')})});
-document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='Kopieren';b.onclick=function(){var t=p.innerText.replace(/Kopieren$/,'').trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Kopiert'},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert'});setTimeout(function(){b.textContent='Kopieren'},1500)};p.appendChild(b)});
-var secs=[].slice.call(document.querySelectorAll('article section')),links=[].slice.call(document.querySelectorAll('aside a'));
-function upd(){var h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY;document.getElementById('fort').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
-var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
-if(secs[cur])sv(K+'.pos',secs[cur].id+'|'+Math.round(y))}
-var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
-var pos=ld(K+'.pos');if(pos&&!location.hash){var p=pos.split('|');var el=document.getElementById(p[0]);var y=+p[1];if(y>400){var b=document.getElementById('weiter');b.hidden=false;b.onclick=function(){scrollTo(0,y);b.hidden=true};}}
-})();
-</script></body></html>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>30 Tage verstehen.</li><li>30 Tage liefern.</li><li>30 Tage wiederholen.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>90 Tage mit Entscheidungspunkten</h3><p>Plane nicht nur Aktivitäten, sondern Gates: Nach Tag 30 muss ein Problem wiederholt bestätigt sein; nach Tag 60 muss jemand den Kernnutzen annehmen oder bezahlen; nach Tag 90 brauchst du eine begründete Entscheidung über Fokus, Preis oder Stopp. Diese Gates schützen vor monatelanger Bewegung ohne Erkenntnis.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Beobachtung würde dich nach 90 Tagen ehrlich zum Stopp oder Pivot bewegen?</p></div></div>
+<div class="takeaway"><strong>Kernidee</strong><p>Erst Beweis, dann Beschleunigung.</p></div>
+    </section>
+    
+  
+    
+<footer class="book-footer">
+  <span>INDEA EDITIONS</span><span>Praxisbuch · interaktiv lesbar</span><span class="footer-dot"></span>
+</footer>
+    <div id="reader-shell"><header class="topbar"><button class="burger" aria-expanded="false" aria-label="Menü öffnen">☰</button><a class="brand" href="#toc"><span class="orbit"></span><span class="wordmark">Founder Launchpad</span></a><span class="tag">BUILDER BUSINESS</span><a class="back" href="index.html">← E-Books</a><div class="actions"><button data-font="down" aria-label="Schrift kleiner">A−</button><button data-font="up" aria-label="Schrift größer">A+</button></div></header><div class="overlay"></div><aside class="sidebar" aria-hidden="true"><div class="sidebar-title">Kapitel & Orientierung</div><input class="search" type="search" placeholder="Kapitel durchsuchen…" aria-label="Kapitel durchsuchen"><ol class="list"><li><a href="#k1" data-target="k1"><span class="index">01</span><span>Idee oder echtes Problem?</span></a></li><li><a href="#k2" data-target="k2"><span class="index">02</span><span>Der Businessplan auf einer Seite</span></a></li><li><a href="#k3" data-target="k3"><span class="index">03</span><span>MVP in 30 Tagen</span></a></li><li><a href="#k4" data-target="k4"><span class="index">04</span><span>Die häufigsten Startup-Fehler</span></a></li><li><a href="#k5" data-target="k5"><span class="index">05</span><span>Pricing als Hypothese</span></a></li><li><a href="#k6" data-target="k6"><span class="index">06</span><span>Cold Outreach mit Respekt</span></a></li><li><a href="#k7" data-target="k7"><span class="index">07</span><span>Solo-Gründer-OS</span></a></li><li><a href="#k8" data-target="k8"><span class="index">08</span><span>Der Investor-Pitch</span></a></li><li><a href="#k9" data-target="k9"><span class="index">09</span><span>Preis verhandeln</span></a></li><li><a href="#k10" data-target="k10"><span class="index">10</span><span>Side-Hustle zu Vollzeit</span></a></li><li><a href="#k11" data-target="k11"><span class="index">11</span><span>Skalieren ohne zu verbrennen</span></a></li><li><a href="#k12" data-target="k12"><span class="index">12</span><span>Der 90-Tage-Launchplan</span></a></li></ol></aside></div>
+    <div id="reader-pagination" role="group" aria-label="Lesenavigation"><button data-direction="-1" aria-label="Eine Leseseite zurück">←</button><span class="status" role="status" aria-live="polite">Lesefortschritt</span><button data-direction="1" aria-label="Eine Leseseite weiter">→</button><span class="progress" aria-hidden="true"><span></span></span></div><script>
+    (() => {
+      const headings = [...document.querySelectorAll('h1, h2')];
+      const links = [...document.querySelectorAll('[data-target]')];
+      const shell = document.querySelector('#reader-shell');
+      const sidebar = shell.querySelector('.sidebar');
+      const search = shell.querySelector('.search');
+      const setMenu = (open) => { document.body.classList.toggle('menu-open', open); shell.querySelector('.burger').setAttribute('aria-expanded', String(open)); sidebar.setAttribute('aria-hidden', String(!open)); if (open) setTimeout(() => search.focus(), 80); };
+      shell.querySelector('.burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+      shell.querySelector('.overlay').addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      search.addEventListener('input', () => { const q = search.value.trim().toLowerCase(); shell.querySelectorAll('.list li').forEach((li) => { li.hidden = q && !li.textContent.toLowerCase().includes(q); }); });
+      let scale = Number(localStorage.getItem('indea-reader-font') || 1);
+      const applyFont = () => { scale = Math.min(1.18, Math.max(.92, scale)); document.documentElement.style.setProperty('--reader-font-scale', scale); localStorage.setItem('indea-reader-font', scale); };
+      shell.querySelector('[data-font="down"]').addEventListener('click', () => { scale -= .04; applyFont(); });
+      shell.querySelector('[data-font="up"]').addEventListener('click', () => { scale += .04; applyFont(); });
+      applyFont();
+      const setActive = (id) => links.forEach((a) => a.classList.toggle('active', a.dataset.target === id));
+      links.forEach((a) => a.addEventListener('click', (e) => { const target = document.getElementById(a.dataset.target); if (!target) return; e.preventDefault(); history.pushState(null, '', '#' + target.id); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive(target.id); setMenu(false); }));
+      const pagination = document.querySelector('#reader-pagination');
+      const status = pagination.querySelector('.status'), progress = pagination.querySelector('.progress span'), prev = pagination.querySelector('[data-direction="-1"]'), next = pagination.querySelector('[data-direction="1"]');
+      const step = () => Math.max(220, Math.round(window.innerHeight * .72));
+      const update = () => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), current = Math.min(max, Math.max(0, scrollY)), pages = Math.max(1, Math.ceil(max / step()) + 1), page = max ? Math.min(pages, Math.round(current / step()) + 1) : 1; status.textContent = page + ' / ' + pages; progress.style.width = (max ? Math.round(current / max * 100) : 100) + '%'; prev.disabled = current <= 1; next.disabled = current >= max - 1; };
+      const move = (dir) => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), dest = Math.min(max, Math.max(0, scrollY + dir * step())); scrollTo({ top: dest, behavior: 'smooth' }); };
+      pagination.addEventListener('click', (e) => { const b = e.target.closest('[data-direction]'); if (b) move(Number(b.dataset.direction)); });
+      document.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key) || e.target.closest('a,button,input,textarea,select,table,pre')) return; move(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); });
+      let startX = null; document.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && !e.target.closest('a,button,input,textarea,select,table,pre')) startX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', (e) => { if (startX === null) return; const dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 64) move(dx < 0 ? 1 : -1); startX = null; }, { passive: true });
+      addEventListener('scroll', () => { update(); let current = headings[0]; const marker = scrollY + innerHeight * .22; headings.forEach((h) => { if (h.offsetTop <= marker) current = h; }); const match = current.id && current.id.startsWith('k') ? current.id : 'k1'; setActive(match); }, { passive: true });
+      addEventListener('resize', update); addEventListener('load', update); update(); setActive('k1');
+    })();
+  </script></body></html>

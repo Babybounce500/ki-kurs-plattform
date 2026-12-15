@@ -1,99 +1,284 @@
-<!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Deep Work Reset · E-Books</title><style>
-:root{--bg:#202633;--card:#2a3145;--line:#3b4358;--blue:#6aa9f4;--hell:#8fbdf7;--text:#d5d9e2;--mute:#9aa3b8;--dark:#141927;--amber:#e0a64a;--fs:19px;--w:720px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}
-a{color:var(--hell)}h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;color:var(--blue);line-height:1.25}
-.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--dark);border-bottom:1px solid var(--line)}
-.bar b{font-family:Georgia,serif;font-weight:400;color:var(--blue);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar a,.bar button{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 11px;font-size:14px;text-decoration:none;cursor:pointer}
-.bar button:hover,.bar a:hover{border-color:var(--blue)}
-#fort{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:30}
-.wrap{display:flex;max-width:1200px;margin:0 auto}
-aside{width:290px;flex:none;position:sticky;top:55px;align-self:flex-start;max-height:calc(100vh - 55px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
-aside h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-family:Arial}
-aside a{display:block;padding:6px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
-aside a:hover,aside a.on{background:var(--card);color:var(--hell)}
-main{flex:1;min-width:0;padding:30px 26px 80px}
-article{max-width:var(--w);margin:0 auto;font:var(--fs)/1.7 Georgia,serif}
-article h2{font-size:1.7em;margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:.8em}article h3{font-size:1.3em;margin:1.6em 0 .4em}article h4{font-size:1.1em;margin:1.3em 0 .3em;color:var(--hell)}
-article section:first-of-type h2{border-top:0;margin-top:.5em}
-article p,article li{margin:.7em 0}article blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid var(--blue);background:var(--card);border-radius:0 8px 8px 0}
-pre{position:relative;background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;font:15px/1.5 Consolas,monospace;color:#e9edf5}
-code{font-family:Consolas,monospace;font-size:.9em;background:var(--dark);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
-.cp{position:absolute;top:6px;right:6px;font:12px Arial;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
-.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font:15px/1.45 Arial,sans-serif;min-width:100%}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--hell)}
-.titel{max-width:var(--w);margin:0 auto 10px}.titel h1{font-size:2.3em;margin:.1em 0}.titel p{color:var(--mute);font:18px/1.5 Georgia,serif;margin:.2em 0}
-.meta{color:var(--mute);font:14px Arial;margin-top:10px}
-.cta{max-width:var(--w);margin:40px auto 0;background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:22px 24px;font-family:Arial}
-.cta h2{margin:0 0 8px;font-size:22px;border:0;padding:0}.cta a.btn{display:inline-block;margin:6px 8px 0 0;background:var(--blue);color:#0f1626;border-radius:8px;padding:9px 16px;text-decoration:none;font-weight:700}
-.hinweis{max-width:var(--w);margin:36px auto 0;color:var(--mute);font:13px/1.5 Arial}
-.nxt{max-width:var(--w);display:flex;justify-content:space-between;gap:10px;margin:36px auto 0}.nxt a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none}
-@media(max-width:860px){aside{position:fixed;left:0;top:50px;bottom:0;width:82%;max-width:320px;background:var(--bg);z-index:25;transform:translateX(-105%);transition:.2s;max-height:none}aside.open{transform:none}main{padding:20px 16px 70px}}
-@media(min-width:861px){#menu{display:none}}
-@media print{.bar,aside,#fort,.cp,.nxt{display:none}body{background:#fff;color:#000}article{font-size:12pt;color:#000}h1,h2,h3,h4{color:#000}}
-</style></head>
-<body data-slug="deep-work-reset"><div id="fort"></div>
-<div class="bar"><button id="menu" aria-label="Inhaltsverzeichnis">☰</button><a href="index.html" target="_self">← E-Books</a><b>Deep Work Reset</b>
-<button id="minus" aria-label="Schrift kleiner">A−</button><button id="plus" aria-label="Schrift größer">A+</button><button id="weiter" hidden>Zuletzt gelesen</button></div>
-<div class="wrap"><aside aria-label="Inhaltsverzeichnis"><h2>Inhalt</h2><a href="#k1">Zeit ist nicht die ganze Rechnung</a><a href="#k2">Morgenroutine ohne Mythos</a><a href="#k3">Deep Work als Umgebung</a><a href="#k4">Digital Detox als Design</a><a href="#k5">Eisenhower wird Kalender</a><a href="#k6">Selbstständigkeit braucht Puffer</a><a href="#k7">Der Wochenplan</a><a href="#k8">Gewohnheiten in 90 Tagen</a><a href="#k9">Prokrastination verstehen</a><a href="#k10">Zehn Fixes für den nächsten Start</a><a href="#k11">Energie statt Stunden</a><a href="#k12">Der 30-Tage-Reset</a></aside>
-<main><div class="titel"><h1>Deep Work Reset</h1><p>INDEA-Reihe</p><div class="meta">12 Kapitel · ca. 9 Min. Lesezeit</div></div>
-<article><section id="k1"><h2>Zeit ist nicht die ganze Rechnung</h2> <p>Ein Kalender kann voll sein, während die wichtigste Arbeit trotzdem keinen Platz bekommt.</p> <p>Zeitmanagement betrachtet Stunden. Ein belastbares Arbeitssystem betrachtet zusätzlich Energie, Aufmerksamkeit, emotionale Reibung und Erholung. Wer diese Faktoren ignoriert, plant eine Woche, die auf Papier funktioniert und im Körper scheitert.</p>
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Ein praktisches System für Fokus, Energie, Grenzen und verlässliches Anfangen"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='#d39b43'/%3E%3Ccircle cx='16' cy='16' r='7' fill='#142a35'/%3E%3C/svg%3E"><title>Deep Work Reset — INDEA Edition</title><style>
+    :root {
+      --ink: #20302d; --paper: #fbfaf3; --navy: #142a35;
+      --accent: #d39b43; --accent-2: #6c9b82; --hot: #d86e5c; --soft: #f1f3e7;
+      --reader-font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 5.4rem 1rem 7rem; color: var(--ink); background: var(--paper); font: calc(16px * var(--reader-font-scale))/1.72 Georgia, 'Times New Roman', serif; }
+    body.reader-ready > :not(#reader-shell):not(#reader-pagination) { width: min(100%, 56rem); margin-inline: auto; }
+    body.reader-ready > hr { width: min(100%, 56rem); margin-block: 2.6rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+    h1 { max-width: 50rem; margin: 1rem auto .3rem; color: var(--navy); font: 800 clamp(2.3rem, 7vw, 5.8rem)/.92 Inter, system-ui, sans-serif; letter-spacing: -.07em; text-align: center; }
+    h2 { margin: 1rem 0 .7rem; padding-bottom: .4rem; color: var(--navy); border-bottom: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); font: 800 clamp(1.65rem, 4vw, 2.6rem)/1.05 Inter, system-ui, sans-serif; letter-spacing: -.04em; text-align: center; scroll-margin-top: 5.5rem; }
+    h3 { color: var(--accent); font-family: Inter, system-ui, sans-serif; }
+    p { max-width: 70ch; margin: .95rem auto; text-align: center; }
+    .center { text-align: center; }
+    .subtitle { max-width: 48rem; margin: .9rem auto 1rem; color: var(--accent); font: 650 clamp(1.05rem, 2vw, 1.4rem)/1.35 Inter, system-ui, sans-serif; text-align: center; }
+    .byline { max-width: 42rem; margin: 0 auto 2rem; color: color-mix(in srgb, var(--ink) 65%, transparent); font-style: italic; text-align: center; }
+    .book-cover { width: min(100%, 56rem); min-height: 29rem; margin: 0 auto 2rem; padding: clamp(2rem, 7vw, 5.5rem) clamp(1.25rem, 7vw, 5rem); display: grid; align-content: end; justify-items: center; position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 78% 16%, color-mix(in srgb, var(--accent-2) 90%, transparent), transparent 22%), linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 44%, var(--navy))); border-radius: 2rem; box-shadow: 0 24px 70px color-mix(in srgb, var(--navy) 28%, transparent); text-align: center; }
+    .book-cover::before, .book-cover::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb, white 35%, transparent); border-radius: 50%; transform: rotate(-20deg) scaleY(.35); }
+    .book-cover::before { width: 23rem; height: 23rem; right: -4rem; top: 3rem; box-shadow: 0 0 0 1.7rem color-mix(in srgb, white 8%, transparent), 0 0 0 3.4rem color-mix(in srgb, white 5%, transparent); }
+    .book-cover::after { width: 10rem; height: 10rem; right: 6rem; top: 9rem; border-color: var(--accent-2); box-shadow: 0 0 40px color-mix(in srgb, var(--accent-2) 70%, transparent); }
+    .cover-tag { position: absolute; top: 1.25rem; left: 1.35rem; color: color-mix(in srgb, white 75%, transparent); font: 750 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; }
+    .book-cover h1 { position: relative; z-index: 1; max-width: 11ch; margin: 0 auto; color: #fff; text-align: center; text-shadow: 0 4px 24px rgba(0,0,0,.2); }
+    .book-cover .cover-subtitle { position: relative; z-index: 1; max-width: 34rem; margin: 1rem auto 0; color: color-mix(in srgb, white 85%, transparent); font: 500 1.05rem/1.4 Inter, system-ui, sans-serif; text-align: center; }
+    .toc { margin: 2rem auto; padding: 1.25rem clamp(1rem, 4vw, 2rem); background: color-mix(in srgb, var(--soft) 78%, white); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 1.25rem; }
+    .toc h2 { margin-top: 0; border-bottom: 0; font-size: 1.45rem; }
+    .toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+    .toc a { display: flex; gap: .6rem; padding: .48rem .55rem; color: var(--ink); border-radius: .55rem; text-decoration: none; font: 650 .88rem/1.3 Inter, system-ui, sans-serif; }
+    .toc a:hover { color: var(--navy); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .toc a span { min-width: 1.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chapter { padding-block: 1rem; text-align: center; }
+    .chapter-kicker { color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-align: center; }
+    .chapter-lead { max-width: 58rem; margin: 1.1rem auto 1.4rem; color: var(--navy); font: 700 clamp(1.2rem, 2.4vw, 1.65rem)/1.32 Inter, system-ui, sans-serif; text-align: center; }
+    .check-card, .takeaway, .exercise, .prompt-card, .deep-dive { margin: 1.5rem auto; padding: 1.15rem 1.35rem; border-radius: 1rem; text-align: center; }
+    .check-card { background: var(--soft); border-left: .35rem solid var(--accent); }
+    .check-card strong, .takeaway strong, .exercise strong { display: block; margin-bottom: .35rem; color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .check-card ul { width: fit-content; max-width: 100%; margin: .35rem auto 0; padding-left: 1.25rem; text-align: left; }
+    .check-card li { margin: .3rem 0; }
+    .takeaway { color: #fff; background: linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 42%, var(--navy))); box-shadow: 0 14px 32px color-mix(in srgb, var(--navy) 18%, transparent); }
+    .takeaway strong { color: var(--accent-2); }
+    .exercise { background: color-mix(in srgb, var(--accent-2) 13%, transparent); border: 1px dashed color-mix(in srgb, var(--accent-2) 68%, transparent); }
+    .exercise p { margin-bottom: 0; }
+    .deep-dive { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, white), color-mix(in srgb, var(--accent-2) 12%, white)); border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent); }
+    .deep-dive h3 { margin: .3rem 0 .55rem; color: var(--navy); font: 800 1.28rem/1.2 Inter, system-ui, sans-serif; }
+    .deep-label, .diagnostic strong { color: var(--accent); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+    .diagnostic { margin: 1rem auto 0; padding-top: .85rem; border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .diagnostic strong { display: block; margin-bottom: .3rem; color: var(--hot); }
+    .prompt-card { overflow: auto; color: #eff8ff; background: #101820; border-left: .35rem solid var(--accent-2); }
+    .prompt-label { margin-bottom: .55rem; color: var(--accent-2); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; }
+    .prompt-card pre { margin: 0 auto; white-space: pre-wrap; font: 500 .88rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; text-align: left; }
+    .data-table { overflow-x: auto; margin: 1.4rem auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 32rem; font-size: .94em; }
+    th, td { padding: .65rem .75rem; border: 1px solid color-mix(in srgb, var(--accent) 20%, #ccd4d0); text-align: center; vertical-align: middle; }
+    th { color: var(--navy); background: var(--soft); font-family: Inter, system-ui, sans-serif; }
+    .book-footer { width: min(100%, 56rem); margin: 3rem auto 0; padding-top: 1rem; display: flex; justify-content: space-between; gap: .8rem; color: color-mix(in srgb, var(--ink) 54%, transparent); border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); font: 700 .68rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .09em; }
+    .footer-dot { width: .35rem; height: .35rem; margin-top: .25rem; background: var(--accent); border-radius: 50%; }
+    #reader-shell { position: relative; z-index: 50; color: #f6f4ed; font: 400 16px/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .topbar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: .6rem; min-height: 3.7rem; padding: .45rem max(.6rem, env(safe-area-inset-left)); color: #fff; background: linear-gradient(120deg, var(--navy), color-mix(in srgb, var(--accent) 30%, var(--navy))); border-bottom: 2px solid var(--accent); box-shadow: 0 5px 18px rgba(0,0,0,.24); }
+    #reader-shell button { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+    #reader-shell .burger { min-width: 2.7rem; min-height: 2.7rem; font-size: 1.25rem; }
+    #reader-shell .brand { display: flex; align-items: center; gap: .5rem; min-width: 0; color: #fff; text-decoration: none; }
+    #reader-shell .orbit { width: 1.8rem; height: 1.8rem; flex: 0 0 auto; border: 1.5px solid var(--accent-2); border-radius: 50%; transform: rotate(-25deg) scaleY(.45); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+    #reader-shell .wordmark { max-width: min(43vw, 27rem); overflow: hidden; font: 800 .9rem/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+    #reader-shell .tag { padding: .18rem .48rem; color: color-mix(in srgb, white 78%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 65%, transparent); border-radius: .3rem; font-size: .6rem; letter-spacing: .08em; }
+    #reader-shell .actions { display: flex; gap: .3rem; margin-left: auto; }
+    #reader-shell .actions button { min-width: 2.4rem; min-height: 2.1rem; }
+    #reader-shell .overlay { position: fixed; inset: 0; z-index: 1; background: rgba(0,0,0,.58); opacity: 0; pointer-events: none; transition: opacity .24s ease; }
+    #reader-shell .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; width: min(24rem, 91vw); padding: 5.3rem .75rem 1rem; overflow-y: auto; background: linear-gradient(160deg, color-mix(in srgb, var(--navy) 96%, black), color-mix(in srgb, var(--accent) 20%, var(--navy))); border-right: 1px solid rgba(255,255,255,.15); box-shadow: 12px 0 36px rgba(0,0,0,.3); transform: translateX(-105%); transition: transform .28s cubic-bezier(.22,.8,.26,1); }
+    body.menu-open #reader-shell .sidebar { transform: translateX(0); }
+    body.menu-open #reader-shell .overlay { opacity: 1; pointer-events: auto; }
+    #reader-shell .sidebar-title { margin: 0 .25rem .7rem; color: var(--accent-2); font: 800 1.02rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-shell .search { min-height: 44px; margin-bottom: .65rem; padding: .65rem .7rem; color: #fff; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.18); border-radius: .45rem; }
+    #reader-shell .list { display: grid; gap: .14rem; margin: 0; padding: 0; list-style: none; }
+    #reader-shell .list a { display: flex; align-items: baseline; gap: .55rem; min-height: 44px; padding: .58rem .55rem; color: #f7f5ed; border-radius: .45rem; text-decoration: none; font: 650 .86rem/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .list a:hover, #reader-shell .list a.active { color: var(--navy); background: var(--accent-2); }
+    #reader-shell .index { min-width: 1.8rem; color: var(--accent-2); font-size: .7rem; }
+    #reader-shell .list a:hover .index, #reader-shell .list a.active .index { color: var(--navy); }
+    #reader-pagination { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: .35rem; max-width: calc(100vw - 2rem); padding: .35rem; color: #fff; background: rgba(13,17,24,.95); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; box-shadow: 0 14px 36px rgba(9,12,18,.3), 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent); backdrop-filter: blur(16px); font: 700 .78rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-pagination button { display: inline-grid; min-width: 2.8rem; min-height: 2.8rem; place-items: center; color: var(--navy); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 70%, white), var(--accent-2)); border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
+    #reader-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+    #reader-pagination .status { min-width: 4.8rem; color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+    #reader-pagination .progress { position: fixed; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; pointer-events: none; }
+    #reader-pagination .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s ease; }
+    @media (max-width: 680px) {
+      body { padding-top: 5rem; padding-bottom: 6.5rem; }
+      .book-cover { min-height: 25rem; border-radius: 1.25rem; }
+      #reader-shell .tag { display: none; }
+      #reader-shell .wordmark { max-width: 48vw; font-size: .78rem; }
+      #reader-pagination { right: 50%; bottom: max(.65rem, env(safe-area-inset-bottom)); transform: translateX(50%); }
+      .book-footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    @media print { body { padding: 0; } #reader-shell, #reader-pagination { display: none !important; } }
+  #reader-shell .back { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; padding: .7rem .75rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+#reader-shell .back:hover { background: rgba(255,255,255,.12); }
+</style></head><body>
+    <main class="book-cover"><div class="cover-tag">FOCUS SYSTEM · INDEA EDITION</div><h1>Deep Work Reset</h1><p class="cover-subtitle">Ein praktisches System für Fokus, Energie, Grenzen und verlässliches Anfangen</p></main>
+    <p class="byline">Ein Praxisbuch über Morgenroutinen, Deep Work, Digital Detox und Prokrastination</p>
+    <div class="toc" id="toc"><h2>Inhaltsverzeichnis</h2><ol><li><a href="#k1"><span>01</span>Zeit ist nicht die ganze Rechnung</a></li><li><a href="#k2"><span>02</span>Morgenroutine ohne Mythos</a></li><li><a href="#k3"><span>03</span>Deep Work als Umgebung</a></li><li><a href="#k4"><span>04</span>Digital Detox als Design</a></li><li><a href="#k5"><span>05</span>Eisenhower wird Kalender</a></li><li><a href="#k6"><span>06</span>Selbstständigkeit braucht Puffer</a></li><li><a href="#k7"><span>07</span>Der Wochenplan</a></li><li><a href="#k8"><span>08</span>Gewohnheiten in 90 Tagen</a></li><li><a href="#k9"><span>09</span>Prokrastination verstehen</a></li><li><a href="#k10"><span>10</span>Zehn Fixes für den nächsten Start</a></li><li><a href="#k11"><span>11</span>Energie statt Stunden</a></li><li><a href="#k12"><span>12</span>Der 30-Tage-Reset</a></li></ol></div>
+    <hr><div class="takeaway"><strong>Leitgedanke</strong><p>Fokus ist nicht die Fähigkeit, alles auszublenden. Fokus ist die Entscheidung, was jetzt nicht dran ist.</p></div><hr>
+    
+    <section class="chapter" id="k1">
+      <div class="chapter-kicker">01 · ORIENTIERUNG</div>
+      <h2>Zeit ist nicht die ganze Rechnung</h2>
+      <p class="chapter-lead">Ein Kalender kann voll sein, während die wichtigste Arbeit trotzdem keinen Platz bekommt.</p>
+      <p>Zeitmanagement betrachtet Stunden. Ein belastbares Arbeitssystem betrachtet zusätzlich Energie, Aufmerksamkeit, emotionale Reibung und Erholung. Wer diese Faktoren ignoriert, plant eine Woche, die auf Papier funktioniert und im Körper scheitert.</p>
 <p>Der Reset beginnt mit einer ehrlichen Bestandsaufnahme: Wann bist du klar? Welche Aufgaben ziehen dich leer? Welche Unterbrechung wiederholt sich jeden Tag?</p>
-<strong>Arbeitsraster</strong><ul><li>Zeit sichtbar machen.</li><li>Energie beobachten.</li><li>Reibung vor dem Start reduzieren.</li></ul>
-DEEP DIVE<h3>Aufmerksamkeit hat Anlaufkosten</h3><p>Jeder Kontextwechsel bringt nicht nur verlorene Minuten, sondern einen mentalen Wiederanlauf. Wenn du zwischen Chat, Dokument, Browser und Meeting springst, musst du jedes Mal Ziel, Status und nächste Aktion rekonstruieren. Ein Fokusblock spart deshalb vor allem Rekonstruktionszeit. Notiere vor dem Wechsel eine kurze Rückkehrnotiz.</p><strong>Diagnosefrage</strong><p>Welche Information musst du jedes Mal neu zusammensuchen, bevor du weiterarbeiten kannst?</p> <hr> 02 · START </section><section id="k2"><h2>Morgenroutine ohne Mythos</h2> <p>Eine Morgenroutine muss nicht spektakulär sein. Sie muss deinen ersten guten Schritt wahrscheinlicher machen.</p> <p>Wähle ein Startsignal, das nicht von Motivation abhängt: Wasser, Licht, Bewegung, ein kurzer Blick auf den Tagesfokus. Danach kommt eine Aufgabe, die den Tag in die richtige Richtung setzt.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Zeit sichtbar machen.</li><li>Energie beobachten.</li><li>Reibung vor dem Start reduzieren.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Aufmerksamkeit hat Anlaufkosten</h3><p>Jeder Kontextwechsel bringt nicht nur verlorene Minuten, sondern einen mentalen Wiederanlauf. Wenn du zwischen Chat, Dokument, Browser und Meeting springst, musst du jedes Mal Ziel, Status und nächste Aktion rekonstruieren. Ein Fokusblock spart deshalb vor allem Rekonstruktionszeit. Notiere vor dem Wechsel eine kurze Rückkehrnotiz.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Information musst du jedes Mal neu zusammensuchen, bevor du weiterarbeiten kannst?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k2">
+      <div class="chapter-kicker">02 · START</div>
+      <h2>Morgenroutine ohne Mythos</h2>
+      <p class="chapter-lead">Eine Morgenroutine muss nicht spektakulär sein. Sie muss deinen ersten guten Schritt wahrscheinlicher machen.</p>
+      <p>Wähle ein Startsignal, das nicht von Motivation abhängt: Wasser, Licht, Bewegung, ein kurzer Blick auf den Tagesfokus. Danach kommt eine Aufgabe, die den Tag in die richtige Richtung setzt.</p>
 <p>Die Routine darf klein sein. Ihre Qualität zeigt sich nicht an der Länge, sondern daran, ob sie nach einer schlechten Nacht, auf Reisen und in einer stressigen Woche noch funktioniert.</p>
-<strong>Arbeitsraster</strong><ul><li>Ein körperliches Signal.</li><li>Ein klarer Fokus.</li><li>Keine zehn neuen Gewohnheiten.</li></ul>
-DEEP DIVE<h3>Morgenroutine nach Widerstand bauen</h3><p>Eine Routine sollte nicht für deinen idealen Morgen geschrieben sein. Baue zwei Versionen: Standard und Minimal. Standard kann Bewegung, Planung und Fokus enthalten; Minimal besteht vielleicht nur aus Licht, Wasser und dem ersten 10-Minuten-Schritt. Dadurch bleibt die Identität des Systems intakt, auch wenn die Ausführung kleiner wird.</p><strong>Diagnosefrage</strong><p>Wie sieht deine Routine aus, wenn du nur fünf Minuten und wenig Energie hast?</p> <hr> 03 · KONZENTRATION </section><section id="k3"><h2>Deep Work als Umgebung</h2> <p>Vier Stunden Fokus entstehen nicht aus Willenskraft, sondern aus einem gut gestalteten Zeitfenster.</p> <p>Definiere vorher, was in diesem Block fertig werden soll. Schließe offene Schleifen, entferne Benachrichtigungen und lege Material bereit. Je weniger Entscheidungen während des Blocks anfallen, desto mehr Energie bleibt für die eigentliche Arbeit.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Ein körperliches Signal.</li><li>Ein klarer Fokus.</li><li>Keine zehn neuen Gewohnheiten.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Morgenroutine nach Widerstand bauen</h3><p>Eine Routine sollte nicht für deinen idealen Morgen geschrieben sein. Baue zwei Versionen: Standard und Minimal. Standard kann Bewegung, Planung und Fokus enthalten; Minimal besteht vielleicht nur aus Licht, Wasser und dem ersten 10-Minuten-Schritt. Dadurch bleibt die Identität des Systems intakt, auch wenn die Ausführung kleiner wird.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Wie sieht deine Routine aus, wenn du nur fünf Minuten und wenig Energie hast?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k3">
+      <div class="chapter-kicker">03 · KONZENTRATION</div>
+      <h2>Deep Work als Umgebung</h2>
+      <p class="chapter-lead">Vier Stunden Fokus entstehen nicht aus Willenskraft, sondern aus einem gut gestalteten Zeitfenster.</p>
+      <p>Definiere vorher, was in diesem Block fertig werden soll. Schließe offene Schleifen, entferne Benachrichtigungen und lege Material bereit. Je weniger Entscheidungen während des Blocks anfallen, desto mehr Energie bleibt für die eigentliche Arbeit.</p>
 <p>Deep Work bedeutet nicht, dass jede Stunde maximal produktiv sein muss. Es bedeutet, dass eine wichtige Aufgabe nicht ständig durch kleine Aufgaben zerhackt wird.</p>
-<strong>Arbeitsraster</strong><ul><li>Ein Ergebnis statt ein Thema.</li><li>Ein geschütztes Zeitfenster.</li><li>Ein sichtbarer Endpunkt.</li></ul>
-<strong>Direkt anwenden</strong><p>Plane morgen einen 45-Minuten-Block. Schreibe das Ergebnis als Verb plus Objekt: „Konzept skizzieren“, nicht „Marketing machen“.</p>
-DEEP DIVE<h3>Deep Work braucht Definition</h3><p>„An Konzept arbeiten“ ist kein Fokusziel. „Drei Positionierungsoptionen mit Vor- und Nachteilen skizzieren“ ist eines. Eine gute Definition enthält Output, Grenze und Endkriterium. Wenn du nach 45 Minuten nicht entscheiden kannst, ob der Block erfolgreich war, war die Aufgabe zu abstrakt.</p><strong>Diagnosefrage</strong><p>Welches konkrete Artefakt soll am Ende deines nächsten Fokusblocks sichtbar sein?</p> <hr> 04 · GRENZEN </section><section id="k4"><h2>Digital Detox als Design</h2> <p>Du brauchst nicht mehr Disziplin, wenn deine Umgebung dich ständig zum Wechseln auffordert.</p> <p>Entferne Trigger, erhöhe Reibung und plane eine Ersatzhandlung. Das Telefon außerhalb des Zimmers ist stärker als ein Vorsatz neben der Tastatur. Eine App ohne Benachrichtigung ist weniger gefährlich als eine App, die jede freie Sekunde besetzt.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Ein Ergebnis statt ein Thema.</li><li>Ein geschütztes Zeitfenster.</li><li>Ein sichtbarer Endpunkt.</li></ul></div>
+<div class="exercise"><strong>Direkt anwenden</strong><p>Plane morgen einen 45-Minuten-Block. Schreibe das Ergebnis als Verb plus Objekt: „Konzept skizzieren“, nicht „Marketing machen“.</p></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Deep Work braucht Definition</h3><p>„An Konzept arbeiten“ ist kein Fokusziel. „Drei Positionierungsoptionen mit Vor- und Nachteilen skizzieren“ ist eines. Eine gute Definition enthält Output, Grenze und Endkriterium. Wenn du nach 45 Minuten nicht entscheiden kannst, ob der Block erfolgreich war, war die Aufgabe zu abstrakt.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welches konkrete Artefakt soll am Ende deines nächsten Fokusblocks sichtbar sein?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k4">
+      <div class="chapter-kicker">04 · GRENZEN</div>
+      <h2>Digital Detox als Design</h2>
+      <p class="chapter-lead">Du brauchst nicht mehr Disziplin, wenn deine Umgebung dich ständig zum Wechseln auffordert.</p>
+      <p>Entferne Trigger, erhöhe Reibung und plane eine Ersatzhandlung. Das Telefon außerhalb des Zimmers ist stärker als ein Vorsatz neben der Tastatur. Eine App ohne Benachrichtigung ist weniger gefährlich als eine App, die jede freie Sekunde besetzt.</p>
 <p>Digital Detox ist kein moralischer Test. Es ist ein Experiment: Welche Reize machen deine Aufmerksamkeit teuer? Welche Grenze gibt dir spürbar Ruhe zurück?</p>
-<strong>Arbeitsraster</strong><ul><li>Trigger benennen.</li><li>Zugriff erschweren.</li><li>Offline-Ersatz vorbereiten.</li></ul>
-DEEP DIVE<h3>Digitale Reize entkoppeln</h3><p>Deaktiviere nicht nur Benachrichtigungen, sondern trenne Reiz und Handlung. Lege Kommunikations-Apps aus dem Dock, nutze ein separates Arbeitsprofil und bestimme feste Check-in-Zeiten. Die Frage ist nicht, ob du nie abgelenkt wirst. Die Frage ist, ob Ablenkung deine Arbeit automatisch unterbrechen darf.</p><strong>Diagnosefrage</strong><p>Welche App darf dich aktuell jederzeit aus einer wichtigen Aufgabe ziehen?</p> <hr> 05 · PRIORITÄTEN </section><section id="k5"><h2>Eisenhower wird Kalender</h2> <p>Die Matrix ist erst nützlich, wenn sie eine Entscheidung erzeugt.</p> <p>Wichtig und dringend, wichtig und nicht dringend, dringend und nicht wichtig, weder noch: Diese vier Felder sind keine Etiketten für Listen. Sie bestimmen, was sofort in den Kalender, was delegiert, was begrenzt und was gestrichen wird.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Trigger benennen.</li><li>Zugriff erschweren.</li><li>Offline-Ersatz vorbereiten.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Digitale Reize entkoppeln</h3><p>Deaktiviere nicht nur Benachrichtigungen, sondern trenne Reiz und Handlung. Lege Kommunikations-Apps aus dem Dock, nutze ein separates Arbeitsprofil und bestimme feste Check-in-Zeiten. Die Frage ist nicht, ob du nie abgelenkt wirst. Die Frage ist, ob Ablenkung deine Arbeit automatisch unterbrechen darf.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche App darf dich aktuell jederzeit aus einer wichtigen Aufgabe ziehen?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k5">
+      <div class="chapter-kicker">05 · PRIORITÄTEN</div>
+      <h2>Eisenhower wird Kalender</h2>
+      <p class="chapter-lead">Die Matrix ist erst nützlich, wenn sie eine Entscheidung erzeugt.</p>
+      <p>Wichtig und dringend, wichtig und nicht dringend, dringend und nicht wichtig, weder noch: Diese vier Felder sind keine Etiketten für Listen. Sie bestimmen, was sofort in den Kalender, was delegiert, was begrenzt und was gestrichen wird.</p>
 <p>Besonders wertvoll ist das zweite Feld. Was wichtig, aber nicht dringend ist, braucht einen Termin, sonst verliert es immer gegen das Dringende.</p>
-<div class="tw"><table><tr><th>Feld</th><th>Aktion</th></tr><tr><td>Wichtig + dringend</td><td>Begrenzen und erledigen.</td></tr><tr><td>Wichtig + nicht dringend</td><td>Kalenderblock setzen.</td></tr><tr><td>Nicht wichtig + dringend</td><td>Delegieren oder standardisieren.</td></tr><tr><td>Nicht wichtig + nicht dringend</td><td>Streichen oder bündeln.</td></tr></table></div>
-DEEP DIVE<h3>Dringlichkeit hat eine Quelle</h3><p>Viele „dringende“ Aufgaben sind eigentlich fremde Prioritäten, fehlende Vorplanung oder ein nicht kommuniziertes Erwartungsproblem. Frage bei einer dringenden Anfrage: Was passiert, wenn sie heute nicht fertig wird? Wer wartet wirklich? Welche Alternative gibt es? Das schafft Verhandlungsspielraum, bevor du deinen ganzen Tag umwirfst.</p><strong>Diagnosefrage</strong><p>Welche Dringlichkeit könntest du durch ein früheres Signal entschärfen?</p> <hr> 06 · ARBEITSWOCHE </section><section id="k6"><h2>Selbstständigkeit braucht Puffer</h2> <p>Eine realistische Woche lässt Platz für Vertrieb, Admin, Lernen, Lieferung und Unvorhergesehenes.</p> <p>Viele Selbstständige planen 100 Prozent ihrer Zeit als abrechenbare oder kreative Leistung. Das erzeugt eine Woche ohne Atemraum und macht jede kleine Störung zum Systemfehler.</p>
+<div class="data-table"><table><tr><th>Feld</th><th>Aktion</th></tr><tr><td>Wichtig + dringend</td><td>Begrenzen und erledigen.</td></tr><tr><td>Wichtig + nicht dringend</td><td>Kalenderblock setzen.</td></tr><tr><td>Nicht wichtig + dringend</td><td>Delegieren oder standardisieren.</td></tr><tr><td>Nicht wichtig + nicht dringend</td><td>Streichen oder bündeln.</td></tr></table></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Dringlichkeit hat eine Quelle</h3><p>Viele „dringende“ Aufgaben sind eigentlich fremde Prioritäten, fehlende Vorplanung oder ein nicht kommuniziertes Erwartungsproblem. Frage bei einer dringenden Anfrage: Was passiert, wenn sie heute nicht fertig wird? Wer wartet wirklich? Welche Alternative gibt es? Das schafft Verhandlungsspielraum, bevor du deinen ganzen Tag umwirfst.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Dringlichkeit könntest du durch ein früheres Signal entschärfen?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k6">
+      <div class="chapter-kicker">06 · ARBEITSWOCHE</div>
+      <h2>Selbstständigkeit braucht Puffer</h2>
+      <p class="chapter-lead">Eine realistische Woche lässt Platz für Vertrieb, Admin, Lernen, Lieferung und Unvorhergesehenes.</p>
+      <p>Viele Selbstständige planen 100 Prozent ihrer Zeit als abrechenbare oder kreative Leistung. Das erzeugt eine Woche ohne Atemraum und macht jede kleine Störung zum Systemfehler.</p>
 <p>Plane Kapazität statt Wunschdenken. Ein Puffer ist kein Leerlauf; er schützt Qualität, Gesundheit und die Fähigkeit, auf Chancen zu reagieren.</p>
-<strong>Arbeitsraster</strong><ul><li>Lieferung.</li><li>Vertrieb.</li><li>Administration.</li><li>Puffer.</li></ul>
-DEEP DIVE<h3>Puffer ist Produktionskapazität</h3><p>Puffer schützt nicht nur vor Störungen. Er ermöglicht bessere Arbeit, weil du nicht jede Entscheidung am Limit treffen musst. Plane deshalb nicht erst den idealen Output und hoffe auf einen freien Rand. Reserviere den Rand zuerst und baue deine Zusage in die verbleibende Kapazität.</p><strong>Diagnosefrage</strong><p>Welche Zusage müsstest du kleiner machen, damit deine Woche wieder atmen kann?</p> <hr> 07 · RHYTHMUS </section><section id="k7"><h2>Der Wochenplan</h2> <p>Ein guter Wochenplan beantwortet drei Fragen: Was muss fertig werden, wann ist die beste Energie dafür da, und was bleibt bewusst draußen?</p> <p>Beginne mit drei Ergebnissen, nicht mit dreißig Aufgaben. Ordne sie Energie und Abhängigkeiten zu. Lege danach feste Blöcke für wiederkehrende Arbeit und einen Review am Ende der Woche.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Lieferung.</li><li>Vertrieb.</li><li>Administration.</li><li>Puffer.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Puffer ist Produktionskapazität</h3><p>Puffer schützt nicht nur vor Störungen. Er ermöglicht bessere Arbeit, weil du nicht jede Entscheidung am Limit treffen musst. Plane deshalb nicht erst den idealen Output und hoffe auf einen freien Rand. Reserviere den Rand zuerst und baue deine Zusage in die verbleibende Kapazität.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Zusage müsstest du kleiner machen, damit deine Woche wieder atmen kann?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k7">
+      <div class="chapter-kicker">07 · RHYTHMUS</div>
+      <h2>Der Wochenplan</h2>
+      <p class="chapter-lead">Ein guter Wochenplan beantwortet drei Fragen: Was muss fertig werden, wann ist die beste Energie dafür da, und was bleibt bewusst draußen?</p>
+      <p>Beginne mit drei Ergebnissen, nicht mit dreißig Aufgaben. Ordne sie Energie und Abhängigkeiten zu. Lege danach feste Blöcke für wiederkehrende Arbeit und einen Review am Ende der Woche.</p>
 <p>Der Plan ist eine Hypothese. Der Review macht daraus ein Lernsystem.</p>
-<strong>Arbeitsraster</strong><ul><li>Drei Ergebnisse.</li><li>Feste Fokusfenster.</li><li>Ein Wochenreview.</li></ul>
-DEEP DIVE<h3>Wochenplanung mit Engpass</h3><p>Eine Woche wird nicht besser, wenn alle Listen gleich groß sind. Benenne den Engpass: Kundenlieferung, Entscheidung, Erholung, Vertrieb oder tiefe Entwicklungsarbeit. Ordne die Woche so, dass dieser Engpass früh sichtbar bearbeitet wird. Alles andere erhält eine Grenze oder einen Warteplatz.</p><strong>Diagnosefrage</strong><p>Was ist in deiner aktuellen Woche der Engpass, der mehrere andere Dinge blockiert?</p>
-<strong>Kernidee</strong><p>Planung ist nicht die Vorhersage der Woche. Sie ist die Vorbereitung für bessere Anpassung.</p> <hr> 08 · VERHALTEN </section><section id="k8"><h2>Gewohnheiten in 90 Tagen</h2> <p>Eine Gewohnheit wird stabil, wenn der Start klein, die Umgebung klar und die Rückkehr leicht ist.</p> <p>Verknüpfe das neue Verhalten mit einem vorhandenen Signal. Reduziere den ersten Schritt so weit, dass Widerstand sichtbar, aber nicht überwältigend ist. Und plane den Rückfall: Nicht die perfekte Serie, sondern die schnelle Rückkehr entscheidet.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Drei Ergebnisse.</li><li>Feste Fokusfenster.</li><li>Ein Wochenreview.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Wochenplanung mit Engpass</h3><p>Eine Woche wird nicht besser, wenn alle Listen gleich groß sind. Benenne den Engpass: Kundenlieferung, Entscheidung, Erholung, Vertrieb oder tiefe Entwicklungsarbeit. Ordne die Woche so, dass dieser Engpass früh sichtbar bearbeitet wird. Alles andere erhält eine Grenze oder einen Warteplatz.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Was ist in deiner aktuellen Woche der Engpass, der mehrere andere Dinge blockiert?</p></div></div>
+<div class="takeaway"><strong>Kernidee</strong><p>Planung ist nicht die Vorhersage der Woche. Sie ist die Vorbereitung für bessere Anpassung.</p></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k8">
+      <div class="chapter-kicker">08 · VERHALTEN</div>
+      <h2>Gewohnheiten in 90 Tagen</h2>
+      <p class="chapter-lead">Eine Gewohnheit wird stabil, wenn der Start klein, die Umgebung klar und die Rückkehr leicht ist.</p>
+      <p>Verknüpfe das neue Verhalten mit einem vorhandenen Signal. Reduziere den ersten Schritt so weit, dass Widerstand sichtbar, aber nicht überwältigend ist. Und plane den Rückfall: Nicht die perfekte Serie, sondern die schnelle Rückkehr entscheidet.</p>
 <p>Ein 90-Tage-Ziel sollte eine konkrete Alltagshandlung beschreiben, keine Identität. „Viermal pro Woche 30 Minuten schreiben“ ist steuerbarer als „disziplinierter werden“.</p>
-<strong>Arbeitsraster</strong><ul><li>Signal.</li><li>Kleiner Start.</li><li>Rückkehrplan.</li></ul>
-DEEP DIVE<h3>Gewohnheit mit Rückfallarchitektur</h3><p>Plane den Rückfall so konkret wie den Erfolg. Wenn ein Fokusblock ausfällt, wann findet die Ersatzversion statt? Wenn du drei Tage keine Bewegung machst, was ist die kleinstmögliche Rückkehr? Scham verlängert Unterbrechungen; eine vorbereitete Rückkehr verkürzt sie.</p><strong>Diagnosefrage</strong><p>Was ist dein nächster sinnvoller Schritt nach einem komplett misslungenen Tag?</p> <hr> 09 · STARTPROBLEM </section><section id="k9"><h2>Prokrastination verstehen</h2> <p>Aufschieben ist oft kein Zeitproblem. Es ist ein Schutz vor Unklarheit, Bewertung oder unangenehmem Gefühl.</p> <p>Wenn die Aufgabe zu groß oder zu vage ist, kann der erste Schritt nicht greifen. Benenne deshalb nicht nur das Ziel, sondern die kleinste sichtbare Aktion. Öffne die Datei. Schreibe die drei Überschriften. Frage eine Person.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Signal.</li><li>Kleiner Start.</li><li>Rückkehrplan.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Gewohnheit mit Rückfallarchitektur</h3><p>Plane den Rückfall so konkret wie den Erfolg. Wenn ein Fokusblock ausfällt, wann findet die Ersatzversion statt? Wenn du drei Tage keine Bewegung machst, was ist die kleinstmögliche Rückkehr? Scham verlängert Unterbrechungen; eine vorbereitete Rückkehr verkürzt sie.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Was ist dein nächster sinnvoller Schritt nach einem komplett misslungenen Tag?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k9">
+      <div class="chapter-kicker">09 · STARTPROBLEM</div>
+      <h2>Prokrastination verstehen</h2>
+      <p class="chapter-lead">Aufschieben ist oft kein Zeitproblem. Es ist ein Schutz vor Unklarheit, Bewertung oder unangenehmem Gefühl.</p>
+      <p>Wenn die Aufgabe zu groß oder zu vage ist, kann der erste Schritt nicht greifen. Benenne deshalb nicht nur das Ziel, sondern die kleinste sichtbare Aktion. Öffne die Datei. Schreibe die drei Überschriften. Frage eine Person.</p>
 <p>Das nimmt der Aufgabe nicht jede Schwierigkeit. Es nimmt ihr aber die Nebelwand vor dem Start.</p>
-<strong>Arbeitsraster</strong><ul><li>Aufgabe verkleinern.</li><li>Startsignal setzen.</li><li>Zeitlich begrenzten Versuch machen.</li></ul>
-DEEP DIVE<h3>Prokrastination als Aufgabenfehler</h3><p>Unterscheide vier Ursachen: Aufgabe zu groß, Ergebnis zu unklar, Bewertung zu bedrohlich oder Energie zu niedrig. Jede Ursache verlangt einen anderen Fix. Teile die Aufgabe, definiere ein Beispiel, erlaube eine schlechte Version oder verschiebe sie in ein passendes Energiefenster. Mehr Druck ist nicht immer die richtige Antwort.</p><strong>Diagnosefrage</strong><p>Welche dieser vier Ursachen trifft auf deine aktuelle Aufschiebeaufgabe zu?</p> <hr> 10 · WERKZEUGE </section><section id="k10"><h2>Zehn Fixes für den nächsten Start</h2> <p>Du brauchst nicht jedes Mal ein neues System. Du brauchst eine kleine Auswahl an Startwerkzeugen.</p> <p>Timer, Body Double, Fokusmusik, sichtbares Ergebnis, vorher bereitgelegtes Material, Website-Blocker, öffentliche Mini-Deadline, erste schlechte Version, Schreibpartner und Abschlussnotiz sind unterschiedliche Hebel für unterschiedliche Reibung.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Aufgabe verkleinern.</li><li>Startsignal setzen.</li><li>Zeitlich begrenzten Versuch machen.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Prokrastination als Aufgabenfehler</h3><p>Unterscheide vier Ursachen: Aufgabe zu groß, Ergebnis zu unklar, Bewertung zu bedrohlich oder Energie zu niedrig. Jede Ursache verlangt einen anderen Fix. Teile die Aufgabe, definiere ein Beispiel, erlaube eine schlechte Version oder verschiebe sie in ein passendes Energiefenster. Mehr Druck ist nicht immer die richtige Antwort.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche dieser vier Ursachen trifft auf deine aktuelle Aufschiebeaufgabe zu?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k10">
+      <div class="chapter-kicker">10 · WERKZEUGE</div>
+      <h2>Zehn Fixes für den nächsten Start</h2>
+      <p class="chapter-lead">Du brauchst nicht jedes Mal ein neues System. Du brauchst eine kleine Auswahl an Startwerkzeugen.</p>
+      <p>Timer, Body Double, Fokusmusik, sichtbares Ergebnis, vorher bereitgelegtes Material, Website-Blocker, öffentliche Mini-Deadline, erste schlechte Version, Schreibpartner und Abschlussnotiz sind unterschiedliche Hebel für unterschiedliche Reibung.</p>
 <p>Wähle den Fix nach der Ursache. Ein Timer löst keine Unklarheit. Ein besserer Plan löst keine Erschöpfung.</p>
-<strong>Arbeitsraster</strong><ul><li>Unklarheit → nächsten Schritt schreiben.</li><li>Ablenkung → Zugriff begrenzen.</li><li>Angst vor Bewertung → schlechte erste Version erlauben.</li></ul>
-DEEP DIVE<h3>Werkzeuge nach Ursache wählen</h3><p>Ein Timer erzeugt einen Anfang, aber keine Bedeutung. Ein Body Double erhöht soziale Verbindlichkeit, aber löst keine fehlenden Informationen. Ein Website-Blocker reduziert Reize, aber ersetzt keinen Plan. Schreibe deshalb vor dem Werkzeug einen Satz über die Ursache. So wird Produktivität weniger ritualisiert und mehr diagnostisch.</p><strong>Diagnosefrage</strong><p>Welches Tool nutzt du gerade als Symbol für Disziplin, obwohl dir eigentlich Klarheit fehlt?</p> <hr> 11 · KAPAZITÄT </section><section id="k11"><h2>Energie statt Stunden</h2> <p>Die gleiche Stunde hat nicht immer denselben Wert.</p> <p>Tracke eine Woche lang, wann du klar, sozial, analytisch oder erschöpft bist. Lege anspruchsvolle Arbeit in hohe kognitive Fenster und Routine in niedrige. So wird der Kalender realistischer, ohne dass du mehr Stunden brauchst.</p>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>Unklarheit → nächsten Schritt schreiben.</li><li>Ablenkung → Zugriff begrenzen.</li><li>Angst vor Bewertung → schlechte erste Version erlauben.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Werkzeuge nach Ursache wählen</h3><p>Ein Timer erzeugt einen Anfang, aber keine Bedeutung. Ein Body Double erhöht soziale Verbindlichkeit, aber löst keine fehlenden Informationen. Ein Website-Blocker reduziert Reize, aber ersetzt keinen Plan. Schreibe deshalb vor dem Werkzeug einen Satz über die Ursache. So wird Produktivität weniger ritualisiert und mehr diagnostisch.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welches Tool nutzt du gerade als Symbol für Disziplin, obwohl dir eigentlich Klarheit fehlt?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k11">
+      <div class="chapter-kicker">11 · KAPAZITÄT</div>
+      <h2>Energie statt Stunden</h2>
+      <p class="chapter-lead">Die gleiche Stunde hat nicht immer denselben Wert.</p>
+      <p>Tracke eine Woche lang, wann du klar, sozial, analytisch oder erschöpft bist. Lege anspruchsvolle Arbeit in hohe kognitive Fenster und Routine in niedrige. So wird der Kalender realistischer, ohne dass du mehr Stunden brauchst.</p>
 <p>Energie-Management bedeutet nicht, jede Schwäche zu optimieren. Es bedeutet, deine Arbeit so zu bauen, dass sie mit deinem echten Körper kooperiert.</p>
-<div class="tw"><table><tr><th>Energie</th><th>Geeignete Arbeit</th></tr><tr><td>hoch</td><td>Entscheidung, Schreiben, Architektur</td></tr><tr><td>mittel</td><td>Meetings, Review, Struktur</td></tr><tr><td>niedrig</td><td>Admin, Sortieren, Routine</td></tr></table></div>
-DEEP DIVE<h3>Energieprofil statt Idealprofil</h3><p>Tracke nicht nur Uhrzeiten, sondern Aufgabentypen: Schreiben, Entscheiden, Zuhören, Sortieren, Verkaufen, Lernen. Vielleicht bist du morgens analytisch und nachmittags sozial; vielleicht gilt das Gegenteil. Das Ziel ist keine perfekte Selbstvermessung, sondern eine Woche, die deine tatsächlichen Hoch- und Tiefpunkte respektiert.</p><strong>Diagnosefrage</strong><p>Welche Aufgabe liegt aktuell regelmäßig im falschen Energie-Fenster?</p> <hr> 12 · UMSETZUNG </section><section id="k12"><h2>Der 30-Tage-Reset</h2> <p>Ein Reset ist kein neues Leben. Er ist ein begrenztes Experiment mit sichtbarem Review.</p> <p>Woche eins: Trigger und Energie beobachten. Woche zwei: ein Fokusfenster schützen. Woche drei: Wochenplan und Puffer korrigieren. Woche vier: eine Gewohnheit stabilisieren und alles streichen, was nur zusätzliche Komplexität bringt.</p>
+<div class="data-table"><table><tr><th>Energie</th><th>Geeignete Arbeit</th></tr><tr><td>hoch</td><td>Entscheidung, Schreiben, Architektur</td></tr><tr><td>mittel</td><td>Meetings, Review, Struktur</td></tr><tr><td>niedrig</td><td>Admin, Sortieren, Routine</td></tr></table></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Energieprofil statt Idealprofil</h3><p>Tracke nicht nur Uhrzeiten, sondern Aufgabentypen: Schreiben, Entscheiden, Zuhören, Sortieren, Verkaufen, Lernen. Vielleicht bist du morgens analytisch und nachmittags sozial; vielleicht gilt das Gegenteil. Das Ziel ist keine perfekte Selbstvermessung, sondern eine Woche, die deine tatsächlichen Hoch- und Tiefpunkte respektiert.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Aufgabe liegt aktuell regelmäßig im falschen Energie-Fenster?</p></div></div>
+    </section>
+    <hr>
+  
+
+    <section class="chapter" id="k12">
+      <div class="chapter-kicker">12 · UMSETZUNG</div>
+      <h2>Der 30-Tage-Reset</h2>
+      <p class="chapter-lead">Ein Reset ist kein neues Leben. Er ist ein begrenztes Experiment mit sichtbarem Review.</p>
+      <p>Woche eins: Trigger und Energie beobachten. Woche zwei: ein Fokusfenster schützen. Woche drei: Wochenplan und Puffer korrigieren. Woche vier: eine Gewohnheit stabilisieren und alles streichen, was nur zusätzliche Komplexität bringt.</p>
 <p>Bewerte am Ende nicht nur, wie viel du geschafft hast. Frage, welche Arbeit leichter begonnen wurde, welche Grenze gehalten hat und welches System du tatsächlich wiederholen willst.</p>
-<strong>Arbeitsraster</strong><ul><li>1 Fokusfenster.</li><li>1 digitale Grenze.</li><li>1 Wochenreview.</li><li>30 Tage Rückkopplung.</li></ul>
-DEEP DIVE<h3>Der Reset braucht Abbruchregeln</h3><p>Ein Reset scheitert oft, weil er zu viele Bestandteile enthält. Definiere Abbruchregeln: Was wird gestrichen, wenn Schlaf, Arbeit oder Familie mehr Raum brauchen? Ein System, das nur unter Idealbedingungen funktioniert, ist ein Projekt und noch keine Gewohnheit.</p><strong>Diagnosefrage</strong><p>Welche Regel würdest du sofort streichen, wenn sie nach zwei Wochen nur zusätzlichen Druck erzeugt?</p> Lesefortschritt</section></article>
-<div class="hinweis">Allgemeine Information zu Bildungszwecken, keine Rechts-, Steuer-, Anlage- oder sonstige Fachberatung. Angaben zu Produkten und Diensten können veralten; prüfe wichtige Punkte bei der offiziellen Quelle. Herausgeber: Domvs Avrea O.P.N GmbH, Düsseldorf.</div></main></div><script>
-(function(){
-var K='ebk.v1.'+document.body.dataset.slug,mem={};
-function ld(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
-var root=document.documentElement,fs=parseInt(ld(K+'.fs')||'19',10);
-function setFs(n){fs=Math.max(15,Math.min(28,n));root.style.setProperty('--fs',fs+'px');sv(K+'.fs',fs)}setFs(fs);
-document.getElementById('plus').onclick=function(){setFs(fs+1)};document.getElementById('minus').onclick=function(){setFs(fs-1)};
-document.getElementById('menu').onclick=function(){document.querySelector('aside').classList.toggle('open')};
-document.querySelectorAll('aside a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('aside').classList.remove('open')})});
-document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='Kopieren';b.onclick=function(){var t=p.innerText.replace(/Kopieren$/,'').trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Kopiert'},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert'});setTimeout(function(){b.textContent='Kopieren'},1500)};p.appendChild(b)});
-var secs=[].slice.call(document.querySelectorAll('article section')),links=[].slice.call(document.querySelectorAll('aside a'));
-function upd(){var h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY;document.getElementById('fort').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
-var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
-if(secs[cur])sv(K+'.pos',secs[cur].id+'|'+Math.round(y))}
-var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
-var pos=ld(K+'.pos');if(pos&&!location.hash){var p=pos.split('|');var el=document.getElementById(p[0]);var y=+p[1];if(y>400){var b=document.getElementById('weiter');b.hidden=false;b.onclick=function(){scrollTo(0,y);b.hidden=true};}}
-})();
-</script></body></html>
+<div class="check-card"><strong>Arbeitsraster</strong><ul><li>1 Fokusfenster.</li><li>1 digitale Grenze.</li><li>1 Wochenreview.</li><li>30 Tage Rückkopplung.</li></ul></div>
+<div class="deep-dive"><div class="deep-label">DEEP DIVE</div><h3>Der Reset braucht Abbruchregeln</h3><p>Ein Reset scheitert oft, weil er zu viele Bestandteile enthält. Definiere Abbruchregeln: Was wird gestrichen, wenn Schlaf, Arbeit oder Familie mehr Raum brauchen? Ein System, das nur unter Idealbedingungen funktioniert, ist ein Projekt und noch keine Gewohnheit.</p><div class="diagnostic"><strong>Diagnosefrage</strong><p>Welche Regel würdest du sofort streichen, wenn sie nach zwei Wochen nur zusätzlichen Druck erzeugt?</p></div></div>
+    </section>
+    
+  
+    
+<footer class="book-footer">
+  <span>INDEA EDITIONS</span><span>Praxisbuch · interaktiv lesbar</span><span class="footer-dot"></span>
+</footer>
+    <div id="reader-shell"><header class="topbar"><button class="burger" aria-expanded="false" aria-label="Menü öffnen">☰</button><a class="brand" href="#toc"><span class="orbit"></span><span class="wordmark">Deep Work Reset</span></a><span class="tag">FOCUS SYSTEM</span><a class="back" href="index.html">← E-Books</a><div class="actions"><button data-font="down" aria-label="Schrift kleiner">A−</button><button data-font="up" aria-label="Schrift größer">A+</button></div></header><div class="overlay"></div><aside class="sidebar" aria-hidden="true"><div class="sidebar-title">Kapitel & Orientierung</div><input class="search" type="search" placeholder="Kapitel durchsuchen…" aria-label="Kapitel durchsuchen"><ol class="list"><li><a href="#k1" data-target="k1"><span class="index">01</span><span>Zeit ist nicht die ganze Rechnung</span></a></li><li><a href="#k2" data-target="k2"><span class="index">02</span><span>Morgenroutine ohne Mythos</span></a></li><li><a href="#k3" data-target="k3"><span class="index">03</span><span>Deep Work als Umgebung</span></a></li><li><a href="#k4" data-target="k4"><span class="index">04</span><span>Digital Detox als Design</span></a></li><li><a href="#k5" data-target="k5"><span class="index">05</span><span>Eisenhower wird Kalender</span></a></li><li><a href="#k6" data-target="k6"><span class="index">06</span><span>Selbstständigkeit braucht Puffer</span></a></li><li><a href="#k7" data-target="k7"><span class="index">07</span><span>Der Wochenplan</span></a></li><li><a href="#k8" data-target="k8"><span class="index">08</span><span>Gewohnheiten in 90 Tagen</span></a></li><li><a href="#k9" data-target="k9"><span class="index">09</span><span>Prokrastination verstehen</span></a></li><li><a href="#k10" data-target="k10"><span class="index">10</span><span>Zehn Fixes für den nächsten Start</span></a></li><li><a href="#k11" data-target="k11"><span class="index">11</span><span>Energie statt Stunden</span></a></li><li><a href="#k12" data-target="k12"><span class="index">12</span><span>Der 30-Tage-Reset</span></a></li></ol></aside></div>
+    <div id="reader-pagination" role="group" aria-label="Lesenavigation"><button data-direction="-1" aria-label="Eine Leseseite zurück">←</button><span class="status" role="status" aria-live="polite">Lesefortschritt</span><button data-direction="1" aria-label="Eine Leseseite weiter">→</button><span class="progress" aria-hidden="true"><span></span></span></div><script>
+    (() => {
+      const headings = [...document.querySelectorAll('h1, h2')];
+      const links = [...document.querySelectorAll('[data-target]')];
+      const shell = document.querySelector('#reader-shell');
+      const sidebar = shell.querySelector('.sidebar');
+      const search = shell.querySelector('.search');
+      const setMenu = (open) => { document.body.classList.toggle('menu-open', open); shell.querySelector('.burger').setAttribute('aria-expanded', String(open)); sidebar.setAttribute('aria-hidden', String(!open)); if (open) setTimeout(() => search.focus(), 80); };
+      shell.querySelector('.burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+      shell.querySelector('.overlay').addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      search.addEventListener('input', () => { const q = search.value.trim().toLowerCase(); shell.querySelectorAll('.list li').forEach((li) => { li.hidden = q && !li.textContent.toLowerCase().includes(q); }); });
+      let scale = Number(localStorage.getItem('indea-reader-font') || 1);
+      const applyFont = () => { scale = Math.min(1.18, Math.max(.92, scale)); document.documentElement.style.setProperty('--reader-font-scale', scale); localStorage.setItem('indea-reader-font', scale); };
+      shell.querySelector('[data-font="down"]').addEventListener('click', () => { scale -= .04; applyFont(); });
+      shell.querySelector('[data-font="up"]').addEventListener('click', () => { scale += .04; applyFont(); });
+      applyFont();
+      const setActive = (id) => links.forEach((a) => a.classList.toggle('active', a.dataset.target === id));
+      links.forEach((a) => a.addEventListener('click', (e) => { const target = document.getElementById(a.dataset.target); if (!target) return; e.preventDefault(); history.pushState(null, '', '#' + target.id); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive(target.id); setMenu(false); }));
+      const pagination = document.querySelector('#reader-pagination');
+      const status = pagination.querySelector('.status'), progress = pagination.querySelector('.progress span'), prev = pagination.querySelector('[data-direction="-1"]'), next = pagination.querySelector('[data-direction="1"]');
+      const step = () => Math.max(220, Math.round(window.innerHeight * .72));
+      const update = () => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), current = Math.min(max, Math.max(0, scrollY)), pages = Math.max(1, Math.ceil(max / step()) + 1), page = max ? Math.min(pages, Math.round(current / step()) + 1) : 1; status.textContent = page + ' / ' + pages; progress.style.width = (max ? Math.round(current / max * 100) : 100) + '%'; prev.disabled = current <= 1; next.disabled = current >= max - 1; };
+      const move = (dir) => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), dest = Math.min(max, Math.max(0, scrollY + dir * step())); scrollTo({ top: dest, behavior: 'smooth' }); };
+      pagination.addEventListener('click', (e) => { const b = e.target.closest('[data-direction]'); if (b) move(Number(b.dataset.direction)); });
+      document.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key) || e.target.closest('a,button,input,textarea,select,table,pre')) return; move(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); });
+      let startX = null; document.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && !e.target.closest('a,button,input,textarea,select,table,pre')) startX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', (e) => { if (startX === null) return; const dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 64) move(dx < 0 ? 1 : -1); startX = null; }, { passive: true });
+      addEventListener('scroll', () => { update(); let current = headings[0]; const marker = scrollY + innerHeight * .22; headings.forEach((h) => { if (h.offsetTop <= marker) current = h; }); const match = current.id && current.id.startsWith('k') ? current.id : 'k1'; setActive(match); }, { passive: true });
+      addEventListener('resize', update); addEventListener('load', update); update(); setActive('k1');
+    })();
+  </script></body></html>

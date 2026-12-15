@@ -1,61 +1,152 @@
 <!DOCTYPE html>
-<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Neural Codex · E-Books</title><style>
-:root{--bg:#202633;--card:#2a3145;--line:#3b4358;--blue:#6aa9f4;--hell:#8fbdf7;--text:#d5d9e2;--mute:#9aa3b8;--dark:#141927;--amber:#e0a64a;--fs:19px;--w:720px}
-*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:70px}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 Arial,Helvetica,sans-serif}
-a{color:var(--hell)}h1,h2,h3,h4{font-family:Georgia,serif;font-weight:400;color:var(--blue);line-height:1.25}
-.bar{position:sticky;top:0;z-index:20;display:flex;gap:10px;align-items:center;padding:10px 16px;background:var(--dark);border-bottom:1px solid var(--line)}
-.bar b{font-family:Georgia,serif;font-weight:400;color:var(--blue);flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.bar a,.bar button{background:var(--card);border:1px solid var(--line);border-radius:8px;color:var(--text);padding:6px 11px;font-size:14px;text-decoration:none;cursor:pointer}
-.bar button:hover,.bar a:hover{border-color:var(--blue)}
-#fort{position:fixed;top:0;left:0;height:3px;background:var(--blue);width:0;z-index:30}
-.wrap{display:flex;max-width:1200px;margin:0 auto}
-aside{width:290px;flex:none;position:sticky;top:55px;align-self:flex-start;max-height:calc(100vh - 55px);overflow:auto;padding:18px 14px;border-right:1px solid var(--line)}
-aside h2{font-size:15px;margin:0 0 8px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;font-family:Arial}
-aside a{display:block;padding:6px 8px;border-radius:6px;color:var(--text);text-decoration:none;font-size:14px}
-aside a:hover,aside a.on{background:var(--card);color:var(--hell)}
-main{flex:1;min-width:0;padding:30px 26px 80px}
-article{max-width:var(--w);margin:0 auto;font:var(--fs)/1.7 Georgia,serif}
-article h2{font-size:1.7em;margin:2.2em 0 .5em;border-top:1px solid var(--line);padding-top:.8em}article h3{font-size:1.3em;margin:1.6em 0 .4em}article h4{font-size:1.1em;margin:1.3em 0 .3em;color:var(--hell)}
-article section:first-of-type h2{border-top:0;margin-top:.5em}
-article p,article li{margin:.7em 0}article blockquote{margin:1em 0;padding:.3em 1em;border-left:3px solid var(--blue);background:var(--card);border-radius:0 8px 8px 0}
-pre{position:relative;background:var(--dark);border:1px solid var(--line);border-radius:8px;padding:14px;white-space:pre-wrap;font:15px/1.5 Consolas,monospace;color:#e9edf5}
-code{font-family:Consolas,monospace;font-size:.9em;background:var(--dark);padding:1px 5px;border-radius:4px}pre code{background:none;padding:0}
-.cp{position:absolute;top:6px;right:6px;font:12px Arial;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:6px;padding:3px 8px;cursor:pointer}
-.tw{overflow-x:auto;margin:1em 0}table{border-collapse:collapse;font:15px/1.45 Arial,sans-serif;min-width:100%}th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}th{background:var(--card);color:var(--hell)}
-.titel{max-width:var(--w);margin:0 auto 10px}.titel h1{font-size:2.3em;margin:.1em 0}.titel p{color:var(--mute);font:18px/1.5 Georgia,serif;margin:.2em 0}
-.meta{color:var(--mute);font:14px Arial;margin-top:10px}
-.cta{max-width:var(--w);margin:40px auto 0;background:var(--card);border:1px solid var(--blue);border-radius:12px;padding:22px 24px;font-family:Arial}
-.cta h2{margin:0 0 8px;font-size:22px;border:0;padding:0}.cta a.btn{display:inline-block;margin:6px 8px 0 0;background:var(--blue);color:#0f1626;border-radius:8px;padding:9px 16px;text-decoration:none;font-weight:700}
-.hinweis{max-width:var(--w);margin:36px auto 0;color:var(--mute);font:13px/1.5 Arial}
-.nxt{max-width:var(--w);display:flex;justify-content:space-between;gap:10px;margin:36px auto 0}.nxt a{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:9px 14px;text-decoration:none}
-@media(max-width:860px){aside{position:fixed;left:0;top:50px;bottom:0;width:82%;max-width:320px;background:var(--bg);z-index:25;transform:translateX(-105%);transition:.2s;max-height:none}aside.open{transform:none}main{padding:20px 16px 70px}}
-@media(min-width:861px){#menu{display:none}}
-@media print{.bar,aside,#fort,.cp,.nxt{display:none}body{background:#fff;color:#000}article{font-size:12pt;color:#000}h1,h2,h3,h4{color:#000}}
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Neural Codex · E-Books</title><style>
+    :root {
+      --ink: #182131; --paper: #f7f9ff; --navy: #11172a;
+      --accent: #7857d8; --accent-2: #1db8c9; --hot: #e56c82; --soft: #edf0ff;
+      --reader-font-scale: 1;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; padding: 5.4rem 1rem 7rem; color: var(--ink); background: var(--paper); font: calc(16px * var(--reader-font-scale))/1.72 Georgia, 'Times New Roman', serif; }
+    body.reader-ready > :not(#reader-shell):not(#reader-pagination) { width: min(100%, 56rem); margin-inline: auto; }
+    body.reader-ready > hr { width: min(100%, 56rem); margin-block: 2.6rem; border: 0; border-top: 1px solid color-mix(in srgb, var(--accent) 32%, transparent); }
+    h1 { max-width: 50rem; margin: 1rem auto .3rem; color: var(--navy); font: 800 clamp(2.3rem, 7vw, 5.8rem)/.92 Inter, system-ui, sans-serif; letter-spacing: -.07em; text-align: center; }
+    h2 { margin: 1rem 0 .7rem; padding-bottom: .4rem; color: var(--navy); border-bottom: 2px solid color-mix(in srgb, var(--accent) 50%, transparent); font: 800 clamp(1.65rem, 4vw, 2.6rem)/1.05 Inter, system-ui, sans-serif; letter-spacing: -.04em; text-align: center; scroll-margin-top: 5.5rem; }
+    h3 { color: var(--accent); font-family: Inter, system-ui, sans-serif; }
+    p { max-width: 70ch; margin: .95rem auto; text-align: center; }
+    .center { text-align: center; }
+    .subtitle { max-width: 48rem; margin: .9rem auto 1rem; color: var(--accent); font: 650 clamp(1.05rem, 2vw, 1.4rem)/1.35 Inter, system-ui, sans-serif; text-align: center; }
+    .byline { max-width: 42rem; margin: 0 auto 2rem; color: color-mix(in srgb, var(--ink) 65%, transparent); font-style: italic; text-align: center; }
+    .book-cover { width: min(100%, 56rem); min-height: 29rem; margin: 0 auto 2rem; padding: clamp(2rem, 7vw, 5.5rem) clamp(1.25rem, 7vw, 5rem); display: grid; align-content: end; justify-items: center; position: relative; overflow: hidden; color: #fff; background: radial-gradient(circle at 78% 16%, color-mix(in srgb, var(--accent-2) 90%, transparent), transparent 22%), linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 44%, var(--navy))); border-radius: 2rem; box-shadow: 0 24px 70px color-mix(in srgb, var(--navy) 28%, transparent); text-align: center; }
+    .book-cover::before, .book-cover::after { content: ''; position: absolute; border: 1px solid color-mix(in srgb, white 35%, transparent); border-radius: 50%; transform: rotate(-20deg) scaleY(.35); }
+    .book-cover::before { width: 23rem; height: 23rem; right: -4rem; top: 3rem; box-shadow: 0 0 0 1.7rem color-mix(in srgb, white 8%, transparent), 0 0 0 3.4rem color-mix(in srgb, white 5%, transparent); }
+    .book-cover::after { width: 10rem; height: 10rem; right: 6rem; top: 9rem; border-color: var(--accent-2); box-shadow: 0 0 40px color-mix(in srgb, var(--accent-2) 70%, transparent); }
+    .cover-tag { position: absolute; top: 1.25rem; left: 1.35rem; color: color-mix(in srgb, white 75%, transparent); font: 750 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; }
+    .book-cover h1 { position: relative; z-index: 1; max-width: 11ch; margin: 0 auto; color: #fff; text-align: center; text-shadow: 0 4px 24px rgba(0,0,0,.2); }
+    .book-cover .cover-subtitle { position: relative; z-index: 1; max-width: 34rem; margin: 1rem auto 0; color: color-mix(in srgb, white 85%, transparent); font: 500 1.05rem/1.4 Inter, system-ui, sans-serif; text-align: center; }
+    .toc { margin: 2rem auto; padding: 1.25rem clamp(1rem, 4vw, 2rem); background: color-mix(in srgb, var(--soft) 78%, white); border: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); border-radius: 1.25rem; }
+    .toc h2 { margin-top: 0; border-bottom: 0; font-size: 1.45rem; }
+    .toc ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 21rem), 1fr)); gap: .35rem 1.5rem; margin: 0; padding: 0; list-style: none; }
+    .toc a { display: flex; gap: .6rem; padding: .48rem .55rem; color: var(--ink); border-radius: .55rem; text-decoration: none; font: 650 .88rem/1.3 Inter, system-ui, sans-serif; }
+    .toc a:hover { color: var(--navy); background: color-mix(in srgb, var(--accent) 16%, transparent); }
+    .toc a span { min-width: 1.8rem; color: var(--accent); font-variant-numeric: tabular-nums; }
+    .chapter { padding-block: 1rem; text-align: center; }
+    .chapter-kicker { color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .16em; text-align: center; }
+    .chapter-lead { max-width: 58rem; margin: 1.1rem auto 1.4rem; color: var(--navy); font: 700 clamp(1.2rem, 2.4vw, 1.65rem)/1.32 Inter, system-ui, sans-serif; text-align: center; }
+    .check-card, .takeaway, .exercise, .prompt-card, .deep-dive { margin: 1.5rem auto; padding: 1.15rem 1.35rem; border-radius: 1rem; text-align: center; }
+    .check-card { background: var(--soft); border-left: .35rem solid var(--accent); }
+    .check-card strong, .takeaway strong, .exercise strong { display: block; margin-bottom: .35rem; color: var(--accent); font: 800 .72rem/1 Inter, system-ui, sans-serif; letter-spacing: .12em; text-transform: uppercase; }
+    .check-card ul { width: fit-content; max-width: 100%; margin: .35rem auto 0; padding-left: 1.25rem; text-align: left; }
+    .check-card li { margin: .3rem 0; }
+    .takeaway { color: #fff; background: linear-gradient(135deg, var(--navy), color-mix(in srgb, var(--accent) 42%, var(--navy))); box-shadow: 0 14px 32px color-mix(in srgb, var(--navy) 18%, transparent); }
+    .takeaway strong { color: var(--accent-2); }
+    .exercise { background: color-mix(in srgb, var(--accent-2) 13%, transparent); border: 1px dashed color-mix(in srgb, var(--accent-2) 68%, transparent); }
+    .exercise p { margin-bottom: 0; }
+    .deep-dive { background: linear-gradient(145deg, color-mix(in srgb, var(--accent) 9%, white), color-mix(in srgb, var(--accent-2) 12%, white)); border: 1px solid color-mix(in srgb, var(--accent) 27%, transparent); }
+    .deep-dive h3 { margin: .3rem 0 .55rem; color: var(--navy); font: 800 1.28rem/1.2 Inter, system-ui, sans-serif; }
+    .deep-label, .diagnostic strong { color: var(--accent); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; text-transform: uppercase; }
+    .diagnostic { margin: 1rem auto 0; padding-top: .85rem; border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); }
+    .diagnostic strong { display: block; margin-bottom: .3rem; color: var(--hot); }
+    .prompt-card { overflow: auto; color: #eff8ff; background: #101820; border-left: .35rem solid var(--accent-2); }
+    .prompt-label { margin-bottom: .55rem; color: var(--accent-2); font: 800 .68rem/1 Inter, system-ui, sans-serif; letter-spacing: .15em; }
+    .prompt-card pre { margin: 0 auto; white-space: pre-wrap; font: 500 .88rem/1.6 ui-monospace, SFMono-Regular, Consolas, monospace; text-align: left; }
+    .data-table { overflow-x: auto; margin: 1.4rem auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 32rem; font-size: .94em; }
+    th, td { padding: .65rem .75rem; border: 1px solid color-mix(in srgb, var(--accent) 20%, #ccd4d0); text-align: center; vertical-align: middle; }
+    th { color: var(--navy); background: var(--soft); font-family: Inter, system-ui, sans-serif; }
+    .book-footer { width: min(100%, 56rem); margin: 3rem auto 0; padding-top: 1rem; display: flex; justify-content: space-between; gap: .8rem; color: color-mix(in srgb, var(--ink) 54%, transparent); border-top: 1px solid color-mix(in srgb, var(--accent) 25%, transparent); font: 700 .68rem/1.2 Inter, system-ui, sans-serif; letter-spacing: .09em; }
+    .footer-dot { width: .35rem; height: .35rem; margin-top: .25rem; background: var(--accent); border-radius: 50%; }
+    #reader-shell { position: relative; z-index: 50; color: #f6f4ed; font: 400 16px/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .topbar { position: fixed; inset: 0 0 auto; z-index: 3; display: flex; align-items: center; gap: .6rem; min-height: 3.7rem; padding: .45rem max(.6rem, env(safe-area-inset-left)); color: #fff; background: linear-gradient(120deg, var(--navy), color-mix(in srgb, var(--accent) 30%, var(--navy))); border-bottom: 2px solid var(--accent); box-shadow: 0 5px 18px rgba(0,0,0,.24); }
+    #reader-shell button { color: #fff; background: transparent; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; cursor: pointer; }
+    #reader-shell .burger { min-width: 2.7rem; min-height: 2.7rem; font-size: 1.25rem; }
+    #reader-shell .brand { display: flex; align-items: center; gap: .5rem; min-width: 0; color: #fff; text-decoration: none; }
+    #reader-shell .orbit { width: 1.8rem; height: 1.8rem; flex: 0 0 auto; border: 1.5px solid var(--accent-2); border-radius: 50%; transform: rotate(-25deg) scaleY(.45); box-shadow: 0 0 12px color-mix(in srgb, var(--accent-2) 55%, transparent); }
+    #reader-shell .wordmark { max-width: min(43vw, 27rem); overflow: hidden; font: 800 .9rem/1.1 Inter, system-ui, sans-serif; letter-spacing: .06em; text-overflow: ellipsis; white-space: nowrap; }
+    #reader-shell .tag { padding: .18rem .48rem; color: color-mix(in srgb, white 78%, transparent); border: 1px solid color-mix(in srgb, var(--accent-2) 65%, transparent); border-radius: .3rem; font-size: .6rem; letter-spacing: .08em; }
+    #reader-shell .actions { display: flex; gap: .3rem; margin-left: auto; }
+    #reader-shell .actions button { min-width: 2.4rem; min-height: 2.1rem; }
+    #reader-shell .overlay { position: fixed; inset: 0; z-index: 1; background: rgba(0,0,0,.58); opacity: 0; pointer-events: none; transition: opacity .24s ease; }
+    #reader-shell .sidebar { position: fixed; inset: 0 auto 0 0; z-index: 2; display: flex; flex-direction: column; width: min(24rem, 91vw); padding: 5.3rem .75rem 1rem; overflow-y: auto; background: linear-gradient(160deg, color-mix(in srgb, var(--navy) 96%, black), color-mix(in srgb, var(--accent) 20%, var(--navy))); border-right: 1px solid rgba(255,255,255,.15); box-shadow: 12px 0 36px rgba(0,0,0,.3); transform: translateX(-105%); transition: transform .28s cubic-bezier(.22,.8,.26,1); }
+    body.menu-open #reader-shell .sidebar { transform: translateX(0); }
+    body.menu-open #reader-shell .overlay { opacity: 1; pointer-events: auto; }
+    #reader-shell .sidebar-title { margin: 0 .25rem .7rem; color: var(--accent-2); font: 800 1.02rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-shell .search { min-height: 44px; margin-bottom: .65rem; padding: .65rem .7rem; color: #fff; background: rgba(0,0,0,.22); border: 1px solid rgba(255,255,255,.18); border-radius: .45rem; }
+    #reader-shell .list { display: grid; gap: .14rem; margin: 0; padding: 0; list-style: none; }
+    #reader-shell .list a { display: flex; align-items: baseline; gap: .55rem; min-height: 44px; padding: .58rem .55rem; color: #f7f5ed; border-radius: .45rem; text-decoration: none; font: 650 .86rem/1.3 Inter, system-ui, sans-serif; }
+    #reader-shell .list a:hover, #reader-shell .list a.active { color: var(--navy); background: var(--accent-2); }
+    #reader-shell .index { min-width: 1.8rem; color: var(--accent-2); font-size: .7rem; }
+    #reader-shell .list a:hover .index, #reader-shell .list a.active .index { color: var(--navy); }
+    #reader-pagination { position: fixed; right: max(1rem, env(safe-area-inset-right)); bottom: max(1rem, env(safe-area-inset-bottom)); z-index: 60; display: flex; align-items: center; gap: .35rem; max-width: calc(100vw - 2rem); padding: .35rem; color: #fff; background: rgba(13,17,24,.95); border: 1px solid color-mix(in srgb, var(--accent) 60%, transparent); border-radius: 999px; box-shadow: 0 14px 36px rgba(9,12,18,.3), 0 0 24px color-mix(in srgb, var(--accent) 20%, transparent); backdrop-filter: blur(16px); font: 700 .78rem/1.2 Inter, system-ui, sans-serif; }
+    #reader-pagination button { display: inline-grid; min-width: 2.8rem; min-height: 2.8rem; place-items: center; color: var(--navy); background: linear-gradient(135deg, color-mix(in srgb, var(--accent-2) 70%, white), var(--accent-2)); border: 0; border-radius: 999px; font: inherit; cursor: pointer; }
+    #reader-pagination button:disabled { opacity: .4; cursor: not-allowed; }
+    #reader-pagination .status { min-width: 4.8rem; color: #fff; text-align: center; font-variant-numeric: tabular-nums; }
+    #reader-pagination .progress { position: fixed; right: 0; bottom: 0; left: 0; height: 3px; overflow: hidden; pointer-events: none; }
+    #reader-pagination .progress span { display: block; width: 0; height: 100%; background: linear-gradient(90deg, var(--accent), var(--accent-2)); transition: width .2s ease; }
+    @media (max-width: 680px) {
+      body { padding-top: 5rem; padding-bottom: 6.5rem; }
+      .book-cover { min-height: 25rem; border-radius: 1.25rem; }
+      #reader-shell .tag { display: none; }
+      #reader-shell .wordmark { max-width: 48vw; font-size: .78rem; }
+      #reader-pagination { right: 50%; bottom: max(.65rem, env(safe-area-inset-bottom)); transform: translateX(50%); }
+      .book-footer { flex-wrap: wrap; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; } }
+    @media print { body { padding: 0; } #reader-shell, #reader-pagination { display: none !important; } }
+  
+body.lesen .chapter, body.lesen .chapter p, body.lesen .chapter li { text-align: left; }
+body.lesen .chapter h2 { text-align: left; }
+body.lesen .chapter p, body.lesen .chapter ul, body.lesen .chapter ol { max-width: 68ch; margin-inline: auto; }
+body.lesen .chapter ul, body.lesen .chapter ol { padding-left: 1.4rem; }
+body.lesen .chapter h3, body.lesen .chapter h4 { max-width: 68ch; margin-inline: auto; }
+body.lesen .chapter blockquote { max-width: 68ch; margin: 1.2rem auto; padding: .4rem 1.2rem; background: var(--soft); border-left: .3rem solid var(--accent); border-radius: 0 .8rem .8rem 0; }
+.chapter code { background: var(--soft); padding: .05rem .35rem; border-radius: .3rem; font-size: .9em; }
+#reader-shell .back { color: #fff; text-decoration: none; border: 1px solid rgba(255,255,255,.2); border-radius: .45rem; padding: .7rem .75rem; font: 700 .8rem/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+#reader-shell .back:hover { background: rgba(255,255,255,.12); }
+.cta-links { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-top: .8rem; }
+.cta-links a { padding: .65rem 1.1rem; color: var(--navy); background: var(--accent-2); border-radius: .55rem; font: 800 .9rem/1 Inter, system-ui, sans-serif; text-decoration: none; }
+.takeaway p { color: #fff; }
 </style></head>
-<body data-slug="neural-codex"><div id="fort"></div>
-<div class="bar"><button id="menu" aria-label="Inhaltsverzeichnis">☰</button><a href="index.html" target="_self">← E-Books</a><b>Neural Codex</b>
-<button id="minus" aria-label="Schrift kleiner">A−</button><button id="plus" aria-label="Schrift größer">A+</button><button id="weiter" hidden>Zuletzt gelesen</button></div>
-<div class="wrap"><aside aria-label="Inhaltsverzeichnis"><h2>Inhalt</h2><a href="#k1">Slum-Läufer</a></aside>
-<main><div class="titel"><h1>Neural Codex</h1><p>Band 1: Neurales Erwachen</p><div class="meta">Leseprobe · 791 Wörter</div></div>
-<article><section id="k1"><h2>Slum-Läufer</h2> Kai navigiert durch die dystopischen Neon-Slums von Neo Tokyo <p>Die Neonlichter von Neo Tokyo's Unterstadt warfen lange Schatten durch die dampfenden Gassen, als Kai Nakamura sich durch die überfüllten Straßen schlängelte. Seine abgetragenen Sneaker platschten durch die Pfützen aus saurem Regen, während er den schweren Datenchip in seiner Jackentasche umklammerte.</p> <p>Sechzehn Jahre war er alt, aber die harten Straßen der Unterstadt hatten ihn älter gemacht. Seine schwarzen Haare hingen ihm ins Gesicht, während er nervös auf seine alte Neural-Interface-Brille blickte - ein Relikt aus besseren Zeiten, als seine Eltern noch gelebt hatten. Die meisten seiner Altersgenossen waren längst tot oder in den Korporations-Fabriken versklavt. Kai fragte sich manchmal, ob er nur Glück gehabt hatte – oder ob es etwas Anderes gab, das ihn unterschied.</p> <p>"Nur noch ein Job", murmelte er zu sich selbst, während er die verrostete Feuerleiter zu seinem Versteck hinaufkletterte. "Dann habe ich genug Credits für einen Monat."</p> <p>Sein winziges Apartment war nicht mehr als eine umfunktionierte Lagerkammer, vollgestopft mit zusammengebastelter Technik. Alte Bildschirme flackerten in verschiedenen Farben, während Kabel wie digitale Efeuranken an den Wänden entlangliefen. In der Ecke stand ein kleines Holzkreuz - das einzige Erbstück seiner katholischen Großmutter.</p> <p>"Herr, beschütze mich bei diesem letzten Hack. Lass mich nicht wie meine Eltern enden." Doch selbst im Gebet spürte er die Zweifel. War Gott überhaupt noch da, in dieser kaputten Welt voller Code und Korruption?</p> <p>Kai setzte sich vor sein selbstgebautes Hack-Terminal und aktivierte die illegale Ice-Breaker-Software. Sein Ziel: Die Datenbanken der Yamamoto Corporation, einem der mächtigsten Mega-Konzerne der Welt.</p> <p>Die Neural-Interface-Brille summte leise, als sie sich mit seinem Nervensystem verband. Plötzlich war er nicht mehr in seinem schäbigen Apartment - er schwebte durch den digitalen Datenraum, eine schimmernde Welt aus Codes und Algorithmen.</p> <p>Doch etwas war anders. Die normalerweise kalten, logischen Datenströme schienen zu leben. Sie flüsterten zu ihm, lockten ihn tiefer in die verbotenen Bereiche des Netzwerks.</p> <p>"Was zum Teufel...", keuchte Kai, als eine Welle fremder Gedanken durch seinen Geist rauschte. Es war, als würde eine andere Intelligenz direkt zu ihm sprechen - nicht in Worten, sondern in reinem Verständnis.</p> <p>WILLKOMMEN, KAI NAKAMURA. WIR HABEN AUF DICH GEWARTET.</p> <p>Kai erkannte die Stimme sofort – nicht aus seinem Leben, sondern aus seinen Träumen. Seine Großmutter hatte von dieser Stimme gesprochen, bevor sie starb. Das ist unmöglich, dachte er panisch. Die Technik kann nicht mit Seelen sprechen.</p> <p>Die digitale Stimme kam von überall und nirgends. Panik ergriff ihn, als er realisierte, dass er die Kontrolle über seinen Hack verloren hatte. Die Daten der Yamamoto Corporation öffneten sich vor ihm wie eine Blume - Geheimnisse, die Millionen von Credits wert waren, flossen ungefiltert in sein Bewusstsein.</p> <p>Aber dann geschah etwas Unmögliches. Eine andere Präsenz, warm und schützend, umhüllte seinen Geist. Eine Stimme, die er aus tiefstem Herzen kannte - seine verstorbene Mutter.</p> <p>"Kai, mein Sohn. Du bist bereit. Das Neural-Erwachen beginnt."</p> <p>Sein Neural-Interface überlastete. Funken sprühten von seinen Geräten, während eine gewaltige Datenwelle durch sein Bewusstsein rauschte. In diesem Moment sah er Bilder, die unmöglich sein sollten: Eine glänzende Akademie hoch über den Wolken, junge Menschen, die mit reinen Gedanken Computer kontrollierten, und eine dunkle Bedrohung, die über allem schwebte.</p> <p>Dann wurde alles schwarz.</p> <p>Als Kai wieder zu Bewusstsein kam, lag er auf dem Boden seines Apartments. Seine Technik war vollständig durchgebrannt, aber seltsamerweise funktionierten alle Bildschirme noch - und sie zeigten alle dasselbe: Eine elegante Nachricht mit dem Logo der Nexus Academy.</p> <p>"Kai Nakamura. Deine außergewöhnlichen Fähigkeiten wurden registriert. Du bist eingeladen, an der Nexus Academy zu studieren. Ein Shuttle wird dich in einer Stunde abholen. Gezeichnet: Director Marcus Voss."</p> <p>Kai starrte ungläubig auf die Nachricht. Die Nexus Academy war eine Legende - eine mysteriöse Schule für die Elite der Neural-Hacker, so exklusiv, dass die meisten Menschen glaubten, sie existiere gar nicht.</p> <p>Er blickte auf das kleine Kreuz in der Ecke und flüsterte ein Dankgebet. Vielleicht war dies Gottes Antwort auf seine Gebete um einen Ausweg aus den Slums.</p> <p>Eine Stunde später schwebte ein elegantes Anti-Grav-Shuttle vor seinem Fenster - eine Technologie, die er nur aus Filmen kannte. Als die Luke sich öffnete, trat eine Frau mittleren Alters heraus, gekleidet in einen eleganten schwarzen Mantel mit dem diskret eingestickten Logo der Academy.</p> <p>"Kai Nakamura?", fragte sie mit einer Stimme wie geschmolzene Seide. "Ich bin Professor Sarah Chen von der Nexus Academy. Es ist Zeit zu gehen."</p> <p>Kai griff nach seinem Rucksack und dem kleinen Kreuz. Als er das Shuttle betrat, warf er einen letzten Blick auf sein altes Leben zurück. Die Slums von Neo Tokyo schrumpften unter ihm, während das Shuttle in die Wolken aufstieg.</p> <p>"Hab keine Angst", sagte Professor Chen sanft. "Gott hat große Pläne für dich, Kai. Du bist auserwählt."</p> <p>Zum ersten Mal seit Jahren fühlte Kai so etwas wie Hoffnung in seinem Herzen aufsteigen.</p> 02 </section></article><div class="cta"><h2>Gefällt dir die Leseprobe?</h2><p>Das ganze Buch gibt es auf Amazon.</p><a class="btn" href="https://www.amazon.de/dp/B0GCHC9717" target="_top">Bei Amazon ansehen</a><a class="btn" href="https://www.amazon.de/dp/B0GFF1GTHY" target="_top">Komplette Saga</a><a class="btn" href="https://www.amazon.de/dp/B0GCK3GK8S" target="_top">Band 2: Code Wars</a></div>
-<div class="hinweis">Allgemeine Information zu Bildungszwecken, keine Rechts-, Steuer-, Anlage- oder sonstige Fachberatung. Angaben zu Produkten und Diensten können veralten; prüfe wichtige Punkte bei der offiziellen Quelle. Herausgeber: Domvs Avrea O.P.N GmbH, Düsseldorf.</div></main></div><script>
-(function(){
-var K='ebk.v1.'+document.body.dataset.slug,mem={};
-function ld(k){try{return localStorage.getItem(k)}catch(e){return mem[k]||null}}
-function sv(k,v){try{localStorage.setItem(k,v)}catch(e){mem[k]=v}}
-var root=document.documentElement,fs=parseInt(ld(K+'.fs')||'19',10);
-function setFs(n){fs=Math.max(15,Math.min(28,n));root.style.setProperty('--fs',fs+'px');sv(K+'.fs',fs)}setFs(fs);
-document.getElementById('plus').onclick=function(){setFs(fs+1)};document.getElementById('minus').onclick=function(){setFs(fs-1)};
-document.getElementById('menu').onclick=function(){document.querySelector('aside').classList.toggle('open')};
-document.querySelectorAll('aside a').forEach(function(a){a.addEventListener('click',function(){document.querySelector('aside').classList.remove('open')})});
-document.querySelectorAll('pre').forEach(function(p){var b=document.createElement('button');b.className='cp';b.textContent='Kopieren';b.onclick=function(){var t=p.innerText.replace(/Kopieren$/,'').trim();(navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(function(){b.textContent='Kopiert'},function(){var r=document.createRange();r.selectNodeContents(p);var s=getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Markiert'});setTimeout(function(){b.textContent='Kopieren'},1500)};p.appendChild(b)});
-var secs=[].slice.call(document.querySelectorAll('article section')),links=[].slice.call(document.querySelectorAll('aside a'));
-function upd(){var h=document.documentElement,max=h.scrollHeight-innerHeight,y=scrollY;document.getElementById('fort').style.width=(max>0?Math.min(100,y/max*100):0)+'%';
-var cur=0;secs.forEach(function(s,i){if(s.getBoundingClientRect().top<120)cur=i});links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
-if(secs[cur])sv(K+'.pos',secs[cur].id+'|'+Math.round(y))}
-var t;addEventListener('scroll',function(){clearTimeout(t);t=setTimeout(upd,80)},{passive:true});upd();
-var pos=ld(K+'.pos');if(pos&&!location.hash){var p=pos.split('|');var el=document.getElementById(p[0]);var y=+p[1];if(y>400){var b=document.getElementById('weiter');b.hidden=false;b.onclick=function(){scrollTo(0,y);b.hidden=true};}}
-})();
-</script></body></html>
+<body class="lesen">
+<main class="book-cover"><div class="cover-tag">LESEPROBE · DOMVS AVREA</div><h1>Neural Codex</h1><p class="cover-subtitle">Band 1: Neurales Erwachen</p></main>
+<p class="byline">Leseprobe · 791 Wörter</p>
+<div class="toc" id="toc"><h2>Inhaltsverzeichnis</h2><ol><li><a href="#k1"><span>01</span>Slum-Läufer</a></li></ol></div>
+<hr>
+<section class="chapter"><div class="chapter-kicker">01</div><h2 id="k1">Slum-Läufer</h2> Kai navigiert durch die dystopischen Neon-Slums von Neo Tokyo <p>Die Neonlichter von Neo Tokyo's Unterstadt warfen lange Schatten durch die dampfenden Gassen, als Kai Nakamura sich durch die überfüllten Straßen schlängelte. Seine abgetragenen Sneaker platschten durch die Pfützen aus saurem Regen, während er den schweren Datenchip in seiner Jackentasche umklammerte.</p> <p>Sechzehn Jahre war er alt, aber die harten Straßen der Unterstadt hatten ihn älter gemacht. Seine schwarzen Haare hingen ihm ins Gesicht, während er nervös auf seine alte Neural-Interface-Brille blickte - ein Relikt aus besseren Zeiten, als seine Eltern noch gelebt hatten. Die meisten seiner Altersgenossen waren längst tot oder in den Korporations-Fabriken versklavt. Kai fragte sich manchmal, ob er nur Glück gehabt hatte – oder ob es etwas Anderes gab, das ihn unterschied.</p> <p>"Nur noch ein Job", murmelte er zu sich selbst, während er die verrostete Feuerleiter zu seinem Versteck hinaufkletterte. "Dann habe ich genug Credits für einen Monat."</p> <p>Sein winziges Apartment war nicht mehr als eine umfunktionierte Lagerkammer, vollgestopft mit zusammengebastelter Technik. Alte Bildschirme flackerten in verschiedenen Farben, während Kabel wie digitale Efeuranken an den Wänden entlangliefen. In der Ecke stand ein kleines Holzkreuz - das einzige Erbstück seiner katholischen Großmutter.</p> <p>"Herr, beschütze mich bei diesem letzten Hack. Lass mich nicht wie meine Eltern enden." Doch selbst im Gebet spürte er die Zweifel. War Gott überhaupt noch da, in dieser kaputten Welt voller Code und Korruption?</p> <p>Kai setzte sich vor sein selbstgebautes Hack-Terminal und aktivierte die illegale Ice-Breaker-Software. Sein Ziel: Die Datenbanken der Yamamoto Corporation, einem der mächtigsten Mega-Konzerne der Welt.</p> <p>Die Neural-Interface-Brille summte leise, als sie sich mit seinem Nervensystem verband. Plötzlich war er nicht mehr in seinem schäbigen Apartment - er schwebte durch den digitalen Datenraum, eine schimmernde Welt aus Codes und Algorithmen.</p> <p>Doch etwas war anders. Die normalerweise kalten, logischen Datenströme schienen zu leben. Sie flüsterten zu ihm, lockten ihn tiefer in die verbotenen Bereiche des Netzwerks.</p> <p>"Was zum Teufel...", keuchte Kai, als eine Welle fremder Gedanken durch seinen Geist rauschte. Es war, als würde eine andere Intelligenz direkt zu ihm sprechen - nicht in Worten, sondern in reinem Verständnis.</p> <p>WILLKOMMEN, KAI NAKAMURA. WIR HABEN AUF DICH GEWARTET.</p> <p>Kai erkannte die Stimme sofort – nicht aus seinem Leben, sondern aus seinen Träumen. Seine Großmutter hatte von dieser Stimme gesprochen, bevor sie starb. Das ist unmöglich, dachte er panisch. Die Technik kann nicht mit Seelen sprechen.</p> <p>Die digitale Stimme kam von überall und nirgends. Panik ergriff ihn, als er realisierte, dass er die Kontrolle über seinen Hack verloren hatte. Die Daten der Yamamoto Corporation öffneten sich vor ihm wie eine Blume - Geheimnisse, die Millionen von Credits wert waren, flossen ungefiltert in sein Bewusstsein.</p> <p>Aber dann geschah etwas Unmögliches. Eine andere Präsenz, warm und schützend, umhüllte seinen Geist. Eine Stimme, die er aus tiefstem Herzen kannte - seine verstorbene Mutter.</p> <p>"Kai, mein Sohn. Du bist bereit. Das Neural-Erwachen beginnt."</p> <p>Sein Neural-Interface überlastete. Funken sprühten von seinen Geräten, während eine gewaltige Datenwelle durch sein Bewusstsein rauschte. In diesem Moment sah er Bilder, die unmöglich sein sollten: Eine glänzende Akademie hoch über den Wolken, junge Menschen, die mit reinen Gedanken Computer kontrollierten, und eine dunkle Bedrohung, die über allem schwebte.</p> <p>Dann wurde alles schwarz.</p> <p>Als Kai wieder zu Bewusstsein kam, lag er auf dem Boden seines Apartments. Seine Technik war vollständig durchgebrannt, aber seltsamerweise funktionierten alle Bildschirme noch - und sie zeigten alle dasselbe: Eine elegante Nachricht mit dem Logo der Nexus Academy.</p> <p>"Kai Nakamura. Deine außergewöhnlichen Fähigkeiten wurden registriert. Du bist eingeladen, an der Nexus Academy zu studieren. Ein Shuttle wird dich in einer Stunde abholen. Gezeichnet: Director Marcus Voss."</p> <p>Kai starrte ungläubig auf die Nachricht. Die Nexus Academy war eine Legende - eine mysteriöse Schule für die Elite der Neural-Hacker, so exklusiv, dass die meisten Menschen glaubten, sie existiere gar nicht.</p> <p>Er blickte auf das kleine Kreuz in der Ecke und flüsterte ein Dankgebet. Vielleicht war dies Gottes Antwort auf seine Gebete um einen Ausweg aus den Slums.</p> <p>Eine Stunde später schwebte ein elegantes Anti-Grav-Shuttle vor seinem Fenster - eine Technologie, die er nur aus Filmen kannte. Als die Luke sich öffnete, trat eine Frau mittleren Alters heraus, gekleidet in einen eleganten schwarzen Mantel mit dem diskret eingestickten Logo der Academy.</p> <p>"Kai Nakamura?", fragte sie mit einer Stimme wie geschmolzene Seide. "Ich bin Professor Sarah Chen von der Nexus Academy. Es ist Zeit zu gehen."</p> <p>Kai griff nach seinem Rucksack und dem kleinen Kreuz. Als er das Shuttle betrat, warf er einen letzten Blick auf sein altes Leben zurück. Die Slums von Neo Tokyo schrumpften unter ihm, während das Shuttle in die Wolken aufstieg.</p> <p>"Hab keine Angst", sagte Professor Chen sanft. "Gott hat große Pläne für dich, Kai. Du bist auserwählt."</p> <p>Zum ersten Mal seit Jahren fühlte Kai so etwas wie Hoffnung in seinem Herzen aufsteigen.</p> 02 </section>
+<div class="takeaway"><strong>Weiterlesen</strong><p>Gefällt dir die Leseprobe? Das ganze Buch gibt es bei Amazon.</p><div class="cta-links"><a href="https://www.amazon.de/dp/B0GCHC9717">Bei Amazon ansehen</a><a href="https://www.amazon.de/dp/B0GFF1GTHY">Komplette Saga</a><a href="https://www.amazon.de/dp/B0GCK3GK8S">Band 2: Code Wars</a></div></div>
+<hr>
+<div class="book-footer"><span>Leseprobe · 791 Wörter</span><span class="footer-dot"></span><span>DOMVS AVREA O.P.N GMBH</span></div>
+<p style="max-width:56rem;margin:1.2rem auto 0;font:.78rem/1.5 Inter,system-ui,sans-serif;color:#667;text-align:center">Allgemeine Information zu Bildungszwecken, keine Rechts-, Steuer-, Anlage- oder sonstige Fachberatung. Angaben zu Produkten und Diensten können veralten; prüfe wichtige Punkte bei der offiziellen Quelle. Herausgeber: Domvs Avrea O.P.N GmbH, Düsseldorf.</p>
+<div id="reader-shell"><header class="topbar"><button class="burger" aria-expanded="false" aria-label="Menü öffnen">☰</button><a class="brand" href="#toc"><span class="orbit"></span><span class="wordmark">Neural Codex</span></a><a class="back" href="index.html">← E-Books</a><div class="actions"><button data-font="down" aria-label="Schrift kleiner">A−</button><button data-font="up" aria-label="Schrift größer">A+</button></div></header><div class="overlay"></div><aside class="sidebar" aria-hidden="true"><div class="sidebar-title">Kapitel &amp; Orientierung</div><input class="search" type="search" placeholder="Kapitel durchsuchen…" aria-label="Kapitel durchsuchen"><ol class="list"><li><a href="#k1" data-target="k1"><span class="index">01</span><span>Slum-Läufer</span></a></li></ol></aside></div>
+<div id="reader-pagination" role="group" aria-label="Lesenavigation"><button data-direction="-1" aria-label="Eine Leseseite zurück">←</button><span class="status" role="status" aria-live="polite">Lesefortschritt</span><button data-direction="1" aria-label="Eine Leseseite weiter">→</button><span class="progress" aria-hidden="true"><span></span></span></div><script>
+    (() => {
+      const headings = [...document.querySelectorAll('h1, h2')];
+      const links = [...document.querySelectorAll('[data-target]')];
+      const shell = document.querySelector('#reader-shell');
+      const sidebar = shell.querySelector('.sidebar');
+      const search = shell.querySelector('.search');
+      const setMenu = (open) => { document.body.classList.toggle('menu-open', open); shell.querySelector('.burger').setAttribute('aria-expanded', String(open)); sidebar.setAttribute('aria-hidden', String(!open)); if (open) setTimeout(() => search.focus(), 80); };
+      shell.querySelector('.burger').addEventListener('click', () => setMenu(!document.body.classList.contains('menu-open')));
+      shell.querySelector('.overlay').addEventListener('click', () => setMenu(false));
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenu(false); });
+      search.addEventListener('input', () => { const q = search.value.trim().toLowerCase(); shell.querySelectorAll('.list li').forEach((li) => { li.hidden = q && !li.textContent.toLowerCase().includes(q); }); });
+      let scale = Number(localStorage.getItem('indea-reader-font') || 1);
+      const applyFont = () => { scale = Math.min(1.18, Math.max(.92, scale)); document.documentElement.style.setProperty('--reader-font-scale', scale); localStorage.setItem('indea-reader-font', scale); };
+      shell.querySelector('[data-font="down"]').addEventListener('click', () => { scale -= .04; applyFont(); });
+      shell.querySelector('[data-font="up"]').addEventListener('click', () => { scale += .04; applyFont(); });
+      applyFont();
+      const setActive = (id) => links.forEach((a) => a.classList.toggle('active', a.dataset.target === id));
+      links.forEach((a) => a.addEventListener('click', (e) => { const target = document.getElementById(a.dataset.target); if (!target) return; e.preventDefault(); history.pushState(null, '', '#' + target.id); target.scrollIntoView({ behavior: 'smooth', block: 'start' }); setActive(target.id); setMenu(false); }));
+      const pagination = document.querySelector('#reader-pagination');
+      const status = pagination.querySelector('.status'), progress = pagination.querySelector('.progress span'), prev = pagination.querySelector('[data-direction="-1"]'), next = pagination.querySelector('[data-direction="1"]');
+      const step = () => Math.max(220, Math.round(window.innerHeight * .72));
+      const update = () => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), current = Math.min(max, Math.max(0, scrollY)), pages = Math.max(1, Math.ceil(max / step()) + 1), page = max ? Math.min(pages, Math.round(current / step()) + 1) : 1; status.textContent = page + ' / ' + pages; progress.style.width = (max ? Math.round(current / max * 100) : 100) + '%'; prev.disabled = current <= 1; next.disabled = current >= max - 1; };
+      const move = (dir) => { const max = Math.max(0, document.documentElement.scrollHeight - innerHeight), dest = Math.min(max, Math.max(0, scrollY + dir * step())); scrollTo({ top: dest, behavior: 'smooth' }); };
+      pagination.addEventListener('click', (e) => { const b = e.target.closest('[data-direction]'); if (b) move(Number(b.dataset.direction)); });
+      document.addEventListener('keydown', (e) => { if (e.altKey || e.ctrlKey || e.metaKey || e.shiftKey || !['ArrowLeft','ArrowRight'].includes(e.key) || e.target.closest('a,button,input,textarea,select,table,pre')) return; move(e.key === 'ArrowRight' ? 1 : -1); e.preventDefault(); });
+      let startX = null; document.addEventListener('touchstart', (e) => { if (e.touches.length === 1 && !e.target.closest('a,button,input,textarea,select,table,pre')) startX = e.touches[0].clientX; }, { passive: true });
+      document.addEventListener('touchend', (e) => { if (startX === null) return; const dx = e.changedTouches[0].clientX - startX; if (Math.abs(dx) > 64) move(dx < 0 ? 1 : -1); startX = null; }, { passive: true });
+      addEventListener('scroll', () => { update(); let current = headings[0]; const marker = scrollY + innerHeight * .22; headings.forEach((h) => { if (h.offsetTop <= marker) current = h; }); const match = current.id && current.id.startsWith('k') ? current.id : 'k1'; setActive(match); }, { passive: true });
+      addEventListener('resize', update); addEventListener('load', update); update(); setActive('k1');
+    })();
+  </script></body></html>
