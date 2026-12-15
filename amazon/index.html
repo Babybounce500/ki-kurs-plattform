@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f6fb">
+  <meta name="description" content="Amazon-Bibliothek von Daniel Gereci — 16 Bücher auf Amazon.de.">
+  <title>Amazon Books — Daniel Gereci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Orbitron:wght@500;600;700;800&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f3f6fb;
+      --panel: rgba(255, 255, 255, .9);
+      --panel-strong: #ffffff;
+      --line: rgba(30, 41, 59, .14);
+      --text: #111827;
+      --muted: #53627a;
+      --blue: #2563eb;
+      --violet: #6d28d9;
+      --orange: #d97706;
+      --shadow: 0 24px 70px rgba(30, 41, 59, .16);
+      --font-display: "Orbitron", ui-sans-serif, system-ui, sans-serif;
+      --font-neural: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+      --font-mono: "JetBrains Mono", ui-monospace, monospace;
+    }
+    body.dark-mode {
+      color-scheme: dark;
+      --bg: #080b14;
+      --panel: rgba(16, 24, 42, .88);
+      --panel-strong: #111a2e;
+      --line: rgba(148, 163, 184, .2);
+      --text: #f8fafc;
+      --muted: #a7b4ca;
+      --blue: #60a5fa;
+      --violet: #a78bfa;
+      --orange: #f59e0b;
+      --shadow: 0 24px 70px rgba(0, 0, 0, .35);
+    }
+    * { box-sizing: border-box; }
+    html { min-width: 320px; background: var(--bg); }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      font-family: var(--font-neural);
+      background:
+        radial-gradient(circle at 10% 0%, rgba(96, 165, 250, .18), transparent 32rem),
+        radial-gradient(circle at 92% 12%, rgba(167, 139, 250, .17), transparent 30rem),
+        var(--bg);
+      transition: background-color .25s ease, color .25s ease;
+    }
+    body.dark-mode {
+      background:
+        radial-gradient(circle at 10% 0%, rgba(37, 99, 235, .22), transparent 32rem),
+        radial-gradient(circle at 92% 12%, rgba(124, 58, 237, .2), transparent 30rem),
+        var(--bg);
+    }
+    a { color: inherit; }
+    .shell { width: min(1240px, calc(100% - 32px)); margin: 0 auto; }
+    .topbar {
+      position: sticky; top: 0; z-index: 10;
+      border-bottom: 1px solid var(--line);
+      background: rgba(255, 255, 255, .82);
+      backdrop-filter: blur(18px);
+    }
+    body.dark-mode .topbar { background: rgba(8, 11, 20, .82); }
+    .topbar-inner {
+      min-height: 72px; display: flex; align-items: center; justify-content: space-between;
+      gap: 20px;
+    }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; }
+    .brand-mark {
+      display: grid; place-items: center; width: 42px; height: 42px; flex: 0 0 42px;
+      border: 1px solid rgba(245, 158, 11, .55); border-radius: 12px;
+      color: #111827; background: linear-gradient(145deg, #fbbf24, #f97316);
+      font-size: 22px; font-weight: 900; box-shadow: 0 8px 28px rgba(245, 158, 11, .22);
+    }
+    .brand strong { display: block; font: 700 14px var(--font-display); letter-spacing: .12em; }
+    .brand span { display: block; margin-top: 3px; color: var(--muted); font-size: 12px; }
+    .amazon-link {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 13px;
+      border: 1px solid var(--line); border-radius: 9px; color: var(--muted);
+      text-decoration: none; font-size: 12px; font-weight: 700; transition: .2s ease;
+    }
+    .amazon-link:hover { border-color: var(--orange); color: #fff; background: rgba(245, 158, 11, .12); }
+    .theme-toggle {
+      display: inline-flex; align-items: center; gap: 7px; padding: 9px 11px;
+      border: 1px solid var(--line); border-radius: 9px; color: var(--muted);
+      background: transparent; cursor: pointer; font: 600 11px var(--font-neural);
+      transition: .2s ease;
+    }
+    .theme-toggle:hover { border-color: var(--blue); color: var(--text); background: rgba(37, 99, 235, .08); }
+    .theme-toggle-icon { font-size: 15px; line-height: 1; }
+    .hero { padding: 58px 0 34px; }
+    .eyebrow {
+      margin: 0 0 12px; color: var(--blue); font: 700 11px var(--font-mono);
+      letter-spacing: .17em; text-transform: uppercase;
+    }
+    h1 {
+      max-width: 760px; margin: 0; font-size: clamp(2.2rem, 6vw, 4.8rem);
+      font-family: var(--font-display); line-height: 1.02; letter-spacing: -.055em;
+      background: linear-gradient(110deg, #0f172a 22%, #1d4ed8 57%, #6d28d9 90%);
+      -webkit-background-clip: text; background-clip: text; color: transparent;
+    }
+    body.dark-mode h1 { background: linear-gradient(110deg, #fff 22%, #bfdbfe 57%, #c4b5fd 90%); -webkit-background-clip: text; background-clip: text; }
+    .hero-copy { max-width: 650px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.65; }
+    .toolbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 14px;
+      margin: 10px 0 24px; padding: 13px; border: 1px solid var(--line);
+      border-radius: 14px; background: rgba(255, 255, 255, .72);
+    }
+    body.dark-mode .toolbar { background: rgba(15, 23, 42, .65); }
+    .search {
+      display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1;
+      padding: 0 12px; color: var(--muted);
+    }
+    .search input {
+      width: 100%; min-width: 0; padding: 8px 0; border: 0; outline: 0;
+      color: var(--text); background: transparent; font: inherit; font-size: 14px;
+    }
+    .search input::placeholder { color: #71809a; }
+    .count { flex: 0 0 auto; color: var(--muted); font-size: 12px; white-space: nowrap; }
+    .book-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 20px; padding-bottom: 54px;
+    }
+    .book-card {
+      display: flex; flex-direction: column; overflow: hidden; min-width: 0;
+      border: 1px solid var(--line); border-radius: 15px; background: var(--panel);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, .12); transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .book-card:hover { transform: translateY(-6px); border-color: rgba(96, 165, 250, .56); box-shadow: var(--shadow); }
+    .book-cover-wrap {
+      position: relative; aspect-ratio: 3 / 4; display: grid; place-items: center;
+      overflow: hidden; background: linear-gradient(145deg, #172554, #312e81 55%, #7c2d12);
+    }
+    .book-cover { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .fallback-cover {
+      display: none; width: 100%; height: 100%; padding: 22px; align-content: end;
+      background: linear-gradient(145deg, #172554, #4c1d95 58%, #b45309);
+      font-size: 17px; font-weight: 800; line-height: 1.15;
+    }
+    .asin {
+      position: absolute; top: 10px; right: 10px; padding: 4px 7px;
+      border: 1px solid rgba(255,255,255,.3); border-radius: 5px;
+      color: #fff; background: rgba(2, 6, 23, .65); font: 700 9px var(--font-mono);
+      letter-spacing: .05em; backdrop-filter: blur(6px);
+    }
+    .book-info { display: flex; flex: 1; flex-direction: column; gap: 14px; padding: 15px; }
+    .book-title { flex: 1; font-size: 14px; font-weight: 700; line-height: 1.38; }
+    .author { color: var(--muted); font: 500 11px var(--font-mono); }
+    .open-book {
+      display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%;
+      padding: 10px; border: 1px solid rgba(245, 158, 11, .38); border-radius: 8px;
+      color: #fef3c7; background: rgba(245, 158, 11, .1); text-decoration: none;
+      font: 700 12px var(--font-display); transition: .2s ease;
+    }
+    .open-book:hover { color: #111827; background: var(--orange); border-color: var(--orange); }
+    .empty { display: none; padding: 40px 15px 70px; color: var(--muted); text-align: center; }
+    .empty.is-visible { display: block; }
+    footer { padding: 24px 0 36px; border-top: 1px solid var(--line); color: #71809a; font: 400 11px var(--font-mono); line-height: 1.6; }
+    @media (max-width: 620px) {
+      .shell { width: min(100% - 24px, 1240px); }
+      .topbar-inner { min-height: 64px; }
+      .amazon-link, .theme-toggle { padding: 8px; font-size: 0; }
+      .amazon-link::before { content: "↗"; font-size: 18px; }
+      .theme-toggle-icon { font-size: 17px; }
+      .hero { padding: 40px 0 26px; }
+      .hero-copy { font-size: 14px; }
+      .toolbar { align-items: stretch; flex-direction: column; gap: 7px; }
+      .count { padding: 0 12px 4px; }
+      .book-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+      .book-info { padding: 11px; gap: 11px; }
+      .book-title { font-size: 12px; }
+      .author { font-size: 10px; }
+      .open-book { padding: 9px 5px; font-size: 10px; }
+    }
+    @media (max-width: 370px) {
+      .book-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+<style>
+.pk{position:sticky;top:0;z-index:100;background:#1b2030;border-bottom:1px solid #3b4358;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:16px/1.5 Arial,Helvetica,sans-serif;text-align:left}
+.pk a.pk-logo{font:22px Georgia,serif;color:#6aa9f4;text-decoration:none;margin-right:10px}
+.pk nav{display:flex;gap:4px;flex-wrap:wrap}
+.pk nav a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:#9aa3b8}
+.pk nav a:hover{color:#8fbdf7;background:#2a3145}.pk nav a[aria-current=page]{color:#8fbdf7;background:#2a3145}
+.pk{position:static}</style></head>
+<body><div class="pk"><a class="pk-logo" href="../index.html">KI-Kurs</a><nav aria-label="Hauptmenü"><a href="../index.html">Kurs</a><a href="../arbeitsheft/index.html">Übungen</a><a href="../index.html#hb">Handbücher</a><a href="../ebooks/index.html">E-Books</a><a href="../amazon/index.html" aria-current="page">Amazon</a><a href="https://babybounce500.github.io/ki-docs-public/KI-DOCS-PUBLIC.html">Doku-Suche</a></nav></div>
+  <header class="topbar">
+    <div class="shell topbar-inner">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">a</div>
+        <div>
+          <strong>AMAZON BOOKS</strong>
+          <span>Die Bibliothek von Daniel Gereci</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Dunklen Modus aktivieren" title="Dunklen Modus aktivieren">
+          <span class="theme-toggle-icon" aria-hidden="true">☾</span><span class="theme-toggle-label">Dark</span>
+        </button>
+        <a class="amazon-link" href="https://www.amazon.de/" target="_blank" rel="noopener noreferrer" title="Amazon.de öffnen">Amazon.de ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">Neural Kindle · 2026</p>
+      <h1>Meine Bücher auf Amazon.</h1>
+      <p class="hero-copy">Eine eigenständige Übersicht der veröffentlichten und gelisteten Titel von Daniel Gereci. Wähle ein Buch, um die aktuelle Produktseite auf Amazon.de zu öffnen.</p>
+    </section>
+
+    <section class="toolbar" aria-label="Bücher durchsuchen">
+      <label class="search">
+        <span aria-hidden="true">⌕</span>
+        <input id="search" type="search" placeholder="Titel durchsuchen …" autocomplete="off">
+      </label>
+      <div class="count" id="count" aria-live="polite">16 Bücher</div>
+    </section>
+
+    <section class="book-grid" id="bookGrid" aria-label="Amazon-Bücher"></section>
+    <p class="empty" id="empty">Keine Bücher passen zu deiner Suche.</p>
+  </main>
+
+  <footer>
+    <div class="shell">Amazon und Kindle sind Marken von Amazon.com, Inc. oder seinen Tochterunternehmen. Die Produktlinks führen direkt zu Amazon.de.</div>
+  </footer>
+
+  <script>
+    const BOOKS = [
+      ["Die Geschichte der Raumfahrt: Von Sputnik bis SpaceX: Ein umfassender Leitfaden über die Eroberung des Weltraums", "B0H6857BQN"],
+      ["The LLM Atlas 2026: From Markov Chains to Agentic AI", "B0H668WSJD"],
+      ["Das Zeitalter der Raumfahrt: Physik, Geschichte und die Zukunft der Menschheit im Weltraum", "B0H33BC89G"],
+      ["Schwarze Löcher: Das ultimative Physik-Kompendium: Von der Singularität bis zur Quantengravitation – Ein tiefgehender Einblick in die extremsten Objekte des Universums", "B0GK2HXB94"],
+      ["Geld, Gier und Krisen: Die wahre Geschichte von Blasen, Crashs und den Theorien dahinter", "B0GJJF4JDZ"],
+      ["Systemdenken mit KI: Prozesse, Workflows und Strukturen für die neue Ära der Unternehmenseffizienz. (Band 4 der KI-Praxis-Reihe)", "B0GK1HGGGZ"],
+      ["Africa Unbroken: A Short History of Power, Resistance and Freedom", "B0GJPKL11P"],
+      ["ZERO POINT ZERO: Ein Fin-Tech-Thriller über die Macht der Algorithmen", "B0GJRBSF33"],
+      ["AI Whisperer: Advanced Prompt Engineering Techniques", "B0GJMFV5M5"],
+      ["KI für Unternehmer & Selbstständige: Mehr Umsatz, weniger Arbeit, klare Systeme – Band 1 der KI-Business-Serie", "B0GJR7SG2B"],
+      ["Systemisches Coaching: Guide für effektive Beratung und Coaching", "B0GHC4C1MF"],
+      ["Neural Codex: Komplette Saga", "B0GFF1GTHY"],
+      ["Patrice Lumumba: The Uncrowned Legacy: Congo’s First Prime Minister and the Fight for African Freedom", "B0GHSZVXP3"],
+      ["Neural Codex: Band 1: Neurales Erwachen", "B0GCHC9717"],
+      ["Neural Codex: Band 2 Code Wars", "B0GCK3GK8S"],
+      ["Die Kunst der Börsenspekulation: Weisheiten, Anekdoten und zeitlose Wahrheiten im Geiste André Kostolanys", "B0GCJQKL51"]
+    ].map(([title, asin]) => ({
+      title,
+      asin,
+      url: `https://www.amazon.de/dp/${asin}`,
+      cover: `https://images-na.ssl-images-amazon.com/images/P/${asin}.01._SL500_.jpg`
+    }));
+
+    const grid = document.getElementById("bookGrid");
+    const search = document.getElementById("search");
+    const count = document.getElementById("count");
+    const empty = document.getElementById("empty");
+    const themeToggle = document.getElementById("themeToggle");
+    const themeToggleIcon = themeToggle.querySelector(".theme-toggle-icon");
+    const themeToggleLabel = themeToggle.querySelector(".theme-toggle-label");
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+
+    function setTheme(theme) {
+      const isDark = theme === "dark";
+      document.body.classList.toggle("dark-mode", isDark);
+      themeToggleIcon.textContent = isDark ? "☀" : "☾";
+      themeToggleLabel.textContent = isDark ? "Light" : "Dark";
+      themeToggle.setAttribute("aria-label", isDark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren");
+      themeToggle.title = isDark ? "Hellen Modus aktivieren" : "Dunklen Modus aktivieren";
+      themeToggle.setAttribute("aria-pressed", String(isDark));
+      themeColor.setAttribute("content", isDark ? "#080b14" : "#f3f6fb");
+      localStorage.setItem("neural-kindle-theme", isDark ? "dark" : "light");
+    }
+
+    function render(query = "") {
+      const normalized = query.trim().toLocaleLowerCase("de-DE");
+      const visible = BOOKS.filter(book => book.title.toLocaleLowerCase("de-DE").includes(normalized));
+      grid.innerHTML = visible.map(book => `
+        <article class="book-card">
+          <div class="book-cover-wrap">
+            <img class="book-cover" src="${book.cover}" alt="Cover: ${escapeHtml(book.title)}" loading="lazy">
+            <div class="fallback-cover" aria-hidden="true">${escapeHtml(book.title)}</div>
+            <span class="asin">${book.asin}</span>
+          </div>
+          <div class="book-info">
+            <div class="book-title">${escapeHtml(book.title)}</div>
+            <div class="author">von Daniel Gereci</div>
+            <a class="open-book" href="${book.url}" target="_blank" rel="noopener noreferrer">Auf Amazon öffnen <span aria-hidden="true">↗</span></a>
+          </div>
+        </article>
+      `).join("");
+      grid.querySelectorAll(".book-cover").forEach(image => {
+        image.addEventListener("error", () => {
+          image.style.display = "none";
+          image.nextElementSibling.style.display = "grid";
+        }, { once: true });
+      });
+      count.textContent = `${visible.length} ${visible.length === 1 ? "Buch" : "Bücher"}`;
+      empty.classList.toggle("is-visible", visible.length === 0);
+    }
+
+    function escapeHtml(value) {
+      return value.replace(/[&<>"']/g, character => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+      }[character]));
+    }
+
+    search.addEventListener("input", event => render(event.target.value));
+    themeToggle.addEventListener("click", () => {
+      setTheme(document.body.classList.contains("dark-mode") ? "light" : "dark");
+    });
+    setTheme(localStorage.getItem("neural-kindle-theme") === "dark" ? "dark" : "light");
+    render();
+  </script>
+</body>
+</html>
