@@ -4,6 +4,11 @@
 .pk nav{display:flex;gap:4px;flex-wrap:wrap}
 .pk nav a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:#9aa3b8}
 .pk nav a:hover{color:#8fbdf7;background:#2a3145}.pk nav a[aria-current=page]{color:#8fbdf7;background:#2a3145}
+.pk #pk-t{position:absolute;opacity:0;pointer-events:none}
+.pk label.pk-b{display:none;margin-left:auto;cursor:pointer;padding:6px 12px;border:1px solid #3b4358;border-radius:8px;color:#d5d9e2;font-size:20px;line-height:1;user-select:none}
+.pk #pk-t:focus-visible~label.pk-b{outline:2px solid #6aa9f4;outline-offset:2px}
+@media(max-width:860px){.pk{padding:10px 14px;gap:10px}.pk label.pk-b{display:block}.pk nav{display:none;flex-direction:column;width:100%;gap:2px}.pk #pk-t:checked~nav{display:flex}.pk nav a{padding:12px 14px;font-size:16px}}
+@media(max-width:480px){.pk a.pk-logo{font-size:19px}}
 
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;background:#171c29;color:#e4e8f1;font:16px/1.6 Arial,Helvetica,sans-serif}
@@ -50,7 +55,7 @@ details.t>summary b{font:18px Georgia,serif;color:#8fbdf7}details.t>summary span
 .weiter{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 footer{margin-top:50px;color:#7e879c;font-size:13.5px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
-</style></head><body><div class="pk"><a class="pk-logo" href="../index.html">KI-Kurs</a><nav aria-label="Hauptmenü"><a href="../index.html">Kurs</a><a href="../landing/index.html">Angebot</a><a href="../arbeitsheft/index.html">Übungen</a><a href="../index.html#hb">Handbücher</a><a href="../prompts/index.html" aria-current="page">Prompts</a><a href="../templates/index.html">Templates</a><a href="../ebooks/index.html">E-Books</a><a href="../amazon/index.html">Amazon</a><a href="https://babybounce500.github.io/ki-docs-public/KI-DOCS-PUBLIC.html">Doku-Suche</a></nav></div><main>
+</style></head><body><div class="pk"><a class="pk-logo" href="../index.html">KI-Kurs</a><input type="checkbox" id="pk-t" aria-hidden="true" tabindex="-1"><label class="pk-b" for="pk-t" aria-label="Menü öffnen oder schließen">&#9776;</label><nav aria-label="Hauptmenü"><a href="../index.html">Kurs</a><a href="../landing/index.html">Angebot</a><a href="../ebook/index.html">Gratis E-Book</a><a href="../arbeitsheft/index.html">Übungen</a><a href="../index.html#hb">Handbücher</a><a href="../prompts/index.html" aria-current="page">Prompts</a><a href="../templates/index.html">Templates</a><a href="../ebooks/index.html">E-Books</a><a href="../amazon/index.html">Amazon</a><a href="https://babybounce500.github.io/ki-docs-public/KI-DOCS-PUBLIC.html">Doku-Suche</a></nav></div><main>
 <h1>Prompt-Bibliothek</h1>
 <p class="sub">53 geprüfte Prompts zum Kopieren, aufgeräumt aus meiner Sammlung: erst das Grundgerüst, dann Prompts für Web, Backend, SaaS, KI-Anwendungen, Business, Kreatives und Qualität. Eckige Klammern <b>[SO]</b> ersetzt du durch deine Angaben.</p>
 <div class="hinweis"><b>So benutzt du sie:</b> Prompt kopieren, in deine KI einfügen, Klammern füllen. Wenn du fertige Vorlagen mit Eingabefeldern willst, nimm die <a href="../templates/index.html">Templates</a>. Merkliste und Suche funktionieren in deinem Browser, nichts wird gesendet.</div>
