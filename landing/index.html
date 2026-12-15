@@ -258,6 +258,29 @@
     .poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 9999px; background: rgba(11,13,13,.75); border: 2px solid #22d3ee; color: #22d3ee; display: flex; align-items: center; justify-content: center; font-size: 30px; padding-left: 6px; box-shadow: 0 0 1.25rem rgba(34,211,238,.5) }
     .poster:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px }
     @media (prefers-reduced-motion: reduce) { .animate-hue, .animate-pulseSoft, .animate-bounce { animation: none !important } .poster img { transition: none } }
+
+    .kt { transition: transform .3s, box-shadow .3s; border: 1px solid rgba(255,255,255,.08) }
+    .kt:hover { transform: translateY(-4px); box-shadow: 0 0 1.5rem color-mix(in srgb, var(--c) 35%, transparent) }
+    .kt-glow { position: absolute; right: -60px; top: -60px; width: 180px; height: 180px; border-radius: 9999px; background: radial-gradient(circle, color-mix(in srgb, var(--c) 40%, transparent), transparent 70%); pointer-events: none }
+    .kt-ico { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 26px; background: color-mix(in srgb, var(--c) 18%, #0b0d0d); border: 1px solid color-mix(in srgb, var(--c) 55%, transparent) }
+    .kt-zahl { font-family: Orbitron, sans-serif; font-weight: 700; font-size: 1.5rem; color: var(--c); line-height: 1.1 }
+    .kt-einheit { font-size: .7rem; color: #a1a1aa; text-transform: uppercase; letter-spacing: .08em }
+    .kt-vis { margin-top: 1rem; padding: .75rem; border-radius: .75rem; background: rgba(0,0,0,.35); border: 1px solid rgba(255,255,255,.06); min-height: 86px; display: flex; flex-direction: column; justify-content: center; gap: .5rem }
+    .v-player { display: flex; align-items: center; gap: .6rem } .v-play { color: var(--c); font-size: 1.1rem }
+    .v-bar { flex: 1; height: 6px; border-radius: 9999px; background: rgba(255,255,255,.12) } .v-bar i { display: block; height: 100%; border-radius: inherit; background: var(--c) }
+    .v-t { font-size: .65rem; border: 1px solid #71717a; border-radius: 4px; padding: 0 4px; color: #a1a1aa }
+    .v-copy { display: flex; justify-content: space-between; align-items: center; font-family: monospace; font-size: .8rem; color: #d4d4d8; border: 1px dashed rgba(255,255,255,.2); border-radius: 8px; padding: .4rem .6rem }
+    .v-copy b { background: var(--c); color: #04120c; border-radius: 6px; padding: .1rem .5rem; font-size: .7rem }
+    .v-check { color: var(--c); font-size: .8rem }
+    .v-chips { display: flex; flex-wrap: wrap; gap: .35rem } .v-chips i { font-style: normal; font-size: .7rem; padding: .15rem .55rem; border-radius: 9999px; border: 1px solid color-mix(in srgb, var(--c) 60%, transparent); color: #e4e4e7 }
+    .v-books { display: flex; align-items: flex-end; gap: .5rem; height: 78px } .v-books i { width: 38px; height: var(--h); border-radius: 4px 6px 6px 4px; background: linear-gradient(135deg, var(--c), color-mix(in srgb, var(--c) 30%, #0b0d0d)); box-shadow: inset 4px 0 0 rgba(0,0,0,.3) }
+    .v-code { font-family: monospace; font-size: .78rem; color: #a1a1aa; display: flex; flex-direction: column; gap: .15rem } .v-code em { font-style: normal } .v-code .cur { color: var(--c); animation: kblink 1s steps(2) infinite }
+    @keyframes kblink { 50% { opacity: 0 } }
+    .v-form i { display: block; height: 14px; border-radius: 4px; background: rgba(255,255,255,.1); border-left: 3px solid var(--c); margin-bottom: .4rem } .v-form i.kurz { width: 60% }
+    .v-browser { position: relative; padding-top: 14px } .v-browser span { position: absolute; top: 0; width: 7px; height: 7px; border-radius: 9999px; background: #52525b } .v-browser span:nth-child(1){left:0}.v-browser span:nth-child(2){left:12px}.v-browser span:nth-child(3){left:24px}
+    .v-browser div { height: 46px; border-radius: 6px; background: linear-gradient(90deg, color-mix(in srgb, var(--c) 45%, transparent), rgba(255,255,255,.06)) }
+    .v-search { display: flex; align-items: center; gap: .5rem; border: 1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius: 9999px; padding: .4rem .8rem } .v-search i { flex: 1; height: 8px; border-radius: 4px; background: rgba(255,255,255,.14) }
+    @media (prefers-reduced-motion: reduce) { .kt, .v-code .cur { transition: none; animation: none } }
   </style>
 </head>
 
@@ -420,44 +443,98 @@
   <!-- MODULE / LINKS -->
   <section id="module" class="border-t border-white/10">
     <div class="max-w-6xl mx-auto px-4 py-14">
-      <h2 class="text-2xl md:text-3xl font-bold mb-6">Module & Ressourcen (mit Live‑Links)</h2>
+      <h2 class="text-2xl md:text-3xl font-bold mb-6">Das steckt im Kurs</h2>
       <div class="grid md:grid-cols-3 gap-6 module-grid">
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">🎬 Videokurs</h3>
-          <p class="text-sm text-zinc-300">10 Module, je ca. 20–30 Minuten, mit <span class="keypoint">Untertiteln</span>. Klick auf eine Folie springt an die Stelle im Video.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/arbeitsheft/index.html" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">📝 Arbeitsheft & Übungen</h3>
-          <p class="text-sm text-zinc-300">Aufgaben mit <span class="keypoint">Kopier‑Knöpfen</span>: Text einfügen in deine KI, Ergebnis prüfen, Fortschritt bleibt in deinem Browser.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/#hb" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">📑 Handbücher</h3>
-          <p class="text-sm text-zinc-300">Je Tool ein Handbuch (Claude, Claude Code in VS Code, OpenAI, Gemini) als <span class="keypoint">PDF‑Foliensatz</span> und Video.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/ebooks/index.html" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">📖 E‑Books</h3>
-          <p class="text-sm text-zinc-300">Frei lesbar im Reader: <span class="keypoint">Reasoning Mode</span>, <span class="keypoint">Prompt Engineering</span> und <span class="keypoint">AI‑to‑Audience</span>.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/prompts/index.html" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">💡 Prompt‑Bibliothek</h3>
-          <p class="text-sm text-zinc-300">Erprobte <span class="keypoint">Prompts</span> zum Kopieren für Web, Backend, KI‑Anwendungen, Business und Kreatives.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/templates/index.html" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">🧩 Templates</h3>
-          <p class="text-sm text-zinc-300">Ausfüllbare <span class="keypoint">Vorlagen</span> für Branchen, Apps und UI‑Frameworks. Eingaben werden in deinem Browser gemerkt.</p>
-        </a>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/#web" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">💻 Begleitkurs Webentwicklung</h3>
-          <p class="text-sm text-zinc-300">Mit KI eine eigene <span class="keypoint">Webseite</span> bauen: Folien, Prompts und Projekte.</p>
-        </a>
-        <div class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">🔎 Doku‑Suche</h3>
-          <p class="text-sm text-zinc-300">Über 48.000 Textstücke aus den Dokumentationen von Claude, OpenAI, Gemini, Mistral u. a. mit <span class="keypoint">Bedeutungssuche</span>.</p>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#22d3ee">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">🎬</div>
+            <div class="text-right"><div class="kt-zahl">10</div><div class="kt-einheit">Module</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Videokurs</h3>
+          <p class="text-sm text-zinc-300 mt-1">Alle Module als Video mit <span class="keypoint">Untertiteln</span>: zuschauen, anhalten, mitmachen.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-player"><span class="v-play">▶</span><div class="v-bar"><i style="width:62%"></i></div><span class="v-t">CC</span></div></div>
         </div>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/amazon/index.html" target="_blank" rel="noopener" class="glass rounded-xl p-5 block hover:shadow-neon transition">
-          <h3 class="font-semibold">📚 Amazon‑Bibliothek</h3>
-          <p class="text-sm text-zinc-300">Weitere Bücher als Übersicht mit Cover und Link zur Produktseite.</p>
-        </a>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#34d399">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">📝</div>
+            <div class="text-right"><div class="kt-zahl">Copy</div><div class="kt-einheit">& Paste</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Arbeitsheft & Übungen</h3>
+          <p class="text-sm text-zinc-300 mt-1">Aufgaben mit <span class="keypoint">Kopier‑Knöpfen</span>: einfügen in deine KI, Ergebnis prüfen, Fortschritt merken.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-copy"><span>Prompt …</span><b>Kopieren</b></div><div class="v-check">✓ Aufgabe erledigt</div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#a78bfa">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">📑</div>
+            <div class="text-right"><div class="kt-zahl">PDF</div><div class="kt-einheit">+ Video</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Handbücher</h3>
+          <p class="text-sm text-zinc-300 mt-1">Je Tool ein <span class="keypoint">Foliensatz</span> mit Video: Claude, OpenAI, Gemini, Mistral, Replit und mehr.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-chips"><i>Claude</i><i>OpenAI</i><i>Gemini</i><i>Mistral</i><i>Replit</i></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#f59e0b">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">📖</div>
+            <div class="text-right"><div class="kt-zahl">3</div><div class="kt-einheit">E‑Books</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">E‑Books</h3>
+          <p class="text-sm text-zinc-300 mt-1">Lesen im Browser: <span class="keypoint">Reasoning Mode</span>, <span class="keypoint">Prompt Engineering</span> und <span class="keypoint">AI‑to‑Audience</span>.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-books"><i style="--h:62px"></i><i style="--h:74px"></i><i style="--h:56px"></i></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#38bdf8">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">💡</div>
+            <div class="text-right"><div class="kt-zahl">1 Klick</div><div class="kt-einheit">kopieren</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Prompt‑Bibliothek</h3>
+          <p class="text-sm text-zinc-300 mt-1">Erprobte <span class="keypoint">Prompts</span> für Web, Backend, KI‑Anwendungen, Business und Kreatives.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-code"><em>Du bist …</em><em>Aufgabe: …</em><em class="cur">▍</em></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#fb7185">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">🧩</div>
+            <div class="text-right"><div class="kt-zahl">Fertig</div><div class="kt-einheit">zum Ausfüllen</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Templates</h3>
+          <p class="text-sm text-zinc-300 mt-1">Ausfüllbare <span class="keypoint">Vorlagen</span> für Branchen, Apps und UI‑Frameworks, im Browser gemerkt.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-form"><i></i><i></i><i class="kurz"></i></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#2dd4bf">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">💻</div>
+            <div class="text-right"><div class="kt-zahl">Web</div><div class="kt-einheit">mit KI</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Begleitkurs Webentwicklung</h3>
+          <p class="text-sm text-zinc-300 mt-1">Mit KI eine eigene <span class="keypoint">Webseite</span> bauen: Folien, Prompts und Projekte.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-browser"><span></span><span></span><span></span><div></div></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#facc15">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">🔎</div>
+            <div class="text-right"><div class="kt-zahl">48.000+</div><div class="kt-einheit">Textstücke</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Doku‑Suche</h3>
+          <p class="text-sm text-zinc-300 mt-1">Über 48.000 Textstücke aus den Dokus von Claude, OpenAI, Gemini, Mistral u. a. mit <span class="keypoint">Bedeutungssuche</span>.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-search"><span>🔎</span><i></i></div></div>
+        </div>
+        <div class="kt glass rounded-2xl p-5 relative overflow-hidden" style="--c:#f472b6">
+          <div class="kt-glow"></div>
+          <div class="flex items-start justify-between gap-3">
+            <div class="kt-ico">📚</div>
+            <div class="text-right"><div class="kt-zahl">+</div><div class="kt-einheit">Bücher</div></div>
+          </div>
+          <h3 class="font-semibold mt-4 text-lg">Amazon‑Bibliothek</h3>
+          <p class="text-sm text-zinc-300 mt-1">Weitere Bücher als Übersicht mit Cover.</p>
+          <div class="kt-vis" aria-hidden="true"><div class="v-books"><i style="--h:70px"></i><i style="--h:58px"></i><i style="--h:76px"></i><i style="--h:64px"></i></div></div>
+        </div>
       </div>
     </div>
   </section>
