@@ -303,15 +303,21 @@
     </div>
   </section>
 
-  <!-- 3 KURS DAHINTER -->
+  <!-- 3 KI-KURS (Video + Erstgespraech, kein Direktlink zur Plattform) -->
   <section class="border-t border-white/10">
-    <div class="max-w-5xl mx-auto px-4 py-12">
-      <div class="glass rounded-2xl p-6 md:p-8 md:flex items-center justify-between gap-6">
-        <div>
-          <h2 class="text-2xl font-bold">Und wenn du tiefer einsteigen willst</h2>
-          <p class="mt-2 text-zinc-300 text-sm">Der <span class="keypoint">KI‑Kurs</span> ist ein Selbstlernkurs: 10 Module mit etwa 4,4 Stunden Video, ein Arbeitsheft zum Kopieren, 53 Prompts und 68 Vorlagen. Er ist Teil eines kommenden Pakets, Details folgen per E‑Mail.</p>
+    <div class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-8 items-center">
+      <div class="glass neon-border rounded-2xl p-3 shadow-neon">
+        <div id="videoBox" class="poster" role="button" tabindex="0" aria-label="Video abspielen: Mit KI zum Web-Entwickler">
+          <img src="webentwicklung-video.jpg" alt="Vorschaubild: Mit KI zum Web-Entwickler werden" width="960" height="540" loading="lazy">
+          <span class="play" aria-hidden="true">▶</span>
         </div>
-        <a href="https://babybounce500.github.io/ki-kurs-plattform/" target="_blank" rel="noopener" class="mt-4 md:mt-0 inline-flex whitespace-nowrap px-6 py-3 rounded-lg border-2 border-neon/40 text-neon font-semibold hover:bg-neon/10">Plattform ansehen</a>
+        <p class="text-xs text-center mt-2 text-zinc-400">Kurz‑Intro (Video): Mit KI zum Web‑Entwickler. Wird erst nach Klick von Synthesia geladen.</p>
+      </div>
+      <div>
+        <h2 class="text-2xl font-bold">Und wenn du KI selbst im Alltag einsetzen willst</h2>
+        <p class="mt-3 text-zinc-300 text-sm">Unser <span class="keypoint">KI‑Kurs</span> ist ein Selbstlernkurs auf Deutsch: 10 Module mit etwa 4,4 Stunden Video, ein Arbeitsheft zum Kopieren, Prompts und Vorlagen. Du arbeitest per Copy &amp; Paste mit deiner eigenen KI. Er ist Teil eines kommenden Pakets.</p>
+        <p class="mt-3 text-zinc-300 text-sm">Du willst wissen, ob das zu dir passt? Buch dir ein kostenloses, unverbindliches Erstgespräch.</p>
+        <a href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener" class="mt-4 inline-flex px-6 py-3 rounded-lg bg-gradient-to-r from-neon to-accent text-black font-bold">Kostenloses Erstgespräch buchen</a>
       </div>
     </div>
   </section>
@@ -371,6 +377,20 @@
     </div>
   </footer>
 
+  <script>
+    // Synthesia-Video erst nach Klick laden (Vorschaubild verhindert langes Laden im Hintergrund)
+    (function () {
+      const box = document.getElementById('videoBox');
+      if (!box) return;
+      const laden = () => {
+        box.removeAttribute('role'); box.removeAttribute('tabindex'); box.classList.remove('poster');
+        box.style.cssText = 'position:relative;padding-top:56.25%';
+        box.innerHTML = '<iframe src="https://share.synthesia.io/embeds/videos/be426683-7eda-4cb9-b4e8-2b603b59d8bd" title="Kurz-Intro: Mit KI zum Web-Entwickler" allow="autoplay; fullscreen" allowfullscreen class="absolute inset-0 w-full h-full rounded-xl border border-white/10"></iframe>';
+      };
+      box.addEventListener('click', laden, { once: true });
+      box.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); laden(); } });
+    })();
+  </script>
 </body>
 
 </html>
