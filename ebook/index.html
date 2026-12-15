@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Kostenloses E-Book: Reasoning Mode | Domvs Avrea O.P.N. GmbH</title>
+  <meta name="description" content="Reasoning Mode: Wie KI wirklich denkt, wann sie versagt und wie du sie zum Nachdenken bringst. Kostenloses E-Book als PDF.">
+  <meta property="og:title" content="Kostenloses E-Book: Reasoning Mode" />
+  <meta property="og:description" content="Wie KI wirklich denkt und wann sie versagt. Kostenloses E-Book." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0ea5e9">
+  <!-- TailwindCSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ["Orbitron", "ui-sans-serif", "system-ui", "-apple-system"]
+          },
+          colors: {
+            base: {
+              DEFAULT: "#0b0d0d",
+              50: "#0f1216"
+            },
+            neon: {
+              DEFAULT: "#22d3ee"
+            },
+            accent: {
+              DEFAULT: "#60a5fa"
+            }
+          },
+          boxShadow: {
+            neon: "0 0 0.5rem rgba(34,211,238,.9), 0 0 1.25rem rgba(96,165,250,.6)",
+          },
+          backgroundImage: {
+            grid: "radial-gradient(circle at 1px 1px, rgba(255,255,255,.07) 1px, transparent 0)",
+          },
+          animation: {
+            hue: "hue 12s linear infinite",
+            float: "float 6s ease-in-out infinite",
+            pulseSoft: "pulseSoft 3s infinite",
+            bounce: "bounce 0.5s infinite",
+          },
+          keyframes: {
+            hue: {
+              '0%': {
+                filter: 'hue-rotate(0deg)'
+              },
+              '100%': {
+                filter: 'hue-rotate(360deg)'
+              }
+            },
+            float: {
+              '0%,100%': {
+                transform: 'translateY(0)'
+              },
+              '50%': {
+                transform: 'translateY(-6px)'
+              }
+            },
+            pulseSoft: {
+              '0%, 100%': {
+                opacity: 1
+              },
+              '50%': {
+                opacity: 0.6
+              }
+            },
+            bounce: {
+              '0%, 100%': {
+                transform: 'translateY(-25%)',
+                animationTimingFunction: 'cubic-bezier(0.8,0,1,1)'
+              },
+              '50%': {
+                transform: 'none',
+                animationTimingFunction: 'cubic-bezier(0,0,0.2,1)'
+              }
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&display=swap" rel="stylesheet" />
+  <style>
+    .glass {
+      background: linear-gradient(180deg, rgba(255, 255, 255, .08), rgba(255, 255, 255, .04));
+      backdrop-filter: blur(8px);
+    }
+
+    .grad {
+      background: conic-gradient(from 180deg at 50% 50%, rgba(14, 165, 233, .25), rgba(96, 165, 250, .25), rgba(34, 197, 94, .15), rgba(14, 165, 233, .25));
+    }
+
+    .neon-border {
+      box-shadow: 0 0 0 .5px rgba(255, 255, 255, .15) inset, 0 0 0 1px rgba(34, 211, 238, .35), 0 0 18px rgba(96, 165, 250, .25);
+    }
+
+    .keypoint {
+      font-weight: 500;
+      color: #93c5fd;
+      /* Tailwind blue-300 */
+    }
+
+    .tag-badge {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      padding: 4px 10px;
+      font-size: 0.75rem;
+      border-radius: 9999px;
+      display: inline-block;
+      color: #cbd5e1;
+      transition: all 0.3s ease-in-out;
+    }
+
+    .tag-badge:hover {
+      background-color: rgba(14, 165, 233, 0.15);
+      color: #22d3ee;
+      box-shadow: 0 0 8px rgba(96, 165, 250, 0.4);
+    }
+
+    @media print {
+      .no-print {
+        display: none !important
+      }
+
+      body {
+        background: #fff
+      }
+    }
+
+    /* Custom styles for logo and responsive adjustments */
+    .logo-container {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .logo-img {
+      width: 40px;
+      height: 40px;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+
+    /* Mobile styles */
+    @media (max-width: 768px) {
+      .logo-container {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .logo-img {
+        width: 32px;
+        height: 32px;
+        flex-shrink: 0;
+      }
+
+      .company-name {
+        font-size: 1rem;
+        font-weight: 500;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 200px;
+      }
+
+      /* Burger menu styles */
+      #mobileMenu {
+        transition: max-height 0.4s ease-in-out;
+        overflow: hidden;
+      }
+
+      #mobileMenu.hidden {
+        max-height: 0;
+        padding-top: 0;
+        padding-bottom: 0;
+      }
+
+      #mobileMenu:not(.hidden) {
+        max-height: 400px;
+        padding-top: 1rem;
+        padding-bottom: 1rem;
+      }
+
+      /* CTA buttons */
+      .cta-button,
+      .secondary-button {
+        width: 100%;
+        justify-content: center;
+        text-align: center;
+        font-size: 1rem;
+        padding: 0.75rem 1.25rem;
+      }
+
+      .cta-button svg,
+      .secondary-button svg {
+        width: 1.25rem;
+        height: 1.25rem;
+      }
+
+      .group .relative.z-10 {
+        justify-content: center;
+      }
+
+      /* Footer and price CTA */
+      .footer-flex,
+      .price-cta-flex {
+        flex-direction: column;
+        gap: 1rem;
+        text-align: center;
+      }
+
+      .price-cta-flex .cta-button,
+      .price-cta-flex .print-button {
+        width: 100%;
+      }
+
+      /* Hero section adjustments */
+      .hero-content {
+        flex-direction: column;
+        gap: 2rem;
+      }
+
+      .hero-video-container {
+        width: 100%;
+        margin-top: 1rem;
+      }
+
+      /* Stats section */
+      .stats-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+
+      /* Module section */
+      .module-grid {
+        grid-template-columns: 1fr;
+        gap: 0.75rem;
+      }
+
+      /* Contact section */
+      .contact-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+    }
+  
+    .poster { position: relative; display: block; width: 100%; padding-top: 56.25%; cursor: pointer; border-radius: .75rem; overflow: hidden; border: 1px solid rgba(255,255,255,.1); background: #0b0d0d }
+    .poster img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s }
+    .poster:hover img { transform: scale(1.03) }
+    .poster .play { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 76px; height: 76px; border-radius: 9999px; background: rgba(11,13,13,.75); border: 2px solid #22d3ee; color: #22d3ee; display: flex; align-items: center; justify-content: center; font-size: 30px; padding-left: 6px; box-shadow: 0 0 1.25rem rgba(34,211,238,.5) }
+    .poster:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid #22d3ee; outline-offset: 3px }
+    @media (prefers-reduced-motion: reduce) { .animate-hue, .animate-pulseSoft, .animate-bounce { animation: none !important } .poster img { transition: none } }
+  </style>
+</head>
+
+<body class="bg-base text-zinc-100 antialiased">
+  <!-- Decorative background -->
+  <div class="fixed inset-0 -z-10">
+    <div class="absolute inset-0 bg-grid bg-[size:24px_24px] opacity-[.2]"></div>
+    <div class="absolute -top-24 -right-24 w-[42rem] h-[42rem] rounded-full grad blur-3xl opacity-30 animate-hue">
+    </div>
+    <div class="absolute -bottom-24 -left-24 w-[36rem] h-[36rem] rounded-full grad blur-3xl opacity-20 animate-hue">
+    </div>
+  </div>
+
+  <header class="border-b border-white/10 backdrop-blur bg-base/70">
+    <div class="max-w-5xl mx-auto px-4 py-3 flex items-center gap-3">
+      <img src="https://babybounce500.github.io/1c/2.png" alt="" class="logo-img">
+      <p class="font-bold tracking-tight">Domvs Avrea O.P.N</p>
+    </div>
+  </header>
+
+  <!-- 1 HERO: ein Ziel, Mailjet-Formular eingebettet -->
+  <section>
+    <div class="max-w-5xl mx-auto px-4 pt-14 md:pt-20 pb-10 text-center">
+      <h1 class="text-3xl md:text-5xl font-bold leading-tight">Klingt das KI‑Ergebnis gut und ist <span class="text-neon">trotzdem falsch</span>?</h1>
+      <p class="mt-4 text-zinc-300 max-w-2xl mx-auto">Im kostenlosen E‑Book <b>Reasoning Mode</b> liest du, wann KI schnell antworten darf und wann sie gründlich arbeiten muss. <span class="keypoint">20 Kapitel</span>, etwa <span class="keypoint">76 Minuten</span> Lesezeit, als PDF und Online‑Link per E‑Mail.</p>
+    </div>
+    <div class="max-w-5xl mx-auto px-4 pb-14" id="anmeldung">
+      <div class="rounded-2xl overflow-hidden bg-white shadow-neon">
+        <iframe data-w-type="embedded" frameborder="0" scrolling="no" marginheight="0" marginwidth="0" src="https://1vlr1.mjt.lu/wgt/1vlr1/stg3/form?c=06345223" width="100%" style="height: 0;" title="Anmeldung zum kostenlosen E-Book"></iframe>
+        <script type="text/javascript" src="https://app.mailjet.com/pas-nc-embedded-v2.js"></script>
+      </div>
+      <p class="mt-3 text-xs text-zinc-500 text-center">Du bekommst zuerst eine Bestätigungs‑E‑Mail (Double‑Opt‑in). Abmeldung jederzeit mit einem Klick. <a href="#datenschutz-info" class="underline text-neon">Datenschutz</a></p>
+    </div>
+  </section>
+
+  <!-- 2 PROBLEM -->
+  <section class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold">Kennst du das mit KI?</h2>
+      <div class="mt-6 grid md:grid-cols-3 gap-4 text-sm text-zinc-300">
+        <div class="glass rounded-xl p-5">Du bekommst in Sekunden eine überzeugende Antwort und merkst erst später, dass sie falsch war.</div>
+        <div class="glass rounded-xl p-5">Du weißt nicht, wann sich ein gründlicheres Vorgehen lohnt und wann es nur Zeit und Geld kostet.</div>
+        <div class="glass rounded-xl p-5">Du bist unsicher, wie viel du dem Ergebnis glauben und was du selbst prüfen musst.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 KURS DAHINTER -->
+  <section class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-12">
+      <div class="glass rounded-2xl p-6 md:p-8 md:flex items-center justify-between gap-6">
+        <div>
+          <h2 class="text-2xl font-bold">Und wenn du tiefer einsteigen willst</h2>
+          <p class="mt-2 text-zinc-300 text-sm">Der <span class="keypoint">KI‑Kurs</span> ist ein Selbstlernkurs: 10 Module mit etwa 4,4 Stunden Video, ein Arbeitsheft zum Kopieren, 53 Prompts und 68 Vorlagen. Er ist Teil eines kommenden Pakets, Details folgen per E‑Mail.</p>
+        </div>
+        <a href="https://babybounce500.github.io/ki-kurs-plattform/" target="_blank" rel="noopener" class="mt-4 md:mt-0 inline-flex whitespace-nowrap px-6 py-3 rounded-lg border-2 border-neon/40 text-neon font-semibold hover:bg-neon/10">Plattform ansehen</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 WER -->
+  <section class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-12">
+      <h2 class="text-2xl font-bold">Wer dahinter steckt</h2>
+      <p class="mt-3 text-zinc-300 text-sm max-w-2xl">Die Domvs Avrea O.P.N. GmbH aus Düsseldorf entwickelt KI‑Anwendungen und Lernmaterial. Das E‑Book „Reasoning Mode“ ist ein Teil davon.</p>
+    </div>
+  </section>
+
+  <!-- 5 FAQ + wiederholter CTA -->
+  <section class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-12 grid md:grid-cols-2 gap-10">
+      <div>
+        <h2 class="text-2xl font-bold">Häufige Fragen</h2>
+        <div class="mt-4 space-y-3 text-sm">
+          <details class="glass rounded-xl p-4"><summary class="cursor-pointer font-semibold">Kostet das E‑Book etwas?</summary><p class="mt-2 text-zinc-300">Nein. Es ist kostenlos.</p></details>
+          <details class="glass rounded-xl p-4"><summary class="cursor-pointer font-semibold">Was passiert mit meiner E‑Mail‑Adresse?</summary><p class="mt-2 text-zinc-300">Du bekommst zuerst eine Bestätigungs‑E‑Mail. Danach schicken wir das E‑Book und gelegentlich Hinweise zum Kurs. Deine Adresse geben wir nicht weiter.</p></details>
+          <details class="glass rounded-xl p-4"><summary class="cursor-pointer font-semibold">Wie melde ich mich wieder ab?</summary><p class="mt-2 text-zinc-300">Mit einem Klick auf den Abmelde‑Link in jeder E‑Mail.</p></details>
+        </div>
+      </div>
+      <div class="glass neon-border rounded-2xl p-6 self-start text-center">
+        <h2 class="font-semibold text-lg">E-Book kostenlos holen</h2>
+        <p class="mt-2 text-sm text-zinc-300">Trag dich oben ein, bestätige deine E‑Mail und lies sofort los.</p>
+        <a href="#anmeldung" class="mt-4 inline-flex px-6 py-3 rounded-lg bg-gradient-to-r from-neon to-accent text-black font-bold">Zur Anmeldung</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="datenschutz-info" class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-10 text-xs text-zinc-400 leading-relaxed space-y-2">
+      <h2 class="text-base font-bold text-zinc-200">Datenschutz (Kurzinfo zur Anmeldung)</h2>
+      <p><b>Verantwortlich:</b> Domvs Avrea O.P.N. GmbH, Hinter den Höfen 37, 40589 Düsseldorf.</p>
+      <p><b>Zweck:</b> Versand des kostenlosen E‑Books und gelegentlicher Hinweise zum KI‑Kurs per E‑Mail. <b>Rechtsgrundlage:</b> deine Einwilligung (Art. 6 Abs. 1 lit. a DSGVO), die du über den Bestätigungslink in der E‑Mail (Double‑Opt‑in) erteilst.</p>
+      <p><b>Daten:</b> E‑Mail‑Adresse sowie Zeitpunkt und IP‑Adresse der Anmeldung und der Bestätigung als Nachweis. <b>Dienstleister:</b> Für Anmeldeformular und E‑Mail‑Versand nutzen wir Mailjet (Sinch) als Auftragsverarbeiter.</p>
+      <p><b>Speicherdauer:</b> bis zu deinem Widerruf. Du kannst dich jederzeit mit einem Klick über den Abmelde‑Link in jeder E‑Mail abmelden. Dir stehen die Rechte auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei einer Aufsichtsbehörde zu.</p>
+      <p><b>Hinweis:</b> Diese Seite lädt Schriftarten und Skripte von Drittanbietern (z. B. Google Fonts, Tailwind CSS) und bindet das Anmeldeformular von Mailjet ein.</p>
+    </div>
+  </section>
+
+  <footer class="border-t border-white/10">
+    <div class="max-w-5xl mx-auto px-4 py-8 text-xs text-zinc-500 space-y-2">
+      <p id="impressum">Domvs Avrea O.P.N. GmbH · Hinter den Höfen 37, 40589 Düsseldorf · HRB 104430 · USt‑IdNr. DE368202622 · <a class="underline" href="#impressum">Impressum</a> · <a class="underline" href="#datenschutz-info">Datenschutz</a></p>
+      <p>Fragen? <a class="underline text-zinc-400" href="https://calendly.com/domusaureaopn/free-ai-consultation" target="_blank" rel="noopener">Kostenloses Erstgespräch</a>. KI‑Ergebnisse können Fehler enthalten und sind vor der Verwendung zu prüfen; die Inhalte ersetzen keine Rechts‑, Steuer‑ oder Anlageberatung.</p>
+    </div>
+  </footer>
+
+</body>
+
+</html>
