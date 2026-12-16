@@ -1,0 +1,68 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Tools | KI-Kurs</title><meta name="description" content="Ausgewählte KI-Werkzeuge und alle Kursbereiche auf einem Desktop."><style>
+.pk{position:sticky;top:0;z-index:100;background:#1b2030;border-bottom:1px solid #3b4358;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:16px/1.5 Arial,Helvetica,sans-serif;text-align:left}
+.pk a.pk-logo{font:22px Georgia,serif;color:#6aa9f4;text-decoration:none;margin-right:10px}
+.pk nav{display:flex;gap:4px;flex-wrap:wrap}
+.pk nav a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:#9aa3b8}
+.pk nav a:hover{color:#8fbdf7;background:#2a3145}.pk nav a[aria-current=page]{color:#8fbdf7;background:#2a3145}
+.pk #pk-t{position:absolute;opacity:0;pointer-events:none}
+.pk label.pk-b{display:none;margin-left:auto;cursor:pointer;padding:6px 12px;border:1px solid #3b4358;border-radius:8px;color:#d5d9e2;font-size:20px;line-height:1;user-select:none}
+.pk #pk-t:focus-visible~label.pk-b{outline:2px solid #6aa9f4;outline-offset:2px}
+@media(max-width:860px){.pk{padding:10px 14px;gap:10px}.pk label.pk-b{display:block}.pk nav{display:none;flex-direction:column;width:100%;gap:2px}.pk #pk-t:checked~nav{display:flex}.pk nav a{padding:12px 14px;font-size:16px}}
+@media(max-width:480px){.pk a.pk-logo{font-size:19px}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;background:#171c29;color:#e4e8f1;font:16px/1.6 Arial,Helvetica,sans-serif}
+main{max-width:1200px;margin:0 auto;padding:28px 24px 80px}
+h1{font:34px/1.2 Georgia,serif;color:#6aa9f4;margin:0 0 8px}
+h2{font:25px/1.3 Georgia,serif;color:#6aa9f4;margin:40px 0 6px}
+.sub{color:#9aa3b8;margin:0 0 18px;max-width:800px}
+a{color:#8fbdf7}
+.g{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:18px;margin-top:14px}
+.k{background:#222839;border:1px solid #3b4358;border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.k h3{font:18px/1.35 Georgia,serif;color:#e4e8f1;margin:12px 14px 4px}
+.k p{margin:0 14px 14px;color:#9aa3b8;font-size:14px}
+.v{position:relative;aspect-ratio:16/9;background:#000}
+.v video,.v iframe,.v img{width:100%;height:100%;display:block;border:0;object-fit:cover}
+.v button{position:absolute;inset:0;width:100%;height:100%;border:0;padding:0;background:transparent;cursor:pointer}
+.v button::after{content:"\25B6";position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:64px;height:64px;border-radius:50%;background:rgba(20,25,39,.82);border:2px solid #6aa9f4;color:#8fbdf7;font-size:26px;line-height:60px;text-align:center}
+.v button:focus-visible{outline:3px solid #6aa9f4;outline-offset:-3px}
+.hinw{background:#222839;border:1px solid #3b4358;border-left:4px solid #6aa9f4;border-radius:8px;padding:12px 16px;color:#c3cbe0;font-size:14px;margin:16px 0}
+.btn{display:inline-block;background:#222839;border:1px solid #3b4358;border-radius:8px;padding:8px 14px;color:#e4e8f1;text-decoration:none;font-size:14px;cursor:pointer}
+.btn:hover{border-color:#6aa9f4}
+
+body.desk{background:radial-gradient(1200px 700px at 20% 0%,#1d2a47 0,#171c29 60%) fixed}
+.desk main{padding-bottom:110px}
+.grp{font:12px Arial;letter-spacing:.12em;text-transform:uppercase;color:#7f89a3;margin:26px 0 10px}
+.ic{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
+.i{background:#222839cc;border:1px solid #3b4358;border-radius:14px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;font:inherit;padding:0;display:flex;flex-direction:column}
+.i:hover,.i:focus-visible{border-color:#6aa9f4;outline:none;transform:translateY(-2px)}
+.i img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block;background:#10141f}
+.i b{display:block;padding:10px 12px 2px;font:17px Georgia,serif;color:#e4e8f1}
+.i span{display:block;padding:0 12px 12px;font-size:13px;color:#9aa3b8}
+.i em{font-style:normal;font-size:11px;border:1px solid #6aa9f4;color:#8fbdf7;border-radius:10px;padding:0 7px;margin-left:6px}
+.ln{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:12px}
+.ln a{background:#222839cc;border:1px solid #3b4358;border-radius:12px;padding:14px 8px;text-align:center;text-decoration:none;color:#e4e8f1;font-size:14px}
+.ln a:hover{border-color:#6aa9f4}.ln a i{display:block;font-style:normal;font-size:26px;margin-bottom:4px}
+.win{position:fixed;left:3vw;right:3vw;top:68px;bottom:64px;background:#10141f;border:1px solid #6aa9f4;border-radius:12px;display:none;flex-direction:column;z-index:200;box-shadow:0 20px 60px #000a}
+.win.on{display:flex}
+.wb{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#1b2030;border-bottom:1px solid #3b4358;border-radius:12px 12px 0 0}
+.wb b{flex:1;font:15px Arial;color:#e4e8f1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wb button,.wb a{background:#222839;border:1px solid #3b4358;border-radius:8px;color:#e4e8f1;padding:5px 12px;font:13px Arial;cursor:pointer;text-decoration:none}
+.wb button:hover,.wb a:hover{border-color:#6aa9f4}
+.win iframe{flex:1;border:0;background:#fff;border-radius:0 0 12px 12px}
+.tb{position:fixed;left:0;right:0;bottom:0;height:52px;background:#1b2030;border-top:1px solid #3b4358;display:flex;gap:8px;align-items:center;padding:0 12px;z-index:210;overflow-x:auto}
+.tb span{color:#7f89a3;font-size:13px;margin-right:6px;white-space:nowrap}
+.tb button{background:#222839;border:1px solid #3b4358;border-radius:8px;color:#e4e8f1;padding:6px 12px;font:13px Arial;cursor:pointer;white-space:nowrap}
+.tb button.on{border-color:#6aa9f4;color:#8fbdf7}
+@media(max-width:640px){.win{left:0;right:0;top:56px;bottom:52px;border-radius:0}}
+</style></head><body class="desk"><div class="pk"><a class="pk-logo" href="../index.html">KI-Kurs</a><input type="checkbox" id="pk-t" aria-hidden="true" tabindex="-1"><label class="pk-b" for="pk-t" aria-label="Menü öffnen oder schließen">&#9776;</label><nav aria-label="Hauptmenü"><a href="../index.html">Kurs</a><a href="../landing/index.html">Angebot</a><a href="../ebook/index.html">Gratis E-Book</a><a href="../arbeitsheft/index.html">Übungen</a><a href="../index.html#hb">Handbücher</a><a href="../prompts/index.html">Prompts</a><a href="../templates/index.html">Templates</a><a href="../ebooks/index.html">E-Books</a><a href="../ads/index.html">Ads</a><a href="../tools/index.html" aria-current="page">Tools</a><a href="../amazon/index.html">Amazon</a><a href="https://babybounce500.github.io/ki-docs-public/KI-DOCS-PUBLIC.html">Doku-Suche</a></nav></div><main><h1>Tools</h1><p class="sub">Dein Schreibtisch: ausgewählte KI-Werkzeuge zum Öffnen im Fenster, dazu alle Bereiche des Kurses.</p><div class="hinw">Werkzeuge mit „KI“ senden deine Eingaben an KI-Anbieter. Gib dort keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen ein. KI-Antworten immer prüfen.</div><div class="grp">Bauen &amp; Automatisieren</div><div class="ic"><button type="button" class="i" data-id="python"><img src="thumbs/python-ide.png" alt="" loading="lazy"><b>Python-IDE (Vibe-Modus)<em>KI</em></b><span>Beschreibe, was du willst: die KI schreibt das Python-Programm, startet es und zeigt das Ergebnis. Mit Aufträgen und Kurspfad.</span></button><button type="button" class="i" data-id="rag"><img src="thumbs/rag-vector-editor.png" alt="" loading="lazy"><b>RAG+Vector IDE<em>KI</em></b><span>Editor mit Projektwissen: Die KI antwortet auf Basis deiner eigenen Dateien. Mit Python und PDF-Lesen.</span></button><button type="button" class="i" data-id="batch"><img src="thumbs/batch-prozessor.png" alt="" loading="lazy"><b>Batch Prozessor<em>KI</em></b><span>Viele Aufträge auf einmal: ein Prompt pro Zeile, Ergebnisse gesammelt als ZIP.</span></button></div><div class="grp">Webseiten</div><div class="ic"><button type="button" class="i" data-id="html"><img src="thumbs/html-studio.png" alt="" loading="lazy"><b>AI HTML Studio<em>KI</em></b><span>Webseiten bauen mit Live-Vorschau in vier Bildschirmbreiten und Fehlerhilfe durch die KI.</span></button><button type="button" class="i" data-id="webgen"><img src="thumbs/webgen-pro.png" alt="" loading="lazy"><b>WebGen Pro<em>KI</em></b><span>Formular ausfüllen, fertige Website erhalten: Stil, Farben, Zielgruppe, Export als HTML.</span></button><button type="button" class="i" data-id="lecode"><img src="thumbs/lecode.png" alt="" loading="lazy"><b>LeCode<em>KI</em></b><span>Coding-Chat mit Datei-Upload und HTML-Vorschau.</span></button><button type="button" class="i" data-id="claude"><img src="thumbs/claude-ide.png" alt="" loading="lazy"><b>Claude IDE<em>KI</em></b><span>Chat mit Dateibaum im Browser: Claude legt Dateien an und ändert sie, nur in deinem Browser.</span></button></div><div class="grp">Chat</div><div class="ic"><button type="button" class="i" data-id="gpt"><img src="thumbs/gpturbo.png" alt="" loading="lazy"><b>GPTurbo Software Factory<em>KI</em></b><span>Schneller Chat-Assistent für Ideen und Code-Entwürfe.</span></button></div><div class="grp">Dokumente</div><div class="ic"><button type="button" class="i" data-id="uni"><img src="thumbs/universal-editor.png" alt="" loading="lazy"><b>Universal Editor</b><span>Word, PDF, CSV und Markdown öffnen, bearbeiten und exportieren. Alles im Browser.</span></button><button type="button" class="i" data-id="gamma"><img src="thumbs/gamma-pdfs.png" alt="" loading="lazy"><b>Folien-Bibliothek</b><span>53 Folien-PDFs zum Suchen, Ansehen und Herunterladen (überwiegend englisch).</span></button></div><div class="grp">Kurs und Bereiche</div><div class="ln"><a href="../index.html"><i>▶</i>Kurs</a><a href="../landing/index.html"><i>★</i>Angebot</a><a href="../ebook/index.html"><i>📘</i>Gratis E-Book</a><a href="../arbeitsheft/index.html"><i>✎</i>Übungen</a><a href="../index.html#hb"><i>📚</i>Handbücher</a><a href="../prompts/index.html"><i>💬</i>Prompts</a><a href="../templates/index.html"><i>🧩</i>Templates</a><a href="../ebooks/index.html"><i>📖</i>E-Books</a><a href="../ads/index.html"><i>🎬</i>Ads</a><a href="../amazon/index.html"><i>🛒</i>Amazon</a><a href="https://babybounce500.github.io/ki-docs-public/KI-DOCS-PUBLIC.html"><i>🔎</i>Doku-Suche</a></div></main><div id="wins"></div><div class="tb" id="tb"><span>Offene Fenster:</span></div><script>var T=[{id:"python",t:"Python-IDE (Vibe-Modus)",u:"https://babybounce500.github.io/ki-academy-preview/academy/modules/tools/python-ide.html?modus=vibe"},{id:"rag",t:"RAG+Vector IDE",u:"https://bluehost-stack.replit.app/0BLUEHOST-ORGANIZED/04-ai-agent-tools/genitus-ide-rag-vector-editor/genitus-ide-rag-vector-editor.html"},{id:"batch",t:"Batch Prozessor",u:"https://babybounce500.github.io/ki-academy-preview/academy/modules/tools/batch-prozessor.html"},{id:"html",t:"AI HTML Studio",u:"https://babybounce500.github.io/ki-academy-preview/academy/modules/tools/ai-html-studio-free.html"},{id:"webgen",t:"WebGen Pro",u:"https://babybounce500.github.io/ki-academy-preview/ide-lab/tools/webgen-pro.html"},{id:"lecode",t:"LeCode",u:"https://domusaurea.tech/LeCODE%20(1).html"},{id:"claude",t:"Claude IDE",u:"https://domusaurea.tech/CLAUDE-IDE.html"},{id:"gpt",t:"GPTurbo Software Factory",u:"https://babybounce500.github.io/ki-academy-preview/ide-lab/tools/gpturbo-software-factory.html"},{id:"uni",t:"Universal Editor",u:"https://babybounce500.github.io/ki-academy-preview/ide-lab/tools/universal-editor.html"},{id:"gamma",t:"Folien-Bibliothek",u:"https://babybounce500.github.io/ki-academy-preview/gamma-pdfs/"}],W={};var wins=document.getElementById('wins'),tb=document.getElementById('tb');
+function show(id){for(var k in W){W[k].el.classList.toggle('on',k===id);W[k].bt.classList.toggle('on',k===id)}}
+function open_(id){if(W[id]){show(id);return}var t=T.filter(function(x){return x.id===id})[0];
+var el=document.createElement('div');el.className='win';
+el.innerHTML='<div class="wb"><b></b><a target="_blank" rel="noopener">In neuem Tab öffnen</a><button type="button" data-a="min">Minimieren</button><button type="button" data-a="close">Schließen</button></div><iframe loading="lazy" allow="clipboard-write; microphone"></iframe>';
+el.querySelector('b').textContent=t.t;el.querySelector('a').href=t.u;el.querySelector('iframe').src=t.u;el.querySelector('iframe').title=t.t;
+var bt=document.createElement('button');bt.type='button';bt.textContent=t.t;bt.onclick=function(){show(id)};tb.appendChild(bt);
+el.querySelector('[data-a=close]').onclick=function(){el.remove();bt.remove();delete W[id]};
+el.querySelector('[data-a=min]').onclick=function(){el.classList.remove('on');bt.classList.remove('on')};
+wins.appendChild(el);W[id]={el:el,bt:bt};show(id)}
+document.querySelectorAll('.i').forEach(function(b){b.addEventListener('click',function(){open_(b.dataset.id)})});</script></body></html>
