@@ -52,6 +52,10 @@ button.btn.z{background:#222839;color:#e4e8f1;border-color:#3b4358;font-weight:4
 pre{white-space:pre-wrap;background:#171c29;border:1px solid #3b4358;border-radius:8px;padding:14px;font:14px/1.55 Consolas,monospace;color:#c3cbe0}
 .sc{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
 th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:#9aa3b8}th:first-child,td:first-child{text-align:left}
+.w{max-width:1100px}.leiste{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:0 0 16px}
+button.btn.z[aria-pressed=true]{border-color:#6aa9f4;color:#8fbdf7;font-weight:700}
+#vergleich tr.g td{color:#6aa9f4;font-weight:700;text-align:left;padding-top:16px}
+#eingabe input{min-width:74px}#eingabe td:first-child{white-space:nowrap}
 </style>
 </head>
 <body>
@@ -59,21 +63,89 @@ th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:
 <div class="w">
 <p class="mu"><a href="../ads/index.html">&larr; Zurück</a> · Arbeitsvorlage für das Team</p>
 <h1>Kennzahlen: Anfrage bis Abschluss</h1>
-<p class="sub">Pro Woche eintragen. Die Zahlen bleiben nur in diesem Browser gespeichert. Keine Namen eintragen.</p>
-<div class="c sc"><h2>Summe über 12 Wochen</h2><table><thead><tr><th>Stufe</th><th>Anzahl</th><th>Quote zur Vorstufe</th><th>Kosten je Stück</th></tr></thead><tbody id="erg"></tbody></table><p class="mu">Werbekosten gesamt: <span id="ko"></span></p></div>
-<div class="c sc"><table><thead><tr><th>Zeitraum</th><th>Werbekosten €</th><th>Anfragen</th><th>Gebuchte Gespräche</th><th>Geführte Gespräche</th><th>Abschlüsse</th></tr></thead><tbody id="tb"></tbody></table></div>
-<button class="btn" id="csv">Als CSV speichern</button>
+<p class="sub">Pro Woche und Quelle eintragen. Alles bleibt nur in diesem Browser gespeichert. Keine Namen eintragen.</p>
+<div class="leiste"><button class="btn" type="button" id="save">Speichern</button> <button class="btn z" type="button" id="csv">Als CSV exportieren</button> <span class="mu" id="stand" role="status"></span></div>
+<div class="c sc"><h2>Vergleich nach Quelle (12 Wochen)</h2><table id="vergleich"></table></div>
+<p class="mu">Bei wenigen Anfragen schwanken Quoten stark. Zuerst auf die Anzahl schauen. Werbekennzahlen unter „Gesamt“ zählen nur Quellen mit Klicks bzw. Werbekosten. „–“ heißt: noch nicht berechenbar.</p>
+<div class="leiste" role="group" aria-label="Quelle zum Eintragen">Eintragen für: <span id="tabs"></span></div>
+<div id="eingabe"></div>
 </div>
 <script>
-var S=['Anfragen', 'Gebuchte Gespräche', 'Geführte Gespräche', 'Abschlüsse'],K='kpi-begleitung',d={};try{d=JSON.parse(localStorage.getItem(K))||{}}catch(e){}
-var tb=document.getElementById('tb');
-for(var w=1;w<=12;w++){var h='<td>Woche '+w+'</td>';['Kosten'].concat(S).forEach(function(n,i){h+='<td><input type="number" min="0" step="'+(i?1:0.01)+'" data-k="'+w+'-'+i+'" aria-label="Woche '+w+' '+n+'" value="'+(d[w+'-'+i]||'')+'"></td>'});var tr=document.createElement('tr');tr.innerHTML=h;tb.appendChild(tr)}
-function summe(i){var s=0;for(var w=1;w<=12;w++)s+=Number(d[w+'-'+i])||0;return s}
+var Q=['Ads','LinkedIn','Netzwerk'];
+var GRUPPEN=[
+ ['Reichweite und Anfragen',[['kosten','Werbekosten €'],['impr','Impressionen'],['klicks','Klicks'],['anfragen','Anfragen'],['quali','Qualifiziert'],['antwort','Ø Antwortzeit (Min.)']]],
+ ['Gespräche und Umsatz',[['gebucht','Gebucht'],['noshow','Nicht erschienen'],['gefuehrt','Geführt'],['angebote','Angebote'],['abschluss','Abschlüsse'],['umsatz','Umsatz €'],['bezahlt','Bezahlt €']]],
+ ['Absagegründe (Anzahl)',[['g_preis','Preis'],['g_zeit','Zeitpunkt'],['g_bedarf','Kein Bedarf'],['g_anbieter','Anderer Anbieter'],['g_still','Keine Rückmeldung'],['g_sonst','Sonstiges']]]];
+var FELDER=[];GRUPPEN.forEach(function(g){g[1].forEach(function(f){FELDER.push(f)})});
+var KEY='kpi-begleitung-v2',d={},aktiv=Q[0];
+try{d=JSON.parse(localStorage.getItem(KEY))}catch(e){d=null}
+if(!d){d={};try{var alt=JSON.parse(localStorage.getItem('kpi-begleitung'))||{};['kosten','anfragen','gebucht','gefuehrt','abschluss'].forEach(function(f,i){for(var w=1;w<=12;w++)if(alt[w+'-'+i])d['Ads|'+w+'|'+f]=alt[w+'-'+i]})}catch(e){}}
+
+function wert(q,w,f){return Number(d[q+'|'+w+'|'+f])||0}
+function summe(qs,f){var s=0;qs.forEach(function(q){for(var w=1;w<=12;w++)s+=wert(q,w,f)});return s}
+function antwort(qs){var s=0,n=0;qs.forEach(function(q){for(var w=1;w<=12;w++){var v=d[q+'|'+w+'|antwort'];if(v===undefined||v==='')continue;var g=wert(q,w,'anfragen')||1;s+=Number(v)*g;n+=g}});return n?s/n:null}
+function zahl(x,st){return x.toLocaleString('de-DE',{maximumFractionDigits:st||0})}
 function eur(x){return x.toLocaleString('de-DE',{style:'currency',currency:'EUR'})}
-function rechne(){var k=summe(0),o='';S.forEach(function(n,i){var x=summe(i+1),v=i?summe(i):0;o+='<tr><td>'+n+'</td><td>'+x+'</td><td>'+(v?Math.round(100*x/v)+' %':'–')+'</td><td>'+(x&&k?eur(k/x):'–')+'</td></tr>'});document.getElementById('erg').innerHTML=o;document.getElementById('ko').textContent=eur(k)}
-tb.oninput=function(e){d[e.target.dataset.k]=e.target.value;try{localStorage.setItem(K,JSON.stringify(d))}catch(x){}rechne()};
-document.getElementById('csv').onclick=function(){var z=[['Woche','Kosten'].concat(S).join(';')];for(var w=1;w<=12;w++){var r=[w];for(var i=0;i<=S.length;i++)r.push(String(d[w+'-'+i]||'').replace('.',','));z.push(r.join(';'))}var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+z.join('\r\n')],{type:'text/csv'}));a.download='kennzahlen.csv';a.click()};
-rechne();
+function quote(a,b,st){return b?zahl(100*a/b,st)+' %':'–'}
+function je(a,b){return a&&b?eur(a/b):'–'}
+
+var ZEILEN=[
+ ['Anzahl'],
+ ['Anfragen',function(s){return zahl(s('anfragen'))}],
+ ['Qualifizierte Anfragen',function(s){return zahl(s('quali'))}],
+ ['Gebuchte Gespräche',function(s){return zahl(s('gebucht'))}],
+ ['Geführte Gespräche',function(s){return zahl(s('gefuehrt'))}],
+ ['Angebote verschickt',function(s){return zahl(s('angebote'))}],
+ ['Abschlüsse',function(s){return zahl(s('abschluss'))}],
+ ['Quoten'],
+ ['Klickrate',function(s){return quote(s('klicks'),s('impr'),2)}],
+ ['Klick → Anfrage',function(s){return quote(s('anfragen'),s('klicks'),1)}],
+ ['Anteil passender Anfragen',function(s){return quote(s('quali'),s('anfragen'))}],
+ ['Passend → gebucht',function(s){return quote(s('gebucht'),s('quali'))}],
+ ['No-Show-Quote',function(s){return quote(s('noshow'),s('gebucht'))}],
+ ['Gespräch → Angebot',function(s){return quote(s('angebote'),s('gefuehrt'))}],
+ ['Angebot → Abschluss',function(s){return quote(s('abschluss'),s('angebote'))}],
+ ['Ø Antwortzeit (Min.)',function(s,qs){var a=antwort(qs);return a===null?'–':zahl(a,0)}],
+ ['Geld'],
+ ['Werbekosten',function(s){return eur(s('kosten'))}],
+ ['Kosten je Klick',function(s){return je(s('kosten'),s('klicks'))}],
+ ['Kosten je Anfrage',function(s){return je(s('kosten'),s('anfragen'))}],
+ ['Kosten je gebuchtem Gespräch',function(s){return je(s('kosten'),s('gebucht'))}],
+ ['Kosten je Abschluss',function(s){return je(s('kosten'),s('abschluss'))}],
+ ['Umsatz',function(s){return eur(s('umsatz'))}],
+ ['Tatsächlich bezahlt',function(s){return eur(s('bezahlt'))}],
+ ['Ø Preis je Abschluss',function(s){return je(s('umsatz'),s('abschluss'))}],
+ ['Bezahlt je Werbe-Euro',function(s){return s('kosten')?eur(s('bezahlt')/s('kosten')):'–'}],
+ ['Häufigster Absagegrund',function(s){var best='–',n=0;GRUPPEN[2][1].forEach(function(f){var x=s(f[0]);if(x>n){n=x;best=f[1]+' ('+x+')'}});return best}]];
+
+// Werbekennzahlen: in "Gesamt" nur Quellen mitzählen, die Klicks bzw. Werbekosten haben
+var NUR={'Klick → Anfrage':'klicks','Kosten je Klick':'kosten','Kosten je Anfrage':'kosten','Kosten je gebuchtem Gespräch':'kosten','Kosten je Abschluss':'kosten','Bezahlt je Werbe-Euro':'kosten'};
+function rechne(){
+ var spalten=Q.map(function(q){return [q]}).concat([Q]);
+ var h='<thead><tr><th>Kennzahl</th>'+Q.map(function(q){return '<th>'+q+'</th>'}).join('')+'<th>Gesamt</th></tr></thead><tbody>';
+ ZEILEN.forEach(function(z){
+  if(!z[1]){h+='<tr class="g"><td colspan="5">'+z[0]+'</td></tr>';return}
+  h+='<tr><td>'+z[0]+'</td>'+spalten.map(function(qs){var f0=NUR[z[0]];if(f0)qs=qs.filter(function(q){return summe([q],f0)>0});return '<td>'+z[1](function(f){return summe(qs,f)},qs)+'</td>'}).join('')+'</tr>'});
+ document.getElementById('vergleich').innerHTML=h+'</tbody>'}
+
+function zeichne(){
+ document.getElementById('tabs').innerHTML=Q.map(function(q){return '<button type="button" class="btn z" data-q="'+q+'" aria-pressed="'+(q===aktiv)+'">'+q+'</button>'}).join(' ');
+ document.getElementById('eingabe').innerHTML=GRUPPEN.map(function(g){
+  var h='<div class="c sc"><h2>'+g[0]+': '+aktiv+'</h2><table><thead><tr><th>Zeitraum</th>'+g[1].map(function(f){return '<th>'+f[1]+'</th>'}).join('')+'</tr></thead><tbody>';
+  for(var w=1;w<=12;w++)h+='<tr><td>Woche '+w+'</td>'+g[1].map(function(f){var k=aktiv+'|'+w+'|'+f[0];return '<td><input type="number" min="0" step="'+(/kosten|umsatz|bezahlt/.test(f[0])?'0.01':'1')+'" data-k="'+k+'" aria-label="'+aktiv+' Woche '+w+' '+f[1]+'" value="'+(d[k]||'')+'"></td>'}).join('')+'</tr>';
+  return h+'</tbody></table></div>'}).join('')}
+
+function speichere(){var s=document.getElementById('stand');try{localStorage.setItem(KEY,JSON.stringify(d));s.textContent='Gespeichert um '+new Date().toLocaleTimeString('de-DE')}catch(e){s.textContent='Speichern nicht möglich. Bitte als CSV exportieren.'}}
+function csvText(){
+ var z=[['Quelle','Woche'].concat(FELDER.map(function(f){return f[1]})).join(';')];
+ Q.forEach(function(q){for(var w=1;w<=12;w++)z.push([q,w].concat(FELDER.map(function(f){return String(d[q+'|'+w+'|'+f[0]]||'').replace('.',',')})).join(';'))});
+ return z.join('\r\n')}
+
+document.getElementById('eingabe').addEventListener('input',function(e){d[e.target.dataset.k]=e.target.value;speichere();rechne()});
+document.getElementById('tabs').addEventListener('click',function(e){var q=e.target.dataset.q;if(q){aktiv=q;zeichne()}});
+document.getElementById('save').onclick=speichere;
+document.getElementById('csv').onclick=function(){var a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\ufeff'+csvText()],{type:'text/csv;charset=utf-8'}));a.download='kennzahlen-'+new Date().toISOString().slice(0,10)+'.csv';a.click()};
+zeichne();rechne();
 </script>
 </body>
 </html>
