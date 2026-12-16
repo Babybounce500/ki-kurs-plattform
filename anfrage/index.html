@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anfrage: Kurs plus persönliche Begleitung</title>
+<style>
+:root{--bg:#f6f7fb;--card:#ffffff;--tx:#1c2333;--mu:#5b6478;--ac:#0e7c5b;--li:#e7efec;--er:#b3261e;--li-er:#fdecea}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+.w{max-width:720px;margin:0 auto;padding:32px 18px 80px}
+h1{font-size:26px;margin:8px 0 4px}
+.sub{color:var(--mu);margin:0 0 24px}
+fieldset{border:none;background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(20,30,60,.08);padding:20px 22px;margin:0 0 18px}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+label{display:block;font-weight:600;margin:14px 0 4px}
+label small{font-weight:400;color:var(--mu)}
+textarea,input[type=text],input[type=email],input[type=tel],select{width:100%;border:1px solid #c9cfdd;border-radius:8px;padding:10px 12px;font:inherit;background:#fff}
+textarea{min-height:90px;resize:vertical}
+input:focus,textarea:focus,select:focus{outline:2px solid var(--ac);outline-offset:1px;border-color:var(--ac)}
+.hint{color:var(--mu);font-size:13px;margin:4px 0 0}
+.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;margin:12px 0 0}
+.check input{margin-top:5px;flex:none}
+.check small{color:var(--mu);display:block}
+button{background:var(--ac);color:#fff;border:none;border-radius:8px;padding:13px 26px;font:inherit;font-weight:700;cursor:pointer;margin-top:20px;width:100%}
+button:hover{filter:brightness(1.08)}
+.err{display:none;color:var(--er);font-size:14px;font-weight:600;margin-top:12px}
+.err.show{display:block}
+.bad{background:var(--li-er)!important;border-color:var(--er)!important}
+.ok{display:none;background:var(--li);border:1px solid var(--ac);border-radius:12px;padding:18px 22px;margin-bottom:18px}
+.ok.show{display:block}
+.legal{color:var(--mu);font-size:13px;margin-top:20px}
+.legal a{color:var(--mu)}
+.req{color:var(--er)}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="legal" style="margin:0 0 12px"><a href="../ads/index.html">&larr; Zurück</a></p>
+<div class="ok" id="ok">
+  <strong>Danke, Ihre Anfrage ist fertig vorbereitet.</strong>
+  <p id="oktext"></p>
+  <div id="kopiebox" hidden><textarea id="kopie" readonly></textarea></div>
+</div>
+
+<h1>Anfrage: Kurs plus persönliche Begleitung</h1>
+<p class="sub">Der Fragebogen ist die erste Stufe: Wir lesen Ihre Antworten vor dem Gespräch, damit das Gespräch zu Ihrer Situation passt, statt allgemein zu bleiben. Ausfüllen dauert etwa fünf Minuten.</p>
+
+<form id="fb" data-endpoint="" novalidate>
+
+<fieldset>
+  <legend>1. Sie und Ihr Unternehmen</legend>
+
+  <label for="name">Vor- und Nachname <span class="req">*</span></label>
+  <input type="text" id="name" name="name" autocomplete="name" required>
+
+  <label for="firma">Ihre Rolle und Ihr Unternehmen (kurz) <span class="req">*</span></label>
+  <input type="text" id="firma" name="firma" placeholder="z. B. Geschäftsführung, Musterbau GmbH, 40 Mitarbeitende" required>
+  <p class="hint">Damit wir prüfen können, ob unsere Begleitung zu Ihrem Feld passt. In einigen Bereichen (zum Beispiel Coaching, klassische Beratung, Agenturdienstleistungen) bieten wir sie aus vertraglichen Gründen nicht an.</p>
+
+  <label for="mail">E-Mail <span class="req">*</span></label>
+  <input type="email" id="mail" name="mail" autocomplete="email" required>
+
+  <label for="tel">Telefonnummer <small>(freiwillig)</small></label>
+  <input type="tel" id="tel" name="tel" autocomplete="tel">
+  <label class="check"><input type="checkbox" id="tel-ok" name="tel_ok">
+    <span>Ich bin einverstanden, dass Sie mich telefonisch kontaktieren. <small>Nur für die Anfrage auf dieser Seite, für keinen anderen Zweck. Ohne dieses Häkchen nutzen wir nur die E-Mail.</small></span></label>
+</fieldset>
+
+<fieldset>
+  <legend>2. Ihre Ausgangslage</legend>
+
+  <label for="lage">Wie sieht Ihre Situation heute aus? <span class="req">*</span></label>
+  <textarea id="lage" name="lage" required placeholder="Was machen Sie heute, wo kostet es Zeit oder Nerven?"></textarea>
+
+  <label for="herausforderung">Was ist Ihre größte Herausforderung dabei? <span class="req">*</span></label>
+  <textarea id="herausforderung" name="herausforderung" required></textarea>
+
+  <label for="ziel">Was soll danach besser sein als heute? <span class="req">*</span></label>
+  <textarea id="ziel" name="ziel" required></textarea>
+</fieldset>
+
+<fieldset>
+  <legend>3. Erfahrung mit KI</legend>
+
+  <label for="ki">Wie viel haben Sie bisher mit KI-Werkzeugen gearbeitet? <span class="req">*</span></label>
+  <select id="ki" name="ki" required>
+    <option value="">Bitte wählen</option>
+    <option>Gar nicht</option>
+    <option>Gelegentlich (zum Beispiel ChatGPT im Browser)</option>
+    <option>Regelmäßig im Arbeitsalltag</option>
+    <option>Wir haben schon eigene KI-Projekte umgesetzt</option>
+  </select>
+</fieldset>
+
+<fieldset>
+  <legend>4. Ihre Projekte — daran setzen wir an</legend>
+
+  <label for="projekt">An welchem Projekt oder Thema in Ihrem Unternehmen wollen Sie mit KI anfangen? <span class="req">*</span></label>
+  <textarea id="projekt" name="projekt" required placeholder="Auch vage Ideen sind willkommen — wir setzen genau dort an."></textarea>
+  <p class="hint">Das ist der Kern der Begleitung: Wir arbeiten mit KI an Ihren eigenen Projekten, Schritt für Schritt. Jeden Schritt lernen Sie dabei mit — Recherche, Prompts, Agenten, Umsetzung — mit dem Ziel, dass Sie es selbst weiterführen können. Bitte nennen Sie keine vertraulichen Daten und keine Angaben über andere Personen.</p>
+
+  <label>Unsere Art der Begleitung: Wir arbeiten an Ihren Projekten, Sie lernen die Schritte dabei mit. Passt dieses Format für Sie? <span class="req">*</span></label>
+  <label class="check"><input type="radio" name="format" value="ja" required><span>Ja, an eigenen Projekten lernen — genau das suche ich.</span></label>
+  <label class="check"><input type="radio" name="format" value="zusehen"><span>Vielleicht, ich möchte erst sehen, wie das abläuft.</span></label>
+  <label class="check"><input type="radio" name="format" value="rueckfragen"><span>Ich habe vorher Rückfragen.</span></label>
+
+  <label>Das Paket hat einen Festpreis und einen festen, vorab beschriebenen Umfang (Übergabe inklusive Quellcode, Abnahme erst nach Ihrem Test). Passt das für Sie? <span class="req">*</span></label>
+  <label class="check"><input type="radio" name="paket" value="ja" required><span>Ja, Festpreis mit festem Umfang passt zu uns.</span></label>
+  <label class="check"><input type="radio" name="paket" value="teilweise"><span>Grundsätzlich ja, ich habe Rückfragen dazu.</span></label>
+  <label class="check"><input type="radio" name="paket" value="unklar"><span>Ich weiß es noch nicht genau.</span></label>
+
+  <label for="termin">Wenn alles passt: Wann wäre ein 30-minütiges Gespräch für Sie machbar? <small>(freiwillig)</small></label>
+  <input type="text" id="termin" name="termin" placeholder="z. B. vormittags, kurzfristig">
+</fieldset>
+
+<fieldset>
+  <legend>5. Datenschutz</legend>
+
+  <label class="check"><input type="checkbox" id="dsgvo" name="dsgvo" required>
+    <span>Ich habe die <a href="#datenschutz">Hinweise zum Datenschutz</a> gelesen. <span class="req">*</span></span></label>
+
+  <p class="legal">Hinweis: Unsere Angebote sind Recherche- und Lernhilfen. Wir ersetzen keine Rechts-, Steuer- oder Anlageberatung. <a href="../ebook/index.html#impressum-info">Impressum</a></p>
+</fieldset>
+
+<button type="submit">Anfrage als E-Mail vorbereiten</button>
+<p class="err" id="err">Bitte prüfen Sie die rot markierten Felder. Pflichtfelder sind mit * gekennzeichnet.</p>
+</form>
+
+<div class="legal" id="datenschutz">
+<strong>Datenschutz bei dieser Anfrage</strong><br>
+Verantwortlich: Domvs Avrea O.P.N. GmbH, Hinter den Höfen 37, 40589 Düsseldorf, daniel@domusaurea.tech.<br>
+Diese Seite speichert Ihre Eingaben nicht. Der Knopf öffnet Ihr E-Mail-Programm; erst wenn Sie dort absenden, erhalten wir Ihre Angaben.<br>
+Zweck: Bearbeitung Ihrer Anfrage und Vorbereitung eines Gesprächs (Art. 6 Abs. 1 lit. b DSGVO). Telefonkontakt nur mit Ihrer Einwilligung (lit. a), jederzeit widerrufbar.<br>
+Wir löschen die Anfrage, wenn sie erledigt ist und keine gesetzliche Aufbewahrungspflicht besteht. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Beschwerde bei einer Aufsichtsbehörde.<br>
+Die Seite liegt auf GitHub Pages; dabei wird Ihre IP-Adresse technisch verarbeitet.
+</div>
+</div>
+
+<script>
+(function(){
+  var f=document.getElementById('fb'),err=document.getElementById('err'),ok=document.getElementById('ok'),oktext=document.getElementById('oktext');
+  function clearBad(){f.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')});err.classList.remove('show');}
+  function check(){
+    var bad=[];clearBad();
+    var req=f.querySelectorAll('[required]');
+    req.forEach(function(el){
+      var val=(el.type==='checkbox')?el.checked:el.value.trim();
+      if(el.type==='radio'){var group=f.querySelector('input[name="'+el.name+'"]:checked');if(!group){bad.push(el);}}
+      else if(!val){bad.push(el);}
+    });
+    var mail=f.querySelector('#mail');
+    if(mail.value&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail.value.trim())){bad.push(mail);}
+    if(bad.length){bad.forEach(function(el){el.classList.add('bad')});err.classList.add('show');bad[0].focus();return false;}
+    return true;
+  }
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();
+    if(!check())return;
+    var d=new FormData(f),zeilen=[];
+    d.delete('dsgvo');
+    d.forEach(function(v,k){if(v)zeilen.push(k+': '+v);});
+    var text=zeilen.join('\n');
+    var endpoint=f.getAttribute('data-endpoint');
+    if(endpoint){
+      /* Wird aktiv, sobald ein Absende-Endpunkt eingetragen ist. */
+      fetch(endpoint,{method:'POST',body:JSON.stringify(Object.fromEntries(d)),headers:{'Content-Type':'application/json'}})
+        .then(function(){zeige('Ihre Anfrage wurde gesendet. Sie hören von uns.');f.reset();})
+        .catch(function(){zeige('Beim Senden gab es ein Problem. Bitte versuchen Sie es später erneut oder schreiben Sie uns direkt.');});
+    }else{
+      var an='daniel@domusaurea.tech';
+      document.getElementById('kopie').value=text;document.getElementById('kopiebox').hidden=false;
+      location.href='mailto:'+an+'?subject='+encodeURIComponent('Anfrage Kurs plus Begleitung')+'&body='+encodeURIComponent(text);
+      zeige('Ihr E-Mail-Programm sollte sich mit einer vorbereiteten Anfrage geöffnet haben. Bitte absenden. Falls nicht oder falls Text fehlt: Kopieren Sie den Text unten und senden Sie ihn an '+an+'.');
+    }
+  });
+  function zeige(t){oktext.textContent=t;ok.classList.add('show');ok.scrollIntoView({behavior:'smooth'});}
+  f.addEventListener('input',clearBad);
+})();
+</script>
+</body>
+</html>
