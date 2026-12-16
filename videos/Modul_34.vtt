@@ -1,0 +1,289 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:04.606
+Im vierten Modul übergibst du wiederkehrende Arbeit an Automationen.
+
+2
+00:00:04.606 --> 00:00:10.792
+Ein Ereignis startet den Ablauf, mehrere Schritte verarbeiten die Daten, und am Ende passiert etwas.
+
+3
+00:00:10.792 --> 00:00:13.885
+Die Werkzeuge dafür sind vor allem n8n und Zapier.
+
+4
+00:00:13.885 --> 00:00:16.855
+Bevor du klickst, zeichne den Ablauf auf Papier.
+
+5
+00:00:16.855 --> 00:00:20.443
+Eine Automation macht einen unklaren Prozess nicht besser.
+
+6
+00:00:20.443 --> 00:00:23.350
+Sie macht seine Fehler nur schneller und öfter.
+
+7
+00:00:24.567 --> 00:00:26.338
+Jeder Ablauf hat vier Teile.
+
+8
+00:00:26.338 --> 00:00:30.575
+Der Auslöser: ein neues Formular, eine neue Mail oder eine Uhrzeit.
+
+9
+00:00:30.575 --> 00:00:34.623
+Die Aktion: eintragen, benachrichtigen, einen Entwurf erstellen.
+
+10
+00:00:34.623 --> 00:00:38.101
+Die Bedingung: nur weitermachen, wenn die Daten passen.
+
+11
+00:00:38.101 --> 00:00:41.896
+Und der Fehlerweg: Was passiert, wenn ein Schritt scheitert?
+
+12
+00:00:41.896 --> 00:00:44.236
+Den vierten Teil vergessen fast alle.
+
+13
+00:00:44.236 --> 00:00:48.917
+Plane ihn zuerst, dann baust du von Anfang an etwas, dem du trauen kannst.
+
+14
+00:00:50.133 --> 00:01:00.884
+Zapier ist ein gehosteter Dienst mit sehr vielen fertigen Anbindungen, du startest ohne eigenen Server. n8n gibt es als Cloud oder zum Selbsthosten.
+
+15
+00:01:00.884 --> 00:01:04.516
+Es steht unter einer sogenannten Fair-Code-Lizenz.
+
+16
+00:01:04.516 --> 00:01:10.473
+Für eigene, interne Abläufe darfst du es nutzen, als Dienst weiterverkaufen nicht.
+
+17
+00:01:10.473 --> 00:01:13.669
+Lies die Lizenz, bevor du für Kunden planst.
+
+18
+00:01:13.669 --> 00:01:19.553
+Und bedenke: Selbst hosten heißt, dass Updates und Sicherheit deine Aufgabe sind.
+
+19
+00:01:20.767 --> 00:01:22.821
+Bei Zapier heißt ein Ablauf Zap.
+
+20
+00:01:22.821 --> 00:01:26.224
+Er hat einen Auslöser und eine oder mehrere Aktionen.
+
+21
+00:01:26.224 --> 00:01:30.205
+Ein Filter stoppt den Ablauf, wenn eine Bedingung nicht passt.
+
+22
+00:01:30.205 --> 00:01:32.002
+Mit Paths verzweigst du ihn.
+
+23
+00:01:32.002 --> 00:01:37.845
+Beides zählt nicht als Task, also setz den Filter möglichst früh, dann sparst du Verbrauch.
+
+24
+00:01:37.845 --> 00:01:41.312
+Im Verlauf siehst du jeden Lauf, aber nicht für immer.
+
+25
+00:01:41.312 --> 00:01:44.137
+Was du langfristig brauchst, exportierst du.
+
+26
+00:01:45.367 --> 00:01:49.016
+In n8n setzt du Bausteine zusammen, die Nodes heißen.
+
+27
+00:01:49.016 --> 00:01:55.281
+Ein Trigger-Node startet den Workflow, zum Beispiel durch einen Webhook oder nach Zeitplan.
+
+28
+00:01:55.281 --> 00:01:58.173
+Weitere Nodes prüfen und formen die Daten.
+
+29
+00:01:58.173 --> 00:02:03.956
+Zugangsdaten legst du im dafür vorgesehenen Speicher ab, nie als Text in einen Node.
+
+30
+00:02:03.956 --> 00:02:11.117
+Denn Workflows werden gern exportiert und geteilt, und ein Schlüssel im Text wandert dann unbemerkt mit.
+
+31
+00:02:12.333 --> 00:02:14.639
+Ein Webhook ist wie eine Türklingel.
+
+32
+00:02:14.639 --> 00:02:20.852
+Dein Ablauf hat eine eigene Adresse, und ein anderer Dienst klingelt dort, sobald etwas passiert.
+
+33
+00:02:20.852 --> 00:02:23.862
+Wer die Adresse kennt, kann aber auch klingeln.
+
+34
+00:02:23.862 --> 00:02:29.690
+Prüfe deshalb eine Signatur oder ein gemeinsames Geheimnis, wenn der Absender das anbietet.
+
+35
+00:02:29.690 --> 00:02:34.622
+Teste zuerst mit Beispieldaten und sieh dir genau an, welche Felder ankommen.
+
+36
+00:02:34.622 --> 00:02:36.223
+Rate nie, wie sie heißen.
+
+37
+00:02:37.433 --> 00:02:44.144
+Ein KI-Schritt ist stark, wenn die Aufgabe eng ist: einordnen, zusammenfassen oder einen Entwurf schreiben.
+
+38
+00:02:44.144 --> 00:02:48.597
+Lass dir feste Felder zurückgeben, die der nächste Schritt prüfen kann.
+
+39
+00:02:48.597 --> 00:02:53.803
+Erlaube ausdrücklich die Antwort „unklar“ und leite solche Fälle an einen Menschen.
+
+40
+00:02:53.803 --> 00:02:55.936
+Ohne diesen Ausweg rät das Modell.
+
+41
+00:02:55.936 --> 00:03:00.953
+Und übergib nur die Felder, die die Aufgabe braucht, nicht den ganzen Datensatz.
+
+42
+00:03:02.167 --> 00:03:06.934
+Vor allem, was nach außen geht, Geld bewegt oder Daten ändert, gehört eine Freigabe.
+
+43
+00:03:06.934 --> 00:03:10.907
+Zapier hat dafür den Schritt Human in the Loop, der den Ablauf anhält.
+
+44
+00:03:10.907 --> 00:03:12.553
+Er ist eine Premium-Funktion.
+
+45
+00:03:12.553 --> 00:03:16.980
+In n8n kannst du eine Nachricht mit Knöpfen senden und auf die Antwort warten.
+
+46
+00:03:16.980 --> 00:03:19.932
+Leg auch fest, was passiert, wenn niemand antwortet.
+
+47
+00:03:19.932 --> 00:03:22.997
+Die sichere Voreinstellung lautet: Es passiert nichts.
+
+48
+00:03:24.200 --> 00:03:26.016
+Automationen scheitern leise.
+
+49
+00:03:26.016 --> 00:03:30.211
+Ein Zugang läuft ab, ein Feld wird umbenannt, und niemand merkt es.
+
+50
+00:03:30.211 --> 00:03:36.410
+In n8n baust du dafür einen Workflow mit dem Error Trigger und wählst ihn in den Einstellungen aus.
+
+51
+00:03:36.410 --> 00:03:40.229
+Er reagiert auf automatische Läufe, nicht auf Tests von Hand.
+
+52
+00:03:40.229 --> 00:03:43.235
+Bei Zapier schaltest du die Fehlermeldungen ein.
+
+53
+00:03:43.235 --> 00:03:48.870
+Und dann löst du absichtlich einen Fehler aus und prüfst, ob die Meldung wirklich ankommt.
+
+54
+00:03:50.100 --> 00:03:54.968
+Sobald Namen, Adressen oder Anliegen durch den Ablauf laufen, gilt der Datenschutz.
+
+55
+00:03:54.968 --> 00:03:58.487
+Kläre mit jedem beteiligten Dienst die Auftragsverarbeitung.
+
+56
+00:03:58.487 --> 00:04:00.775
+Übertrage so wenige Felder wie möglich.
+
+57
+00:04:00.775 --> 00:04:06.698
+Und denk an die Protokolle: In den gespeicherten Läufen stehen oft dieselben Kundendaten noch einmal.
+
+58
+00:04:06.698 --> 00:04:09.162
+Begrenze, wie lange sie aufbewahrt werden.
+
+59
+00:04:09.162 --> 00:04:13.150
+Vor dem echten Betrieb stimmst du das mit der zuständigen Person ab.
+
+60
+00:04:14.367 --> 00:04:14.996
+Jetzt du.
+
+61
+00:04:14.996 --> 00:04:18.985
+Halte an und baue deinen ersten Ablauf mit Beispieldaten.
+
+62
+00:04:18.985 --> 00:04:20.804
+Ein Formular löst ihn aus.
+
+63
+00:04:20.804 --> 00:04:24.723
+Ein Schritt prüft, ob die Pflichtfelder ausgefüllt sind.
+
+64
+00:04:24.723 --> 00:04:29.831
+Danach entsteht eine neue Zeile in einer Tabelle, mit Datum und Anliegen.
+
+65
+00:04:29.831 --> 00:04:32.560
+Zum Schluss bekommst du eine Nachricht.
+
+66
+00:04:32.560 --> 00:04:37.318
+Schick auch eine unvollständige Anfrage und beobachte, was passiert.
+
+67
+00:04:37.318 --> 00:04:41.027
+Erst wenn beide Fälle sauber laufen, gehst du weiter.
+
+68
+00:04:44.433 --> 00:04:48.749
+Zum Abschluss ergänzt du deinen Ablauf um einen Antwortentwurf der KI.
+
+69
+00:04:48.749 --> 00:04:52.016
+Gesendet wird er erst, wenn du auf Freigeben klickst.
+
+70
+00:04:52.016 --> 00:04:57.750
+Dann spielst du den Ernstfall durch: Schalte einen Dienst ab und prüfe, ob du davon erfährst.
+
+71
+00:04:57.750 --> 00:05:06.565
+Damit hast du alles aus diesen vier Modulen einmal zusammen: Bausteine, Schnittstellen, ein Team aus Agenten und Abläufe, die du kontrollierst.
+
+72
+00:05:06.565 --> 00:05:07.983
+Viel Erfolg beim Bauen.

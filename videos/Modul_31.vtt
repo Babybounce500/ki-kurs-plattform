@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.220
+Willkommen zum ersten Modul für Fortgeschrittene.
+
+2
+00:00:03.220 --> 00:00:08.572
+Du lernst, wie du mit Frameworks und Bibliotheken schneller zu einer guten Oberfläche kommst.
+
+3
+00:00:08.572 --> 00:00:13.118
+Geladen werden sie über ein CDN, also mit einer einzigen Zeile in deiner Seite.
+
+4
+00:00:13.118 --> 00:00:18.528
+Der wichtigste Gedanke vorweg: Ein Framework nimmt dir Arbeit ab, aber nicht die Entscheidung.
+
+5
+00:00:18.528 --> 00:00:20.830
+Am Ende baust du eine Vorlage selbst um.
+
+6
+00:00:22.033 --> 00:00:24.835
+CDN steht für Content Delivery Network.
+
+7
+00:00:24.835 --> 00:00:31.516
+Das sind viele Server, die dieselben Dateien bereithalten, möglichst nah bei deinem Besucher.
+
+8
+00:00:31.516 --> 00:00:39.132
+Du schreibst einen Verweis auf eine Stildatei oder ein Skript in dein HTML, und der Browser holt sie sich.
+
+9
+00:00:39.132 --> 00:00:42.005
+Du installierst nichts und baust nichts.
+
+10
+00:00:42.005 --> 00:00:45.526
+Bekannte Anbieter sind jsDelivr, unpkg und cdnjs.
+
+11
+00:00:45.526 --> 00:00:49.333
+Für Versuche und Prototypen ist das der kürzeste Weg.
+
+12
+00:00:50.567 --> 00:00:55.074
+Der häufigste Fehler passiert unsichtbar: Die Adresse enthält keine Version.
+
+13
+00:00:55.074 --> 00:01:02.607
+Dann liefert das CDN immer die neueste Ausgabe, und deine Seite sieht eines Morgens anders aus, obwohl du nichts geändert hast.
+
+14
+00:01:02.607 --> 00:01:05.572
+Mindestens die Hauptversion gehört in die Adresse.
+
+15
+00:01:05.572 --> 00:01:10.495
+Für eine Seite, die wirklich online ist, nimmst du die vollständige Versionsnummer.
+
+16
+00:01:10.495 --> 00:01:14.647
+Ein Update ist dann eine bewusste Entscheidung, die du vorher testest.
+
+17
+00:01:15.867 --> 00:01:22.987
+Tailwind arbeitet mit kleinen Klassen, die jeweils eine Sache tun: ein Abstand, eine Farbe, eine Schriftgröße.
+
+18
+00:01:22.987 --> 00:01:27.194
+Zum Ausprobieren gibt es ein Skript, das direkt im Browser läuft.
+
+19
+00:01:27.194 --> 00:01:33.732
+Die Entwickler von Tailwind sagen selbst: Das ist zum Entwickeln gedacht, nicht für den Live-Betrieb.
+
+20
+00:01:33.732 --> 00:01:35.803
+Dafür gibt es den Build-Schritt.
+
+21
+00:01:35.803 --> 00:01:43.247
+DaisyUI ergänzt fertige Bausteine wie Knöpfe, Karten und Dialoge, damit du nicht alles selbst zusammensetzen musst.
+
+22
+00:01:44.467 --> 00:01:49.618
+Bootstrap ist der erprobte Allrounder mit Raster, Formularen und Dialogen.
+
+23
+00:01:49.618 --> 00:01:54.768
+Du findest zu fast jeder Frage ein Beispiel, und auch die KI kennt es gut.
+
+24
+00:01:54.768 --> 00:01:56.578
+Bulma besteht nur aus CSS.
+
+25
+00:01:56.578 --> 00:02:00.894
+Ein Menü, das auf und zu klappt, programmierst du dort selbst.
+
+26
+00:02:00.894 --> 00:02:06.253
+UIkit bringt eigenes JavaScript mit, etwa für Slider oder sortierbare Listen.
+
+27
+00:02:06.253 --> 00:02:12.727
+Die Frage ist also nicht, welches das beste ist, sondern was deine Seite tatsächlich braucht.
+
+28
+00:02:13.933 --> 00:02:16.463
+Es muss nicht immer das große Paket sein.
+
+29
+00:02:16.463 --> 00:02:20.534
+Pico gestaltet ganz normales HTML, ohne dass du Klassen verteilst.
+
+30
+00:02:20.534 --> 00:02:23.434
+Ein Formular sieht damit sofort ordentlich aus.
+
+31
+00:02:23.434 --> 00:02:30.713
+Open Props ist eine Sammlung von Variablen für Farben, Abstände und Schatten, mit denen du dein eigenes CSS schreibst.
+
+32
+00:02:30.713 --> 00:02:35.895
+Beide Wege sind gut, wenn die Seite klein ist und du verstehen willst, was passiert.
+
+33
+00:02:35.895 --> 00:02:39.103
+Weniger fremder Code heißt auch weniger Fehlersuche.
+
+34
+00:02:40.333 --> 00:02:41.967
+So kannst du entscheiden.
+
+35
+00:02:41.967 --> 00:02:46.737
+Für eine Landingpage mit eigenem Aussehen nimmst du Tailwind mit DaisyUI.
+
+36
+00:02:46.737 --> 00:02:51.180
+Für eine Firmenseite mit Formularen ist Bootstrap eine sichere Wahl.
+
+37
+00:02:51.180 --> 00:02:53.925
+Für ein internes Werkzeug reicht oft Pico.
+
+38
+00:02:53.925 --> 00:02:57.257
+Und eine Regel gilt immer: ein Framework pro Seite.
+
+39
+00:02:57.257 --> 00:03:05.033
+Zwei gleichzeitig überschreiben sich gegenseitig, und du suchst stundenlang, warum ein Knopf plötzlich anders aussieht.
+
+40
+00:03:06.267 --> 00:03:09.000
+Bibliotheken liefern einzelne Fähigkeiten.
+
+41
+00:03:09.000 --> 00:03:11.994
+Chart J S zeichnet Diagramme aus deinen Daten.
+
+42
+00:03:11.994 --> 00:03:15.248
+Sortable J S macht Karten und Listen verschiebbar.
+
+43
+00:03:15.248 --> 00:03:19.087
+Icon-Sammlungen wie Lucide sorgen für einheitliche Symbole.
+
+44
+00:03:19.087 --> 00:03:22.016
+Bei Animationen gilt: erst mit CSS versuchen.
+
+45
+00:03:22.016 --> 00:03:26.051
+Und denk an die Menschen, die nicht ziehen und ablegen können.
+
+46
+00:03:26.051 --> 00:03:30.737
+Zu jeder Ziehfunktion gehört eine Alternative mit Knöpfen oder Tastatur.
+
+47
+00:03:31.967 --> 00:03:36.571
+Eine Bibliothek aus dem Netz läuft mit denselben Rechten wie dein eigener Code.
+
+48
+00:03:36.571 --> 00:03:41.000
+Dagegen hilft die Prüfsumme im Attribut integrity, zusammen mit crossorigin.
+
+49
+00:03:41.000 --> 00:03:44.380
+Wird die Datei verändert, führt der Browser sie nicht aus.
+
+50
+00:03:44.380 --> 00:03:46.770
+Lade außerdem nur, was du wirklich nutzt.
+
+51
+00:03:46.770 --> 00:03:52.481
+Und lies Paketnamen genau: Es gibt Fälschungen, die sich nur durch einen Buchstaben unterscheiden.
+
+52
+00:03:52.481 --> 00:03:55.687
+Auch eine KI kann einen Namen erfinden, also prüfe ihn.
+
+53
+00:03:56.900 --> 00:04:01.536
+Beim Laden von einem CDN erfährt der Anbieter die IP-Adresse deiner Besucher.
+
+54
+00:04:01.536 --> 00:04:03.282
+Das ist ein Datenschutzthema.
+
+55
+00:04:03.282 --> 00:04:10.988
+Bekannt wurde ein Urteil des Landgerichts München aus dem Jahr 2022 zu Google-Schriften, die von fremden Servern geladen wurden.
+
+56
+00:04:10.988 --> 00:04:15.323
+Für Kundenseiten ist deshalb der sichere Weg: die Dateien selbst hosten.
+
+57
+00:04:15.323 --> 00:04:17.069
+Das ist keine Rechtsberatung.
+
+58
+00:04:17.069 --> 00:04:20.380
+Im Zweifel fragst du jemanden, der dafür zuständig ist.
+
+59
+00:04:21.600 --> 00:04:27.389
+Eine KI schreibt dir Framework-Code in Sekunden, aber gern mit veralteten Klassennamen.
+
+60
+00:04:27.389 --> 00:04:29.519
+Nenne deshalb immer die Version.
+
+61
+00:04:29.519 --> 00:04:33.844
+Setze den Rahmen: eine HTML-Datei, kein Build, zuerst fürs Handy.
+
+62
+00:04:33.844 --> 00:04:40.565
+Schreibe auch auf, was du nicht willst, zum Beispiel erfundene Zahlen oder Bilder, die es nicht gibt.
+
+63
+00:04:40.565 --> 00:04:47.020
+Und verlange einen Test: schmale Breite, Bedienung mit der Tastatur, keine Fehler in der Konsole.
+
+64
+00:04:48.233 --> 00:04:50.561
+Vier Fehler kosten am meisten Zeit.
+
+65
+00:04:50.561 --> 00:04:54.818
+Dein eigenes CSS steht vor dem Framework und wird überschrieben.
+
+66
+00:04:54.818 --> 00:04:59.872
+Ein Skript läuft, bevor die Elemente da sind, hier hilft das Attribut defer.
+
+67
+00:04:59.872 --> 00:05:05.060
+Du mischst Klassen aus verschiedenen Hauptversionen, die nicht zusammenpassen.
+
+68
+00:05:05.060 --> 00:05:07.787
+Oder du testest nur am großen Bildschirm.
+
+69
+00:05:07.787 --> 00:05:14.703
+Öffne immer die Entwicklerwerkzeuge und stell die Breite eines Handys ein, bevor du etwas fertig nennst.
+
+70
+00:05:15.933 --> 00:05:16.466
+Jetzt du.
+
+71
+00:05:16.466 --> 00:05:21.315
+Halte an und such dir eine Vorlage aus der Galerie, die nur eigenes CSS verwendet.
+
+72
+00:05:21.315 --> 00:05:26.696
+Lass sie von der KI auf ein Framework deiner Wahl umstellen, mit festgeschriebener Version.
+
+73
+00:05:26.696 --> 00:05:30.244
+Dann vergleiche beide Fassungen: Wie sehen sie am Handy aus?
+
+74
+00:05:30.244 --> 00:05:32.018
+Gibt es Fehler in der Konsole?
+
+75
+00:05:32.018 --> 00:05:33.319
+Wie viel wird geladen?
+
+76
+00:05:33.319 --> 00:05:36.099
+Notiere, was besser geworden ist und was nicht.
+
+77
+00:05:36.099 --> 00:05:38.523
+Genau dieser Vergleich macht dich sicher.

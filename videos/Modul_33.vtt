@@ -1,0 +1,317 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.350
+Im dritten Modul lässt du mehrere Agenten und Modelle an einem Projekt arbeiten.
+
+2
+00:00:05.350 --> 00:00:07.764
+Das bringt Tempo, aber nur mit Ordnung.
+
+3
+00:00:07.764 --> 00:00:13.394
+Sonst überschreiben sie sich, raten voneinander ab oder bestätigen sich gegenseitig Fehler.
+
+4
+00:00:13.394 --> 00:00:19.273
+Du brauchst drei Dinge: klare Rollen, gemeinsame Regeln und eine Kontrolle, die bei dir bleibt.
+
+5
+00:00:19.273 --> 00:00:22.057
+Du bist nicht mehr nur die Person, die tippt.
+
+6
+00:00:22.057 --> 00:00:23.790
+Du leitest ein kleines Team.
+
+7
+00:00:25.000 --> 00:00:27.047
+Bewährt haben sich drei Rollen.
+
+8
+00:00:27.047 --> 00:00:32.001
+Der Architekt zerlegt das Ziel, schreibt Aufträge und prüft die Ergebnisse.
+
+9
+00:00:32.001 --> 00:00:36.558
+Der Umsetzer baut genau nach Auftrag und berichtet, was er getan hat.
+
+10
+00:00:36.558 --> 00:00:41.049
+Der Rechercheur sammelt Fakten mit Quellen und ändert selbst nichts.
+
+11
+00:00:41.049 --> 00:00:45.475
+Ein Modell kann mehrere Rollen übernehmen, aber nicht gleichzeitig.
+
+12
+00:00:45.475 --> 00:00:50.230
+Entscheidend ist die Trennung: Wer etwas baut, nimmt es nicht selbst ab.
+
+13
+00:00:51.433 --> 00:00:53.606
+Die Zusammenarbeit läuft im Kreis.
+
+14
+00:00:53.606 --> 00:00:57.121
+Zuerst der Auftrag mit Ziel, Grenzen und Prüfkriterien.
+
+15
+00:00:57.121 --> 00:00:59.934
+Dann die Umsetzung mit einem kurzen Bericht.
+
+16
+00:00:59.934 --> 00:01:03.577
+Danach prüft jemand anderes, am besten direkt im Browser.
+
+17
+00:01:03.577 --> 00:01:07.347
+Die Befunde gehen zurück in einen neuen, genaueren Auftrag.
+
+18
+00:01:07.347 --> 00:01:09.968
+Kleine Runden sind besser als eine große.
+
+19
+00:01:09.968 --> 00:01:16.103
+Nach einer halben Stunde weißt du, ob die Richtung stimmt, und nicht erst nach einem ganzen Tag.
+
+20
+00:01:17.333 --> 00:01:20.209
+Ein guter Auftrag beantwortet vier Fragen.
+
+21
+00:01:20.209 --> 00:01:22.948
+Was soll am Ende sichtbar funktionieren?
+
+22
+00:01:22.948 --> 00:01:27.194
+Welche Dateien sind Vorlage, und welche darf niemand anfassen?
+
+23
+00:01:27.194 --> 00:01:31.919
+Was ist verboten, etwa veröffentlichen, löschen oder Schlüssel lesen?
+
+24
+00:01:31.919 --> 00:01:34.658
+Und womit wird bewiesen, dass es klappt?
+
+25
+00:01:34.658 --> 00:01:38.150
+Je konkreter der Beweis, desto besser das Ergebnis.
+
+26
+00:01:38.150 --> 00:01:45.203
+Aus „mach es schön“ wird: am Handy kein seitliches Scrollen, und der Filter zeigt die richtigen Karten.
+
+27
+00:01:46.433 --> 00:01:49.150
+Alle Agenten brauchen dieselbe Grundlage.
+
+28
+00:01:49.150 --> 00:01:52.993
+Viele Coding-Werkzeuge lesen eine Datei namens Agents M D.
+
+29
+00:01:52.993 --> 00:01:55.578
+Claude Code liest die Datei Claude M D.
+
+30
+00:01:55.578 --> 00:01:59.421
+Darin stehen Befehle, Stil und Verbote für dieses Projekt.
+
+31
+00:01:59.421 --> 00:02:04.324
+Halte beide Dateien im Einklang, sonst arbeitet jeder nach anderen Regeln.
+
+32
+00:02:04.324 --> 00:02:05.583
+Und halte sie kurz.
+
+33
+00:02:05.583 --> 00:02:12.673
+Eine lange Regelliste wird schlechter befolgt als wenige klare Sätze, die wirklich für jede Aufgabe gelten.
+
+34
+00:02:13.900 --> 00:02:17.245
+Zwei Agenten in derselben Datei, das geht schief.
+
+35
+00:02:17.245 --> 00:02:19.976
+Gib jedem seinen eigenen Arbeitsbereich.
+
+36
+00:02:19.976 --> 00:02:26.256
+Mit Git-Worktrees bekommst du mehrere Ordner aus demselben Projekt, jeder mit eigenem Zweig.
+
+37
+00:02:26.256 --> 00:02:31.718
+Lass in kleinen Schritten speichern, mit einer Beschreibung, was geändert wurde.
+
+38
+00:02:31.718 --> 00:02:34.653
+Erst nach der Prüfung wird zusammengeführt.
+
+39
+00:02:34.653 --> 00:02:41.070
+So kannst du jeden einzelnen Schritt zurücknehmen, ohne die Arbeit eines anderen zu verlieren.
+
+40
+00:02:42.300 --> 00:02:45.717
+Bevor du Material an ein Modell gibst, ordnest du es ein.
+
+41
+00:02:45.717 --> 00:02:50.213
+Grün sind öffentliche Dokumentation und eigene Entwürfe ohne Personendaten.
+
+42
+00:02:50.213 --> 00:02:55.669
+Gelb ist internes Material, das nur Werkzeuge sehen, denen du es ausdrücklich erlaubt hast.
+
+43
+00:02:55.669 --> 00:02:59.146
+Rot sind Kontakte, E-Mails, Verträge und Zugangsschlüssel.
+
+44
+00:02:59.146 --> 00:03:00.825
+Die gibst du an kein Modell.
+
+45
+00:03:00.825 --> 00:03:06.340
+Schreib diese Ampel in deine Regeldatei, damit du sie nicht jedes Mal neu entscheiden musst.
+
+46
+00:03:07.567 --> 00:03:10.586
+Nicht jede Aufgabe braucht das stärkste Modell.
+
+47
+00:03:10.586 --> 00:03:14.376
+Umbenennen und formatieren erledigt ein kleines, günstiges.
+
+48
+00:03:14.376 --> 00:03:18.359
+Klar beschriebene Funktionen baut ein mittleres Coding-Modell.
+
+49
+00:03:18.359 --> 00:03:22.277
+Architektur, Sicherheit und Prüfung gehören zu einem starken.
+
+50
+00:03:22.277 --> 00:03:24.847
+Verlass dich dabei nicht auf Ranglisten.
+
+51
+00:03:24.847 --> 00:03:32.170
+Nimm drei Aufgaben aus deinem eigenen Projekt, gib sie mehreren Modellen und vergleiche Ergebnis, Zeit und Kosten.
+
+52
+00:03:32.170 --> 00:03:34.547
+Das ist dein eigener, ehrlicher Test.
+
+53
+00:03:35.767 --> 00:03:39.467
+Wer etwas selbst gebaut hat, sieht die eigenen Annahmen nicht.
+
+54
+00:03:39.467 --> 00:03:41.734
+Das gilt für Menschen und für Modelle.
+
+55
+00:03:41.734 --> 00:03:47.523
+Lass deshalb ein anderes Modell oder eine andere Person prüfen, möglichst ohne die Vorgeschichte.
+
+56
+00:03:47.523 --> 00:03:49.074
+Und dann schau selbst hin.
+
+57
+00:03:49.074 --> 00:03:53.729
+Wenn ein Bericht sagt, alle Tests sind grün, ist das zunächst eine Behauptung.
+
+58
+00:03:53.729 --> 00:03:57.787
+Frag nach: Was genau wurde geprüft, und was wurde gar nicht geprüft?
+
+59
+00:03:59.000 --> 00:04:02.151
+Ein echtes Beispiel aus der Arbeit an diesem Kurs.
+
+60
+00:04:02.151 --> 00:04:06.687
+Der Umsetzer meldete: Die Galerie ist fertig, alle Tests sind bestanden.
+
+61
+00:04:06.687 --> 00:04:10.657
+Auf dem Screenshot waren die Vorschaubilder aber abgeschnitten.
+
+62
+00:04:10.657 --> 00:04:15.446
+Die Tests hatten geprüft, ob die Seite läuft, nicht ob sie richtig aussieht.
+
+63
+00:04:15.446 --> 00:04:19.290
+Die Lehre daraus: Schreib in den Auftrag, was man sehen muss.
+
+64
+00:04:19.290 --> 00:04:21.810
+Und sieh es dir an, bevor du es glaubst.
+
+65
+00:04:23.033 --> 00:04:25.849
+Agenten haben oft kein gemeinsames Gedächtnis.
+
+66
+00:04:25.849 --> 00:04:26.951
+Dateien lösen das.
+
+67
+00:04:26.951 --> 00:04:29.828
+Im Auftrag steht, was zu tun ist und was nicht.
+
+68
+00:04:29.828 --> 00:04:33.073
+Dann kommt die Änderung am Code in kleinen Schritten.
+
+69
+00:04:33.073 --> 00:04:37.481
+Im Bericht steht, was getan wurde, was offen blieb und was unsicher ist.
+
+70
+00:04:37.481 --> 00:04:41.704
+Besonders der letzte Punkt ist wertvoll, fordere ihn ausdrücklich an.
+
+71
+00:04:41.704 --> 00:04:46.173
+Am Ende entscheidest du: freigeben oder mit neuen Punkten zurückschicken.
+
+72
+00:04:47.400 --> 00:04:47.994
+Jetzt du.
+
+73
+00:04:47.994 --> 00:04:53.410
+Halte an und wähle eine kleine Funktion, zum Beispiel einen Filter für eine Liste.
+
+74
+00:04:53.410 --> 00:04:56.646
+Schreib den Auftrag mit Ziel, Grenzen und Beweis.
+
+75
+00:04:56.646 --> 00:04:58.826
+Werkzeug eins baut und berichtet.
+
+76
+00:04:58.826 --> 00:05:03.911
+Werkzeug zwei bekommt nur den Auftrag und das Ergebnis und testet im Browser.
+
+77
+00:05:03.911 --> 00:05:05.959
+Vergleiche die beiden Berichte.
+
+78
+00:05:05.959 --> 00:05:07.676
+Wo widersprechen sie sich?
+
+79
+00:05:07.676 --> 00:05:11.110
+Genau dort lohnt sich dein eigener Blick am meisten.

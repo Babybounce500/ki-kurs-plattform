@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:08.712
+Im Modul Video lernst du den ganzen Weg: planen, Szenen erzeugen, animieren, schneiden, vertonen und in die richtigen Formate bringen.
+
+2
+00:00:08.712 --> 00:00:16.341
+Übrigens ist dieser Kurs selbst so entstanden, mit Folien, Sprechertext, KI-Stimme und automatisch gerenderten Animationen.
+
+3
+00:00:16.341 --> 00:00:22.420
+Das Entscheidende ist nicht ein einzelnes Werkzeug, sondern ein Ablauf, den du wiederholen kannst.
+
+4
+00:00:23.633 --> 00:00:29.868
+Bei Google ist inzwischen Gemini Omni der Standard für Video, Veo 3.1 gibt es daneben weiterhin.
+
+5
+00:00:29.868 --> 00:00:33.116
+Außerdem nutzt man zum Beispiel Runway oder Kling.
+
+6
+00:00:33.116 --> 00:00:35.714
+Aber verlass dich nicht auf einen Namen.
+
+7
+00:00:35.714 --> 00:00:40.910
+OpenAI hat Sora im Jahr 2026 eingestellt, und auch Modellversionen verschwinden.
+
+8
+00:00:40.910 --> 00:00:44.807
+Deshalb hältst du Skript, Bilder und Ton als eigene Dateien.
+
+9
+00:00:44.807 --> 00:00:48.963
+Dann kannst du den Generator wechseln, ohne von vorn anzufangen.
+
+10
+00:00:50.167 --> 00:00:52.169
+Das Storyboard spart dir Geld.
+
+11
+00:00:52.169 --> 00:00:55.574
+Schreib zuerst, was der Zuschauer am Ende tun soll.
+
+12
+00:00:55.574 --> 00:00:58.846
+Dann pro Szene ein Bild, ein Satz und eine Dauer.
+
+13
+00:00:58.846 --> 00:01:03.385
+Lass die KI Vorschläge machen, aber entscheide selbst, was wegfällt.
+
+14
+00:01:03.385 --> 00:01:07.324
+Erst wenn das Storyboard stimmt, erzeugst du Videomaterial.
+
+15
+00:01:07.324 --> 00:01:11.397
+Jede Szene, die du vorher streichst, musst du nicht bezahlen.
+
+16
+00:01:12.600 --> 00:01:18.242
+Am besten lässt sich Video steuern, wenn du mit einem geprüften Standbild beginnst.
+
+17
+00:01:18.242 --> 00:01:23.272
+Beschreibe dann genau eine Bewegung, etwa: Die Kamera fährt langsam näher.
+
+18
+00:01:23.272 --> 00:01:27.691
+Je mehr gleichzeitig passieren soll, desto eher entstehen Fehler.
+
+19
+00:01:27.691 --> 00:01:31.429
+Erzeuge kurze Szenen und setze sie im Schnitt zusammen.
+
+20
+00:01:31.429 --> 00:01:35.100
+Das sieht ruhiger aus und lässt sich einzeln ersetzen.
+
+21
+00:01:36.333 --> 00:01:39.462
+Nicht jedes Video braucht einen Videogenerator.
+
+22
+00:01:39.462 --> 00:01:47.318
+Erklärungen, Diagramme und Folien lässt du besser als HTML und CSS bauen und von einem Skript Bild für Bild aufnehmen.
+
+23
+00:01:47.318 --> 00:01:49.781
+Die KI schreibt diesen Code für dich.
+
+24
+00:01:49.781 --> 00:01:57.503
+Der Vorteil: Schrift bleibt gestochen scharf, nichts wird erfunden, und eine Korrektur ist in Minuten neu gerendert.
+
+25
+00:01:58.733 --> 00:02:01.909
+Beim Schnitt nimmt dir die KI die Fleißarbeit ab.
+
+26
+00:02:01.909 --> 00:02:06.641
+Das Video wird zu Text, und was du im Text löschst, verschwindet im Film.
+
+27
+00:02:06.641 --> 00:02:11.827
+Pausen und Füllwörter lassen sich automatisch entfernen, der Ton wird gesäubert.
+
+28
+00:02:11.827 --> 00:02:14.355
+Trotzdem gilt: einmal komplett ansehen.
+
+29
+00:02:14.355 --> 00:02:20.253
+Automatische Schnitte trennen gern mitten im Gedanken oder verschlucken ein wichtiges Wort.
+
+30
+00:02:21.467 --> 00:02:25.045
+Viele sehen Videos ohne Ton, also gehören Untertitel dazu.
+
+31
+00:02:25.045 --> 00:02:30.227
+Die automatische Fassung ist gut, aber Namen, Fachwörter und Zahlen musst du prüfen.
+
+32
+00:02:30.227 --> 00:02:34.114
+Aus einem langen Video kann ein Werkzeug Kurzclips vorschlagen.
+
+33
+00:02:34.114 --> 00:02:37.815
+Nimm nur die, die auch ohne Vorgeschichte verständlich sind.
+
+34
+00:02:37.815 --> 00:02:41.517
+Und beginne mit dem stärksten Satz, nicht mit der Begrüßung.
+
+35
+00:02:42.733 --> 00:02:49.768
+KI-Stimmen klingen heute sehr natürlich und sind praktisch: Ändert sich ein Satz, vertonst du nur diese Stelle neu.
+
+36
+00:02:49.768 --> 00:02:53.316
+Teste vorher, wie Namen und Abkürzungen gesprochen werden.
+
+37
+00:02:53.316 --> 00:02:56.558
+Du kannst auch deine eigene Stimme nachbilden lassen.
+
+38
+00:02:56.558 --> 00:02:58.455
+Dann schütze diesen Zugang gut.
+
+39
+00:02:58.455 --> 00:03:02.553
+Eine fremde Stimme verwendest du nur mit ausdrücklicher Zustimmung.
+
+40
+00:03:03.767 --> 00:03:07.592
+Ein Avatar ist eine sprechende Figur, erzeugt aus deinem Skript.
+
+41
+00:03:07.592 --> 00:03:11.777
+Für Anleitungen und Schulungen in mehreren Sprachen ist das praktisch.
+
+42
+00:03:11.777 --> 00:03:17.575
+Wenn es um deine eigene Geschichte oder um Vertrauen geht, wirkt ein echtes Gesicht meist besser.
+
+43
+00:03:17.575 --> 00:03:19.847
+Und sag offen, dass es ein Avatar ist.
+
+44
+00:03:19.847 --> 00:03:22.537
+Wer sich getäuscht fühlt, kommt nicht wieder.
+
+45
+00:03:23.767 --> 00:03:28.080
+Wenn eine Figur regelmäßig auftreten soll, braucht sie ein Profil.
+
+46
+00:03:28.080 --> 00:03:29.844
+Name, Rolle und Zielgruppe.
+
+47
+00:03:29.844 --> 00:03:32.654
+Feste Referenzbilder und eine feste Stimme.
+
+48
+00:03:32.654 --> 00:03:35.529
+Themen, Tonfall und Dinge, die sie nie sagt.
+
+49
+00:03:35.529 --> 00:03:41.084
+Und in der Beschreibung steht offen, dass es eine KI-Figur ist und wer dahintersteht.
+
+50
+00:03:41.084 --> 00:03:46.377
+Sie behauptet keine eigenen Erlebnisse und gibt keine erfundenen Empfehlungen ab.
+
+51
+00:03:47.600 --> 00:03:50.869
+Stories sind kurz, persönlich und im Hochformat.
+
+52
+00:03:50.869 --> 00:03:56.181
+Halte Text und Gesicht aus den Rändern heraus, dort liegen die Bedienelemente.
+
+53
+00:03:56.181 --> 00:04:01.084
+Drei Bilder reichen oft: eine Frage, eine Antwort, ein nächster Schritt.
+
+54
+00:04:01.084 --> 00:04:06.327
+Nutze Umfragen und Fragen, denn Antworten sind mehr wert als stilles Ansehen.
+
+55
+00:04:06.327 --> 00:04:10.890
+Die KI liefert dir Ideen, die Reaktion auf Antworten übernimmst du.
+
+56
+00:04:12.100 --> 00:04:14.525
+Die Plattformen haben eigene Regeln.
+
+57
+00:04:14.525 --> 00:04:21.734
+YouTube setzt seit 2026 bei fotorealistischen KI-Inhalten auch selbst einen Hinweis, wenn du es nicht tust.
+
+58
+00:04:21.734 --> 00:04:26.787
+TikTok und Meta kennzeichnen ebenfalls, unter anderem anhand von Metadaten.
+
+59
+00:04:26.787 --> 00:04:29.348
+Setz die Angabe beim Hochladen selbst.
+
+60
+00:04:29.348 --> 00:04:31.638
+Ein Hinweis allein ist kein Makel.
+
+61
+00:04:31.638 --> 00:04:34.670
+Problematisch wird es, wenn Inhalte täuschen.
+
+62
+00:04:35.900 --> 00:04:36.522
+Jetzt du.
+
+63
+00:04:36.522 --> 00:04:39.979
+Halte an und baue einen Clip von dreißig Sekunden.
+
+64
+00:04:39.979 --> 00:04:41.707
+Drei Szenen, je ein Satz.
+
+65
+00:04:41.707 --> 00:04:47.859
+Erzeuge die Bilder, gib ihnen eine Bewegung, lass den Text sprechen und setze Untertitel.
+
+66
+00:04:47.859 --> 00:04:52.214
+Dann sieh den Clip am Handy an, einmal ohne Ton und einmal mit.
+
+67
+00:04:52.214 --> 00:04:54.910
+Versteht man beide Male, worum es geht?
