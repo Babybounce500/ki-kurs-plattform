@@ -36,7 +36,7 @@
   }
 
   var css = document.createElement("style");
-  css.textContent = "html.kg-zu{overflow:hidden!important}html.kg-zu body{visibility:hidden!important}@media print{html.kg-zu body{display:none!important}}";
+  css.textContent = "html.kg-zu{overflow:hidden!important}html.kg-zu body{pointer-events:none;user-select:none}@media print{html.kg-zu body{display:none!important}}";
   root.appendChild(css);
 
   function bereit(fn) {
@@ -57,7 +57,7 @@
     h.id = "kurs-gate";
     r.innerHTML = [
       "<style>",
-      ".bg{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;overflow:auto;background:radial-gradient(60% 50% at 20% 10%,#1d3a8a66,transparent),radial-gradient(50% 45% at 85% 90%,#0f766e55,transparent),#0b1020;font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e6e9f5}",
+      ".bg{position:fixed;inset:0;z-index:2147483647;display:grid;place-items:center;padding:20px;overflow:auto;background:rgba(11,16,32,.55);-webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;color:#e6e9f5}",
       "form{width:min(100%,390px);box-sizing:border-box;padding:32px 28px;border-radius:20px;background:#131a30ee;border:1px solid #27305a;box-shadow:0 30px 80px #0009;animation:auf .35s ease-out}",
       "@keyframes auf{from{opacity:0;transform:translateY(14px)}}@media (prefers-reduced-motion:reduce){form{animation:none}}",
       "h2{margin:0 0 4px;font-size:24px}p{margin:0 0 20px;color:#98a2c3;font-size:14px}",
