@@ -1,0 +1,739 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster GmbH — Hotel und Ferienwohnung in Düsseldorf</title>
+<meta name="description" content="Vorlage: Hotelseite mit Zimmerübersicht, Anreise- und Abreise-Datumsprüfung und Verfügbarkeitsanfrage als Demo. Alle Inhalte sind Beispieldaten.">
+<style>
+/* Eigene Gestaltung: Hauptfarbe Naturnah-Grün #4d7c0f, helle Flächen, Karten mit Bildleiste oben */
+:root{
+  --farbe:#4d7c0f; --farbe-tief:#3f6212; --farbe-flaeche:#ecfccb;
+  --text:#1a2e05; --text-2:#5b6b47;
+  --hintergrund:#fbfaf4; --karte:#ffffff; --linie:#e2e4d4;
+  --holz:#a16207;
+  --radius:16px; --abstand:1rem;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --farbe:#a3e635; --farbe-tief:#84cc16; --farbe-flaeche:#1a2e05;
+    --text:#eef3e2; --text-2:#a9b596;
+    --hintergrund:#12180c; --karte:#1d2413; --linie:#33402a;
+  }
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--hintergrund); color:var(--text);
+  font-family:var(--schrift); line-height:1.6;
+}
+:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
+@media (prefers-color-scheme: dark){
+  :focus-visible{ outline-color:var(--farbe); }
+}
+
+/* Kopfzeile */
+.oben{
+  display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center;
+  padding:.8rem var(--abstand); background:var(--karte);
+  border-bottom:1px solid var(--linie); position:sticky; top:0; z-index:5;
+}
+.oben .marke{
+  font-weight:700; font-size:1.1rem; margin-right:auto; display:flex; align-items:center; gap:.5rem;
+}
+.oben .marke svg{ width:1.5rem; height:1.5rem; }
+.oben a{ color:var(--text); text-decoration:none; font-size:.95rem; padding:.25rem 0; }
+.oben a:hover{ color:var(--farbe-tief); text-decoration:underline; }
+@media (prefers-color-scheme: dark){
+  .oben a:hover{ color:var(--farbe); }
+}
+
+/* Kopfbereich mit Anfrage */
+.hero{
+  padding:2.6rem var(--abstand) 3rem;
+  background:linear-gradient(180deg, var(--farbe-flaeche) 0%, var(--hintergrund) 100%);
+}
+.hero-inhalt{ max-width:1060px; margin:0 auto; display:grid; gap:1.6rem; }
+@media (min-width:900px){ .hero-inhalt{ grid-template-columns:1.1fr 1fr; align-items:start; } }
+.hero h1{ font-size:1.9rem; margin:.2rem 0 .8rem; line-height:1.25; }
+.hero .vorspann{
+  text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:700;
+  color:var(--farbe-tief);
+}
+@media (prefers-color-scheme: dark){
+  .hero .vorspann{ color:var(--farbe); }
+}
+.hero p{ margin:.4rem 0; max-width:44rem; }
+
+/* Anfrage-Karte */
+.anfrage{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1.2rem; box-shadow:0 10px 30px rgba(26,46,5,.08);
+}
+.anfrage h2{ margin:0 0 .2rem; font-size:1.15rem; }
+.anfrage > p{ font-size:.87rem; color:var(--text-2); margin:0 0 1rem; }
+.anfrage .gitter{ display:grid; gap:.8rem; grid-template-columns:1fr 1fr; }
+.anfrage .ganz{ grid-column:1 / -1; }
+.anfrage label{ display:block; font-weight:700; font-size:.88rem; margin-bottom:.25rem; }
+.anfrage input, .anfrage select{
+  width:100%; font:inherit; padding:.55rem .65rem; border:1px solid var(--linie);
+  border-radius:10px; background:var(--hintergrund); color:var(--text);
+}
+.anfrage .fehler{
+  color:#b91c1c; font-size:.82rem; margin:.3rem 0 0; display:none;
+}
+@media (prefers-color-scheme: dark){
+  .anfrage .fehler{ color:#fca5a5; }
+}
+.anfrage .feld.ungueltig .fehler{ display:block; }
+.anfrage .feld.ungueltig input, .anfrage .feld.ungueltig select{
+  border-color:#b91c1c; border-width:2px;
+}
+@media (prefers-color-scheme: dark){
+  .anfrage .feld.ungueltig input, .anfrage .feld.ungueltig select{ border-color:#fca5a5; }
+}
+.anfrage .dauer{
+  margin-top:.8rem; font-size:.9rem; background:var(--farbe-flaeche);
+  border-radius:10px; padding:.55rem .75rem; min-height:2.4rem;
+}
+@media (prefers-color-scheme: dark){
+  .anfrage .dauer{ background:var(--farbe-flaeche); }
+}
+.anfrage .knopf-reihe{ grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap; }
+.knopf{
+  font:inherit; cursor:pointer; border-radius:999px; padding:.6rem 1.3rem;
+  font-weight:700; border:1px solid var(--farbe-tief); text-decoration:none; display:inline-block;
+}
+.knopf.voll{ background:var(--farbe); color:#fff; }
+@media (prefers-color-scheme: dark){
+  .knopf.voll{ color:#12180c; }
+}
+.knopf.voll:hover{ background:var(--farbe-tief); }
+.knopf.leise{ background:var(--karte); color:var(--text); border:1px solid var(--linie); font-weight:400; padding:.5rem 1rem; }
+.knopf.leise:hover{ border-color:var(--farbe); color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .knopf.leise:hover{ color:var(--farbe); }
+}
+
+main{ max-width:1060px; margin:0 auto; padding:1.5rem var(--abstand) 2rem; }
+section{ margin-bottom:3rem; }
+h2.abschnitt{ font-size:1.5rem; margin:0 0 .25rem; }
+h2.abschnitt .linien{ color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  h2.abschnitt .linien{ color:var(--farbe); }
+}
+p.einleitung{ color:var(--text-2); margin:0 0 1.4rem; max-width:48rem; }
+
+/* Zimmerkarten */
+.zimmer{ display:grid; gap:1.2rem; grid-template-columns:1fr; }
+@media (min-width:680px){ .zimmer{ grid-template-columns:1fr 1fr; } }
+.zimmer > article{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  overflow:hidden; display:flex; flex-direction:column;
+}
+.zimmer .bild{
+  height:9rem; position:relative; display:flex; align-items:flex-end; padding:.6rem;
+}
+.zimmer .bild .wetter{
+  position:absolute; right:.6rem; top:.6rem; font-size:.75rem; background:rgba(255,255,255,.85);
+  color:#1a2e05; border-radius:999px; padding:.15rem .6rem;
+}
+.zimmer h3{ margin:.9rem 1.1rem .2rem; font-size:1.15rem; }
+.zimmer .daten{ margin:0 1.1rem; font-size:.85rem; color:var(--text-2); }
+.zimmer p.beschreibung{ margin:.6rem 1.1rem; font-size:.93rem; }
+.zimmer .preise-zeile{
+  margin:auto 1.1rem 1rem; padding-top:.6rem; border-top:1px dashed var(--linie);
+  display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap;
+}
+.zimmer .preis{ font-weight:800; font-size:1.05rem; color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .zimmer .preis{ color:var(--farbe); }
+}
+.zimmer .preis small{ font-weight:400; font-size:.78rem; color:var(--text-2); }
+
+/* Bildverläufe als Platzhalter */
+.muster-wiese{ background:linear-gradient(160deg,#d9f99d,#65a30d); }
+.muster-wald{ background:linear-gradient(160deg,#bbf7d0,#15803d); }
+.muster-see{ background:linear-gradient(160deg,#bae6fd,#0369a1); }
+.muster-holz{ background:linear-gradient(160deg,#fde68a,#a16207); }
+@media (prefers-color-scheme: dark){
+  .muster-wiese{ background:linear-gradient(160deg,#365314,#84cc16); }
+  .muster-wald{ background:linear-gradient(160deg,#14532d,#22c55e); }
+  .muster-see{ background:linear-gradient(160deg,#0c4a6e,#38bdf8); }
+  .muster-holz{ background:linear-gradient(160deg,#713f12,#fbbf24); }
+}
+
+/* Ausstattung und Umgebung */
+.listen{ display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:720px){ .listen{ grid-template-columns:1fr 1fr; } }
+.listen .kasten{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem 1.3rem;
+}
+.listen h3{ margin:0 0 .6rem; font-size:1.05rem; }
+.listen ul{ margin:0; padding:0 0 0 1.2rem; }
+.listen li{ margin:.3rem 0; font-size:.93rem; }
+
+/* Galerie */
+.galerie{ display:grid; gap:.8rem; grid-template-columns:repeat(2,1fr); }
+@media (min-width:720px){ .galerie{ grid-template-columns:repeat(4,1fr); } }
+.galerie .raster{
+  border-radius:12px; height:7rem; border:1px solid var(--linie);
+  display:flex; align-items:center; justify-content:center;
+}
+.galerie .raster span{
+  font-size:.78rem; background:rgba(255,255,255,.85); color:#1a2e05;
+  border-radius:999px; padding:.2rem .7rem;
+}
+
+/* Preistabelle */
+.preise .huelle{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden; }
+table.preise{ width:100%; border-collapse:collapse; font-size:.93rem; }
+table.preise th, table.preise td{ padding:.7rem .8rem; border-bottom:1px solid var(--linie); text-align:left; }
+table.preise thead th{ background:var(--farbe-flaeche); color:var(--farbe-tief); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
+@media (prefers-color-scheme: dark){
+  table.preise thead th{ color:var(--farbe); }
+}
+table.preise td.preis{ font-weight:700; white-space:nowrap; }
+.preise .fussnote{ font-size:.85rem; color:var(--text-2); padding:.9rem 1rem; margin:0; }
+
+/* Anreise und Kontakt */
+.reise-kontakt{ display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:720px){ .reise-kontakt{ grid-template-columns:1fr 1fr; } }
+.reise-kontakt .kasten{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem 1.3rem;
+}
+.reise-kontakt h3{ margin:0 0 .6rem; font-size:1.05rem; }
+.reise-kontakt p{ margin:.35rem 0; font-size:.93rem; }
+
+footer{
+  border-top:1px solid var(--linie); padding:1.5rem var(--abstand) 2.2rem; text-align:center;
+  color:var(--text-2); font-size:.87rem;
+}
+footer p{ margin:.3rem 0; }
+footer button{
+  font:inherit; background:none; border:0; color:var(--farbe-tief); cursor:pointer;
+  text-decoration:underline; padding:.2rem;
+}
+@media (prefers-color-scheme: dark){
+  footer button{ color:var(--farbe); }
+}
+
+dialog{
+  border:1px solid var(--linie); border-radius:var(--radius); padding:1.3rem;
+  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
+}
+dialog::backdrop{ background:rgba(26,46,5,.55); }
+dialog h2{ margin-top:0; font-size:1.2rem; color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  dialog h2{ color:var(--farbe); }
+}
+dialog .schluss{ text-align:right; margin-top:1rem; }
+
+.bestätigung{
+  display:none; grid-column:1 / -1; background:var(--farbe-flaeche);
+  border:1px solid var(--farbe-tief); border-radius:12px; padding:1rem 1.1rem; font-size:.92rem;
+}
+.bestätigung.zeigen{ display:block; }
+.bestätigung strong{ color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .bestätigung strong{ color:var(--farbe); }
+}
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+</style>
+</head>
+<body>
+
+<nav class="oben" aria-label="Hauptnavigation">
+  <span class="marke">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M12 2 C8 8 4 10 4 15 a8 8 0 0 0 16 0 C20 10 16 8 12 2 Z" fill="none" stroke="var(--farbe)" stroke-width="2"/>
+      <line x1="12" y1="9" x2="12" y2="21" stroke="var(--farbe)" stroke-width="2"/>
+    </svg>
+    Muster GmbH · Hotel &amp; Wohnung
+  </span>
+  <a href="#zimmer">Zimmer</a>
+  <a href="#ausstattung">Ausstattung</a>
+  <a href="#umgebung">Umgebung</a>
+  <a href="#galerie">Galerie</a>
+  <a href="#preise">Preise</a>
+  <a href="#anreise">Anreise</a>
+  <a href="#kontakt">Kontakt</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inhalt">
+    <div>
+      <p class="vorspann">Düsseldorf · ruhig gelegen</p>
+      <h1>Übernachten Sie in Ruhe — Zimmer und Ferienwohnung in der Stadt.</h1>
+      <p>Kleine, gepflegte Unterkünfte für Urlauber und Geschäftsreisende: helle Zimmer,
+         eine Wohnung mit Kochecke und Frühstück auf Wunsch. Alle Angaben auf dieser Seite
+         sind Beispieldaten einer Vorlage.</p>
+      <p>Verfügbarkeit können Sie hier nur <strong>anfragen</strong> — es findet keine echte
+         Buchung statt und es werden keine verbindlichen Preise genannt.</p>
+    </div>
+
+    <!-- Verfügbarkeitsanfrage (Demo) -->
+    <form class="anfrage" id="anfrage-formular" novalidate>
+      <h2 id="anfrage-titel">Verfügbarkeit anfragen</h2>
+      <p>Demo: Die Anfrage wird nur lokal geprüft und nicht gesendet.</p>
+      <div class="gitter">
+        <div class="feld" id="feld-anreise">
+          <label for="anreise">Anreise</label>
+          <input type="date" id="anreise" name="anreise" required aria-describedby="fehler-anreise">
+          <p class="fehler" id="fehler-anreise" role="alert">Bitte ein gültiges Anreisedatum ab heute wählen.</p>
+        </div>
+        <div class="feld" id="feld-abreise">
+          <label for="abreise">Abreise</label>
+          <input type="date" id="abreise" name="abreise" required aria-describedby="fehler-abreise">
+          <p class="fehler" id="fehler-abreise" role="alert">Die Abreise muss nach der Anreise liegen (mindestens 1 Nacht).</p>
+        </div>
+        <div class="feld">
+          <label for="personen">Personen</label>
+          <select id="personen" name="personen">
+            <option value="1">1 Person</option>
+            <option value="2" selected>2 Personen</option>
+            <option value="3">3 Personen</option>
+            <option value="4">4 Personen</option>
+          </select>
+        </div>
+        <div class="feld">
+          <label for="unterkunft">Wunsch-Unterkunft</label>
+          <select id="unterkunft" name="unterkunft">
+            <option value="egal">Egal / Empfehlung</option>
+            <option>Einzelzimmer</option>
+            <option>Doppelzimmer</option>
+            <option>Familienzimmer</option>
+            <option>Ferienwohnung</option>
+          </select>
+        </div>
+        <div class="ganz dauer" id="dauer-anzeige" aria-live="polite">
+          Wählen Sie An- und Abreise — hier erscheint die Anzahl der Nächte.
+        </div>
+        <div class="ganz bestätigung" id="anfrage-bestätigung" role="status">
+          <strong>Demo: nichts wurde gesendet.</strong><br>
+          <span id="anfrage-bestätigung-text"></span>
+          Später würde die Anfrage hier an ein Buchungssystem oder per E-Mail übergeben —
+          im Quelltext ist die Stelle als Kommentar markiert.
+        </div>
+        <div class="knopf-reihe">
+          <button type="submit" class="knopf voll">Anfrage prüfen und absenden</button>
+        </div>
+      </div>
+    </form>
+  </div>
+</header>
+
+<main>
+
+  <!-- Zimmer -->
+  <section id="zimmer" aria-labelledby="zimmer-titel">
+    <h2 class="abschnitt" id="zimmer-titel">Zimmer <span class="linien">&amp;</span> Ferienwohnung</h2>
+    <p class="einleitung">Vier Beispieleinheiten. Die „ab“-Beträge sind ausdrücklich als Beispielwerte
+       gekennzeichnet — es sind keine Festpreise und keine verbindlichen Konditionen.</p>
+
+    <div class="zimmer">
+      <article>
+        <div class="bild muster-wiese" role="img" aria-label="Platzhalterbild in Wiesengrün: Einzelzimmer">
+          <span class="wetter">Platzhalterbild</span>
+        </div>
+        <h3>Einzelzimmer</h3>
+        <p class="daten">ca. 14 m² · Einzelbett · Waschbecken · [PLATZHALTER] Badezimmer anteilig</p>
+        <p class="beschreibung">Ruhiges Zimmer für eine Person, mit Schreibtisch — auch für
+           Kurzaufenthalte von Geschäftsreisenden geeignet.</p>
+        <div class="preise-zeile">
+          <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
+          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Einzelzimmer">Anfragen</a>
+        </div>
+      </article>
+
+      <article>
+        <div class="bild muster-wald" role="img" aria-label="Platzhalterbild in Waldgrün: Doppelzimmer">
+          <span class="wetter">Platzhalterbild</span>
+        </div>
+        <h3>Doppelzimmer</h3>
+        <p class="daten">ca. 20 m² · Doppelbett · eigenes Badezimmer · Schreibtisch</p>
+        <p class="beschreibung">Helles Zimmer für zwei Personen mit Blick nach [PLATZHALTER: Richtung/Lage].
+           Frühstück auf Wunsch zubuchbar.</p>
+        <div class="preise-zeile">
+          <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
+          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Doppelzimmer">Anfragen</a>
+        </div>
+      </article>
+
+      <article>
+        <div class="bild muster-see" role="img" aria-label="Platzhalterbild in Seegrün: Familienzimmer">
+          <span class="wetter">Platzhalterbild</span>
+        </div>
+        <h3>Familienzimmer</h3>
+        <p class="daten">ca. 28 m² · Doppelbett + Einzelbetten · eigenes Badezimmer</p>
+        <p class="beschreibung">Zwei getrennte Schlafbereiche für bis zu vier Personen.
+           Ein Kinderreisebett stellen wir auf Anfrage bereit.</p>
+        <div class="preise-zeile">
+          <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
+          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Familienzimmer">Anfragen</a>
+        </div>
+      </article>
+
+      <article>
+        <div class="bild muster-holz" role="img" aria-label="Platzhalterbild in Holztönen: Ferienwohnung">
+          <span class="wetter">Platzhalterbild</span>
+        </div>
+        <h3>Ferienwohnung</h3>
+        <p class="daten">ca. 45 m² · separater Eingang · Kochecke · Wohn-/Schlafraum</p>
+        <p class="beschreibung">Wohnung mit eigener Kochecke für längere Aufenthalte.
+           Mindestaufenthalt: [PLATZHALTER] Nächte.</p>
+        <div class="preise-zeile">
+          <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
+          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Ferienwohnung">Anfragen</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Ausstattung -->
+  <section id="ausstattung" aria-labelledby="ausstattung-titel">
+    <h2 class="abschnitt" id="ausstattung-titel">Ausstattung <span class="linien">&amp;</span> Service</h2>
+    <p class="einleitung">Beispielliste — bitte an die echte Unterkunft anpassen.</p>
+    <div class="listen">
+      <div class="kasten">
+        <h3>In den Zimmern</h3>
+        <ul>
+          <li>WLAN (Beispielangabe, Verfügbarkeit vor Ort prüfen)</li>
+          <li>Fernseher und Schreibtisch</li>
+          <li>Bettwäsche und Handtücher inklusive</li>
+          <li>Tageslicht und Verdunkelung</li>
+          <li>[PLATZHALTER] weitere Zimmerausstattung</li>
+        </ul>
+      </div>
+      <div class="kasten">
+        <h3>Im Haus</h3>
+        <ul>
+          <li>Frühstück auf Wunsch (Beispielangabe, zubuchbar)</li>
+          <li>Fahrradstellplätze überdacht</li>
+          <li>Gepäckaufbewahrung am An- und Abreisetag</li>
+          <li>Nichtraucherhaus</li>
+          <li>[PLATZHALTER] weitere Angebote</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Umgebung -->
+  <section id="umgebung" aria-labelledby="umgebung-titel">
+    <h2 class="abschnitt" id="umgebung-titel">Umgebung <span class="linien">&amp;</span> Erreichbarkeit</h2>
+    <p class="einleitung">Beispielangaben ohne Entfernungsversprechen — vor Veröffentlichung mit echten Werten füllen.</p>
+    <div class="listen">
+      <div class="kasten">
+        <h3>Nahes Umfeld</h3>
+        <ul>
+          <li>[PLATZHALTER] Parkanlage in Gehnähe</li>
+          <li>[PLATZHALTER] Einkaufsmöglichkeiten</li>
+          <li>[PLATZHALTER] Restaurants und Cafés</li>
+        </ul>
+      </div>
+      <div class="kasten">
+        <h3>Verkehrsanbindung</h3>
+        <ul>
+          <li>[PLATZHALTER] Haltestelle, Linie, Fahrzeit</li>
+          <li>[PLATZHALTER] Bahnhof, Anfahrt</li>
+          <li>[PLATZHALTER] Flughafenanbindung</li>
+          <li>Parkplatz am Haus: [PLATZHALTER] (ja/nein/gutachten)</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Galerie -->
+  <section id="galerie" aria-labelledby="galerie-titel">
+    <h2 class="abschnitt" id="galerie-titel">Galerie <span class="linien">(Platzhalter)</span></h2>
+    <p class="einleitung">Die Kacheln sind farbige Platzhalter. Vor Veröffentlichung echte Fotos
+       mit sinnvollen Alternativtexten einsetzen.</p>
+    <div class="galerie">
+      <div class="raster muster-wiese"><span>[PLATZHALTER] Foto: Zimmer 1</span></div>
+      <div class="raster muster-wald"><span>[PLATZHALTER] Foto: Zimmer 2</span></div>
+      <div class="raster muster-see"><span>[PLATZHALTER] Foto: Bad</span></div>
+      <div class="raster muster-holz"><span>[PLATZHALTER] Foto: Frühstück</span></div>
+      <div class="raster muster-holz"><span>[PLATZHALTER] Foto: Wohnraum</span></div>
+      <div class="raster muster-wiese"><span>[PLATZHALTER] Foto: Garten</span></div>
+      <div class="raster muster-see"><span>[PLATZHALTER] Foto: Umgebung</span></div>
+      <div class="raster muster-wald"><span>[PLATZHALTER] Foto: Eingang</span></div>
+    </div>
+  </section>
+
+  <!-- Preise -->
+  <section id="preise" class="preise" aria-labelledby="preise-titel">
+    <h2 class="abschnitt" id="preise-titel">Preise <span class="linien">(Platzhalter)</span></h2>
+    <p class="einleitung">Alle Beträge sind Beispielwerte als Platzhalter — keine Festpreise,
+       keine verbindlichen Konditionen.</p>
+    <div class="huelle">
+      <table class="preise">
+        <caption class="sr-only">Beispielpreisliste mit Platzhalter-Beträgen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Einheit</th>
+            <th scope="col">Hinweis (Beispiel)</th>
+            <th scope="col">Beispielwert</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Einzelzimmer</td>
+            <td>pro Nacht, inkl. [PLATZHALTER]</td>
+            <td class="preis">ab [PLATZHALTER] €</td>
+          </tr>
+          <tr>
+            <td>Doppelzimmer</td>
+            <td>pro Nacht, inkl. [PLATZHALTER]</td>
+            <td class="preis">ab [PLATZHALTER] €</td>
+          </tr>
+          <tr>
+            <td>Familienzimmer</td>
+            <td>pro Nacht, bis 4 Personen</td>
+            <td class="preis">ab [PLATZHALTER] €</td>
+          </tr>
+          <tr>
+            <td>Ferienwohnung</td>
+            <td>pro Nacht, Mindestaufenthalt [PLATZHALTER]</td>
+            <td class="preis">ab [PLATZHALTER] €</td>
+          </tr>
+          <tr>
+            <td>Frühstück (optional)</td>
+            <td>pro Person und Tag</td>
+            <td class="preis">[PLATZHALTER] €</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="fussnote">Hinweis: Es handelt sich ausschließlich um gekennzeichnete Beispielwerte.
+         Verbindliche Preise nennt nur eine echte Anfrage oder Bestätigung. Rundungs- und
+         Saisonregeln, Kurtaxen oder Mindestaufenthalte sind hier bewusst nicht angegeben.</p>
+    </div>
+  </section>
+
+  <!-- Anreise -->
+  <section id="anreise" aria-labelledby="anreise-titel">
+    <h2 class="abschnitt" id="anreise-titel">Anreise <span class="linien">&amp;</span> Zeiten</h2>
+    <p class="einleitung">Alle Zeiten und Regeln sind Beispielangaben.</p>
+    <div class="reise-kontakt">
+      <div class="kasten">
+        <h3>Check-in und Check-out (Beispielwerte)</h3>
+        <p>Check-in: ab [PLATZHALTER] Uhr</p>
+        <p>Check-out: bis [PLATZHALTER] Uhr</p>
+        <p>Spätere Anreise: bitte vorher absprechen — [PLATZHALTER]</p>
+      </div>
+      <div class="kasten">
+        <h3>Anfahrt (Beispielangaben)</h3>
+        <p>Adresse: [PLATZHALTER] Muster GmbH, Düsseldorf</p>
+        <p>ÖPNV: [PLATZHALTER] Haltestelle und Linien</p>
+        <p>Auto: [PLATZHALTER] Anfahrtsweg und Parken</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Kontakt -->
+  <section id="kontakt" aria-labelledby="kontakt-titel">
+    <h2 class="abschnitt" id="kontakt-titel">Kontakt</h2>
+    <div class="reise-kontakt">
+      <div class="kasten">
+        <h3>Direkter Draht</h3>
+        <p>Telefon: <strong>[Telefonnummer]</strong></p>
+        <p>E-Mail: <strong>[E-Mail-Adresse]</strong></p>
+        <p>Erreichbarkeit: [PLATZHALTER] Uhrzeit/Wochentage</p>
+      </div>
+      <div class="kasten">
+        <h3>Anfragen</h3>
+        <p>Am schnellsten über das <a href="#anreise-formular-sprung">Anfrageformular</a> oben auf
+           der Seite. Bitte geben Sie An- und Abreise sowie die Personenzahl an.</p>
+        <p>Wir melden uns dann mit einer persönlichen Antwort zur Verfügbarkeit —
+           automatisch gebucht wird dabei nichts.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Muster GmbH — Vorlage mit Beispieldaten · Alle Zimmer, Zeiten und Preise sind erfunden.</p>
+  <p>
+    <button type="button" data-dialog="dialog-impressum">Impressum</button> ·
+    <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button> ·
+    <button type="button" data-dialog="dialog-cookies">Cookie-Hinweis</button>
+  </p>
+</footer>
+
+<dialog id="dialog-impressum" aria-labelledby="hotel-impressum-titel">
+  <h2 id="hotel-impressum-titel">Impressum (Platzhalter)</h2>
+  <p>[PLATZHALTER] Firmenname, Rechtsform, Anschrift, Vertretungsberechtigte Person, Kontakt,
+     Registereintrag, Umsatzsteuer-ID sowie ggf. zuständige Behörden. Vor Veröffentlichung
+     durch echte Angaben ersetzen.</p>
+  <p>Diese Seite ist eine Vorlage mit Beispieldaten; Unterkünfte, Zeiten und Preise sind erfunden.</p>
+  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="hotel-datenschutz-titel">
+  <h2 id="hotel-datenschutz-titel">Datenschutz (Platzhalter)</h2>
+  <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen,
+     Speicherdauer und Betroffenenrechte. Vor Veröffentlichung durch einen echten Text ersetzen.</p>
+  <p>Diese Demo sendet nichts, speichert nichts, setzt keine Cookies und enthält keine Tracker.</p>
+  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-cookies" aria-labelledby="hotel-cookie-titel">
+  <h2 id="hotel-cookie-titel">Cookie-Hinweis (Platzhalter)</h2>
+  <p>[PLATZHALTER] In einer echten Seite steht hier, welche Cookies oder lokalen Speicher gesetzt
+     werden und warum. Diese Vorlage setzt keine Cookies und lädt keine externen Dienste.</p>
+  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+</dialog>
+
+<script>
+"use strict";
+
+/* ---------- Datumshilfen: lokale Daten ohne Zeitzonen-Fallstricke ---------- */
+function heutigesIsoDatum() {
+  var jetzt = new Date();
+  var monat = String(jetzt.getMonth() + 1).padStart(2, "0");
+  var tag = String(jetzt.getDate()).padStart(2, "0");
+  return jetzt.getFullYear() + "-" + monat + "-" + tag;
+}
+function isoZuDatum(iso) {
+  var teile = iso.split("-");
+  return new Date(Number(teile[0]), Number(teile[1]) - 1, Number(teile[2]));
+}
+function naechteZwischen(anreiseIso, abreiseIso) {
+  var an = isoZuDatum(anreiseIso);
+  var ab = isoZuDatum(abreiseIso);
+  var differenz = ab.getTime() - an.getTime();
+  return Math.round(differenz / 86400000);
+}
+function datumSchön(iso) {
+  var d = isoZuDatum(iso);
+  return d.toLocaleDateString("de-DE", {
+    weekday: "short", day: "2-digit", month: "2-digit", year: "numeric"
+  });
+}
+
+var feldAnreise = document.getElementById("anreise");
+var feldAbreise = document.getElementById("abreise");
+var dauerAnzeige = document.getElementById("dauer-anzeige");
+
+/* Datumsfelder vorbereiten: frühestes wählbares Datum ist heute */
+feldAnreise.min = heutigesIsoDatum();
+feldAbreise.min = heutigesIsoDatum();
+
+function feldOk(feldId, fehlerId, ok) {
+  document.getElementById(feldId).classList.toggle("ungueltig", !ok);
+  document.getElementById(fehlerId).style.display = ok ? "none" : "block";
+  return ok;
+}
+
+/* Prüfung: Anreise gültig, Abreise strikt nach Anreise; Anzeige der Nächte */
+function pruefeDatumsfelder(zeigen) {
+  var anreise = feldAnreise.value;
+  var abreise = feldAbreise.value;
+  var heute = heutigesIsoDatum();
+
+  var anreiseOk = anreise !== "" && anreise >= heute && !isNaN(isoZuDatum(anreise).getTime());
+  var abreiseOk = abreise !== "" && !isNaN(isoZuDatum(abreise).getTime()) &&
+    anreiseOk && naechteZwischen(anreise, abreise) >= 1;
+
+  if (zeigen) {
+    feldOk("feld-anreise", "fehler-anreise", anreiseOk);
+    feldOk("feld-abreise", "fehler-abreise", abreiseOk);
+  }
+
+  if (anreiseOk && abreiseOk) {
+    var naechte = naechteZwischen(anreise, abreise);
+    dauerAnzeige.textContent = naechte + (naechte === 1 ? " Nacht" : " Nächte") + " von " +
+      datumSchön(anreise) + " bis " + datumSchön(abreise) + ".";
+  } else if (anreiseOk && abreise !== "" && naechteZwischen(anreise, abreise) <= 0) {
+    dauerAnzeige.textContent = "Hinweis: Die Abreise muss nach der Anreise liegen.";
+  } else {
+    dauerAnzeige.textContent = "Wählen Sie An- und Abreise — hier erscheint die Anzahl der Nächte.";
+  }
+  return anreiseOk && abreiseOk;
+}
+
+feldAnreise.addEventListener("input", function () {
+  /* Abreise mindestens auf den Tag nach der Anreise setzen, wenn leer oder zu früh */
+  if (feldAnreise.value) {
+    var naechsterTag = isoZuDatum(feldAnreise.value);
+    naechsterTag.setDate(naechsterTag.getDate() + 1);
+    var vorschlag = naechsterTag.getFullYear() + "-" +
+      String(naechsterTag.getMonth() + 1).padStart(2, "0") + "-" +
+      String(naechsterTag.getDate()).padStart(2, "0");
+    feldAbreise.min = vorschlag;
+    if (feldAbreise.value && feldAbreise.value <= feldAnreise.value) {
+      feldAbreise.value = vorschlag;
+    }
+  }
+  pruefeDatumsfelder(true);
+});
+feldAbreise.addEventListener("input", function () {
+  pruefeDatumsfelder(true);
+});
+
+/* ---------- Anfrage absenden (Demo, sendet nichts) ---------- */
+document.getElementById("anfrage-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var datenOk = pruefeDatumsfelder(true);
+  var box = document.getElementById("anfrage-bestätigung");
+  if (!datenOk) {
+    box.classList.remove("zeigen");
+    return;
+  }
+  var personen = document.getElementById("personen").value;
+  var unterkunft = document.getElementById("unterkunft").value;
+  document.getElementById("anfrage-bestätigung-text").textContent =
+    "Anfrage geprüft: " + datumSchön(feldAnreise.value) + " bis " + datumSchön(feldAbreise.value) +
+    ", " + naechteZwischen(feldAnreise.value, feldAbreise.value) +
+    (naechteZwischen(feldAnreise.value, feldAbreise.value) === 1 ? " Nacht" : " Nächte") +
+    ", " + personen + (personen === "1" ? " Person" : " Personen") +
+    (unterkunft === "egal" ? ", Unterkunft nach Empfehlung." : ", Wunsch: " + unterkunft + ".") +
+    " Die Verfügbarkeit wurde NICHT geprüft — im Demo-Betrieb gibt es keine echte Buchung.";
+  box.classList.add("zeigen");
+
+  /* HIER SPÄTER: Anfrage an ein Buchungssystem oder einen Mailserver übergeben. */
+});
+
+/* ---------- Zimmer-„Anfragen“-Knöpfe füllen das Formular vor ---------- */
+document.querySelectorAll("[data-zimmer]").forEach(function (link) {
+  link.addEventListener("click", function () {
+    var select = document.getElementById("unterkunft");
+    for (var i = 0; i < select.options.length; i++) {
+      if (select.options[i].text === link.dataset.zimmer) {
+        select.selectedIndex = i;
+        break;
+      }
+    }
+    /* Zum Anfrageformular scrollen und dort den Fokus aufs Anreisedatum setzen */
+    var ziel = document.getElementById("anreise-formular-sprung") || document.getElementById("anfrage-formular");
+    if (ziel && ziel.scrollIntoView) { ziel.scrollIntoView({ behavior: "smooth", block: "start" }); }
+    feldAnreise.focus({ preventScroll: true });
+  });
+});
+
+/* ---------- Dialoge ---------- */
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dlg = document.getElementById(knopf.dataset.dialog);
+    if (dlg && typeof dlg.showModal === "function") { dlg.showModal(); }
+  });
+});
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    knopf.closest("dialog").close();
+  });
+});
+
+/* Sprungmarke direkt am Formular */
+var sprung = document.createElement("span");
+sprung.id = "anreise-formular-sprung";
+document.getElementById("anfrage-formular").prepend(sprung);
+
+/* ---------- Start: Nächte-Anzeige initial zeichnen ---------- */
+pruefeDatumsfelder(false);
+</script>
+</body>
+</html>

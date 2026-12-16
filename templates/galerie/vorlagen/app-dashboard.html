@@ -1,0 +1,413 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Dashboard für Umsatz und Kunden</title>
+<meta name="description" content="Vorlage: Dashboard mit Kennzahlen, SVG-Diagrammen, sortierbarer Tabelle und CSV-Import. Alle Zahlen sind Beispieldaten.">
+<style>
+:root{
+  --farbe:#4f46e5; --farbe-hell:#e0e7ff; --farbe-dunkel:#3730a3;
+  --ok:#059669; --schlecht:#dc2626;
+  --text:#111827; --text-2:#6b7280; --hintergrund:#f3f4f6; --karte:#ffffff;
+  --linie:#e5e7eb; --radius:12px; --abstand:1rem;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --text:#f3f4f6; --text-2:#9ca3af; --hintergrund:#111827; --karte:#1f2937; --linie:#374151; --farbe-hell:#312e81; }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.55}
+:focus-visible{outline:3px solid var(--farbe);outline-offset:2px}
+.topbar{background:var(--farbe);color:#fff;padding:.8rem var(--abstand);display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between}
+.topbar h1{font-size:1.15rem;margin:0}
+.zeiträume{display:flex;gap:.3rem}
+.zeiträume button{font:inherit;border:0;border-radius:8px;padding:.45rem .9rem;background:rgba(255,255,255,.16);color:#fff;cursor:pointer}
+.zeiträume button[aria-pressed="true"]{background:#fff;color:var(--farbe-dunkel);font-weight:700}
+main{max-width:1100px;margin:0 auto;padding:1.2rem var(--abstand) 3rem}
+.kacheln{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:1rem}
+.kachel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+.kachel .wert{font-size:1.7rem;font-weight:800}
+.kachel .label{color:var(--text-2);font-size:.85rem}
+.delta{font-size:.85rem;font-weight:700}
+.delta.hoch{color:var(--ok)}
+.delta.runter{color:var(--schlecht)}
+.doppelt{display:grid;gap:1rem;margin-bottom:1rem}
+@media(min-width:860px){.doppelt{grid-template-columns:1fr 1fr}}
+.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+.panel h2{font-size:1rem;margin:0 0 .6rem}
+.panel svg{width:100%;height:auto;display:block}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.werkzeuge{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:.8rem}
+.werkzeuge input[type="search"]{padding:.55rem .8rem;border:1px solid var(--linie);border-radius:8px;font:inherit;background:var(--hintergrund);color:var(--text)}
+.werkzeuge label{font-size:.9rem;color:var(--text-2)}
+button.aktion{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:8px;padding:.5rem .9rem;cursor:pointer}
+button.aktion:hover{border-color:var(--farbe);color:var(--farbe)}
+table{width:100%;border-collapse:collapse;font-size:.95rem}
+th,td{text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--linie)}
+thead th{color:var(--text-2);font-size:.8rem;text-transform:uppercase;letter-spacing:.04em}
+thead button{font:inherit;background:none;border:0;cursor:pointer;color:inherit;padding:0;display:inline-flex;gap:.25rem;align-items:center}
+tbody tr:hover{background:var(--farbe-hell)}
+zahl{text-align:right}
+td.zahl,th.zahl{text-align:right;font-variant-numeric:tabular-nums}
+.seitenwechsel{display:flex;gap:.5rem;align-items:center;justify-content:flex-end;margin-top:.6rem;font-size:.9rem}
+.seitenwechsel button{font:inherit;border:1px solid var(--linie);background:var(--karte);border-radius:8px;padding:.3rem .7rem;cursor:pointer}
+.meldung{margin:.6rem 0;padding:.7rem .9rem;border-radius:8px;font-size:.9rem;display:none}
+.meldung.fehler{background:#fee2e2;color:#991b1b;display:block}
+@media (prefers-color-scheme: dark){ .meldung.fehler{background:#450a0a;color:#fecaca} }
+.meldung.ok{background:#d1fae5;color:#065f46;display:block}
+@media (prefers-color-scheme: dark){ .meldung.ok{background:#064e3b;color:#d1fae5} }
+details.quelle{margin-top:1rem;font-size:.9rem;color:var(--text-2)}
+footer{text-align:center;color:var(--text-2);font-size:.85rem;padding:1rem}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <h1>MeineApp · Dashboard</h1>
+  <div class="zeiträume" role="group" aria-label="Zeitraum wählen">
+    <button type="button" data-zeitraum="6" aria-pressed="false">6 Monate</button>
+    <button type="button" data-zeitraum="12" aria-pressed="true">12 Monate</button>
+    <button type="button" data-zeitraum="24" aria-pressed="false">2 Jahre</button>
+  </div>
+</header>
+
+<main>
+  <section aria-labelledby="titel-kennzahlen">
+    <h2 id="titel-kennzahlen" class="sr-only">Kennzahlen</h2>
+    <div class="kacheln" id="kacheln"></div>
+  </section>
+
+  <div class="doppelt">
+    <section class="panel" aria-labelledby="titel-linie">
+      <h2 id="titel-linie">Umsatz im Zeitraum</h2>
+      <div id="diagramm-linie" role="img" aria-label="Liniendiagramm: Umsatz je Monat im gewählten Zeitraum"></div>
+    </section>
+    <section class="panel" aria-labelledby="titel-balken">
+      <h2 id="titel-balken">Kunden je Monat</h2>
+      <div id="diagramm-balken" role="img" aria-label="Balkendiagramm: aktive Kunden je Monat im gewählten Zeitraum"></div>
+    </section>
+  </div>
+
+  <section class="panel" aria-labelledby="titel-tabelle">
+    <h2 id="titel-tabelle">Monatswerte</h2>
+    <p class="sr-only" id="tabelle-ersatz"></p>
+    <div class="werkzeuge">
+      <label for="suche">Tabelle durchsuchen</label>
+      <input type="search" id="suche" placeholder="z. B. 2026">
+      <button class="aktion" type="button" id="csv-laden-knopf">CSV laden</button>
+      <button class="aktion" type="button" id="export-knopf">JSON exportieren</button>
+      <button class="aktion" type="button" id="import-knopf">JSON importieren</button>
+      <input type="file" id="csv-datei" accept=".csv,text/csv" class="sr-only" aria-label="CSV-Datei auswählen">
+      <input type="file" id="json-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei auswählen">
+    </div>
+    <p class="meldung" id="meldung" role="alert"></p>
+    <div style="overflow-x:auto">
+      <table id="tabelle">
+        <thead>
+          <tr>
+            <th scope="col"><button type="button" data-sort="monat">Monat <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="zahl"><button type="button" data-sort="umsatz">Umsatz € <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="zahl"><button type="button" data-sort="kunden">Kunden <span aria-hidden="true">↕</span></button></th>
+            <th scope="col" class="zahl"><button type="button" data-sort="umsatzJeKunde">Ø je Kunde € <span aria-hidden="true">↕</span></button></th>
+          </tr>
+        </thead>
+        <tbody id="tabellenkoerper"></tbody>
+      </table>
+    </div>
+    <div class="seitenwechsel">
+      <button type="button" id="seite-zurueck">Zurück</button>
+      <span id="seitenanzeige"></span>
+      <button type="button" id="seite-vor">Weiter</button>
+    </div>
+    <details class="quelle">
+      <summary>Woher kommen die Zahlen?</summary>
+      <p>Dies ist eine Vorlage mit Beispieldaten: 24 erfundene Monatswerte sind im Skript hinterlegt und lassen sich austauschen. Über „CSV laden“ füllen Sie die Tabelle mit Ihrer eigenen Datei (Spalten: monat;umsatz;kunden). Die Daten bleiben im Browser.</p>
+    </details>
+  </section>
+</main>
+
+<footer>Vorlage mit Beispieldaten · Daten bleiben in diesem Browser (localStorage)</footer>
+
+<script>
+"use strict";
+// Beispieldaten: 24 Monate, erfunden, leicht austauschbar
+var BEISPIEL = [
+  { monat: "2025-01", umsatz: 18400, kunden: 96 }, { monat: "2025-02", umsatz: 19100, kunden: 99 },
+  { monat: "2025-03", umsatz: 21250, kunden: 104 }, { monat: "2025-04", umsatz: 20800, kunden: 101 },
+  { monat: "2025-05", umsatz: 22600, kunden: 108 }, { monat: "2025-06", umsatz: 24100, kunden: 112 },
+  { monat: "2025-07", umsatz: 23500, kunden: 110 }, { monat: "2025-08", umsatz: 22900, kunden: 109 },
+  { monat: "2025-09", umsatz: 25300, kunden: 117 }, { monat: "2025-10", umsatz: 26800, kunden: 121 },
+  { monat: "2025-11", umsatz: 29400, kunden: 126 }, { monat: "2025-12", umsatz: 31200, kunden: 131 },
+  { monat: "2026-01", umsatz: 24800, kunden: 118 }, { monat: "2026-02", umsatz: 25600, kunden: 120 },
+  { monat: "2026-03", umsatz: 27300, kunden: 124 }, { monat: "2026-04", umsatz: 26900, kunden: 123 },
+  { monat: "2026-05", umsatz: 28800, kunden: 128 }, { monat: "2026-06", umsatz: 30100, kunden: 131 },
+  { monat: "2026-07", umsatz: 29600, kunden: 129 }, { monat: "2026-08", umsatz: 30400, kunden: 132 },
+  { monat: "2026-09", umsatz: 32100, kunden: 136 }, { monat: "2026-10", umsatz: 33800, kunden: 140 },
+  { monat: "2026-11", umsatz: 35600, kunden: 144 }, { monat: "2026-12", umsatz: 37200, kunden: 148 }
+];
+var SPEICHER = "meineapp-dashboard-v1";
+var daten = ladeDaten();
+var zeitraum = 12;
+var sortierung = { feld: "monat", ab: true };
+var suchText = "";
+var seite = 0;
+var proSeite = 8;
+
+function ladeDaten() {
+  try {
+    var roh = localStorage.getItem(SPEICHER);
+    if (roh) {
+      var geprueft = JSON.parse(roh);
+      if (Array.isArray(geprueft) && geprueft.length) { return geprueft; }
+    }
+  } catch (fehler) { /* Beispielwerte bleiben stehen */ }
+  return BEISPIEL.slice();
+}
+function speichereDaten() {
+  try { localStorage.setItem(SPEICHER, JSON.stringify(daten)); } catch (fehler) { /* ohne Speicherung weiter */ }
+}
+function zeigeMeldung(text, art) {
+  var box = document.getElementById("meldung");
+  box.className = "meldung " + (art || "");
+  box.textContent = text;
+}
+function verbergeMeldung() {
+  var box = document.getElementById("meldung");
+  box.className = "meldung";
+  box.textContent = "";
+}
+function monatstext(kurz) {
+  var teile = kurz.split("-");
+  var namen = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  return namen[Number(teile[1]) - 1] + " " + teile[0];
+}
+function euro(wert) {
+  return wert.toLocaleString("de-DE", { minimumFractionDigits: 0, maximumFractionDigits: 0 }) + " €";
+}
+function ausschnitt() {
+  return daten.slice(Math.max(0, daten.length - zeitraum));
+}
+
+// Kennzahlen-Kacheln mit Veränderung zum Vormonat
+function baueKacheln() {
+  var werte = ausschnitt();
+  var box = document.getElementById("kacheln");
+  box.textContent = "";
+  var letzter = werte[werte.length - 1];
+  var vorletzter = werte[werte.length - 2] || letzter;
+  var kacheln = [
+    { label: "Umsatz (" + monatstext(letzter.monat) + ")", wert: euro(letzter.umsatz),
+      delta: letzter.umsatz - vorletzter.umsatz, basis: vorletzter.umsatz, geld: true },
+    { label: "Kunden (" + monatstext(letzter.monat) + ")", wert: String(letzter.kunden),
+      delta: letzter.kunden - vorletzter.kunden, basis: vorletzter.kunden, geld: false },
+    { label: "Ø Umsatz je Kunde", wert: euro(Math.round(letzter.umsatz / letzter.kunden)),
+      delta: letzter.umsatz / letzter.kunden - vorletzter.umsatz / vorletzter.kunden, basis: vorletzter.umsatz / vorletzter.kunden, geld: true },
+    { label: "Summe " + werte.length + " Monate", wert: euro(werte.reduce(function (summe, eintrag) { return summe + eintrag.umsatz; }, 0)), delta: null }
+  ];
+  kacheln.forEach(function (kachel) {
+    var el = document.createElement("div");
+    el.className = "kachel";
+    var label = document.createElement("div");
+    label.className = "label";
+    label.textContent = kachel.label;
+    var wert = document.createElement("div");
+    wert.className = "wert";
+    wert.textContent = kachel.wert;
+    el.append(label, wert);
+    if (kachel.delta !== null) {
+      var delta = document.createElement("div");
+      var prozent = kachel.basis ? Math.round(kachel.delta / kachel.basis * 1000) / 10 : 0;
+      delta.className = "delta " + (kachel.delta >= 0 ? "hoch" : "runter");
+      delta.textContent = (kachel.delta >= 0 ? "▲ " : "▼ ") + (kachel.geld ? euro(Math.round(kachel.delta)) : (Math.round(kachel.delta * 10) / 10)) + " (" + prozent + " %) zum Vormonat";
+      el.appendChild(delta);
+    }
+    box.appendChild(el);
+  });
+}
+
+// Liniendiagramm in reinem SVG
+function baueLinie() {
+  var werte = ausschnitt();
+  var breite = 420, hoehe = 180, rand = 30;
+  var max = Math.max.apply(null, werte.map(function (e) { return e.umsatz; }));
+  var min = Math.min.apply(null, werte.map(function (e) { return e.umsatz; }));
+  var x = function (i) { return rand + i * (breite - 2 * rand) / Math.max(1, werte.length - 1); };
+  var y = function (v) { return hoehe - rand - (v - min) / Math.max(1, max - min) * (hoehe - 2 * rand); };
+  var pfad = werte.map(function (e, i) { return (i ? "L" : "M") + x(i).toFixed(1) + " " + y(e.umsatz).toFixed(1); }).join(" ");
+  var svg = '<svg viewBox="0 0 ' + breite + " " + hoehe + '" xmlns="http://www.w3.org/2000/svg">';
+  svg += '<line x1="' + rand + '" y1="' + (hoehe - rand) + '" x2="' + (breite - rand) + '" y2="' + (hoehe - rand) + '" stroke="var(--linie)"/>';
+  svg += '<path d="' + pfad + '" fill="none" stroke="var(--farbe)" stroke-width="2.5"/>';
+  werte.forEach(function (e, i) {
+    svg += '<circle cx="' + x(i).toFixed(1) + '" cy="' + y(e.umsatz).toFixed(1) + '" r="3" fill="var(--farbe)"><title>' + monatstext(e.monat) + ": " + euro(e.umsatz) + "</title></circle>";
+  });
+  svg += '<text x="' + rand + '" y="14" font-size="11" fill="var(--text-2)">' + euro(max) + '</text>';
+  svg += '<text x="' + rand + '" y="' + (hoehe - 8) + '" font-size="11" fill="var(--text-2)">' + werte[0].monat + '</text>';
+  svg += '</svg>';
+  document.getElementById("diagramm-linie").innerHTML = svg;
+}
+
+// Balkendiagramm in reinem SVG
+function baueBalken() {
+  var werte = ausschnitt();
+  var breite = 420, hoehe = 180, rand = 30;
+  var max = Math.max.apply(null, werte.map(function (e) { return e.kunden; }));
+  var schritt = (breite - 2 * rand) / werte.length;
+  var svg = '<svg viewBox="0 0 ' + breite + " " + hoehe + '" xmlns="http://www.w3.org/2000/svg">';
+  svg += '<line x1="' + rand + '" y1="' + (hoehe - rand) + '" x2="' + (breite - rand) + '" y2="' + (hoehe - rand) + '" stroke="var(--linie)"/>';
+  werte.forEach(function (e, i) {
+    var hoeheBalken = (e.kunden / max) * (hoehe - 2 * rand);
+    var x = rand + i * schritt + schritt * 0.15;
+    svg += '<rect x="' + x.toFixed(1) + '" y="' + (hoehe - rand - hoeheBalken).toFixed(1) + '" width="' + (schritt * 0.7).toFixed(1) + '" height="' + hoeheBalken.toFixed(1) + '" rx="3" fill="var(--farbe)" opacity="0.85"><title>' + monatstext(e.monat) + ": " + e.kunden + " Kunden</title></rect>";
+  });
+  svg += '<text x="' + rand + '" y="14" font-size="11" fill="var(--text-2)">max ' + max + '</text>';
+  svg += '</svg>';
+  document.getElementById("diagramm-balken").innerHTML = svg;
+}
+
+// Tabelle mit Sortierung, Suche und Seitenwechsel
+function gefiltert() {
+  var liste = daten.filter(function (eintrag) {
+    return !suchText || eintrag.monat.indexOf(suchText) !== -1 || String(eintrag.umsatz).indexOf(suchText) !== -1 || String(eintrag.kunden).indexOf(suchText) !== -1;
+  });
+  var feld = sortierung.feld;
+  liste.sort(function (a, b) {
+    var va = a[feld], vb = b[feld];
+    if (typeof va === "string") { return sortierung.ab ? va.localeCompare(vb) : vb.localeCompare(va); }
+    return sortierung.ab ? va - vb : vb - va;
+  });
+  return liste;
+}
+function baueTabelle() {
+  var liste = gefiltert();
+  var koerper = document.getElementById("tabellenkoerper");
+  koerper.textContent = "";
+  var seiten = Math.max(1, Math.ceil(liste.length / proSeite));
+  if (seite >= seiten) { seite = seiten - 1; }
+  var start = seite * proSeite;
+  liste.slice(start, start + proSeite).forEach(function (eintrag) {
+    var zeile = document.createElement("tr");
+    var zellen = [
+      monatstext(eintrag.monat),
+      euro(eintrag.umsatz),
+      String(eintrag.kunden),
+      euro(Math.round(eintrag.umsatz / eintrag.kunden))
+    ];
+    zellen.forEach(function (text, i) {
+      var td = document.createElement("td");
+      if (i > 0) { td.className = "zahl"; }
+      td.textContent = text;
+      zeile.appendChild(td);
+    });
+    koerper.appendChild(zeile);
+  });
+  document.getElementById("seitenanzeige").textContent = "Seite " + (seite + 1) + " von " + seiten;
+  document.getElementById("tabelle-ersatz").textContent = "Tabelle mit " + liste.length + " Monatswerten, sortiert nach " + sortierung.feld + ".";
+}
+document.querySelectorAll("[data-sort]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var feld = knopf.dataset.sort;
+    if (sortierung.feld === feld) { sortierung.ab = !sortierung.ab; } else { sortierung = { feld: feld, ab: true }; }
+    baueTabelle();
+  });
+});
+document.getElementById("suche").addEventListener("input", function (e) {
+  suchText = e.target.value.trim();
+  seite = 0;
+  baueTabelle();
+});
+document.getElementById("seite-zurueck").addEventListener("click", function () { if (seite > 0) { seite--; baueTabelle(); } });
+document.getElementById("seite-vor").addEventListener("click", function () { seite++; baueTabelle(); });
+
+// Zeitraum umschalten
+document.querySelectorAll("[data-zeitraum]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    document.querySelectorAll("[data-zeitraum]").forEach(function (anderer) { anderer.setAttribute("aria-pressed", "false"); });
+    knopf.setAttribute("aria-pressed", "true");
+    zeitraum = Number(knopf.dataset.zeitraum);
+    zeichneAlles();
+  });
+});
+
+function zeichneAlles() {
+  baueKacheln();
+  baueLinie();
+  baueBalken();
+  baueTabelle();
+}
+zeichneAlles();
+
+// CSV laden (FileReader, kein Netzwerk)
+document.getElementById("csv-laden-knopf").addEventListener("click", function () { document.getElementById("csv-datei").click(); });
+document.getElementById("csv-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var zeilen = String(leser.result).split(/\r?\n/).filter(function (z) { return z.trim(); });
+      var kopf = zeilen.shift().split(/[;,\t]/).map(function (s) { return s.trim().toLowerCase(); });
+      var iM = kopf.indexOf("monat"), iU = kopf.indexOf("umsatz"), iK = kopf.indexOf("kunden");
+      if (iM === -1 || iU === -1 || iK === -1) { throw new Error("Spalten monat, umsatz und kunden fehlen."); }
+      var neu = zeilen.map(function (zeile) {
+        var teile = zeile.split(/[;,\t]/);
+        var umsatz = Math.round(Number(teile[iU].replace(/[^\d.,-]/g, "").replace(",", ".")));
+        var kunden = Math.round(Number(teile[iK]));
+        if (!teile[iM] || !isFinite(umsatz) || !isFinite(kunden)) { throw new Error("Ungültige Zeile: " + zeile); }
+        return { monat: teile[iM].trim(), umsatz: umsatz, kunden: kunden };
+      });
+      if (!neu.length) { throw new Error("Die Datei enthält keine Datenzeilen."); }
+      daten = neu;
+      speichereDaten();
+      verbergeMeldung();
+      zeichneAlles();
+      zeigeMeldung(neu.length + " Monatswerte aus der CSV übernommen.", "ok");
+    } catch (fehler) {
+      zeigeMeldung("CSV konnte nicht gelesen werden: " + fehler.message, "fehler");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+
+// JSON exportieren und importieren
+function herunterladen(inhalt, name, typ) {
+  var stueck = new Blob([inhalt], { type: typ });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+document.getElementById("export-knopf").addEventListener("click", function () {
+  herunterladen(JSON.stringify(daten, null, 2), "dashboard-daten.json", "application/json");
+  zeigeMeldung("JSON-Datei wurde erstellt.", "ok");
+});
+document.getElementById("import-knopf").addEventListener("click", function () { document.getElementById("json-datei").click(); });
+document.getElementById("json-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var importiert = JSON.parse(String(leser.result));
+      if (!Array.isArray(importiert) || !importiert.length) { throw new Error("Erwartet wird ein Array mit Monatswerten."); }
+      importiert.forEach(function (eintrag) {
+        if (!eintrag.monat || !isFinite(eintrag.umsatz) || !isFinite(eintrag.kunden)) { throw new Error("Ungültiger Eintrag."); }
+      });
+      daten = importiert;
+      speichereDaten();
+      verbergeMeldung();
+      zeichneAlles();
+      zeigeMeldung(importiert.length + " Monatswerte importiert.", "ok");
+    } catch (fehler) {
+      zeigeMeldung("Import fehlgeschlagen: " + fehler.message, "fehler");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+</script>
+</body>
+</html>

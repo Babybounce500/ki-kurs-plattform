@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster Handwerk GmbH — Ihr Betrieb in Düsseldorf</title>
+<meta name="description" content="Vorlage für einen Handwerksbetrieb: Leistungen, Einsatzgebiet, Ablauf, Notdienst und Anfrageformular. Alle Angaben sind Beispieldaten.">
+<style>
+:root{
+  --farbe:#b45309; --farbe-dunkel:#92400e; --farbe-hell:#fef3c7;
+  --text:#1c1917; --text-2:#57534e; --hintergrund:#fafaf9; --karte:#ffffff;
+  --linie:#e7e5e4; --ok:#15803d; --fehler:#b91c1c; --radius:14px;
+  --abstand:1.25rem; --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --text:#f5f5f4; --text-2:#d6d3d1; --hintergrund:#1c1917; --karte:#292524; --linie:#44403c; --farbe-hell:#451a03; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--schrift);color:var(--text);background:var(--hintergrund);line-height:1.6}
+h1,h2,h3{line-height:1.25;margin:0 0 .5em}
+h1{font-size:clamp(1.8rem,5vw,2.6rem)}
+h2{font-size:clamp(1.4rem,4vw,1.9rem)}
+h3{font-size:1.1rem}
+p{margin:0 0 1em}
+a{color:var(--farbe)}
+a:hover{color:var(--farbe-dunkel)}
+:focus-visible{outline:3px solid var(--farbe);outline-offset:2px}
+section{padding:2.5rem var(--abstand);max-width:1100px;margin:0 auto}
+.kopf{background:linear-gradient(160deg,var(--farbe-dunkel),var(--farbe));color:#fff;padding:3rem var(--abstand)}
+.kopf-inhalt{max-width:1100px;margin:0 auto}
+.kopf p{color:#fef3c7;max-width:34em;font-size:1.1rem}
+nav{background:var(--karte);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:10}
+nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.25rem;margin:0;padding:.5rem var(--abstand);max-width:1100px;margin:0 auto}
+nav a{display:block;padding:.5rem .8rem;border-radius:8px;text-decoration:none;font-weight:600}
+nav a:hover{background:var(--farbe-hell)}
+.btn{display:inline-block;background:var(--farbe);color:#fff;border:0;border-radius:10px;padding:1rem 1.6rem;font-size:1.15rem;font-weight:700;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn:hover{background:var(--farbe-dunkel)}
+.btn-neben{background:transparent;color:var(--text);border:2px solid var(--linie)}
+.btn-neben:hover{background:var(--farbe-hell);color:var(--text)}
+.karten{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.25rem}
+.karte svg{display:block;margin-bottom:.75rem}
+.ablauf{counter-reset:schritt;list-style:none;padding:0;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.ablauf li{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.25rem;counter-increment:schritt;position:relative}
+.ablauf li::before{content:counter(schritt);display:inline-flex;align-items:center;justify-content:center;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--farbe);color:#fff;font-weight:700;margin-bottom:.5rem}
+.galerie{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.galerie figure{margin:0;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);overflow:hidden}
+.galerie .bild{height:130px;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--farbe-hell),var(--linie))}
+.galerie figcaption{padding:.6rem .8rem;font-size:.9rem;color:var(--text-2)}
+.notdienst{background:var(--farbe-dunkel);color:#fff;border-radius:var(--radius);padding:1.5rem;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between}
+.notdienst h2{margin:0}
+form{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;max-width:640px}
+label{display:block;font-weight:600;margin:.9rem 0 .25rem}
+input,textarea,select{width:100%;padding:.8rem;font:inherit;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+input:invalid[aria-touched="1"],textarea:invalid[aria-touched="1"]{border-color:var(--fehler)}
+.fehler{color:var(--fehler);font-size:.9rem;min-height:1.2em;margin:.25rem 0 0}
+.hinweis{background:var(--farbe-hell);border-radius:8px;padding:.8rem;font-size:.9rem;margin-top:1rem}
+.erfolg{background:var(--ok);color:#fff;border-radius:8px;padding:1rem;margin-top:1rem;display:none}
+.zeiten{display:flex;gap:1.5rem;flex-wrap:wrap;font-size:.95rem;color:var(--text-2)}
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;max-width:560px;width:90%;background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(0,0,0,.55)}
+footer{border-top:1px solid var(--linie);padding:1.5rem var(--abstand);text-align:center;color:var(--text-2);font-size:.9rem}
+footer a{margin:0 .5rem}
+.telefonleiste{position:fixed;bottom:0;left:0;right:0;display:flex;gap:.5rem;padding:.6rem var(--abstand);background:var(--karte);border-top:1px solid var(--linie);z-index:20}
+.telefonleiste .btn{flex:1;text-align:center}
+@media(min-width:720px){.telefonleiste{display:none}}
+.haupt{padding-bottom:5rem}
+@media(min-width:720px){.haupt{padding-bottom:0}}
+</style>
+</head>
+<body>
+<nav aria-label="Hauptnavigation">
+  <ul>
+    <li><a href="#leistungen">Leistungen</a></li>
+    <li><a href="#einsatzgebiet">Einsatzgebiet</a></li>
+    <li><a href="#ablauf">Ablauf</a></li>
+    <li><a href="#referenzen">Referenzen</a></li>
+    <li><a href="#anfrage">Anfrage</a></li>
+  </ul>
+</nav>
+
+<header class="kopf">
+  <div class="kopf-inhalt">
+    <h1>Zuverlässiges Handwerk für Haus und Hof</h1>
+    <p>Muster Handwerk GmbH — Ihr Ansprechpartner in Düsseldorf und Umgebung für Elektro, Sanitär und Heizung. Festpreis-Angebot nach Besichtigung, sauber ausgeführt.</p>
+    <p><a class="btn" href="tel:+490000000000">Jetzt anrufen: [Telefonnummer]</a></p>
+  </div>
+</header>
+
+<main class="haupt">
+<section id="leistungen" aria-labelledby="titel-leistungen">
+  <h2 id="titel-leistungen">Unsere Leistungen</h2>
+  <div class="karten">
+    <article class="karte">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--farbe)" stroke-width="2" role="img" aria-label="Blitz-Symbol für Elektroarbeiten"><path d="M13 2 3 14h7l-1 8 10-12h-7z"/></svg>
+      <h3>Elektro</h3>
+      <p>Installationen, Fehleruche, Wallboxen und Prüfungen — von der Steckdose bis zur Verteilung.</p>
+    </article>
+    <article class="karte">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--farbe)" stroke-width="2" role="img" aria-label="Wassertropfen-Symbol für Sanitär"><path d="M12 3c3 4.5 6 7.5 6 11a6 6 0 0 1-12 0c0-3.5 3-6.5 6-11z"/></svg>
+      <h3>Sanitär</h3>
+      <p>Badmodernisierung, Rohrbruch-Soforthilfe und alles rund um Wasser und Abfluss.</p>
+    </article>
+    <article class="karte">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--farbe)" stroke-width="2" role="img" aria-label="Thermometer-Symbol für Heizung"><path d="M14 14V5a2 2 0 1 0-4 0v9a4 4 0 1 0 4 0z"/></svg>
+      <h3>Heizung</h3>
+      <p>Wartung, Austausch und hydraulischer Abgleich — damit die Heizung effizient bleibt.</p>
+    </article>
+    <article class="karte">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="var(--farbe)" stroke-width="2" role="img" aria-label="Werkzeug-Symbol für Kleinreparaturen"><path d="M14 6l4 4-9 9H5v-4z"/><path d="M13 7l4 4"/></svg>
+      <h3>Kleinreparaturen</h3>
+      <p>Der ToDo-Zettel fürs Haus: Türdichter, Lampen, Halterungen — in einem Termin erledigt.</p>
+    </article>
+  </div>
+</section>
+
+<section id="einsatzgebiet" aria-labelledby="titel-einsatz">
+  <h2 id="titel-einsatz">Einsatzgebiet</h2>
+  <p>Wir arbeiten in Düsseldorf und im weiteren Umkreis, zum Beispiel in [ORT 1], [ORT 2] und [ORT 3]. Ob Sie außerhalb stehen, fragen Sie einfach kurz an — wir sagen ehrlich, ob sich der Weg lohnt.</p>
+  <div class="zeiten">
+    <span>Montag bis Freitag: 7:30 – 17:00 Uhr</span>
+    <span>Samstag: nach Vereinbarung</span>
+    <span>Sonntag: Notdienst</span>
+  </div>
+</section>
+
+<section id="ablauf" aria-labelledby="titel-ablauf">
+  <h2 id="titel-ablauf">So läuft es ab</h2>
+  <ol class="ablauf">
+    <li><h3>Anfrage</h3><p>Sie rufen an oder füllen das Formular aus. Wir melden uns werktags innerhalb von [ZEITRAUM].</p></li>
+    <li><h3>Besichtigung</h3><p>Wir sehen uns die Aufgabe vor Ort an und besprechen die Möglichkeiten.</p></li>
+    <li><h3>Angebot</h3><p>Sie erhalten ein Festpreis-Angebot — schriftlich und ohne versteckte Positionen.</p></li>
+    <li><h3>Ausführung</h3><p>Wir arbeiten zum vereinbarten Termin und übergeben alles sauber besenrein.</p></li>
+  </ol>
+</section>
+
+<section id="referenzen" aria-labelledby="titel-referenzen">
+  <h2 id="titel-referenzen">Referenzen</h2>
+  <p>Eine Auswahl abgeschlossener Projekte. Die Bilder hier sind Platzhalter — echte Projekt­fotos gehören hier hinein.</p>
+  <div class="galerie">
+    <figure><div class="bild" role="img" aria-label="Platzhalterbild: Badezimmermodernisierung"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--farbe-dunkel)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption>Badezimmermodernisierung, [ORT]</figcaption></figure>
+    <figure><div class="bild" role="img" aria-label="Platzhalterbild: Elektro-Verteilung"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--farbe-dunkel)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption>Erneuerung Elektroverteilung, [ORT]</figcaption></figure>
+    <figure><div class="bild" role="img" aria-label="Platzhalterbild: Heizungstausch"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="var(--farbe-dunkel)" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption>Heizungstausch im Mehrfamilienhaus, [ORT]</figcaption></figure>
+  </div>
+</section>
+
+<section aria-labelledby="titel-notdienst">
+  <div class="notdienst">
+    <div><h2 id="titel-notdienst">Notdienst</h2><p style="margin:0">Rohrbruch, Stromausfall, Heizungsausfall — wir kommen so schnell es geht.</p></div>
+    <a class="btn" style="background:#fff;color:var(--farbe-dunkel)" href="tel:+490000000000">Notdienst anrufen</a>
+  </div>
+</section>
+
+<section id="anfrage" aria-labelledby="titel-anfrage">
+  <h2 id="titel-anfrage">Angebot anfragen</h2>
+  <form id="anfrageformular" novalidate>
+    <label for="name">Ihr Name</label>
+    <input id="name" name="name" type="text" autocomplete="name" required aria-describedby="f-name">
+    <p class="fehler" id="f-name" role="alert"></p>
+    <label for="email">E-Mail-Adresse</label>
+    <input id="email" name="email" type="email" autocomplete="email" required aria-describedby="f-email">
+    <p class="fehler" id="f-email" role="alert"></p>
+    <label for="aufgabe">Was ist zu tun?</label>
+    <textarea id="aufgabe" name="aufgabe" rows="4" required aria-describedby="f-aufgabe"></textarea>
+    <p class="fehler" id="f-aufgabe" role="alert"></p>
+    <label for="foto">Foto der Stelle (optional)</label>
+    <input id="foto" name="foto" type="file" accept="image/*" aria-describedby="f-foto">
+    <p class="fehler" id="f-foto" role="alert"></p>
+    <div id="fotovorschau" aria-live="polite"></div>
+    <p class="hinweis">Mit dem Absenden stimmen Sie zu, dass wir Ihre Angaben zur Bearbeitung der Anfrage verwenden. Details: <button type="button" class="linkartig" data-dialog="dialog-datenschutz">Datenschutz</button>. Es werden keine Daten übertragen.</p>
+    <p><button class="btn" type="submit">Anfrage absenden</button></p>
+    <p class="erfolg" id="erfolg" role="status">Danke! Ihre Anfrage ist vollständig ausgefüllt. Demo: nichts wurde gesendet — verbinden Sie das Formular später mit Ihrem Mailversand.</p>
+  </form>
+</section>
+</main>
+
+<footer>
+  <p style="margin:0 0 .5rem">Vorlage mit Beispieldaten</p>
+  <p style="margin:0">Muster Handwerk GmbH, Musterstraße [NR], Düsseldorf · [Telefonnummer] · <a href="#kontakt" data-dialog="dialog-impressum">Impressum</a> · <a href="#kontakt" data-dialog="dialog-datenschutz">Datenschutz</a></p>
+</footer>
+
+<div class="telefonleiste">
+  <a class="btn" href="tel:+490000000000">Anrufen</a>
+  <a class="btn btn-neben" href="#anfrage">Anfrage</a>
+</div>
+
+<dialog id="dialog-impressum" aria-labelledby="imp-titel">
+  <h2 id="imp-titel">Impressum (Platzhalter)</h2>
+  <p>Hier stehen die Pflichtangaben nach § 5 DDG: Muster Handwerk GmbH, [Straße und Nummer], [PLZ] Düsseldorf, Vertreten durch [NAME], Handelsregister [NUMMER], USt-IdNr. [NUMMER].</p>
+  <p>[PLATZHALTER] — vor Veröffentlichung durch echte Angaben ersetzen.</p>
+  <p><button class="btn btn-neben" data-schliessen>Schließen</button></p>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="ds-titel">
+  <h2 id="ds-titel">Datenschutz (Platzhalter)</h2>
+  <p>Hier stehen Angaben zu Verantwortlichem, Zwecken, Rechtsgrundlagen, Speicherdauer und Ihren Rechten nach DSGVO.</p>
+  <p>[PLATZHALTER] — vor Veröffentlichung durch eine rechtssichere Erklärung ersetzen. Diese Demo speichert und versendet keine Daten.</p>
+  <p><button class="btn btn-neben" data-schliessen>Schließen</button></p>
+</dialog>
+
+<script>
+"use strict";
+// Dialoge für Impressum und Datenschutz öffnen und schließen
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dialog = document.getElementById(knopf.dataset.dialog);
+    if (dialog) { dialog.showModal(); }
+  });
+});
+document.querySelectorAll("dialog [data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () { knopf.closest("dialog").close(); });
+});
+
+// Foto-Vorschau: Datei wird nur im Browser angezeigt, nichts wird hochgeladen
+var fotoFeld = document.getElementById("foto");
+fotoFeld.addEventListener("change", function () {
+  var box = document.getElementById("fotovorschau");
+  box.textContent = "";
+  var datei = fotoFeld.files && fotoFeld.files[0];
+  if (!datei) { return; }
+  if (!datei.type.startsWith("image/")) {
+    box.textContent = "Bitte eine Bilddatei auswählen.";
+    return;
+  }
+  var leser = new FileReader();
+  leser.onload = function () {
+    var bild = document.createElement("img");
+    bild.src = String(leser.result);
+    bild.alt = "Vorschau der ausgewählten Datei " + datei.name;
+    bild.style.maxWidth = "100%";
+    bild.style.borderRadius = "8px";
+    box.appendChild(bild);
+  };
+  leser.readAsDataURL(datei);
+});
+
+// Formular prüfen und Demo-Bestätigung zeigen
+var formular = document.getElementById("anfrageformular");
+function feldPruefen(feld, meldung) {
+  var hinweis = document.getElementById("f-" + feld.id);
+  feld.setAttribute("aria-touched", "1");
+  if (!feld.checkValidity()) {
+    hinweis.textContent = meldung;
+    return false;
+  }
+  hinweis.textContent = "";
+  return true;
+}
+formular.addEventListener("submit", function (ereignis) {
+  ereignis.preventDefault();
+  var ok = true;
+  ok = feldPruefen(document.getElementById("name"), "Bitte geben Sie Ihren Namen an.") && ok;
+  ok = feldPruefen(document.getElementById("email"), "Bitte geben Sie eine gültige E-Mail-Adresse an.") && ok;
+  ok = feldPruefen(document.getElementById("aufgabe"), "Bitte beschreiben Sie kurz die Aufgabe.") && ok;
+  var erfolg = document.getElementById("erfolg");
+  erfolg.style.display = ok ? "block" : "none";
+  if (ok) {
+    erfolg.focus && erfolg.setAttribute("tabindex", "-1");
+    erfolg.focus();
+  }
+});
+</script>
+</body>
+</html>

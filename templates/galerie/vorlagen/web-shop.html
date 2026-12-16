@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Werkraum Muster — kleiner Online-Shop für Wohnaccessoires</title>
+<meta name="description" content="Vorlage: kleiner Online-Shop mit Produktliste aus Beispieldaten, Filter und Suche, Produktdetail-Dialog, Warenkorb im Browser und Kasse als Platzhalter für einen Zahlungsanbieter.">
+<style>
+:root{
+  --farbe:#b45309; --farbe-dunkel:#7c2d12; --farbe-hell:#fef3c7; --akzent:#d97706;
+  --text:#292524; --text-2:#6b6560; --hintergrund:#faf7f2; --karte:#ffffff; --linie:#e0d8cd;
+  --fehler:#b91c1c; --ok:#3f6212; --radius:10px; --abstand:1rem;
+  --schrift:"Trebuchet MS",Verdana,system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --farbe:#fbbf24; --farbe-dunkel:#fcd34d; --farbe-hell:#451a03; --akzent:#f59e0b;
+         --text:#f5f0e8; --text-2:#b3a897; --hintergrund:#171310; --karte:#221c16; --linie:#3d342a;
+         --fehler:#f87171; --ok:#a3e635; }
+}
+*{ box-sizing:border-box }
+body{ margin:0; font-family:var(--schrift); background:var(--hintergrund); color:var(--text); line-height:1.55 }
+:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px }
+.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 }
+h1,h2,h3{ line-height:1.25 }
+h2{ font-size:1.5rem; margin:0 0 .4rem }
+h3{ font-size:1.05rem; margin:0 0 .3rem }
+p{ margin:.4rem 0 }
+a{ color:var(--farbe-dunkel) }
+@media (prefers-color-scheme: dark){ a{ color:var(--farbe-dunkel) } }
+
+.kopf{ position:sticky; top:0; z-index:20; background:var(--karte); border-bottom:3px solid var(--farbe); }
+.kopf-innen{ max-width:1050px; margin:0 auto; padding:.6rem var(--abstand); display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between }
+.marke{ font-weight:800; font-size:1.15rem; letter-spacing:.02em; color:var(--text); text-decoration:none; display:flex; gap:.5rem; align-items:center }
+.marke svg{ width:2rem; height:2rem }
+.wagen-knopf{ font:inherit; font-weight:700; display:inline-flex; align-items:center; gap:.5rem; border:2px solid var(--farbe); background:var(--karte); color:var(--text); border-radius:999px; padding:.45rem .95rem; cursor:pointer }
+.wagen-knopf:hover{ background:var(--farbe-hell) }
+.wagen-zaehler{ background:var(--farbe); color:#fff; border-radius:999px; min-width:1.5rem; padding:.05rem .4rem; text-align:center; font-variant-numeric:tabular-nums }
+@media (prefers-color-scheme: dark){ .wagen-zaehler{ color:#171310 } }
+
+main{ max-width:1050px; margin:0 auto; padding:0 var(--abstand) 3rem }
+section{ padding:1.6rem 0 .3rem }
+.banner{ background:linear-gradient(120deg,var(--farbe-dunkel),var(--farbe)); color:#fff; border-radius:var(--radius); padding:1.6rem 1.4rem; margin-top:1.2rem }
+@media (prefers-color-scheme: dark){ .banner{ background:linear-gradient(120deg,#451a03,#78350f); color:#fef3c7 } }
+.banner h1{ font-size:1.7rem; margin:0 0 .4rem }
+.banner p{ max-width:36rem; margin:0 }
+
+.werkzeuge{ display:flex; flex-wrap:wrap; gap:.6rem; align-items:end; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:.85rem; margin:1rem 0 }
+.werkzeuge .feld{ display:flex; flex-direction:column; gap:.25rem }
+.werkzeuge label{ font-size:.78rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--text-2) }
+.werkzeuge input, .werkzeuge select{ font:inherit; padding:.5rem .7rem; border:1px solid var(--linie); border-radius:8px; background:var(--hintergrund); color:var(--text); min-width:10rem }
+.knopf{ font:inherit; font-weight:700; border:0; border-radius:9px; padding:.6rem 1.1rem; background:var(--farbe); color:#fff; cursor:pointer }
+@media (prefers-color-scheme: dark){ .knopf{ color:#171310 } }
+.knopf:hover{ background:var(--akzent) }
+.neben{ font:inherit; border:1px solid var(--linie); background:var(--karte); color:var(--text); border-radius:9px; padding:.55rem .85rem; cursor:pointer }
+.neben:hover{ border-color:var(--farbe); color:var(--farbe-dunkel) }
+@media (prefers-color-scheme: dark){ .neben:hover{ color:var(--farbe) } }
+
+.ergebnis-zeile{ display:flex; justify-content:space-between; align-items:baseline; gap:.8rem; flex-wrap:wrap }
+.ergebnis-zeile .zaehler{ color:var(--text-2); font-size:.95rem }
+.produkt-raster{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(215px,1fr)); margin-top:.9rem }
+.produkt{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column }
+.produkt figure{ margin:0 }
+.produkt figure svg{ display:block; width:100%; height:auto }
+.produkt-innen{ padding:.8rem .85rem .95rem; display:flex; flex-direction:column; gap:.25rem; flex:1 }
+.kategorie-tag{ align-self:flex-start; font-size:.75rem; font-weight:700; text-transform:uppercase; letter-spacing:.05em; color:var(--farbe-dunkel); background:var(--farbe-hell); border-radius:999px; padding:.15rem .6rem }
+@media (prefers-color-scheme: dark){ .kategorie-tag{ color:var(--farbe-dunkel) } }
+.preis{ font-size:1.15rem; font-weight:800; font-variant-numeric:tabular-nums }
+.preis small{ font-weight:400; color:var(--text-2); font-size:.78rem }
+.produkt-innen button{ margin-top:auto; align-self:stretch }
+.leer-box{ border:1px dashed var(--linie); border-radius:var(--radius); background:var(--karte); color:var(--text-2); text-align:center; padding:1.4rem; margin-top:.9rem }
+
+.dienstleistung{ display:grid; gap:.9rem; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)); margin-top:.8rem }
+.dienst{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1rem }
+.dienst ul{ margin:.4rem 0 0; padding-left:1.2rem }
+.dienst li{ margin:.2rem 0 }
+.hinweisleiste{ border-left:5px solid var(--farbe); background:var(--farbe-hell); border-radius:8px; padding:.75rem .95rem; font-size:.95rem }
+@media (prefers-color-scheme: dark){ .hinweisleiste{ background:var(--farbe-hell); color:var(--text) } }
+.kasse-box{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem; max-width:40rem; margin-top:.9rem }
+.schritt-liste{ margin:.5rem 0 0; padding-left:1.3rem }
+.schritt-liste li{ margin:.35rem 0 }
+
+dialog{ border:0; border-radius:var(--radius); padding:0; max-width:40rem; width:calc(100% - 2rem); background:var(--karte); color:var(--text) }
+dialog::backdrop{ background:rgba(23,19,16,.65) }
+.dialog-innen{ padding:1.2rem }
+dialog table{ width:100%; border-collapse:collapse; font-size:.95rem; margin:.6rem 0 }
+dialog th, dialog td{ text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--linie) }
+dialog td.zahl, dialog th.zahl{ text-align:right; font-variant-numeric:tabular-nums }
+.summen td{ border-bottom:0 }
+.summen td:first-child{ color:var(--text-2) }
+.summen .gesamt{ font-weight:800; font-size:1.05rem }
+.wagen-artikel{ display:flex; gap:.8rem; align-items:center }
+.wagen-artikel svg{ flex:0 0 auto; width:3rem; height:3rem; border-radius:8px }
+.menge{ display:inline-flex; align-items:center; gap:.35rem }
+.menge button{ font:inherit; font-weight:800; width:1.9rem; height:1.9rem; border:1px solid var(--linie); background:var(--karte); border-radius:8px; cursor:pointer }
+.menge button:hover{ border-color:var(--farbe); color:var(--farbe-dunkel) }
+@media (prefers-color-scheme: dark){ .menge button:hover{ color:var(--farbe) } }
+.entfernen{ font:inherit; font-size:.85rem; border:0; background:none; color:var(--fehler); text-decoration:underline; cursor:pointer; padding:.2rem }
+.dialog-fuss{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:flex-end; margin-top:1rem }
+.schliessen-x{ float:right; font:inherit; font-size:1.45rem; line-height:1; border:0; background:none; color:var(--text-2); cursor:pointer; padding:.15rem .4rem }
+.schliessen-x:hover{ color:var(--fehler) }
+.fehlerhinweis{ color:var(--fehler); font-weight:700 }
+
+.fusszeile{ border-top:1px solid var(--linie); margin-top:2.4rem; padding:1.4rem var(--abstand) 2rem; text-align:center; color:var(--text-2); font-size:.9rem }
+.fusszeile .fuss-links{ display:flex; flex-wrap:wrap; gap:.3rem .9rem; justify-content:center; margin-bottom:.6rem }
+.fusszeile button{ font:inherit; font-size:.9rem; border:0; background:none; color:var(--text-2); text-decoration:underline; cursor:pointer; padding:.2rem }
+.fusszeile button:hover{ color:var(--farbe-dunkel) }
+@media (prefers-color-scheme: dark){ .fusszeile button:hover{ color:var(--farbe) } }
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-innen">
+    <a class="marke" href="#produkte">
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="7" width="18" height="13" rx="2" fill="var(--farbe)"/><path d="M8 7V5a4 4 0 0 1 8 0v2" stroke="var(--farbe)" stroke-width="2" fill="none"/><circle cx="12" cy="13" r="2.5" fill="#fff"/></svg>
+      Werkraum Muster
+    </a>
+    <button class="wagen-knopf" type="button" id="wagen-oeffnen" aria-label="Warenkorb öffnen">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M3 4h2l2.6 12.2A2 2 0 0 0 9.6 18H18a2 2 0 0 0 2-1.6L21.6 8H6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="10" cy="21" r="1.4" fill="currentColor"/><circle cx="17" cy="21" r="1.4" fill="currentColor"/></svg>
+      Warenkorb
+      <span class="wagen-zaehler" id="wagen-anzahl" aria-hidden="true">0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+
+  <section id="start" aria-labelledby="titel-banner">
+    <div class="banner">
+      <h1 id="titel-banner">Schöne Dinge für Zuhause — klein, ehrlich, handmade</h1>
+      <p>Werkraum Muster ist ein kleiner Onlineshop für [PRODUKTART] aus Düsseldorf. Alle Produkte und Preise unten sind <strong>Beispieldaten</strong> für diese Vorlage.</p>
+    </div>
+  </section>
+
+  <section id="produkte" aria-labelledby="titel-produkte">
+    <h2 id="titel-produkte">Produkte</h2>
+    <div class="werkzeuge" role="group" aria-label="Produkte filtern und durchsuchen">
+      <div class="feld">
+        <label for="suche">Suche</label>
+        <input type="search" id="suche" placeholder="z. B. Schale">
+      </div>
+      <div class="feld">
+        <label for="filter-kategorie">Kategorie</label>
+        <select id="filter-kategorie">
+          <option value="">Alle Kategorien</option>
+        </select>
+      </div>
+      <div class="feld">
+        <label for="filter-sortierung">Sortierung</label>
+        <select id="filter-sortierung">
+          <option value="name">Name A–Z</option>
+          <option value="preis-auf">Preis aufsteigend</option>
+          <option value="preis-ab">Preis absteigend</option>
+        </select>
+      </div>
+      <button class="neben" type="button" id="filter-reset">Zurücksetzen</button>
+    </div>
+    <div class="ergebnis-zeile">
+      <span class="zaehler" id="produkt-zaehler" aria-live="polite"></span>
+      <span class="zaehler">Alle Preise inkl. 19 % MwSt., zzgl. Versand</span>
+    </div>
+    <div class="produkt-raster" id="produkt-raster"></div>
+    <p class="leer-box" id="produkt-leer" hidden>Kein Produkt passt zu deiner Suche. Bitte Suchbegriff oder Filter ändern.</p>
+  </section>
+
+  <section id="versand" aria-labelledby="titel-versand">
+    <h2 id="titel-versand">Versand und Rückgabe</h2>
+    <div class="dienstleistung">
+      <div class="dienst">
+        <h3>Versand</h3>
+        <ul>
+          <li>Versandkosten: 4,95 € pro Bestellung (Beispielwert)</li>
+          <li>Versandkostenfrei ab 50 € Bestellwert (Beispielwert)</li>
+          <li>[PLATZHALTER: Lieferzeit und Versanddienstleister]</li>
+        </ul>
+      </div>
+      <div class="dienst">
+        <h3>Preise und Steuern</h3>
+        <ul>
+          <li>Alle Preise sind Endpreise inklusive 19 % Mehrwertsteuer (Beispielsatz).</li>
+          <li>Der MwSt-Anteil wird im Warenkorb ausgewiesen.</li>
+          <li>[PLATZHALTER: Kleinunternehmerregelung ja/nein]</li>
+        </ul>
+      </div>
+      <div class="dienst">
+        <h3>Rückgabe</h3>
+        <ul>
+          <li>Du kannst die Widerrufsbelehrung unten jederzeit öffnen.</li>
+          <li>[PLATZHALTER: Rückgabefrist und -adresse]</li>
+          <li>[PLATZHALTER: Wer trägt die Rücksendekosten?]</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="kasse" aria-labelledby="titel-kasse">
+    <h2 id="titel-kasse">Kasse</h2>
+    <div class="hinweisleiste">
+      <strong>Sicherheit:</strong> Die Zahlung läuft ausschließlich über einen externen Zahlungsanbieter. Kartendaten werden in diesem Shop <strong>nie</strong> selbst eingegeben oder gespeichert. Diese Vorlage verarbeitet keine Zahlungen.
+    </div>
+    <div class="kasse-box">
+      <h3>So würde eine Bestellung ablaufen</h3>
+      <ol class="schritt-liste">
+        <li>Produkte in den Warenkorb legen und prüfen (Warenkorb-Knopf oben).</li>
+        <li>Im echten Shop: Name, Adresse und E-Mail im Bestellformular eingeben. [PLATZHALTER]</li>
+        <li>Weiterleitung zum Zahlungsanbieter — <strong>Zahlungsanbieter (Platzhalter)</strong>, z. B. Stripe Checkout. Hier passiert in dieser Vorlage nichts.</li>
+        <li>Zurück in den Shop: Bestellbestätigung. [PLATZHALTER: Bestelltext und E-Mail-Versand]</li>
+      </ol>
+      <p><button class="neben" type="button" id="kasse-widerruf">Widerrufsbelehrung öffnen (Platzhalter)</button></p>
+    </div>
+  </section>
+
+  <section id="kontakt" aria-labelledby="titel-kontakt">
+    <h2 id="titel-kontakt">Kontakt</h2>
+    <div class="dienstleistung">
+      <div class="dienst">
+        <h3>Fragen zur Bestellung?</h3>
+        <p>Werkraum Muster ([PLATZHALTER Inhaber])<br>[PLATZHALTER Straße und Hausnummer]<br>[PLATZHALTER PLZ] Düsseldorf</p>
+      </div>
+      <div class="dienst">
+        <h3>Direkt erreichbar</h3>
+        <p>Telefon: <a href="tel:+4900000000000">[Telefonnummer]</a><br>E-Mail: <a href="mailto:[E-Mail-Adresse]">[E-Mail-Adresse]</a><br>Antwortzeit: [PLATZHALTER Werktage]</p>
+      </div>
+      <div class="dienst">
+        <h3>Gut zu wissen</h3>
+        <p>Diese Seite speichert den Warenkorb nur in deinem Browser (localStorage). Es gibt keine Tracker, keine externen Skripte und keinen Server-Aufruf.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="fusszeile">
+  <div class="fuss-links">
+    <button type="button" data-dialog="dialog-impressum">Impressum</button>
+    <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button>
+    <button type="button" data-dialog="dialog-cookies">Cookie-Hinweis</button>
+    <button type="button" data-dialog="dialog-widerruf">Widerrufsbelehrung</button>
+  </div>
+  <p>Werkraum Muster — Vorlage mit Beispieldaten. Produkte, Preise und Versandkosten sind Beispielwerte.</p>
+</footer>
+
+<!-- Produktdetail-Dialog -->
+<dialog id="dialog-detail" aria-labelledby="detail-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-detail" aria-label="Dialog schließen">×</button>
+    <h2 id="detail-titel">Produktdetails</h2>
+    <div id="detail-inhalt"></div>
+    <div class="dialog-fuss">
+      <button class="neben" type="button" data-schliessen="dialog-detail">Weiter stöbern</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Warenkorb-Dialog -->
+<dialog id="dialog-wagen" aria-labelledby="wagen-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-wagen" aria-label="Dialog schließen">×</button>
+    <h2 id="wagen-titel">Dein Warenkorb</h2>
+    <div id="wagen-inhalt"></div>
+    <p class="zaehler" style="color:var(--text-2);font-size:.9rem">Preise inkl. 19 % MwSt. zzgl. Versandkosten (4,95 €, versandfrei ab 50 € — Beispielwerte).</p>
+    <div class="dialog-fuss">
+      <button class="neben" type="button" data-schliessen="dialog-wagen">Schließen</button>
+      <button class="knopf" type="button" id="wagen-zur-kasse">Zur Kasse</button>
+    </div>
+  </div>
+</dialog>
+
+<!-- Widerrufsbelehrung (Platzhalter) -->
+<dialog id="dialog-widerruf" aria-labelledby="widerruf-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-widerruf" aria-label="Dialog schließen">×</button>
+    <h2 id="widerruf-titel">Widerrufsbelehrung [PLATZHALTER]</h2>
+    <p><strong>Widerrufsrecht:</strong> [PLATZHALTER — vollständige, rechtlich geprüfte Widerrufsbelehrung hier einfügen. Mustertexte für Verträge über Warenlieferungen finden sich bei den offiziellen Rechtsquellen; bitte von einer fachkundigen Stelle prüfen lassen.]</p>
+    <p><strong>Widerrufsfolge:</strong> [PLATZHALTER Rückerstattung, Rücksendefrist, Rücksendekosten].</p>
+    <p><strong>Ausschlüsse:</strong> [PLATZHALTER z. B. personalisierte Waren].</p>
+    <div class="dialog-fuss"><button class="knopf" type="button" data-schliessen="dialog-widerruf">Schließen</button></div>
+  </div>
+</dialog>
+
+<!-- Impressum (Platzhalter) -->
+<dialog id="dialog-impressum" aria-labelledby="impressum-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-impressum" aria-label="Dialog schließen">×</button>
+    <h2 id="impressum-titel">Impressum [PLATZHALTER]</h2>
+    <p>Werkraum Muster, [PLATZHALTER Inhaber], [PLATZHALTER Straße und Hausnummer], [PLATZHALTER PLZ] Düsseldorf. Kontakt: [Telefonnummer], [E-Mail-Adresse]. Umsatzsteuer-ID: [PLATZHALTER].</p>
+    <div class="dialog-fuss"><button class="neben" type="button" data-schliessen="dialog-impressum">Schließen</button></div>
+  </div>
+</dialog>
+
+<!-- Datenschutz (Platzhalter) -->
+<dialog id="dialog-datenschutz" aria-labelledby="datenschutz-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-datenschutz" aria-label="Dialog schließen">×</button>
+    <h2 id="datenschutz-titel">Datenschutz [PLATZHALTER]</h2>
+    <p>Diese Vorlage ohne Tracker: keine Cookies, keine Analyse, keine externen Ressourcen. Der Warenkorb bleibt im localStorage deines Browsers. Für einen echten Shop gehören hier vollständige Datenschutzhinweise gemäß DSGVO, inklusive Bestell- und Zahlungsdaten. [PLATZHALTER: Datenschutzerklärung]</p>
+    <div class="dialog-fuss"><button class="neben" type="button" data-schliessen="dialog-datenschutz">Schließen</button></div>
+  </div>
+</dialog>
+
+<!-- Cookie-Hinweis (Platzhalter) -->
+<dialog id="dialog-cookies" aria-labelledby="cookies-titel">
+  <div class="dialog-innen">
+    <button class="schliessen-x" type="button" data-schliessen="dialog-cookies" aria-label="Dialog schließen">×</button>
+    <h2 id="cookies-titel">Cookie-Hinweis [PLATZHALTER]</h2>
+    <p>Diese Vorlage setzt keine Cookies. Der Warenkorb nutzt localStorage, das ist rein lokal und kann über die Browser-Einstellungen gelöscht werden. [PLATZHALTER: Cookie-Einstellungen für einen echten Shop]</p>
+    <div class="dialog-fuss"><button class="neben" type="button" data-schliessen="dialog-cookies">Verstanden</button></div>
+  </div>
+</dialog>
+
+<script>
+"use strict";
+
+// Beispieldaten: Produkte, frei erfunden. Preise in Euro inkl. 19 % MwSt (Beispielsatz).
+var PRODUKTE = [
+  { id: "p1", name: "Keramikschale „Nordlicht“", kategorie: "Keramik", preis: 24.90, beschreibung: "Handgedrehte Schale in Sandton, ca. 16 cm Durchmesser. Beispielprodukt für diese Vorlage." },
+  { id: "p2", name: "Becher „Morgenlicht“", kategorie: "Keramik", preis: 14.50, beschreibung: "Becher mit matter Glasur, ca. 300 ml. Jedes Stück leicht unterschiedlich (Beispieltext)." },
+  { id: "p3", name: "Leinendruck „Hafen“", kategorie: "Wand", preis: 59.00, beschreibung: "Abstrakter Hafendruck auf Leinen, Format 30 × 40 cm. Beispieldaten, kein echtes Motiv." },
+  { id: "p4", name: "Kerzenhalter aus Eiche", kategorie: "Holz", preis: 19.90, beschreibung: "Gefräster Kerzenhalter aus massiver Eiche, mit Teelichtgröße. Beispielangaben." },
+  { id: "p5", name: "Servierbrett „Küche“", kategorie: "Holz", preis: 34.00, beschreibung: "Brett aus geöltem Nussbaum, ca. 35 × 20 cm. Beispielprodukt ohne reales Angebot." },
+  { id: "p6", name: "Wolldecke „Ruhrblick“", kategorie: "Textil", preis: 79.00, beschreibung: "Gewebte Decke aus [PLATZHALTER Material], ca. 130 × 180 cm. Beispieltext." },
+  { id: "p7", name: "Kissenbezug Leinenlook", kategorie: "Textil", preis: 22.50, beschreibung: "Bezug 40 × 40 cm mit Reißverschluss, Hülle ohne Füllung. Beispieldaten." },
+  { id: "p8", name: "Poster-Set „Rhein“", kategorie: "Wand", preis: 29.90, beschreibung: "Drei Poster ohne Rahmen, je A3. Beispielprodukt für die Vorlage." }
+];
+var VERSANDKOSTEN = 4.95;
+var VERSANDFREI_AB = 50;
+var MWST_SATZ = 0.19;
+
+var warenkorb = ladeWarenkorb();
+
+function ladeWarenkorb() {
+  try {
+    var roh = localStorage.getItem("werkraum-warenkorb-v1");
+    if (roh) {
+      var daten = JSON.parse(roh);
+      if (daten && typeof daten === "object" && !Array.isArray(daten)) { return daten; }
+    }
+  } catch (fehler) { /* Warenkorb startet leer */ }
+  return {};
+}
+function speichereWarenkorb() {
+  try { localStorage.setItem("werkraum-warenkorb-v1", JSON.stringify(warenkorb)); }
+  catch (fehler) { /* ohne Speicherung weiterarbeiten */ }
+}
+
+function euro(wert) {
+  return wert.toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + " €";
+}
+
+// Platzhalterbild je Produkt als Inline-SVG mit Alternativtext
+function produktBild(produkt, klein) {
+  var hoehe = klein ? "70" : "150";
+  var string = '<svg viewBox="0 0 300 ' + hoehe + '" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Platzhalterbild: ' + produkt.name + '">';
+  string += '<rect width="300" height="' + hoehe + '" fill="var(--farbe-hell)"/>';
+  string += '<circle cx="150" cy="' + (hoehe / 2) + '" r="' + (hoehe / 3.2) + '" fill="var(--farbe)" opacity="0.55"/>';
+  string += '<circle cx="150" cy="' + (hoehe / 2) + '" r="' + (hoehe / 5.5) + '" fill="var(--farbe-dunkel)" opacity="0.5"/>';
+  string += '</svg>';
+  return string;
+}
+
+var suchText = "";
+var kategorie = "";
+var sortierung = "name";
+
+function gefilterteProdukte() {
+  var liste = PRODUKTE.filter(function (p) {
+    var suchPasst = suchText === "" || (p.name + " " + p.kategorie + " " + p.beschreibung).toLowerCase().indexOf(suchText) !== -1;
+    var katPasst = kategorie === "" || p.kategorie === kategorie;
+    return suchPasst && katPasst;
+  });
+  if (sortierung === "preis-auf") { liste.sort(function (a, b) { return a.preis - b.preis; }); }
+  else if (sortierung === "preis-ab") { liste.sort(function (a, b) { return b.preis - a.preis; }); }
+  else { liste.sort(function (a, b) { return a.name.localeCompare(b.name, "de"); }); }
+  return liste;
+}
+
+function produktKarte(produkt) {
+  var karte = document.createElement("article");
+  karte.className = "produkt";
+  var figur = document.createElement("figure");
+  figur.innerHTML = produktBild(produkt, true);
+  var innen = document.createElement("div");
+  innen.className = "produkt-innen";
+  var tag = document.createElement("span");
+  tag.className = "kategorie-tag";
+  tag.textContent = produkt.kategorie;
+  var titel = document.createElement("h3");
+  titel.textContent = produkt.name;
+  var preis = document.createElement("p");
+  preis.className = "preis";
+  var preisWert = document.createElement("span");
+  preisWert.textContent = euro(produkt.preis);
+  preis.appendChild(preisWert);
+  preis.appendChild(document.createTextNode(" "));
+  var klein = document.createElement("small");
+  klein.textContent = "inkl. MwSt.";
+  preis.appendChild(klein);
+  var zeile = document.createElement("div");
+  zeile.style.display = "flex";
+  zeile.style.gap = ".4rem";
+  zeile.style.marginTop = ".4rem";
+  var detailsKnopf = document.createElement("button");
+  detailsKnopf.type = "button";
+  detailsKnopf.className = "neben";
+  detailsKnopf.style.flex = "1";
+  detailsKnopf.textContent = "Details";
+  detailsKnopf.addEventListener("click", function () { oeffneDetail(produkt); });
+  var inWagenKnopf = document.createElement("button");
+  inWagenKnopf.type = "button";
+  inWagenKnopf.className = "knopf";
+  inWagenKnopf.style.flex = "1";
+  inWagenKnopf.textContent = "In den Warenkorb";
+  inWagenKnopf.addEventListener("click", function () {
+    addWarenkorb(produkt.id, 1);
+    inWagenKnopf.textContent = "Hinzugefügt ✓";
+    setTimeout(function () { inWagenKnopf.textContent = "In den Warenkorb"; }, 1200);
+  });
+  zeile.append(detailsKnopf, inWagenKnopf);
+  innen.append(tag, titel, preis, zeile);
+  karte.append(figur, innen);
+  return karte;
+}
+
+function rendereProdukte() {
+  var liste = gefilterteProdukte();
+  var raster = document.getElementById("produkt-raster");
+  raster.textContent = "";
+  liste.forEach(function (produkt) { raster.appendChild(produktKarte(produkt)); });
+  document.getElementById("produkt-leer").hidden = liste.length > 0;
+  document.getElementById("produkt-zaehler").textContent =
+    liste.length === 1 ? "1 Produkt" : liste.length + " Produkte";
+}
+
+// Kategorien-Eintrag für den Filter dynamisch aus den Daten
+function fuelleKategorien() {
+  var select = document.getElementById("filter-kategorie");
+  var namen = [];
+  PRODUKTE.forEach(function (p) { if (namen.indexOf(p.kategorie) === -1) { namen.push(p.kategorie); } });
+  namen.sort(function (a, b) { return a.localeCompare(b, "de"); });
+  namen.forEach(function (name) {
+    var option = document.createElement("option");
+    option.value = name;
+    option.textContent = name;
+    select.appendChild(option);
+  });
+}
+
+function oeffneDetail(produkt) {
+  var inhalt = document.getElementById("detail-inhalt");
+  inhalt.innerHTML = "";
+  var figur = document.createElement("figure");
+  figur.style.margin = "0 0 .7rem";
+  figur.innerHTML = produktBild(produkt, false);
+  var text = document.createElement("p");
+  text.textContent = produkt.beschreibung;
+  var preisZeile = document.createElement("p");
+  preisZeile.className = "preis";
+  preisZeile.textContent = euro(produkt.preis) + " inkl. 19 % MwSt., zzgl. Versand";
+  var zeile = document.createElement("div");
+  zeile.style.display = "flex";
+  zeile.style.gap = ".5rem";
+  zeile.style.alignItems = "center";
+  var mengenLabel = document.createElement("label");
+  mengenLabel.setAttribute("for", "detail-menge");
+  mengenLabel.textContent = "Menge:";
+  var menge = document.createElement("input");
+  menge.type = "number";
+  menge.id = "detail-menge";
+  menge.min = "1";
+  menge.max = "99";
+  menge.value = "1";
+  menge.style.width = "4.5rem";
+  var inWagen = document.createElement("button");
+  inWagen.type = "button";
+  inWagen.className = "knopf";
+  inWagen.textContent = "In den Warenkorb";
+  inWagen.addEventListener("click", function () {
+    var anzahl = parseInt(menge.value, 10);
+    if (!(anzahl >= 1 && anzahl <= 99)) { anzahl = 1; }
+    addWarenkorb(produkt.id, anzahl);
+    schliesseDialog("dialog-detail");
+    zeigeWarenkorb();
+  });
+  zeile.append(mengenLabel, menge, inWagen);
+  inhalt.append(figur, text, preisZeile, zeile);
+  var dialog = document.getElementById("dialog-detail");
+  dialog.showModal();
+  dialog.querySelector(".schliessen-x").focus();
+}
+
+// Warenkorb-Logik
+function addWarenkorb(id, anzahl) {
+  warenkorb[id] = (warenkorb[id] || 0) + anzahl;
+  if (warenkorb[id] <= 0) { delete warenkorb[id]; }
+  speichereWarenkorb();
+  aktualisiereWarenkorbAnzeige();
+}
+function setzeWarenkorb(id, anzahl) {
+  if (anzahl <= 0) { delete warenkorb[id]; }
+  else { warenkorb[id] = Math.min(99, anzahl); }
+  speichereWarenkorb();
+  aktualisiereWarenkorbAnzeige();
+}
+function wagenPositionen() {
+  return PRODUKTE
+    .filter(function (p) { return warenkorb[p.id] > 0; })
+    .map(function (p) { return { produkt: p, anzahl: warenkorb[p.id], summe: p.preis * warenkorb[p.id] }; });
+}
+function wagenZahlen() {
+  var positionen = wagenPositionen();
+  var stueck = 0;
+  var zwischensumme = 0;
+  positionen.forEach(function (pos) { stueck += pos.anzahl; zwischensumme += pos.summe; });
+  var versand = zwischensumme === 0 || zwischensumme >= VERSANDFREI_AB ? 0 : VERSANDKOSTEN;
+  var gesamt = zwischensumme + versand;
+  var mwst = gesamt - gesamt / (1 + MWST_SATZ);
+  return { positionen: positionen, stueck: stueck, zwischensumme: zwischensumme, versand: versand, gesamt: gesamt, mwst: mwst };
+}
+function aktualisiereWarenkorbAnzeige() {
+  var zahlen = wagenZahlen();
+  document.getElementById("wagen-anzahl").textContent = String(zahlen.stueck);
+  document.getElementById("wagen-anzahl").setAttribute("aria-label", zahlen.stueck + " Artikel im Warenkorb");
+  if (document.getElementById("dialog-wagen").open) { rendereWarenkorbDialog(); }
+}
+
+function rendereWarenkorbDialog() {
+  var box = document.getElementById("wagen-inhalt");
+  var zahlen = wagenZahlen();
+  box.textContent = "";
+  if (zahlen.positionen.length === 0) {
+    var leer = document.createElement("p");
+    leer.textContent = "Dein Warenkorb ist leer. Stöbere unten in den Produkten.";
+    box.appendChild(leer);
+    return;
+  }
+  var tabelle = document.createElement("table");
+  zahlen.positionen.forEach(function (pos) {
+    var reihe = document.createElement("tr");
+    var zelleProdukt = document.createElement("td");
+    var wrap = document.createElement("div");
+    wrap.className = "wagen-artikel";
+    var bild = document.createElement("span");
+    bild.innerHTML = produktBild(pos.produkt, true);
+    var namenBlock = document.createElement("span");
+    var name = document.createElement("strong");
+    name.textContent = pos.produkt.name;
+    var einzelpreis = document.createElement("span");
+    einzelpreis.style.display = "block";
+    einzelpreis.style.color = "var(--text-2)";
+    einzelpreis.style.fontSize = ".85rem";
+    einzelpreis.textContent = euro(pos.produkt.preis) + " je Stück";
+    namenBlock.append(name, einzelpreis);
+    wrap.append(bild, namenBlock);
+    zelleProdukt.appendChild(wrap);
+    var zelleMenge = document.createElement("td");
+    var menge = document.createElement("div");
+    menge.className = "menge";
+    var minus = document.createElement("button");
+    minus.type = "button";
+    minus.textContent = "−";
+    minus.setAttribute("aria-label", "Ein " + pos.produkt.name + " weniger");
+    minus.addEventListener("click", function () { setzeWarenkorb(pos.produkt.id, pos.anzahl - 1); });
+    var stueck = document.createElement("span");
+    stueck.textContent = String(pos.anzahl);
+    stueck.setAttribute("aria-label", pos.anzahl + " Stück");
+    var plus = document.createElement("button");
+    plus.type = "button";
+    plus.textContent = "+";
+    plus.setAttribute("aria-label", "Ein " + pos.produkt.name + " mehr");
+    plus.addEventListener("click", function () { setzeWarenkorb(pos.produkt.id, pos.anzahl + 1); });
+    menge.append(minus, stueck, plus);
+    zelleMenge.appendChild(menge);
+    var zelleSumme = document.createElement("td");
+    zelleSumme.className = "zahl";
+    zelleSumme.textContent = euro(pos.summe);
+    var zelleWeg = document.createElement("td");
+    var weg = document.createElement("button");
+    weg.type = "button";
+    weg.className = "entfernen";
+    weg.textContent = "Entfernen";
+    weg.setAttribute("aria-label", pos.produkt.name + " aus dem Warenkorb entfernen");
+    weg.addEventListener("click", function () { setzeWarenkorb(pos.produkt.id, 0); });
+    zelleWeg.appendChild(weg);
+    reihe.append(zelleProdukt, zelleMenge, zelleSumme, zelleWeg);
+    tabelle.appendChild(reihe);
+  });
+  var kopf = tabelle.createTHead().insertRow();
+  kopf.innerHTML = '<th scope="col">Artikel</th><th scope="col">Menge</th><th scope="col" class="zahl">Summe</th><th scope="col"><span class="sr-only">Aktionen</span></th>';
+  var fuss = tabelle.createTFoot();
+  var reiheZwischen = fuss.insertRow();
+  reiheZwischen.className = "summen";
+  var zelleZLabel = reiheZwischen.insertCell();
+  zelleZLabel.colSpan = 2;
+  zelleZLabel.textContent = "Zwischensumme";
+  var zelleZWert = reiheZwischen.insertCell();
+  zelleZWert.className = "zahl";
+  zelleZWert.colSpan = 2;
+  zelleZWert.textContent = euro(zahlen.zwischensumme);
+  var reiheVersand = fuss.insertRow();
+  reiheVersand.className = "summen";
+  var zelleVLabel = reiheVersand.insertCell();
+  zelleVLabel.colSpan = 2;
+  zelleVLabel.textContent = zahlen.versand === 0 ? "Versand (versandkostenfrei)" : "Versand";
+  var zelleVWert = reiheVersand.insertCell();
+  zelleVWert.className = "zahl";
+  zelleVWert.colSpan = 2;
+  zelleVWert.textContent = zahlen.versand === 0 ? "0,00 €" : euro(zahlen.versand);
+  var reiheMwst = fuss.insertRow();
+  reiheMwst.className = "summen";
+  var zelleMLabel = reiheMwst.insertCell();
+  zelleMLabel.colSpan = 2;
+  zelleMLabel.textContent = "davon 19 % MwSt.";
+  var zelleMWert = reiheMwst.insertCell();
+  zelleMWert.className = "zahl";
+  zelleMWert.colSpan = 2;
+  zelleMWert.textContent = euro(zahlen.mwst);
+  var reiheGesamt = fuss.insertRow();
+  reiheGesamt.className = "summen";
+  var zelleGLabel = reiheGesamt.insertCell();
+  zelleGLabel.colSpan = 2;
+  zelleGLabel.textContent = "Gesamt";
+  var zelleGWert = reiheGesamt.insertCell();
+  zelleGWert.className = "zahl";
+  zelleGWert.colSpan = 2;
+  zelleGWert.textContent = euro(zahlen.gesamt);
+  zelleGWert.style.fontWeight = "800";
+  var hinweis = document.createElement("p");
+  hinweis.style.fontSize = ".95rem";
+  hinweis.innerHTML = "Beim Klick auf <strong>Zur Kasse</strong> würde im echten Shop die Weiterleitung zum <strong>Zahlungsanbieter (Platzhalter)</strong> folgen. In dieser Vorlage passiert hier nichts, und keine Kartendaten werden erhoben.";
+  box.append(tabelle, hinweis);
+}
+
+function zeigeWarenkorb() {
+  rendereWarenkorbDialog();
+  var dialog = document.getElementById("dialog-wagen");
+  dialog.showModal();
+  dialog.querySelector(".schliessen-x").focus();
+}
+
+// Ereignisse verbinden
+document.getElementById("suche").addEventListener("input", function (ereignis) {
+  suchText = ereignis.target.value.trim().toLowerCase();
+  rendereProdukte();
+});
+document.getElementById("filter-kategorie").addEventListener("change", function (ereignis) {
+  kategorie = ereignis.target.value;
+  rendereProdukte();
+});
+document.getElementById("filter-sortierung").addEventListener("change", function (ereignis) {
+  sortierung = ereignis.target.value;
+  rendereProdukte();
+});
+document.getElementById("filter-reset").addEventListener("click", function () {
+  suchText = "";
+  kategorie = "";
+  sortierung = "name";
+  document.getElementById("suche").value = "";
+  document.getElementById("filter-kategorie").value = "";
+  document.getElementById("filter-sortierung").value = "name";
+  rendereProdukte();
+});
+document.getElementById("wagen-oeffnen").addEventListener("click", zeigeWarenkorb);
+document.getElementById("wagen-zur-kasse").addEventListener("click", function () {
+  schliesseDialog("dialog-wagen");
+  var ziel = document.getElementById("kasse");
+  ziel.scrollIntoView({ behavior: "smooth" });
+});
+document.getElementById("kasse-widerruf").addEventListener("click", function () {
+  var dialog = document.getElementById("dialog-widerruf");
+  dialog.showModal();
+});
+function schliesseDialog(id) {
+  var dialog = document.getElementById(id);
+  if (typeof dialog.close === "function") { dialog.close(); }
+}
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () { schliesseDialog(knopf.getAttribute("data-schliessen")); });
+});
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dialog = document.getElementById(knopf.getAttribute("data-dialog"));
+    dialog.showModal();
+  });
+});
+
+// Start
+fuelleKategorien();
+aktualisiereWarenkorbAnzeige();
+rendereProdukte();
+</script>
+</body>
+</html>

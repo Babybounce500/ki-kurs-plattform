@@ -1,0 +1,772 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp · Kontaktverwaltung mit Kanban-Board</title>
+<meta name="description" content="Vorlage: Kanban-Kontaktverwaltung mit fünf Statusspalten, Drag-and-drop und Tastaturalternative, Notizen, Suche, Wiedervorlage und CSV-Export. Alle 15 Kontakte sind erfundene Beispieldaten und bleiben im Browser.">
+<style>
+/* ---------- Grundvariablen (eigene Hauptfarbe: Amber) ---------- */
+:root{
+  --haupt:#b45309; --haupt-dunkel:#92400e; --haupt-flaeche:#fef3c7;
+  --text:#1c1917; --text-leise:#57534e; --hintergrund:#faf7f2; --karte:#ffffff;
+  --linie:#e2ddd4; --ok:#047857; --fehler:#b91c1c;
+  --radius:12px; --abstand:1rem;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --text:#ede9e3; --text-leise:#a8a29e; --hintergrund:#141210; --karte:#211d18;
+    --linie:#3d362e; --haupt-flaeche:#3f2d0d; --ok:#6ee7b7; --fehler:#fca5a5;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.55}
+:focus-visible{outline:3px solid var(--haupt);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Kopf und Werkzeugleiste ---------- */
+.kopf{background:var(--haupt);color:#fff;padding:.8rem var(--abstand)}
+.kopf-inhalt{max-width:1400px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.kopf h1{font-size:1.25rem;margin:0}
+.kopf .zaehler{font-size:.85rem;color:#fde68a}
+.werkzeuge{max-width:1400px;margin:.8rem auto 0;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.werkzeuge input[type="search"],.werkzeuge select{font:inherit;padding:.5rem .7rem;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+.werkzeuge input[type="search"]{flex:1 1 12rem}
+.knopf{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.knopf:hover{border-color:var(--haupt);color:var(--haupt)}
+.knopf.primaer{background:var(--haupt);border-color:var(--haupt);color:#fff;font-weight:700}
+.knopf.primaer:hover{background:var(--haupt-dunkel);color:#fff}
+.knopf.gefahren:hover{border-color:var(--fehler);color:var(--fehler)}
+
+main{max-width:1400px;margin:0 auto;padding:1rem var(--abstand) 3rem}
+.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+.meldung{display:none;margin:.6rem 0;padding:.6rem .85rem;border-radius:8px;font-size:.9rem}
+.meldung.fehler{display:block;background:#fee2e2;color:var(--fehler)}
+.meldung.ok{display:block;background:#d1fae5;color:var(--ok)}
+@media (prefers-color-scheme: dark){.meldung.fehler{background:#450a0a}.meldung.ok{background:#064e3b}}
+
+/* ---------- Wiedervorlage heute ---------- */
+#wiedervorlage-panel{margin-bottom:1rem}
+#heute-liste{list-style:none;margin:.5rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+#heute-liste li{border:1px solid var(--haupt);background:var(--haupt-flaeche);border-radius:999px;padding:.3rem .4rem .3rem .9rem;display:flex;gap:.4rem;align-items:center;font-size:.88rem}
+#heute-liste .mini-knopf{border-radius:999px}
+.leer-hinweis{color:var(--text-leise);font-size:.9rem;margin:.5rem 0 0}
+
+/* ---------- Kanban-Board ---------- */
+.board{display:grid;gap:.8rem;grid-template-columns:1fr}
+@media (min-width:640px){.board{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:1100px){.board{grid-template-columns:repeat(5,1fr)}}
+.spalte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.7rem;min-height:8rem;display:flex;flex-direction:column}
+.spalte.ueber-flug{border-color:var(--haupt);background:var(--haupt-flaeche)}
+.spalte h2{font-size:.95rem;margin:0 0 .6rem;display:flex;justify-content:space-between;align-items:baseline}
+.spalte h2 .anzahl{font-size:.78rem;color:var(--text-leise);font-weight:400}
+.kartenliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.55rem;min-height:3rem;flex:1}
+.karte{background:var(--hintergrund);border:1px solid var(--linie);border-radius:10px;padding:.6rem;cursor:grab}
+.karte.wird-geschoben{opacity:.45}
+.karte:focus-visible{border-color:var(--haupt)}
+.karte h3{font-size:.92rem;margin:0 0 .15rem}
+.karte .person{font-size:.8rem;color:var(--text-leise);margin:0 0 .3rem}
+.karte .zeile{display:flex;flex-wrap:wrap;gap:.3rem;margin-bottom:.35rem}
+.tag-chip{font-size:.72rem;border:1px solid var(--linie);border-radius:999px;padding:.05rem .5rem;color:var(--text-leise)}
+.wiedervorlage-chip{font-size:.72rem;border:1px solid var(--haupt);color:var(--haupt);border-radius:999px;padding:.05rem .5rem}
+.karte .werkzeuge{display:flex;flex-wrap:wrap;gap:.25rem}
+.mini-knopf{font:inherit;font-size:.74rem;background:var(--karte);border:1px solid var(--linie);color:var(--text);border-radius:6px;padding:.22rem .45rem;cursor:pointer}
+.mini-knopf:hover{border-color:var(--haupt)}
+.spalte.leer .leer-hinweis{padding:.6rem;border:1px dashed var(--linie);border-radius:8px;text-align:center}
+
+/* ---------- Kontakt-Dialog ---------- */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:38rem;width:calc(100% - 2rem);max-height:90vh;overflow-y:auto;background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(20,18,16,.7)}
+dialog h2{margin:0 0 .8rem;font-size:1.1rem}
+.feld{margin-bottom:.75rem}
+.feld label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.2rem}
+.feld input,.feld select,.feld textarea{width:100%;padding:.5rem .65rem;font:inherit;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+.reihe-2{display:grid;gap:.7rem;grid-template-columns:1fr}
+@media (min-width:560px){.reihe-2{grid-template-columns:1fr 1fr}}
+.notiz-box{border:1px solid var(--linie);border-radius:8px;padding:.6rem;margin-bottom:.75rem}
+.notiz-box ul{list-style:none;margin:.3rem 0 0;padding:0}
+.notiz-box li{font-size:.85rem;padding:.25rem 0;border-bottom:1px dashed var(--linie)}
+.notiz-box li:last-child{border-bottom:0}
+.notiz-box .notiz-datum{color:var(--text-leise);font-size:.75rem}
+dialog .dialogfuss{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:flex-end;margin-top:1rem}
+
+footer{border-top:1px solid var(--linie);color:var(--text-leise);font-size:.85rem;padding:1rem var(--abstand) 2rem;max-width:1400px;margin:0 auto}
+footer p{margin:.3rem 0}
+.dsgvo{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.8rem 1rem;margin-top:.6rem;font-size:.85rem}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-inhalt">
+    <h1>MeineApp · Kontakte</h1>
+    <span class="zaehler" id="kontakt-zaehler" aria-live="polite"></span>
+  </div>
+  <div class="werkzeuge">
+    <label class="sr-only" for="suche">Kontakte durchsuchen</label>
+    <input type="search" id="suche" placeholder="Suche: Firma, Person, E-Mail, Schlagwort, Notiz …">
+    <label class="sr-only" for="tag-filter">Nach Schlagwort filtern</label>
+    <select id="tag-filter"><option value="">Alle Schlagwörter</option></select>
+    <button type="button" class="knopf primaer" id="neuer-kontakt">+ Neuer Kontakt</button>
+    <button type="button" class="knopf" id="csv-export">CSV-Export</button>
+    <button type="button" class="knopf" id="json-export">JSON-Export</button>
+    <button type="button" class="knopf" id="json-import">JSON-Import</button>
+    <input type="file" id="json-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Kontakten auswählen">
+  </div>
+</header>
+
+<main>
+  <p class="meldung" id="globale-meldung" role="status"></p>
+
+  <!-- ================= Wiedervorlage heute ================= -->
+  <section class="panel" id="wiedervorlage-panel" aria-labelledby="titel-wiedervorlage">
+    <h2 id="titel-wiedervorlage" style="font-size:1rem;margin:0">Wiedervorlage: fällig heute</h2>
+    <ul id="heute-liste"></ul>
+    <p class="leer-hinweis" id="heute-leer"></p>
+  </section>
+
+  <!-- ================= Kanban ================= -->
+  <section aria-labelledby="titel-board">
+    <h2 id="titel-board" class="sr-only">Kanban-Board</h2>
+    <p style="font-size:.88rem;color:var(--text-leise);margin:.2rem 0 .6rem">
+      Karten lassen sich mit der Maus in eine andere Spalte ziehen. Für die Tastaturbedienung hat jede Karte
+      die Knöpfe „←“ und „→“ zum Wechseln des Status sowie „Bearbeiten“ und „Notiz“.
+    </p>
+    <div class="board" id="board"></div>
+    <p class="hinweis sr-only" id="verschiebe-ansage" aria-live="assertive"></p>
+  </section>
+</main>
+
+<!-- ================= Kontakt-Dialog ================= -->
+<dialog id="kontakt-dialog" aria-labelledby="kontakt-dialog-titel">
+  <h2 id="kontakt-dialog-titel">Kontakt</h2>
+  <form id="kontakt-formular" novalidate>
+    <div class="reihe-2">
+      <div class="feld">
+        <label for="f-firma">Firma (Pflicht)</label>
+        <input type="text" id="f-firma" required>
+      </div>
+      <div class="feld">
+        <label for="f-person">Ansprechperson</label>
+        <input type="text" id="f-person" autocomplete="off">
+      </div>
+      <div class="feld">
+        <label for="f-email">E-Mail</label>
+        <input type="email" id="f-email">
+      </div>
+      <div class="feld">
+        <label for="f-telefon">Telefon</label>
+        <input type="tel" id="f-telefon">
+      </div>
+      <div class="feld">
+        <label for="f-status">Status</label>
+        <select id="f-status"></select>
+      </div>
+      <div class="feld">
+        <label for="f-potenzial">Potenzial in € (Beispielangabe)</label>
+        <input type="number" id="f-potenzial" min="0" step="100">
+      </div>
+      <div class="feld">
+        <label for="f-tags">Schlagwörter (mit Komma trennen)</label>
+        <input type="text" id="f-tags" placeholder="z. B. handwerk, lead">
+      </div>
+      <div class="feld">
+        <label for="f-wiedervorlage">Wiedervorlage am</label>
+        <input type="date" id="f-wiedervorlage">
+      </div>
+    </div>
+    <p class="meldung" id="formular-fehler"></p>
+    <div class="notiz-box" id="notiz-box" hidden>
+      <strong style="font-size:.88rem">Notizen (mit Datum)</strong>
+      <ul id="notiz-liste"></ul>
+      <label for="f-neue-notiz" style="font-weight:600;font-size:.85rem;display:block;margin:.5rem 0 .2rem">Neue Notiz</label>
+      <textarea id="f-neue-notiz" rows="2" placeholder="Notiz schreiben …"></textarea>
+      <button type="button" class="knopf" id="notiz-speichern" style="margin-top:.4rem">Notiz mit heutigem Datum speichern</button>
+    </div>
+    <div class="dialogfuss">
+      <button type="button" class="knopf gefahren" id="kontakt-loeschen" hidden>Löschen</button>
+      <button type="button" class="knopf" id="dialog-abbrechen">Abbrechen</button>
+      <button type="submit" class="knopf primaer" id="kontakt-speichern">Speichern</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- ================= Recht ================= -->
+<dialog id="datenschutz-dialog" aria-labelledby="ds-titel">
+  <h2 id="ds-titel">Datenschutz (Platzhalter)</h2>
+  <p>Diese Vorlage speichert alle Kontakte, Notizen und Termine ausschließlich in diesem Browser (localStorage). Es gibt keinen Server, keine Übertragung und keine Analysewerkzeuge. Der einzige gespeicherte Hinweis ist, dass dieser Cookie-Hinweis bestätigt wurde.</p>
+  <p><strong>DSGVO-Hinweis:</strong> In einer echten Anwendung sind Kontakt- und Notizdaten personenbezogene Daten im Sinne der DSGVO. Vor Veröffentlichung sind zu klären: [PLATZHALTER] Rechtsgrundlage, Informationspflichten, Auftragsverarbeiter, Speicherdauer und Löschkonzept sowie Rechte der betroffenen Personen.</p>
+  <form method="dialog" style="text-align:right"><button class="knopf">Schließen</button></form>
+</dialog>
+
+<dialog id="impressum-dialog" aria-labelledby="imp-titel">
+  <h2 id="imp-titel">Impressum (Platzhalter)</h2>
+  <p><strong>[PLATZHALTER Firmenname]</strong> · [PLATZHALTER Anschrift] · [PLATZHALTER Kontakt]<br>
+     Vertreten durch: [PLATZHALTER Person] · USt-IdNr.: [PLATZHALTER]</p>
+  <p>Platzhaltertext der Vorlage; vor Veröffentlichung vollständige Pflichtangaben nach § 5 DDG ergänzen.</p>
+  <form method="dialog" style="text-align:right"><button class="knopf">Schließen</button></form>
+</dialog>
+
+<div class="cookie-hinweis" id="cookie-hinweis" role="region" aria-label="Hinweis zum lokalen Speicher" style="position:fixed;left:var(--abstand);bottom:var(--abstand);z-index:30;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.6rem .8rem;max-width:22rem;box-shadow:0 6px 18px rgba(0,0,0,.2);font-size:.8rem">
+  <p style="margin:0 0 .4rem">Technisch notwendige Speicherung nur im lokalen Speicher dieses Browsers; keine Cookies, keine Weitergabe. [PLATZHALTER: echte Anwendung prüft Einwilligungsbedarf.]</p>
+  <button type="button" class="mini-knopf" id="cookie-ok">Verstanden</button>
+</div>
+
+<footer>
+  <p><strong>DSGVO-Hinweis:</strong> Alle personenbezogenen Daten dieser Demo (erfundene Firmen, Personen, Notizen) bleiben ausschließlich in diesem Browser und können jederzeit über „Beispieldaten zurücksetzen“ oder die Browser-Einstellungen gelöscht werden. Diese Vorlage überträgt nichts und hat keinen Server.</p>
+  <div class="dsgvo">
+    [PLATZHALTER] Für den echten Betrieb ergänzen Sie: benannte Verarbeitungszwecke, Rechtsgrundlagen, Speicherfristen,
+    Empfänger und das Verfahren zur Auskunft und Löschung. Kontakt: [PLATZHALTER Datenschutzkontakt].
+  </div>
+  <p style="margin-top:.6rem">Vorlage mit Beispieldaten · 15 erfundene Kontakte ·
+    <button type="button" class="knopf" id="fuss-datenschutz">Datenschutz</button>
+    <button type="button" class="knopf" id="fuss-impressum">Impressum</button>
+    <button type="button" class="knopf" id="beispiel-zurueck">Beispieldaten zurücksetzen</button>
+  </p>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   Beispieldaten: 15 erfundene Kontakte. Status: neu, im-gespraech,
+   angebot, gewonnen, verloren. Wiedervorlage- und Notizdaten werden
+   relativ zu „heute“ erzeugt, damit die Erinnerungsliste immer etwas
+   zeigt. Zum Austauschen einfach hier Objekte ergänzen oder entfernen.
+   ===================================================================== */
+var STATUS_LISTE = [
+  { id: "neu", titel: "Neu" },
+  { id: "im-gespraech", titel: "Im Gespräch" },
+  { id: "angebot", titel: "Angebot" },
+  { id: "gewonnen", titel: "Gewonnen" },
+  { id: "verloren", titel: "Verloren" }
+];
+var SPEICHER = "meineapp-crm-v1";
+var SPEICHER_COOKIE = "meineapp-crm-cookie-v1";
+
+function isoPlus(tage) {
+  var d = new Date();
+  d.setDate(d.getDate() + tage);
+  var m = String(d.getMonth() + 1).padStart(2, "0");
+  var t = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + m + "-" + t;
+}
+function heuteIso() { return isoPlus(0); }
+
+var BEISPIEL_KONTAKTE = [
+  { id: 1,  firma: "Nordlicht Werkzeugbau",       person: "Frau Bergmann",   email: "bergmann@nordlicht-beispiel.example", telefon: "+49 000 111 22 01", status: "neu",         tags: ["industrie", "lead"],   potenzial: 4500,  wiedervorlage: isoPlus(0),  notizen: [{ datum: isoPlus(-2), text: "Anfrage über Empfehlung erhalten, Rückruf zugesagt." }] },
+  { id: 2,  firma: "Alpenhof Landtechnik",        person: "Herr Gruber",     email: "gruber@alpenhof-beispiel.example",    telefon: "+49 000 111 22 02", status: "neu",         tags: ["landwirtschaft"],      potenzial: 2800,  wiedervorlage: "",          notizen: [] },
+  { id: 3,  firma: "Stadtwerke Beispielburg",     person: "Frau Kaya",       email: "kaya@stadtwerke-beispiel.example",    telefon: "+49 000 111 22 03", status: "im-gespraech",tags: ["oeffentlich", "lead"],  potenzial: 12000, wiedervorlage: isoPlus(0),  notizen: [{ datum: isoPlus(-4), text: "Zweites Gespräch: Interesse an Schulung geäußert." }, { datum: isoPlus(-1), text: "Checkliste Datenschutz hingeschickt." }] },
+  { id: 4,  firma: "Buchhandlung Papierstau",     person: "Herr Lindqvist",  email: "lindqvist@papierstau-beispiel.example", telefon: "+49 000 111 22 04", status: "im-gespraech", tags: ["handel"],            potenzial: 900,   wiedervorlage: isoPlus(2),  notizen: [{ datum: isoPlus(-6), text: "Kleines Budget, großer Zeitdruck vor Saisonstart." }] },
+  { id: 5,  firma: "Rheinblick Logistik",         person: "Frau Duarte",     email: "duarte@rheinblick-beispiel.example",  telefon: "+49 000 111 22 05", status: "angebot",     tags: ["logistik"],            potenzial: 18000, wiedervorlage: isoPlus(1),  notizen: [{ datum: isoPlus(-3), text: "Angebot verschickt, Nachfrage zu Laufzeit offen." }] },
+  { id: 6,  firma: "Elbquai Digital GmbH",        person: "Herr Sowinski",   email: "sowinski@elbquai-beispiel.example",   telefon: "+49 000 111 22 06", status: "angebot",     tags: ["it", "wiederverkauf"], potenzial: 7300,  wiedervorlage: "",          notizen: [] },
+  { id: 7,  firma: "Fleischerei Klinger",         person: "Herr Klinger",    email: "klinger@metzger-beispiel.example",    telefon: "+49 000 111 22 07", status: "gewonnen",    tags: ["handel", "empfehlung"], potenzial: 1500, wiedervorlage: "",          notizen: [{ datum: isoPlus(-14), text: "Vertrag unterschrieben, Einführung im April." }] },
+  { id: 8,  firma: "Praxis Sonnenstraße",         person: "Frau Dr. Ahmed",  email: "praxis@sonnenstr-beispiel.example",   telefon: "+49 000 111 22 08", status: "gewonnen",    tags: ["gesundheit"],          potenzial: 3400,  wiedervorlage: isoPlus(30), notizen: [{ datum: isoPlus(-10), text: "Projektstart vereinbart." }] },
+  { id: 9,  firma: "Weserpark Immobilien",        person: "Herr Rademacher", email: "rademacher@weserpark-beispiel.example", telefon: "+49 000 111 22 09", status: "verloren",  tags: ["immobilien"],          potenzial: 5000,  wiedervorlage: "",          notizen: [{ datum: isoPlus(-20), text: "Hat intern entschieden, kein Grund genannt. In 6 Monaten erneut freundlich melden." }] },
+  { id: 10, firma: "Schwarzwald Hüttenbau",       person: "Frau Maier",      email: "maier@huetten-beispiel.example",      telefon: "+49 000 111 22 10", status: "neu",         tags: ["handwerk", "lead"],    potenzial: 2200,  wiedervorlage: isoPlus(3),  notizen: [] },
+  { id: 11, firma: "Küstenfisch Seefahrts GmbH",  person: "Herr Peters",     email: "peters@kuestenfisch-beispiel.example", telefon: "+49 000 111 22 11", status: "im-gespraech", tags: ["nahrung"],           potenzial: 3900,  wiedervorlage: isoPlus(-1), notizen: [{ datum: isoPlus(-5), text: "Erinnerung: Probeanruf versprochen, dann nicht passiert." }] },
+  { id: 12, firma: "Gartenbau Lindenhof",         person: "Frau Straub",     email: "straub@lindenhof-beispiel.example",   telefon: "+49 000 111 22 12", status: "angebot",     tags: ["gartenbau"],           potenzial: 2600,  wiedervorlage: isoPlus(0),  notizen: [{ datum: isoPlus(-2), text: "Wünscht Vergleich zweier Pakete bis Freitag." }] },
+  { id: 13, firma: "Modenhaus Eller",             person: "Frau Eller",      email: "eller@modenhaus-beispiel.example",    telefon: "+49 000 111 22 13", status: "neu",         tags: ["handel", "lead"],      potenzial: 1200,  wiedervorlage: "",          notizen: [] },
+  { id: 14, firma: "Bergwerk Atelier e. K.",      person: "Herr Wagner",     email: "wagner@bergwerk-beispiel.example",    telefon: "+49 000 111 22 14", status: "verloren",    tags: ["it"],                  potenzial: 800,   wiedervorlage: "",          notizen: [{ datum: isoPlus(-30), text: "Zu kleines Projekt für diesjährigen Fokus." }] },
+  { id: 15, firma: "Spreewald Konserven",         person: "Herr Nowak",      email: "nowak@spreewald-beispiel.example",    telefon: "+49 000 111 22 15", status: "im-gespraech", tags: ["nahrung", "empfehlung"], potenzial: 6100, wiedervorlage: isoPlus(5), notizen: [{ datum: isoPlus(-7), text: "Braucht Referenz aus eigener Branche." }] }
+];
+
+var kontakte = [];
+var naechsteId = 1;
+var suchText = "";
+var tagFilter = "";
+var gesperrteKarte = null; // id der gerade gezogenen Karte
+var dialogKontaktId = null;
+
+/* ================= Speichern ================= */
+function speichereKontakte() {
+  try {
+    localStorage.setItem(SPEICHER, JSON.stringify({ kontakte: kontakte, naechsteId: naechsteId }));
+  } catch (fehler) { /* ohne Speicherung weiter */ }
+}
+function ladeKontakte() {
+  try {
+    var roh = localStorage.getItem(SPEICHER);
+    if (roh) {
+      var daten = JSON.parse(roh);
+      if (daten && Array.isArray(daten.kontakte) && daten.kontakte.length) {
+        kontakte = daten.kontakte;
+        naechsteId = daten.naechsteId || (kontakte.length + 1);
+        return;
+      }
+    }
+  } catch (fehler) { /* Beispieldaten verwenden */ }
+  kontakte = JSON.parse(JSON.stringify(BEISPIEL_KONTAKTE));
+  naechsteId = kontakte.length + 1;
+  speichereKontakte();
+}
+
+/* ================= Meldungen ================= */
+function zeigeMeldung(text, art) {
+  var box = document.getElementById("globale-meldung");
+  box.className = "meldung " + (art || "");
+  box.textContent = text;
+}
+function statusTitel(id) {
+  var titel = id;
+  STATUS_LISTE.forEach(function (s) { if (s.id === id) { titel = s.titel; } });
+  return titel;
+}
+function datumKurz(iso) {
+  if (!iso) { return ""; }
+  var teile = iso.split("-");
+  return teile[2] + "." + teile[1] + "." + teile[0];
+}
+
+/* ================= Filter ================= */
+function kontaktSichtbar(k) {
+  var passtTag = !tagFilter || k.tags.indexOf(tagFilter) !== -1;
+  if (!passtTag) { return false; }
+  if (!suchText) { return true; }
+  var heu = (k.firma + " " + k.person + " " + k.email + " " + k.tags.join(" ") + " " +
+    k.notizen.map(function (n) { return n.text; }).join(" ")).toLowerCase();
+  return heu.indexOf(suchText.toLowerCase()) !== -1;
+}
+function fuelleTagFilter() {
+  var select = document.getElementById("tag-filter");
+  var menge = {};
+  kontakte.forEach(function (k) { k.tags.forEach(function (t) { menge[t] = true; }); });
+  var aktueller = tagFilter;
+  select.textContent = "";
+  var erster = document.createElement("option");
+  erster.value = "";
+  erster.textContent = "Alle Schlagwörter";
+  select.appendChild(erster);
+  Object.keys(menge).sort().forEach(function (t) {
+    var opt = document.createElement("option");
+    opt.value = t;
+    opt.textContent = t;
+    select.appendChild(opt);
+  });
+  select.value = aktueller;
+  if (select.value !== aktueller) { tagFilter = ""; select.value = ""; }
+}
+
+/* ================= Board rendern ================= */
+function baueBoard() {
+  var board = document.getElementById("board");
+  board.textContent = "";
+  fuelleTagFilter();
+  var gesamt = 0;
+  STATUS_LISTE.forEach(function (status) {
+    var spalte = document.createElement("section");
+    spalte.className = "spalte";
+    spalte.dataset.status = status.id;
+    spalte.setAttribute("aria-label", "Spalte " + status.titel);
+    var kopf = document.createElement("h2");
+    kopf.textContent = status.titel;
+    var listeK = kontakte.filter(function (k) { return k.status === status.id && kontaktSichtbar(k); });
+    var anzahl = document.createElement("span");
+    anzahl.className = "anzahl";
+    anzahl.textContent = listeK.length + (listeK.length === 1 ? " Kontakt" : " Kontakte");
+    kopf.appendChild(anzahl);
+    spalte.appendChild(kopf);
+    var ul = document.createElement("ul");
+    ul.className = "kartenliste";
+    listeK.forEach(function (k) { ul.appendChild(baueKarte(k)); });
+    spalte.appendChild(ul);
+    if (!listeK.length) {
+      var leer = document.createElement("li");
+      leer.className = "leer-hinweis";
+      leer.textContent = "Keine Karte.";
+      ul.appendChild(leer);
+    }
+    // Drag-and-drop-Ziele
+    spalte.addEventListener("dragover", function (e) { e.preventDefault(); spalte.classList.add("ueber-flug"); });
+    spalte.addEventListener("dragleave", function () { spalte.classList.remove("ueber-flug"); });
+    spalte.addEventListener("drop", function (e) {
+      e.preventDefault();
+      spalte.classList.remove("ueber-flug");
+      if (gesperrteKarte === null) { return; }
+      verschiebeKontakt(gesperrteKarte, status.id);
+      gesperrteKarte = null;
+    });
+    board.appendChild(spalte);
+  });
+  gesamt = kontakte.filter(kontaktSichtbar).length;
+  document.getElementById("kontakt-zaehler").textContent =
+    gesamt + " von " + kontakte.length + " Kontakten sichtbar";
+  baueHeuteListe();
+}
+function baueKarte(k) {
+  var li = document.createElement("li");
+  li.className = "karte";
+  li.draggable = true;
+  li.tabIndex = 0;
+  li.dataset.id = k.id;
+  li.setAttribute("aria-label", "Kontakt " + k.firma + ", Status " + statusTitel(k.status));
+  var h3 = document.createElement("h3");
+  h3.textContent = k.firma;
+  var person = document.createElement("p");
+  person.className = "person";
+  person.textContent = [k.person, k.email].filter(Boolean).join(" · ") || "–";
+  var zeile = document.createElement("div");
+  zeile.className = "zeile";
+  if (k.potenzial) {
+    var pot = document.createElement("span");
+    pot.className = "tag-chip";
+    pot.textContent = Number(k.potenzial).toLocaleString("de-DE") + " €";
+    zeile.appendChild(pot);
+  }
+  k.tags.forEach(function (t) {
+    var chip = document.createElement("span");
+    chip.className = "tag-chip";
+    chip.textContent = t;
+    zeile.appendChild(chip);
+  });
+  if (k.wiedervorlage) {
+    var wv = document.createElement("span");
+    wv.className = "wiedervorlage-chip";
+    wv.textContent = "Wiedervorlage " + datumKurz(k.wiedervorlage);
+    zeile.appendChild(wv);
+  }
+  if (k.notizen.length) {
+    var nz = document.createElement("span");
+    nz.className = "tag-chip";
+    nz.textContent = k.notizen.length + (k.notizen.length === 1 ? " Notiz" : " Notizen");
+    zeile.appendChild(nz);
+  }
+  var werkzeuge = document.createElement("div");
+  werkzeuge.className = "werkzeuge";
+  function miniknopf(label, ariaLabel, aktion, deaktiviert) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "mini-knopf";
+    b.textContent = label;
+    b.setAttribute("aria-label", ariaLabel);
+    if (deaktiviert) { b.disabled = true; }
+    b.addEventListener("click", aktion);
+    return b;
+  }
+  var index = STATUS_LISTE.findIndex(function (s) { return s.id === k.status; });
+  werkzeuge.appendChild(miniknopf("←", "Status von " + k.firma + " eine Stufe zurück", function () {
+    if (index > 0) { verschiebeKontakt(k.id, STATUS_LISTE[index - 1].id); }
+  }, index === 0));
+  werkzeuge.appendChild(miniknopf("→", "Status von " + k.firma + " eine Stufe weiter", function () {
+    if (index < STATUS_LISTE.length - 1) { verschiebeKontakt(k.id, STATUS_LISTE[index + 1].id); }
+  }, index === STATUS_LISTE.length - 1));
+  werkzeuge.appendChild(miniknopf("Bearbeiten", k.firma + " bearbeiten", function () { oeffneDialog(k.id); }));
+  werkzeuge.appendChild(miniknopf("Notiz", "Notiz zu " + k.firma + " hinzufügen", function () { oeffneDialog(k.id, true); }));
+  li.addEventListener("dragstart", function (e) {
+    gesperrteKarte = k.id;
+    li.classList.add("wird-geschoben");
+    if (e.dataTransfer) {
+      e.dataTransfer.effectAllowed = "move";
+      try { e.dataTransfer.setData("text/plain", String(k.id)); } catch (fehler) { /* optional */ }
+    }
+  });
+  li.addEventListener("dragend", function () {
+    li.classList.remove("wird-geschoben");
+    gesperrteKarte = null;
+  });
+  li.append(h3, person, zeile, werkzeuge);
+  return li;
+}
+function verschiebeKontakt(id, neuerStatus) {
+  var ziel = null;
+  kontakte.forEach(function (k) { if (k.id === id) { ziel = k; } });
+  if (!ziel || ziel.status === neuerStatus) { return; }
+  var alt = statusTitel(ziel.status);
+  ziel.status = neuerStatus;
+  speichereKontakte();
+  baueBoard();
+  document.getElementById("verschiebe-ansage").textContent =
+    ziel.firma + " wurde von „" + alt + "“ nach „" + statusTitel(neuerStatus) + "“ verschoben.";
+  zeigeMeldung(ziel.firma + " → " + statusTitel(neuerStatus) + ".", "ok");
+}
+
+/* ================= Wiedervorlage heute ================= */
+function baueHeuteListe() {
+  var liste = document.getElementById("heute-liste");
+  liste.textContent = "";
+  var heute = heuteIso();
+  var faellig = kontakte.filter(function (k) {
+    return k.wiedervorlage && k.wiedervorlage <= heute && k.status !== "gewonnen" && k.status !== "verloren";
+  }).sort(function (a, b) { return a.wiedervorlage.localeCompare(b.wiedervorlage); });
+  document.getElementById("heute-leer").textContent =
+    faellig.length ? "" : "Keine Wiedervorlage ist heute fällig. Ein Datum können Sie im Kontakt-Bearbeiten-Dialog setzen.";
+  faellig.forEach(function (k) {
+    var punkt = document.createElement("li");
+    var label = document.createElement("span");
+    var ueberfaellig = k.wiedervorlage < heute;
+    label.textContent = (ueberfaellig ? "überfällig seit " : "") + datumKurz(k.wiedervorlage) + ": " + k.firma;
+    var knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.className = "mini-knopf";
+    knopf.textContent = "Öffnen";
+    knopf.setAttribute("aria-label", "Kontakt " + k.firma + " wegen Wiedervorlage öffnen");
+    knopf.addEventListener("click", function () { oeffneDialog(k.id); });
+    punkt.append(label, knopf);
+    liste.appendChild(punkt);
+  });
+}
+
+/* ================= Kontakt-Dialog ================= */
+var dialog = document.getElementById("kontakt-dialog");
+function fuelleStatusSelect(auswahl) {
+  var select = document.getElementById("f-status");
+  select.textContent = "";
+  STATUS_LISTE.forEach(function (s) {
+    var opt = document.createElement("option");
+    opt.value = s.id;
+    opt.textContent = s.titel;
+    select.appendChild(opt);
+  });
+  select.value = auswahl || "neu";
+}
+function oeffneDialog(id, fokusNotiz) {
+  dialogKontaktId = id || null;
+  var k = null;
+  kontakte.forEach(function (x) { if (x.id === id) { k = x; } });
+  document.getElementById("kontakt-dialog-titel").textContent = k ? "Kontakt bearbeiten: " + k.firma : "Neuer Kontakt";
+  document.getElementById("f-firma").value = k ? k.firma : "";
+  document.getElementById("f-person").value = k ? k.person : "";
+  document.getElementById("f-email").value = k ? k.email : "";
+  document.getElementById("f-telefon").value = k ? k.telefon : "";
+  fuelleStatusSelect(k ? k.status : "neu");
+  document.getElementById("f-potenzial").value = k && k.potenzial ? k.potenzial : "";
+  document.getElementById("f-tags").value = k ? k.tags.join(", ") : "";
+  document.getElementById("f-wiedervorlage").value = k ? k.wiedervorlage : "";
+  document.getElementById("f-neue-notiz").value = "";
+  verbergeFormularFehler();
+  document.getElementById("kontakt-loeschen").hidden = !k;
+  baueNotizListe(k);
+  dialog.showModal();
+  if (fokusNotiz && k) { document.getElementById("f-neue-notiz").focus(); }
+  else { document.getElementById("f-firma").focus(); }
+}
+function baueNotizListe(k) {
+  var box = document.getElementById("notiz-box");
+  var liste = document.getElementById("notiz-liste");
+  liste.textContent = "";
+  box.hidden = !k;
+  if (!k) { return; }
+  if (!k.notizen.length) {
+    var leer = document.createElement("li");
+    leer.className = "notiz-datum";
+    leer.textContent = "Noch keine Notizen vorhanden.";
+    liste.appendChild(leer);
+    return;
+  }
+  k.notizen.slice().sort(function (a, b) { return b.datum.localeCompare(a.datum); }).forEach(function (n, i) {
+    var punkt = document.createElement("li");
+    var datum = document.createElement("span");
+    datum.className = "notiz-datum";
+    datum.textContent = datumKurz(n.datum) + " — ";
+    punkt.appendChild(datum);
+    punkt.appendChild(document.createTextNode(n.text));
+    liste.appendChild(punkt);
+  });
+}
+function verbergeFormularFehler() {
+  var box = document.getElementById("formular-fehler");
+  box.className = "meldung";
+  box.textContent = "";
+}
+function zeigeFormularFehler(text) {
+  var box = document.getElementById("formular-fehler");
+  box.className = "meldung fehler";
+  box.textContent = text;
+}
+document.getElementById("neuer-kontakt").addEventListener("click", function () { oeffneDialog(null); });
+document.getElementById("dialog-abbrechen").addEventListener("click", function () { dialog.close(); });
+document.getElementById("notiz-speichern").addEventListener("click", function () {
+  var text = document.getElementById("f-neue-notiz").value.trim();
+  if (!dialogKontaktId) {
+    zeigeFormularFehler("Notizen können erst nach dem ersten Speichern hinzugefügt werden.");
+    return;
+  }
+  if (!text) {
+    zeigeFormularFehler("Die Notiz ist leer. Bitte Text eingeben.");
+    return;
+  }
+  var k = null;
+  kontakte.forEach(function (x) { if (x.id === dialogKontaktId) { k = x; } });
+  if (!k) { return; }
+  k.notizen.push({ datum: heuteIso(), text: text });
+  document.getElementById("f-neue-notiz").value = "";
+  baueNotizListe(k);
+  speichereKontakte();
+  baueBoard();
+  zeigeMeldung("Notiz zu " + k.firma + " gespeichert.", "ok");
+});
+document.getElementById("kontakt-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  verbergeFormularFehler();
+  var firma = document.getElementById("f-firma").value.trim();
+  var email = document.getElementById("f-email").value.trim();
+  var potenzialRoh = document.getElementById("f-potenzial").value;
+  var wiedervorlage = document.getElementById("f-wiedervorlage").value;
+  if (!firma) {
+    zeigeFormularFehler("Bitte eine Firma angeben; über den Namen finden Sie den Kontakt später wieder.");
+    return;
+  }
+  if (email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    zeigeFormularFehler("Diese E-Mail-Adresse sieht unvollständig aus. Format: name@beispiel.de");
+    return;
+  }
+  if (potenzialRoh !== "" && (!isFinite(Number(potenzialRoh)) || Number(potenzialRoh) < 0)) {
+    zeigeFormularFehler("Das Potenzial muss eine Zahl ab 0 sein.");
+    return;
+  }
+  var daten = {
+    firma: firma,
+    person: document.getElementById("f-person").value.trim(),
+    email: email,
+    telefon: document.getElementById("f-telefon").value.trim(),
+    status: document.getElementById("f-status").value,
+    potenzial: potenzialRoh === "" ? 0 : Math.round(Number(potenzialRoh)),
+    tags: document.getElementById("f-tags").value.split(",").map(function (t) { return t.trim(); }).filter(Boolean),
+    wiedervorlage: wiedervorlage
+  };
+  if (dialogKontaktId) {
+    var k = null;
+    kontakte.forEach(function (x) { if (x.id === dialogKontaktId) { k = x; } });
+    if (k) { Object.assign(k, daten); }
+    zeigeMeldung("Kontakt „" + firma + "“ gespeichert.", "ok");
+  } else {
+    daten.id = naechsteId++;
+    daten.notizen = [];
+    kontakte.unshift(daten);
+    zeigeMeldung("Kontakt „" + firma + "“ angelegt.", "ok");
+  }
+  speichereKontakte();
+  dialog.close();
+  baueBoard();
+});
+document.getElementById("kontakt-loeschen").addEventListener("click", function () {
+  if (!dialogKontaktId) { return; }
+  var k = null;
+  kontakte.forEach(function (x) { if (x.id === dialogKontaktId) { k = x; } });
+  if (!k) { return; }
+  if (window.confirm("Kontakt „" + k.firma + "“ wirklich löschen? Dies kann nicht zurückgenommen werden.")) {
+    kontakte = kontakte.filter(function (x) { return x.id !== k.id; });
+    speichereKontakte();
+    dialog.close();
+    baueBoard();
+    zeigeMeldung("Kontakt „" + k.firma + "“ wurde gelöscht.", "ok");
+  }
+});
+
+/* ================= Suche und Filter ================= */
+document.getElementById("suche").addEventListener("input", function (e) {
+  suchText = e.target.value.trim();
+  baueBoard();
+});
+document.getElementById("tag-filter").addEventListener("change", function (e) {
+  tagFilter = e.target.value;
+  baueBoard();
+});
+
+/* ================= CSV-Export ================= */
+function csvFeld(wert) {
+  var s = String(wert === null || wert === undefined ? "" : wert);
+  if (/[";\n]/.test(s)) { s = "\"" + s.replace(/"/g, "\"\"") + "\""; }
+  return s;
+}
+document.getElementById("csv-export").addEventListener("click", function () {
+  var zeilen = ["Firma;Ansprechpartner;E-Mail;Telefon;Status;Schlagwoerter;Wiedervorlage;Potenzial-EUR;Notizen"];
+  kontakte.forEach(function (k) {
+    var notizen = k.notizen.map(function (n) { return n.datum + ": " + n.text; }).join(" | ");
+    zeilen.push([
+      csvFeld(k.firma), csvFeld(k.person), csvFeld(k.email), csvFeld(k.telefon),
+      csvFeld(statusTitel(k.status)), csvFeld(k.tags.join(", ")), csvFeld(k.wiedervorlage),
+      csvFeld(k.potenzial || ""), csvFeld(notizen)
+    ].join(";"));
+  });
+  // BOM voranstellen, damit Excel Umlaute korrekt liest
+  var stueck = new Blob(["\uFEFF" + zeilen.join("\r\n") + "\r\n"], { type: "text/csv; charset=utf-8" });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = "kontakte.csv";
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+  zeigeMeldung(kontakte.length + " Kontakte wurden als CSV-Datei exportiert (Trennzeichen Semikolon).", "ok");
+});
+
+/* ================= JSON-Export/Import und Rücksetzen ================= */
+function ladeDatei(inhalt, name, typ) {
+  var stueck = new Blob([inhalt], { type: typ });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+document.getElementById("json-export").addEventListener("click", function () {
+  ladeDatei(JSON.stringify(kontakte, null, 2), "kontakte.json", "application/json");
+  zeigeMeldung("Kontaktdaten wurden als JSON exportiert.", "ok");
+});
+document.getElementById("json-import").addEventListener("click", function () {
+  document.getElementById("json-datei").click();
+});
+document.getElementById("json-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var importiert = JSON.parse(String(leser.result));
+      if (!Array.isArray(importiert) || !importiert.length) { throw new Error("Erwartet wird ein Array mit Kontakten."); }
+      var statusIds = STATUS_LISTE.map(function (s) { return s.id; });
+      importiert.forEach(function (k) {
+        if (!k.firma) { throw new Error("Kontakt ohne firma gefunden."); }
+        if (statusIds.indexOf(k.status) === -1) { throw new Error("Unbekannter Status: " + k.status); }
+        if (!Array.isArray(k.notizen)) { k.notizen = []; }
+        if (!Array.isArray(k.tags)) { k.tags = []; }
+      });
+      var startId = naechsteId;
+      importiert.forEach(function (k) {
+        k.id = naechsteId++;
+        if (!k.potenzial) { k.potenzial = 0; }
+        if (!k.wiedervorlage) { k.wiedervorlage = ""; }
+        kontakte.push(k);
+      });
+      speichereKontakte();
+      baueBoard();
+      zeigeMeldung(importiert.length + " Kontakte importiert (IDs ab " + startId + " vergeben).", "ok");
+    } catch (fehler) {
+      zeigeMeldung("Import fehlgeschlagen: " + fehler.message, "fehler");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+document.getElementById("beispiel-zurueck").addEventListener("click", function () {
+  try { localStorage.removeItem(SPEICHER); } catch (fehler) { /* weiter */ }
+  ladeKontakte();
+  baueBoard();
+  zeigeMeldung("Beispieldaten wurden zurückgesetzt.", "ok");
+});
+
+/* ================= Dialoge und Cookie-Hinweis ================= */
+document.getElementById("fuss-datenschutz").addEventListener("click", function () {
+  document.getElementById("datenschutz-dialog").showModal();
+});
+document.getElementById("fuss-impressum").addEventListener("click", function () {
+  document.getElementById("impressum-dialog").showModal();
+});
+var cookieHinweis = document.getElementById("cookie-hinweis");
+try {
+  if (localStorage.getItem(SPEICHER_COOKIE) === "ok") { cookieHinweis.hidden = true; }
+} catch (fehler) { /* Hinweis bleibt sichtbar */ }
+document.getElementById("cookie-ok").addEventListener("click", function () {
+  cookieHinweis.hidden = true;
+  try { localStorage.setItem(SPEICHER_COOKIE, "ok"); } catch (fehler) { /* weiter */ }
+});
+
+/* ================= Start ================= */
+ladeKontakte();
+baueBoard();
+</script>
+</body>
+</html>

@@ -1,0 +1,611 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Kursbereich mit Modulen, Lektionen, Notizen und Suche</title>
+<meta name="description" content="Vorlage: Kursbereich (Prototyp) mit 3 Modulen zu je 3 Lektionen, Fortschrittsbalken, Video-Platzhalter, Übungen, erledigt-Markierung, Notizen, Suche und JSON-Export.">
+<style>
+/* ===== Grundgeruest: eigene Hauptfarbe Violett #7c3aed ===== */
+:root{
+  --farbe:#7c3aed; --farbe-dunkel:#5b21b6; --farbe-hell:#ede9fe;
+  --ok:#065f46; --warn:#92400e;
+  --text:#1e1b2e; --text-2:#5d5670; --hintergrund:#f5f3fa; --karte:#ffffff;
+  --linie:#ddd6ee; --radius:14px;
+  --schrift:Georgia,"Times New Roman",serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --farbe:#a78bfa; --farbe-dunkel:#c4b5fd; --farbe-hell:#3b2465;
+    --ok:#6ee7b7; --warn:#fcd34d;
+    --text:#ece9f6; --text-2:#a49cc0; --hintergrund:#141021; --karte:#1f1a33;
+    --linie:#372e56;
+  }
+  body .kopf{color:#1e1b4b}
+  body .kopf .rolle{color:#4c3a8c}
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.65}
+:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--farbe);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip:focus{left:.5rem;top:.5rem}
+h1,h2,h3{font-family:Verdana,system-ui,sans-serif}
+/* ===== Kopf ===== */
+.kopf{background:var(--farbe-dunkel);color:#fff;padding:1rem}
+.kopf-inner{max-width:64rem;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.kopf h1{margin:0;font-size:1.25rem}
+.kopf .rolle{font-size:.85rem;color:#e4d9ff}
+/* ===== Warnhinweis Prototyp ===== */
+.warnung{background:var(--warn);color:#fff;padding:.7rem 1rem;font-size:.92rem}
+@media (prefers-color-scheme: dark){ .warnung{color:#1f1300} }
+.warnung strong{display:block;margin-bottom:.1rem}
+.warnung .inner{max-width:64rem;margin:0 auto}
+/* ===== Layout: Seitenleiste (ab 820px) ===== */
+.grundriss{max-width:64rem;margin:0 auto;padding:1rem;display:grid;gap:1rem}
+@media (min-width:820px){
+  .grundriss{grid-template-columns:17rem 1fr;align-items:start}
+  .seitenleiste{position:sticky;top:1rem}
+}
+.seitenleiste{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+.seitenleiste h2{font-size:1rem;margin:0 0 .6rem}
+.gesamt-balken{margin-bottom:1rem}
+.gesamt-balken .balken{height:.7rem;background:var(--hintergrund);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
+.gesamt-balken .fuellung{height:100%;background:var(--farbe);width:0;transition:width .3s}
+.gesamt-balken p{font-size:.85rem;color:var(--text-2);margin:.3rem 0 0}
+.suche input{width:100%;font:inherit;padding:.55rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--hintergrund);color:var(--text)}
+.werkzeuge{display:flex;flex-direction:column;gap:.4rem;margin-top:1rem}
+.knopf{font:inherit;border:1px solid var(--linie);border-radius:10px;padding:.55rem .9rem;background:var(--karte);color:var(--text);cursor:pointer;font-weight:700}
+.knopf:hover{border-color:var(--farbe);color:var(--farbe)}
+.knopf.primaer{background:var(--farbe);border-color:var(--farbe);color:#fff}
+@media (prefers-color-scheme: dark){ .knopf.primaer{color:#241347} }
+/* ===== Modulkarten ===== */
+.inhalt section{scroll-margin-top:1rem}
+.modul{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.1rem;margin-bottom:1rem}
+.modul h2{margin:.1rem 0 .3rem;font-size:1.15rem}
+.modul .beschreibung{color:var(--text-2);margin:.1rem 0 .8rem;font-size:.95rem}
+.modul .balken{height:.6rem;background:var(--hintergrund);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
+.modul .fuellung{height:100%;background:var(--farbe);width:0;transition:width .3s}
+.modul .fortschritt-text{font-size:.85rem;color:var(--text-2);margin:.3rem 0 .8rem}
+.lektionsliste{list-style:none;margin:0;padding:0}
+.lektionsliste li{border-top:1px dashed var(--linie)}
+.lektionsliste a{display:flex;justify-content:space-between;gap:.6rem;align-items:center;padding:.6rem .2rem;color:var(--text);text-decoration:none}
+.lektionsliste a:hover{color:var(--farbe)}
+.lektionsliste .status{font-size:.78rem;font-weight:700;border-radius:999px;padding:.15rem .6rem;flex:none;background:var(--hintergrund);color:var(--text-2)}
+.lektionsliste .status.fertig{background:var(--ok);color:#fff}
+@media (prefers-color-scheme: dark){ .lektionsliste .status.fertig{color:#04241a} }
+/* ===== Lektionsansicht ===== */
+.lektion-kopf{display:flex;align-items:center;gap:.6rem;margin-bottom:.8rem;flex-wrap:wrap}
+.lektion{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.2rem}
+.lektion h2{margin:.2rem 0 .2rem;font-size:1.3rem}
+.lektion .modul-name{color:var(--text-2);font-size:.9rem;margin:.1rem 0 1rem}
+.video-platzhalter{background:linear-gradient(135deg,var(--farbe-dunkel),var(--farbe));color:#fff;border-radius:12px;aspect-ratio:16/9;display:grid;place-items:center;text-align:center;margin-bottom:1.2rem;padding:1rem}
+.video-platzhalter .spiel{width:4rem;height:4rem;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center;margin:0 auto .6rem;font-size:1.6rem}
+.video-platzhalter p{margin:0;font-size:.95rem}
+.lektion .textblock p{margin:.4rem 0}
+.uebung{border:2px dashed var(--farbe);border-radius:12px;padding:1rem;margin:1.2rem 0;background:var(--hintergrund)}
+.uebung h3{margin:.1rem 0 .4rem;font-size:1rem}
+.notizen label{display:block;font-weight:700;margin:.2rem 0 .3rem}
+.notizen textarea{width:100%;min-height:6rem;font:inherit;padding:.6rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--hintergrund);color:var(--text)}
+.erledigt-zeile{display:flex;gap:.6rem;align-items:center;margin:1rem 0 .4rem}
+.erledigt-zeile input{width:1.2rem;height:1.2rem}
+.erledigt-zeile label{font-weight:700}
+.speicher-hinweis{font-size:.85rem;color:var(--text-2)}
+/* ===== Suchergebnisse ===== */
+.suchergebnis{border:1px solid var(--linie);border-radius:10px;padding:.7rem .9rem;margin-bottom:.6rem;background:var(--karte)}
+.suchergebnis .pfad{font-size:.8rem;color:var(--text-2)}
+.suchergebnis a{color:var(--farbe);font-weight:700}
+mark{background:var(--warn);color:#fff;border-radius:3px;padding:0 .15rem}
+@media (prefers-color-scheme: dark){ mark{color:#1f1300} }
+/* ===== Meldung / Fuss ===== */
+.meldung{max-width:64rem;margin:.6rem auto 0;padding:.6rem .9rem;border-radius:10px;font-weight:700;display:none;font-family:Verdana,sans-serif;font-size:.9rem}
+.meldung.sichtbar{display:block}
+.meldung.ok{background:var(--farbe-hell);color:var(--farbe-dunkel)}
+@media (prefers-color-scheme: dark){ .meldung.ok{color:#ddd6fe} }
+.meldung.fehler{background:var(--warn);color:#fff}
+@media (prefers-color-scheme: dark){ .meldung.fehler{color:#1f1300} }
+footer{max-width:64rem;margin:0 auto;padding:1.4rem 1rem 2.4rem;text-align:center;color:var(--text-2);font-size:.9rem}
+footer .beispieldaten{display:block;font-weight:700;color:var(--text)}
+</style>
+</head>
+<body>
+<a class="skip" href="#inhalt">Direkt zum Inhalt</a>
+
+<header class="kopf">
+  <div class="kopf-inner">
+    <h1>MeineApp · Kursbereich</h1>
+    <span class="rolle">Angemeldet als: Demo-Besucher/in (nur lokal)</span>
+  </div>
+</header>
+<div class="warnung" role="note">
+  <div class="inner">
+    <strong>Wichtig — Prototyp ohne Zugangsschutz:</strong>
+    Diese Seite speichert Fortschritt und Notizen nur in deinem Browser. Es gibt keine Anmeldung, keine Verschlüsselung und keinen Server. Echter Zugangsschutz ist erst mit einer Server-Anbindung möglich.
+  </div>
+</div>
+
+<p class="meldung" id="meldung" role="status"></p>
+
+<div class="grundriss">
+  <aside class="seitenleiste" aria-label="Kursübersicht und Werkzeuge">
+    <div class="gesamt-balken">
+      <h2>Gesamtfortschritt</h2>
+      <div class="balken" role="progressbar" aria-label="Gesamtfortschritt im Kurs"
+           aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="gesamt-balken">
+        <div class="fuellung" id="gesamt-fuellung"></div>
+      </div>
+      <p id="gesamt-text">0 von 0 Lektionen erledigt</p>
+    </div>
+    <div class="suche">
+      <label for="suche"><strong>Suche über alle Lektionen</strong></label>
+      <input type="search" id="suche" placeholder="z. B. Übung, Notiz, Thema …">
+    </div>
+    <div id="suchergebnisse" aria-live="polite"></div>
+    <div class="werkzeuge">
+      <button type="button" class="knopf" id="export-knopf">Fortschritt + Notizen exportieren</button>
+      <button type="button" class="knopf" id="import-knopf">JSON importieren</button>
+      <input type="file" id="import-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Kursdaten auswählen">
+      <button type="button" class="knopf" id="reset-knopf">Fortschritt zurücksetzen</button>
+    </div>
+  </aside>
+
+  <main class="inhalt" id="inhalt">
+    <section id="ansicht-module" aria-labelledby="module-titel"></section>
+    <section id="ansicht-lektion" aria-labelledby="lektion-titel" hidden></section>
+  </main>
+</div>
+
+<footer>
+  <span class="beispieldaten">Vorlage mit Beispieldaten</span>
+  Module, Lektionen und Übungen sind erfundene Demo-Inhalte. Ohne Server gibt es hier keinen echten Login und keinen Zugangsschutz.
+</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   ABSCHNITT 1: Kursdaten — 3 Module, je 3 Lektionen
+   (erfunden, leicht austauschbar)
+   ========================================================= */
+const KURS = [
+  {
+    id: "m1",
+    titel: "Modul 1: Ordnen und Planen",
+    beschreibung: "Den Alltag übersichtlich machen: Aufgaben sammeln, Prioritäten setzen, Pläne halten.",
+    lektionen: [
+      {
+        id: "m1l1",
+        titel: "Alles an einem Ort sammeln",
+        text: [
+          "Wer Aufgaben überall notiert — auf Zetteln, in drei Apps, im Kopf — verliert den Überblick. Der erste Schritt ist ein einziger Sammelplatz, etwa ein Notizbuch oder eine einfache Liste.",
+          "Wichtig ist nicht das Werkzeug, sondern die Gewohnheit: Jede neue Aufgabe landet sofort am Sammelplatz, ohne dass du sie gleich erledigst oder sortierst."
+        ],
+        uebung: "Notiere heute abend alle offenen Aufgaben des Tages an einem Ort. Zähle sie durch und notiere die Zahl."
+      },
+      {
+        id: "m1l2",
+        titel: "Wichtig von dringend trennen",
+        text: [
+          "Nicht jede laute Aufgabe ist wichtig. Ein einfacher Test: Was passiert, wenn du eine Aufgabe einen Tag verschiebst? Aufgaben, bei denen nichts Schlimmes passiert, sind oft nur dringend wirkend.",
+          "Plane täglich höchstens drei wirklich wichtige Punkte fest ein. Der Rest folgt, wenn Platz ist."
+        ],
+        uebung: "Wähle aus deiner Sammelliste drei Aufgaben aus, die morgen zuerst drankommen. Schreibe zu jeder einen Satz, warum sie wichtig ist."
+      },
+      {
+        id: "m1l3",
+        titel: "Pläne in kleine Schritte teilen",
+        text: [
+          "Große Vorhaben scheitern oft an unscharfen Anfangen. „Bericht schreiben“ ist zu groß; „Gliederung mit fünf Punkten entwerfen“ ist ein Schritt, der heute passt.",
+          "Regel: Ein Schritt sollte in einer Sitzung von etwa 30 Minuten machbar sein. Wenn nicht, teile ihn weiter."
+        ],
+        uebung: "Nimm ein Vorhaben, das schon länger liegt, und zerlege es in Schritte von je höchstens 30 Minuten. Notiere die ersten fünf Schritte."
+      }
+    ]
+  },
+  {
+    id: "m2",
+    titel: "Modul 2: Klare Kommunikation",
+    beschreibung: "Verständlich schreiben und sprechen: kurze Sätze, klare Bitten, gute Fragen.",
+    lektionen: [
+      {
+        id: "m2l1",
+        titel: "Ein Gedanke pro Satz",
+        text: [
+          "Verständlichkeit entsteht durch kurze Sätze mit je einem Gedanken. Ein guter Test: Lies den Satz laut. Wo du Luft holst, kann ein Punkt stehen.",
+          "Fachwörter sind erlaubt — aber nur, wenn alle Beteiligten sie genauso verstehen. Sonst eine kurze Erklärung in Klammern."
+        ],
+        uebung: "Nimm einen Text von dir (z. B. eine E-Mail) und zerlege jeden Satz mit mehr als 20 Wörtern in zwei Sätze."
+      },
+      {
+        id: "m2l2",
+        titel: "Bitten statt Vorwürfe",
+        text: [
+          "Sätze, die mit „Du immer…“ beginnen, erzeugen Abwehr. Besser: beschreiben, was du brauchst, und eine konkrete Bitte formulieren.",
+          "Muster: Situation nennen, Wirkung beschreiben, Bitte äußern. Beispiel: „Die Datei lag im falschen Ordner, ich habe zehn Minuten gesucht. Bitte legst du neue Dateien direkt in den Projektordner?“"
+        ],
+        uebung: "Formuliere eine Bitte aus deinem Alltag nach dem Muster Situation — Wirkung — Bitte und schreibe sie in die Notizen."
+      },
+      {
+        id: "m2l3",
+        titel: "Gute Fragen stellen",
+        text: [
+          "Gute Fragen sind offen und konkret. Statt „Passt das so?“ besser: „Was fehlt dir noch, um damit zu arbeiten?“",
+          "Wenn du selbst keine Antwort weißt, hilft die Umkehrfrage: „Was müsste passieren, damit es funktioniert?“"
+        ],
+        uebung: "Stelle diese Woche einer Person drei offene Fragen zu einem gemeinsamen Thema und notiere die interessanteste Antwort."
+      }
+    ]
+  },
+  {
+    id: "m3",
+    titel: "Modul 3: Ruhig bleiben",
+    beschreibung: "Mit Druck und Unterbrechungen umgehen: Pausen, Grenzen, kurze Entspannung.",
+    lektionen: [
+      {
+        id: "m3l1",
+        titel: "Pausen, die wirklich Pause sind",
+        text: [
+          "In der Pause das Handy zu prüfen ist keine Pause — das Gehirn bleibt im Arbeitsmodus. Eine echte Pause dauert fünf bis zehn Minuten und enthält Bewegung, Frischluft oder einfach Wegschauen.",
+          "Faustregel: Nach 60 bis 90 Minuten Arbeit eine kurze Pause einplanen, bevor die Konzentration kippt."
+        ],
+        uebung: "Lege heute drei bewusste Pausen fest und notiere abends, wie sich die Arbeit im Vergleich zu einem Tag ohne Pausen anfühlte."
+      },
+      {
+        id: "m3l2",
+        titel: "Unterbrechungen einordnen",
+        text: [
+          "Nicht jede Unterbrechung ist schlecht — aber sie kosten Zeit: Nach jeder Unterbrechung dauert die Rückkehr zur Aufgabe mehrere Minuten.",
+          "Praktisch: Vor der Unterbrechung einen Zettel mit dem nächsten Schritt schreiben. Nach der Unterbrechung liest du den Zettel und bist schneller wieder im Thema."
+        ],
+        uebung: "Beobachte morgen, wie oft du unterbrochen wirst. Notiere nur die Zahl — sie ist die Grundlage für die nächste Lektion."
+      },
+      {
+        id: "m3l3",
+        titel: "Grenzen freundlich setzen",
+        text: [
+          "Wer immer sofort antwortet, plant das Leben anderer vor die eigene Arbeit. Grenzen funktionieren freundlich: „Ich schaue es mir morgen früh an und melde mich bis 10 Uhr.“",
+          "Wichtig ist, dass die Zusage einen Zeitpunkt enthält — so weiß die andere Person, woran sie ist, und du behältst deinen Tag."
+        ],
+        uebung: "Formuliere für die drei häufigsten Störfälle bei dir je einen freundlichen Satz mit konkretem Zeitpunkt."
+      }
+    ]
+  }
+];
+
+/* =========================================================
+   ABSCHNITT 2: Fortschritt + Notizen in localStorage
+   ========================================================= */
+let stand = { erledigt: [], notizen: {} };
+function ladeStand(){
+  try {
+    const roh = localStorage.getItem("kurs-stand");
+    if (roh) {
+      const daten = JSON.parse(roh);
+      if (daten && typeof daten === "object") {
+        stand.erledigt = Array.isArray(daten.erledigt) ? daten.erledigt : [];
+        stand.notizen = daten.notizen && typeof daten.notizen === "object" ? daten.notizen : {};
+      }
+    }
+  } catch (e) { /* Beispieldaten bleiben unberührt */ }
+}
+function speichereStand(){
+  try {
+    localStorage.setItem("kurs-stand", JSON.stringify(stand));
+    return true;
+  } catch (e) {
+    melde("Speichern im Browser nicht möglich (z. B. privater Modus). Änderungen bleiben nur bis zum Schließen.", "fehler");
+    return false;
+  }
+}
+function istErledigt(id){ return stand.erledigt.indexOf(id) >= 0; }
+function melde(text, art){
+  const box = document.getElementById("meldung");
+  box.className = "meldung sichtbar " + art;
+  box.textContent = text;
+  clearTimeout(melde.timer);
+  melde.timer = setTimeout(function(){ box.className = "meldung"; }, 5000);
+}
+
+/* =========================================================
+   ABSCHNITT 3: Modulübersicht rendern
+   ========================================================= */
+function alleLektionen(){
+  const liste = [];
+  KURS.forEach(function(m){
+    m.lektionen.forEach(function(l){
+      liste.push({ modul: m, lektion: l });
+    });
+  });
+  return liste;
+}
+function rendereUebersicht(){
+  const sektion = document.getElementById("ansicht-module");
+  const teile = [];
+  const intro = document.createElement("p");
+  intro.textContent = "Drei Module, neun Lektionen. Bearbeite sie in beliebiger Reihenfolge — der Fortschritt wird pro Modul und insgesamt angezeigt.";
+  sektion.replaceChildren(intro);
+  KURS.forEach(function(m){
+    const fertig = m.lektionen.filter(function(l){ return istErledigt(l.id); }).length;
+    const prozent = Math.round(fertig / m.lektionen.length * 100);
+    const karte = document.createElement("article");
+    karte.className = "modul";
+    const h2 = document.createElement("h2");
+    h2.textContent = m.titel;
+    const besch = document.createElement("p");
+    besch.className = "beschreibung";
+    besch.textContent = m.beschreibung;
+    const balken = document.createElement("div");
+    balken.className = "balken";
+    balken.setAttribute("role", "progressbar");
+    balken.setAttribute("aria-label", "Fortschritt " + m.titel);
+    balken.setAttribute("aria-valuenow", String(prozent));
+    balken.setAttribute("aria-valuemin", "0");
+    balken.setAttribute("aria-valuemax", "100");
+    const fuellung = document.createElement("div");
+    fuellung.className = "fuellung";
+    fuellung.style.width = prozent + "%";
+    balken.append(fuellung);
+    const text = document.createElement("p");
+    text.className = "fortschritt-text";
+    text.textContent = fertig + " von " + m.lektionen.length + " Lektionen erledigt (" + prozent + " %)";
+    const ul = document.createElement("ul");
+    ul.className = "lektionsliste";
+    m.lektionen.forEach(function(l){
+      const li = document.createElement("li");
+      const a = document.createElement("a");
+      a.href = "#";
+      a.addEventListener("click", function(ev){ ev.preventDefault(); oeffneLektion(l.id); });
+      const name = document.createElement("span");
+      name.textContent = l.titel;
+      const status = document.createElement("span");
+      status.className = "status" + (istErledigt(l.id) ? " fertig" : "");
+      status.textContent = istErledigt(l.id) ? "erledigt" : "offen";
+      a.append(name, status);
+      li.append(a);
+      ul.append(li);
+    });
+    karte.append(h2, besch, balken, text, ul);
+    teile.push(karte);
+  });
+  teile.forEach(function(k){ sektion.append(k); });
+  /* Gesamtfortschritt in der Seitenleiste */
+  const alle = alleLektionen();
+  const fertigGesamt = alle.filter(function(x){ return istErledigt(x.lektion.id); }).length;
+  const prozentGesamt = Math.round(fertigGesamt / alle.length * 100);
+  document.getElementById("gesamt-fuellung").style.width = prozentGesamt + "%";
+  document.getElementById("gesamt-balken").setAttribute("aria-valuenow", String(prozentGesamt));
+  document.getElementById("gesamt-text").textContent = fertigGesamt + " von " + alle.length + " Lektionen erledigt";
+}
+
+/* =========================================================
+   ABSCHNITT 4: Lektionsansicht
+   ========================================================= */
+let aktuelleLektion = null;
+let notizenTimer = null;
+function oeffneLektion(id){
+  const eintrag = alleLektionen().find(function(x){ return x.lektion.id === id; });
+  if (!eintrag) return;
+  aktuelleLektion = eintrag;
+  const sektion = document.getElementById("ansicht-lektion");
+  const modulSektion = document.getElementById("ansicht-module");
+  sektion.replaceChildren();
+  const index = eintrag.modul.lektionen.indexOf(eintrag.lektion);
+  /* Kopfzeile mit Zurück und Modulpfad */
+  const kopf = document.createElement("div");
+  kopf.className = "lektion-kopf";
+  const zurueck = document.createElement("button");
+  zurueck.type = "button";
+  zurueck.className = "knopf";
+  zurueck.textContent = "← Zurück zur Übersicht";
+  zurueck.addEventListener("click", function(){ zeigeUebersicht(); });
+  kopf.append(zurueck);
+  const idx = document.createElement("span");
+  idx.textContent = "Lektion " + (index + 1) + " von " + eintrag.modul.lektionen.length;
+  kopf.append(idx);
+  /* Kasten */
+  const kasten = document.createElement("article");
+  kasten.className = "lektion";
+  const h2 = document.createElement("h2");
+  h2.id = "lektion-titel";
+  h2.textContent = eintrag.lektion.titel;
+  const modulName = document.createElement("p");
+  modulName.className = "modul-name";
+  modulName.textContent = eintrag.modul.titel;
+  /* Video-Platzhalter (kein echtes Video, keine externe Quelle) */
+  const video = document.createElement("div");
+  video.className = "video-platzhalter";
+  video.setAttribute("role", "img");
+  video.setAttribute("aria-label", "Video-Platzhalter: Hier würde das Erklärvideo zu dieser Lektion erscheinen");
+  const spiel = document.createElement("div");
+  spiel.className = "spiel";
+  spiel.textContent = "▶";
+  const videoText = document.createElement("p");
+  videoText.innerHTML = "<strong>Video-Platzhalter</strong><br>[PLATZHALTER: spätere Einbettung, z. B. über die eigene Website]";
+  video.append(spiel, videoText);
+  /* Textblock */
+  const textBlock = document.createElement("div");
+  textBlock.className = "textblock";
+  eintrag.lektion.text.forEach(function(absatz){
+    const p = document.createElement("p");
+    p.textContent = absatz;
+    textBlock.append(p);
+  });
+  /* Übung */
+  const uebung = document.createElement("div");
+  uebung.className = "uebung";
+  const ueh = document.createElement("h3");
+  ueh.textContent = "Übung";
+  const uep = document.createElement("p");
+  uep.textContent = eintrag.lektion.uebung;
+  uebung.append(ueh, uep);
+  /* Erledigt-Markierung */
+  const erlZeile = document.createElement("div");
+  erlZeile.className = "erledigt-zeile";
+  const box = document.createElement("input");
+  box.type = "checkbox";
+  box.id = "chk-erledigt";
+  box.checked = istErledigt(eintrag.lektion.id);
+  box.addEventListener("change", function(){
+    if (box.checked) {
+      if (stand.erledigt.indexOf(eintrag.lektion.id) < 0) stand.erledigt.push(eintrag.lektion.id);
+      melde("Lektion als erledigt markiert.", "ok");
+    } else {
+      stand.erledigt = stand.erledigt.filter(function(x){ return x !== eintrag.lektion.id; });
+      melde("Markierung entfernt.", "ok");
+    }
+    speichereStand();
+    rendereUebersicht();
+    rendereSuche();
+  });
+  const label = document.createElement("label");
+  label.htmlFor = "chk-erledigt";
+  label.textContent = "Diese Lektion als erledigt markieren";
+  erlZeile.append(box, label);
+  /* Notizen */
+  const notizen = document.createElement("div");
+  notizen.className = "notizen";
+  const nLabel = document.createElement("label");
+  nLabel.htmlFor = "notiz-feld";
+  nLabel.textContent = "Meine Notizen zu dieser Lektion";
+  const ta = document.createElement("textarea");
+  ta.id = "notiz-feld";
+  ta.value = stand.notizen[eintrag.lektion.id] || "";
+  ta.addEventListener("input", function(){
+    clearTimeout(notizenTimer);
+    notizenTimer = setTimeout(function(){
+      stand.notizen[eintrag.lektion.id] = ta.value;
+      speichereStand();
+    }, 400);
+  });
+  const hinweis = document.createElement("p");
+  hinweis.className = "speicher-hinweis";
+  hinweis.textContent = "Notizen werden beim Tippen automatisch im Browser gespeichert.";
+  notizen.append(nLabel, ta, hinweis);
+  kasten.append(h2, modulName, video, textBlock, uebung, erlZeile, notizen);
+  sektion.append(kopf, kasten);
+  modulSektion.hidden = true;
+  sektion.hidden = false;
+  window.scrollTo(0, 0);
+}
+function zeigeUebersicht(){
+  document.getElementById("ansicht-lektion").hidden = true;
+  document.getElementById("ansicht-module").hidden = false;
+  aktuelleLektion = null;
+  rendereSuche();
+  window.scrollTo(0, 0);
+}
+
+/* =========================================================
+   ABSCHNITT 5: Suche über alle Lektionen (Text, Übung, Notizen)
+   ========================================================= */
+const suchFeld = document.getElementById("suche");
+const ergebnisBox = document.getElementById("suchergebnisse");
+function hebeHervor(text, begriff){
+  if (!begriff) return document.createTextNode(text);
+  const span = document.createElement("span");
+  const klein = text.toLowerCase();
+  const b = begriff.toLowerCase();
+  let pos = 0;
+  let treffer = klein.indexOf(b, pos);
+  while (treffer >= 0) {
+    if (treffer > pos) span.append(document.createTextNode(text.slice(pos, treffer)));
+    const mark = document.createElement("mark");
+    mark.textContent = text.slice(treffer, treffer + b.length);
+    span.append(mark);
+    pos = treffer + b.length;
+    treffer = klein.indexOf(b, pos);
+  }
+  if (pos < text.length) span.append(document.createTextNode(text.slice(pos)));
+  return span;
+}
+function rendereSuche(){
+  const begriff = suchFeld.value.trim();
+  ergebnisBox.replaceChildren();
+  if (begriff.length < 2) return;
+  const treffer = alleLektionen().filter(function(x){
+    const n = stand.notizen[x.lektion.id] || "";
+    const heu = (x.lektion.titel + " " + x.lektion.text.join(" ") + " " + x.lektion.uebung + " " + n).toLowerCase();
+    return heu.indexOf(begriff.toLowerCase()) >= 0;
+  });
+  const kopf = document.createElement("p");
+  kopf.innerHTML = "<strong>" + treffer.length + (treffer.length === 1 ? " Treffer" : " Treffer") + "</strong>";
+  ergebnisBox.append(kopf);
+  if (treffer.length === 0) {
+    const p = document.createElement("p");
+    p.textContent = "Nichts gefunden. Andere Begriffe versuchen?";
+    ergebnisBox.append(p);
+    return;
+  }
+  treffer.forEach(function(x){
+    const div = document.createElement("div");
+    div.className = "suchergebnis";
+    const pfad = document.createElement("p");
+    pfad.className = "pfad";
+    pfad.textContent = x.modul.titel;
+    const link = document.createElement("a");
+    link.href = "#";
+    link.append(hebeHervor(x.lektion.titel, begriff));
+    link.addEventListener("click", function(ev){ ev.preventDefault(); oeffneLektion(x.lektion.id); });
+    const auszug = document.createElement("p");
+    const quelle = x.lektion.text.join(" ");
+    const pos = quelle.toLowerCase().indexOf(begriff.toLowerCase());
+    const start = Math.max(0, pos - 40);
+    auszug.append(document.createTextNode("… "));
+    auszug.append(hebeHervor(quelle.slice(start, start + 120).trim(), begriff));
+    auszug.append(document.createTextNode(" …"));
+    div.append(pfad, link, auszug);
+    ergebnisBox.append(div);
+  });
+}
+suchFeld.addEventListener("input", rendereSuche);
+
+/* =========================================================
+   ABSCHNITT 6: Export / Import / Zurücksetzen
+   ========================================================= */
+document.getElementById("export-knopf").addEventListener("click", function(){
+  const blob = new Blob([JSON.stringify(stand, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "kurs-fortschritt.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById("import-knopf").addEventListener("click", function(){
+  document.getElementById("import-datei").click();
+});
+document.getElementById("import-datei").addEventListener("change", function(){
+  const datei = this.files[0];
+  if (!datei) return;
+  const leser = new FileReader();
+  leser.onload = function(){
+    try {
+      const daten = JSON.parse(leser.result);
+      if (!daten || typeof daten !== "object" || !Array.isArray(daten.erledigt)) throw new Error("Format");
+      stand = { erledigt: daten.erledigt, notizen: daten.notizen || {} };
+      speichereStand();
+      rendereUebersicht();
+      rendereSuche();
+      if (aktuelleLektion) oeffneLektion(aktuelleLektion.lektion.id);
+      melde("Fortschritt und Notizen importiert.", "ok");
+    } catch (e) {
+      melde("Import fehlgeschlagen: Erwartet wird eine JSON-Datei mit „erledigt“-Liste und „notizen“.", "fehler");
+    }
+  };
+  leser.readAsText(datei);
+  this.value = "";
+});
+document.getElementById("reset-knopf").addEventListener("click", function(){
+  stand = { erledigt: [], notizen: {} };
+  speichereStand();
+  rendereUebersicht();
+  rendereSuche();
+  if (aktuelleLektion) oeffneLektion(aktuelleLektion.lektion.id);
+  melde("Fortschritt und Notizen wurden zurückgesetzt.", "ok");
+});
+
+/* ===== Start ===== */
+ladeStand();
+rendereUebersicht();
+</script>
+</body>
+</html>

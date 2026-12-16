@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp · Blog für KI im Mittelstand</title>
+<meta name="description" content="Vorlage: Blog mit Beiträgen zu KI im Mittelstand, Suche, Schlagwörtern, Inhaltsverzeichnis, Newsletter-Anmeldung mit Einwilligung und RSS-Ausgabe. Alle Beiträge sind erfundene Beispieldaten.">
+<style>
+/* ---------- Grundvariablen ---------- */
+:root{
+  --haupt:#2563eb; --haupt-dunkel:#1d4ed8; --haupt-flaeche:#dbeafe;
+  --text:#1f2937; --text-leise:#4b5563; --hintergrund:#f8fafc; --karte:#ffffff;
+  --linie:#d7dde6; --ok:#047857; --fehler:#b91c1c;
+  --radius:14px; --abstand:1rem;
+  --schrift:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
+  --schriftdick:700;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --text:#e5e7eb; --text-leise:#9ca3af; --hintergrund:#0f172a; --karte:#1e293b;
+    --linie:#334155; --haupt-flaeche:#1e3a5f; --ok:#34d399; --fehler:#f87171;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.6;font-size:1rem}
+:focus-visible{outline:3px solid var(--haupt);outline-offset:2px}
+a{color:var(--haupt)}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Kopf ---------- */
+.kopf{background:linear-gradient(160deg,var(--haupt) 0%,var(--haupt-dunkel) 100%);color:#fff;padding:2rem var(--abstand) 1.4rem}
+.kopf-inhalt{max-width:880px;margin:0 auto}
+.kopf h1{font-size:1.9rem;margin:0 0 .3rem;font-weight:var(--schriftdick);letter-spacing:-.02em}
+.kopf .unterzeile{margin:0 0 1rem;color:#dbeafe;max-width:44rem}
+.kopf nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
+.kopf nav a{color:#fff;text-decoration:none;padding:.4rem .8rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.9rem}
+.kopf nav a:hover{background:rgba(255,255,255,.18)}
+
+main{max-width:880px;margin:0 auto;padding:1.4rem var(--abstand) 3rem}
+section{margin-bottom:2.2rem}
+h2{font-size:1.35rem;margin:0 0 .8rem}
+h3{font-size:1.05rem}
+
+/* ---------- Werkzeugleiste der Beitragsliste ---------- */
+.werkzeuge{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.werkzeuge input[type="search"]{flex:1 1 12rem;padding:.6rem .8rem;font:inherit;border:1px solid var(--linie);border-radius:10px;background:var(--karte);color:var(--text)}
+.schlagwoerter{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
+.chip{font:inherit;font-size:.85rem;border:1px solid var(--linie);background:var(--karte);color:var(--text-leise);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--haupt-flaeche);border-color:var(--haupt);color:var(--haupt);font-weight:700}
+
+/* ---------- Beitragskarten ---------- */
+.beitraege{display:grid;gap:1rem}
+@media (min-width:700px){.beitraege{grid-template-columns:1fr 1fr}}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.karte h3{margin:0;font-size:1.15rem}
+.karte .meta{font-size:.82rem;color:var(--text-leise);display:flex;flex-wrap:wrap;gap:.6rem}
+.karte .auszug{margin:0;font-size:.93rem}
+.karte .fuss{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
+button.aktion{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:9px;padding:.5rem .85rem;cursor:pointer}
+button.aktion:hover{border-color:var(--haupt);color:var(--haupt)}
+button.primaer{font:inherit;border:0;background:var(--haupt);color:#fff;border-radius:9px;padding:.55rem 1rem;cursor:pointer;font-weight:700}
+button.primaer:hover{background:var(--haupt-dunkel)}
+.leer{padding:1.4rem;border:1px dashed var(--linie);border-radius:var(--radius);text-align:center;color:var(--text-leise)}
+
+/* ---------- Beitragsansicht ---------- */
+#beitragsansicht[hidden]{display:none}
+.zurueck{margin-bottom:1rem}
+.artikel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem}
+.artikel h1{font-size:1.6rem;margin:.2rem 0 .4rem}
+.artikel .meta{color:var(--text-leise);font-size:.88rem;margin-bottom:1.2rem}
+.inhaltsverzeichnis{background:var(--haupt-flaeche);border-radius:10px;padding:.8rem 1rem;margin-bottom:1.2rem;font-size:.92rem}
+.inhaltsverzeichnis p{margin:0 0 .4rem;font-weight:700}
+.inhaltsverzeichnis ol{margin:0;padding-left:1.2rem}
+.artikel-inhalt h2{font-size:1.25rem;margin:1.6rem 0 .5rem;border-top:1px solid var(--linie);padding-top:1.2rem}
+.artikel-inhalt h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
+.artikel-inhalt pre{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:10px;overflow-x:auto;font-size:.88rem}
+@media (prefers-color-scheme: dark){.artikel-inhalt pre{background:#020617}}
+.artikel-inhalt code{font-family:Consolas,Menlo,monospace}
+.artikel-inhalt :not(pre) > code{background:var(--haupt-flaeche);color:var(--haupt-dunkel);padding:.1rem .35rem;border-radius:5px}
+@media (prefers-color-scheme: dark){.artikel-inhalt :not(pre) > code{color:#93c5fd}}
+.artikel-inhalt blockquote{border-left:4px solid var(--haupt);margin:1rem 0;padding:.4rem 1rem;color:var(--text-leise);background:var(--haupt-flaeche);border-radius:0 8px 8px 0}
+.artikel-inhalt img{max-width:100%;border-radius:10px}
+
+/* ---------- Formulare ---------- */
+.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.2rem}
+.feld{margin-bottom:.9rem}
+.feld label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.25rem}
+.feld input[type="text"],.feld input[type="email"],.feld textarea{width:100%;padding:.6rem .75rem;font:inherit;border:1px solid var(--linie);border-radius:9px;background:var(--hintergrund);color:var(--text)}
+.einwilligung{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem}
+.einwilligung input{width:1.15rem;height:1.15rem;margin-top:.2rem;flex:none}
+.hinweis-klein{font-size:.82rem;color:var(--text-leise)}
+.meldung{display:none;margin-top:.8rem;padding:.7rem .9rem;border-radius:9px;font-size:.92rem}
+.meldung.fehler{display:block;background:#fee2e2;color:var(--fehler)}
+.meldung.ok{display:block;background:#d1fae5;color:var(--ok)}
+@media (prefers-color-scheme: dark){.meldung.fehler{background:#450a0a}.meldung.ok{background:#064e3b}}
+
+/* ---------- RSS ---------- */
+#rss-text{width:100%;min-height:12rem;font-family:Consolas,Menlo,monospace;font-size:.82rem;padding:.8rem;border:1px solid var(--linie);border-radius:9px;background:var(--hintergrund);color:var(--text);resize:vertical}
+.knopfzeile{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+
+/* ---------- Dialoge und Banner ---------- */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(2,6,23,.65)}
+dialog h2{margin-top:0}
+dialog .schluss{margin-top:1rem;text-align:right}
+.cookie-banner{position:fixed;left:var(--abstand);right:var(--abstand);bottom:var(--abstand);z-index:20;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:0 8px 24px rgba(2,6,23,.25);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;font-size:.9rem}
+.cookie-banner[hidden]{display:none}
+
+footer{border-top:1px solid var(--linie);color:var(--text-leise);font-size:.85rem;text-align:center;padding:1.2rem var(--abstand) 2rem}
+footer .knopfzeile{justify-content:center}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-inhalt">
+    <h1>MeineApp · KI-Blog</h1>
+    <p class="unterzeile">Ein Blog-Versuchsprojekt über Künstliche Intelligenz im Mittelstand: verständlich, praxisnah und ohne Technik-Mystik. Alle Beiträge auf dieser Seite sind erfundene Beispieldaten.</p>
+    <nav aria-label="Hauptnavigation">
+      <ul>
+        <li><a href="#beitraege">Beiträge</a></li>
+        <li><a href="#newsletter">Newsletter</a></li>
+        <li><a href="#rss">RSS</a></li>
+        <li><a href="#impressum-dialog" id="oeffne-impressum">Impressum</a></li>
+        <li><a href="#datenschutz-dialog" id="oeffne-datenschutz">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <!-- ================= Beitragsliste ================= -->
+  <section id="beitraege" aria-labelledby="titel-beitraege">
+    <h2 id="titel-beitraege">Beiträge</h2>
+    <div class="werkzeuge">
+      <label for="suche">Beiträge durchsuchen</label>
+      <input type="search" id="suche" placeholder="z. B. Chatbot oder Datenschutz" autocomplete="off">
+    </div>
+    <div class="schlagwoerter" id="schlagwort-leiste" role="group" aria-label="Nach Schlagwort filtern"></div>
+    <p class="hinweis-klein" id="treffer-zaehler" aria-live="polite"></p>
+    <div class="beitraege" id="beitragsliste"></div>
+  </section>
+
+  <!-- ================= Beitragsansicht ================= -->
+  <section id="beitragsansicht" hidden aria-labelledby="artikel-titel">
+    <button type="button" class="aktion zurueck" id="zurueck-knopf">← Zurück zur Übersicht</button>
+    <article class="artikel" aria-labelledby="artikel-titel">
+      <h1 id="artikel-titel"></h1>
+      <p class="meta" id="artikel-meta"></p>
+      <nav class="inhaltsverzeichnis" aria-label="Inhaltsverzeichnis">
+        <p>Inhalt</p>
+        <ol id="toc-liste"></ol>
+      </nav>
+      <div class="artikel-inhalt" id="artikel-inhalt"></div>
+    </article>
+  </section>
+
+  <!-- ================= Newsletter ================= -->
+  <section id="newsletter" aria-labelledby="titel-newsletter">
+    <h2 id="titel-newsletter">Newsletter abonnieren</h2>
+    <div class="panel">
+      <p>Alle zwei Wochen eine kurze Ausgabe: ein Thema, drei Links, keine Werbung. Abmeldung jederzeit mit einem Klick möglich.</p>
+      <form id="newsletter-formular" novalidate>
+        <div class="feld">
+          <label for="nl-name">Name (optional)</label>
+          <input type="text" id="nl-name" name="name" autocomplete="name">
+        </div>
+        <div class="feld">
+          <label for="nl-email">E-Mail-Adresse</label>
+          <input type="email" id="nl-email" name="email" autocomplete="email" required aria-describedby="nl-email-fehler">
+          <p class="meldung" id="nl-email-fehler"></p>
+        </div>
+        <div class="feld einwilligung">
+          <input type="checkbox" id="nl-einwilligung" required aria-describedby="nl-check-fehler">
+          <label for="nl-einwilligung">Ich willige ein, dass die Redaktion mir den E-Mail-Newsletter zusendet. Diese Einwilligung kann ich jederzeit widerrufen. Hinweis: Nach dem Absenden erhalten Sie eine E-Mail zur Bestätigung (Double-Opt-in); die Anmeldung wird erst nach dem Klick auf den Bestätigungslink aktiv.</label>
+        </div>
+        <p class="meldung" id="nl-check-fehler"></p>
+        <button type="submit" class="primaer">Anmeldung absenden</button>
+        <p class="meldung" id="nl-ergebnis" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= RSS ================= -->
+  <section id="rss" aria-labelledby="titel-rss">
+    <h2 id="titel-rss">RSS-Feed erzeugen</h2>
+    <div class="panel">
+      <p>Aus den Beiträgen dieser Seite lässt sich ein RSS-2.0-Feed als Text erzeugen. Kopieren Sie ihn in Ihre Server-Umgebung oder laden Sie die Datei <code>feed.xml</code> herunter. Die Beispiel-Adresse <code>https://www.example.com/</code> ersetzen Sie später durch Ihre eigene Domain.</p>
+      <label for="rss-text" class="hinweis-klein">Erzeugter RSS-Text (änderbar)</label>
+      <textarea id="rss-text" spellcheck="false"></textarea>
+      <div class="knopfzeile">
+        <button type="button" class="aktion" id="rss-neu">Feed neu erzeugen</button>
+        <button type="button" class="aktion" id="rss-kopieren">Text kopieren</button>
+        <button type="button" class="primaer" id="rss-herunterladen">Als feed.xml herunterladen</button>
+      </div>
+      <p class="meldung" id="rss-meldung" role="status"></p>
+    </div>
+  </section>
+
+  <!-- ================= Daten sichern ================= -->
+  <section aria-labelledby="titel-daten">
+    <h2 id="titel-daten">Beitragsdaten sichern</h2>
+    <div class="panel">
+      <p>Die vier Beispielbeiträge liegen als JavaScript-Objekt am Anfang des Skripts und lassen sich dort direkt austauschen. Zusätzlich können Sie alle Beitragsdaten als JSON exportieren oder eine gesicherte JSON-Datei wieder einlesen.</p>
+      <div class="knopfzeile">
+        <button type="button" class="aktion" id="json-export">JSON exportieren</button>
+        <button type="button" class="aktion" id="json-import">JSON importieren</button>
+        <input type="file" id="json-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Beiträgen auswählen">
+      </div>
+      <p class="meldung" id="daten-meldung" role="status"></p>
+    </div>
+  </section>
+</main>
+
+<!-- ================= Dialoge ================= -->
+<dialog id="impressum-dialog" aria-labelledby="impressum-titel">
+  <h2 id="impressum-titel">Impressum (Platzhalter)</h2>
+  <p><strong>[PLATZHALTER Firmenname]</strong>, [PLATZHALTER Straße und Nummer], [PLATZHALTER PLZ Ort]</p>
+  <p>Vertreten durch: [PLATZHALTER Person]<br>
+     Kontakt: [PLATZHALTER E-Mail] · [PLATZHALTER Telefon]<br>
+     Umsatzsteuer-Identifikationsnummer: [PLATZHALTER USt-IdNr.]</p>
+  <p>Dies ist ein Platzhaltertext der Vorlage. Vor Veröffentlichung müssen die vollständigen Pflichtangaben nach § 5 DDG ergänzt werden.</p>
+  <form method="dialog" class="schluss"><button class="aktion">Schließen</button></form>
+</dialog>
+
+<dialog id="datenschutz-dialog" aria-labelledby="datenschutz-titel">
+  <h2 id="datenschutz-titel">Datenschutzerklärung (Platzhalter)</h2>
+  <p>Diese Vorlage läuft vollständig in Ihrem Browser. Es gibt keinen Server, keine Analysewerkzeuge und keine Cookies im klassischen Sinn. Es werden ausschließlich <em>technisch notwendige</em> Daten im lokalen Speicher (localStorage) dieses Browsers abgelegt: Cookie-Hinweis (bestätigt ja/nein), Newsletter-Anmeldungen dieser Demo und importierte Beitragsdaten. Sie können alles über die Browser-Einstellungen löschen.</p>
+  <p><strong>[PLATZHALTER]</strong> Verantwortliche Stelle, Rechtsgrundlagen, Betroffenenrechte, Empfänger, Speicherdauer und Kontaktdaten des Datenschutzbeauftragten sind vor Veröffentlichung zu ergänzen. Die Einwilligung zum Newsletter wird in einer echten Anwendung über ein Double-Opt-in-Verfahren mit Protokollierung nachgewiesen.</p>
+  <form method="dialog" class="schluss"><button class="aktion">Schließen</button></form>
+</dialog>
+
+<div class="cookie-banner" id="cookie-banner" role="region" aria-label="Hinweis zum lokalen Speicher">
+  <span>Diese Demo speichert Ihre Einstellungen (z. B. den bestätigten Hinweis) nur lokal in diesem Browser. Es gibt keine Cookies und keine Weitergabe an Dritte.</span>
+  <span class="knopfzeile">
+    <button type="button" class="primaer" id="cookie-ok">Verstanden</button>
+    <button type="button" class="aktion" id="cookie-info">Mehr erfahren</button>
+  </span>
+</div>
+
+<footer>
+  <p>Vorlage mit Beispieldaten · MeineApp, ein Demo-Blog über KI im Mittelstand · Alle Beiträge, Personen und Angaben sind erfunden · Kein Server, alles bleibt in diesem Browser</p>
+  <div class="knopfzeile">
+    <button type="button" class="aktion" id="fuss-impressum">Impressum</button>
+    <button type="button" class="aktion" id="fuss-datenschutz">Datenschutz</button>
+  </div>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   Beispieldaten: 4 erfundene Beiträge. Zum Austauschen einfach hier
+   neue Objekte mit titel, datum, schlagwoerter, teaser und markdown
+   ergänzen oder entfernen. Markdown-Unterstützung: Überschriften (#),
+   Absätze, Listen, Blockzitate, Codeblöcke (```) und Inline-Code (`),
+   Fett (**), Kursiv (*), interne Links [Text](#anker).
+   ===================================================================== */
+var BEITRAEGE = [
+  {
+    id: "einstieg-ki-mittelstand",
+    titel: "KI im Mittelstand: Ein ruhiger Einstieg ohne Großversprechen",
+    datum: "2025-11-03",
+    lesezeitBasis: 0,
+    schlagwoerter: ["Grundlagen", "Strategie"],
+    teaser: "Wer klein anfängt, lernt schneller: Ein unaufgeregter Fahrplan für den ersten Kontakt mit KI-Werkzeugen im Unternehmen.",
+    markdown: [
+      "Künstliche Intelligenz klingt nach Großrechner und Millionenbudgets. In der Praxis beginnt der sinnvolle Einstieg meist mit einem Textverarbeitungsprogramm und einer ordentlichen Portion Neugier.",
+      "",
+      "## Warum der erste Schritt so klein sein darf",
+      "",
+      "Ein mittelständisches Team verbringt viel Zeit mit Wiederholtem: E-Mails formulieren, Protokolle glätten, Angebote aus Formularteilen bauen. Genau hier liegen die ersten Einsatzfelder, denn Textaufgaben lassen sich gefahrlos erproben, solange niemand eine Endfassung ungeprüft verwendet.",
+      "",
+      "> Faustregel: KI entwirft, der Mensch entscheidet. Jede Maschinenausgabe braucht eine zweite Prüfung, bevor sie nach außen geht.",
+      "",
+      "## Drei Schritte für die ersten vier Wochen",
+      "",
+      "- **Woche 1 – Bestandsaufnahme:** Notieren Sie fünf wiederkehrende Textaufgaben und wie lange sie dauern.",
+      "- **Woche 2 – Werkzeug wählen:** Nutzen Sie ein Werkzeug mit klarem Datenschutzvertrag und testen Sie nur diese fünf Aufgaben.",
+      "- **Woche 3 – Vergleich:** Bewerten Sie Entwurf gegen bisherige Praxis. Nicht Geschwindigkeit allein zählt, sondern die Nacharbeit.",
+      "- **Woche 4 – Regelwerk:** Schreiben Sie eine kurze interne Richtlinie, was nie in ein KI-Werkzeug gehört.",
+      "",
+      "## Was ein Regelwerk enthalten sollte",
+      "",
+      "Ein solches Regelwerk braucht keine zehn Seiten. Bewährt hat sich eine halbe Seite mit klaren Verboten und einem Benennungsprinzip:",
+      "",
+      "1. Keine Kundendaten, Vertragsdaten oder Personaldaten in externe Werkzeuge.",
+      "2. KI-Entwürfe werden als solche gekennzeichnet, bis ein Mensch sie geprüft hat.",
+      "3. Jedes Team benennt eine Ansprechperson für Fragen und Stolpersteine.",
+      "",
+      "## Ausblick",
+      "",
+      "Der zweite Beitrag dieser Reihe schaut sich an, wie ein kleiner Assistenzroboter im Kundenservice konkrete Anfragen vorbereitet, ohne dass ein Kunde es bemerkt. Bis dahin: Probieren Sie eine Aufgabe aus, nicht fünf.",
+      "",
+      "## Notiz zum Datenschutz",
+      "",
+      "Diese Demo-Seite speichert nichts auf einem Server. Lesen Sie bitte die [Datenschutzhinweise](#datenschutz-dialog) und das Impressum, bevor Sie die Vorlage veröffentlichen."
+    ].join("\n")
+  },
+  {
+    id: "chatbot-service",
+    titel: "Assistenz im Kundenservice: fünf Aufgaben für einen ersten Versuch",
+    datum: "2025-11-24",
+    lesezeitBasis: 0,
+    schlagwoerter: ["Kundenservice", "Chatbot", "Praxis"],
+    teaser: "Vom sortierten Postfach bis zur Vorbereitung von Antworten: fünf harmlose Aufgaben, an denen sich ein Assistenzsystem erproben lässt.",
+    markdown: [
+      "Ein Chatbot, der alles kann, ist ein Märchen. Ein Werkzeug, das lästige Vorbereitungsarbeit erledigt, ist heute machbar. Der Unterschied liegt in der Frage, was das System entscheiden darf.",
+      "",
+      "## Erst sortieren, dann antworten",
+      "",
+      "Der größte Hebel liegt nicht im automatischen Antworten, sondern im Vorsortieren. Anfragen landen in Fächer: Preisfrage, Terminwunsch, Reklamation, Alles andere. Ein Sprachmodell kann dieses Fächerziehen übernehmen, während Menschen die Antworten schreiben.",
+      "",
+      "## Fünf Aufgaben, sortiert nach Risiko",
+      "",
+      "- **Niedrig:** Anfragen in Fächer sortieren und mit einem Kurzfassungs-Titel versehen.",
+      "- **Niedrig:** Formulierungsvorschläge für Standardantworten erstellen, die ein Servicemitarbeiter freigibt.",
+      "- **Mittel:** Aus einem Wissensblatt passende Absätze heraussuchen und dem Mitarbeiter vorlegen.",
+      "- **Mittel:** Aus Gesprächsnotizen ein Protokoll mit offenen Punkten entwerfen.",
+      "- **Hoch:** Alles, was Preise, Fristen oder Zusagen enthält, bleibt ohne menschliche Prüfung tabu.",
+      "",
+      "> Wer die hohe Kategorie nicht benennt, hat noch kein Konzept, sondern nur Begeisterung.",
+      "",
+      "## Messen ohne Zahlenwahn",
+      "",
+      "Statt Kennzahlen zu erfinden, genügen drei Fragen pro Woche: Wie oft wurde ein Entwurf übernommen? Wie oft war er fehl am Platz? Gab es einen Fall, in dem jemand fast unverprüfte Ausgaben versendet hätte?",
+      "",
+      "## Mini-Beispiel: Fächerregel als Konfiguration",
+      "",
+      "Die Sortierlogik lässt sich als einfache Liste beschreiben, die später in ein Werkzeug oder Skript übertragen wird:",
+      "",
+      "```json",
+      "{",
+      "  \"faecher\": [",
+      "    { \"name\": \"Preisfrage\", \"hinweis\": \"Verweis auf Preisliste, keine Zusagen\" },",
+      "    { \"name\": \"Terminwunsch\", \"hinweis\": \"Weitergabe an Kalenderverantwortliche\" },",
+      "    { \"name\": \"Reklamation\", \"hinweis\": \"Sofort an Mitarbeitende, keine Vorab-Antwort\" }",
+      "  ]",
+      "}",
+      "```",
+      "",
+      "Wichtig ist der `hinweis` je Fach: Er sagt dem Werkzeug, was es im Ausgabetext berücksichtigen soll.",
+      "",
+      "## Fazit",
+      "",
+      "Ein erstes Versuchsfeld braucht keine Neuerfindung des Service. Es braucht drei Fächer, eine Person mit Zeit und die ehrliche Bereitschaft, Entwürfe wegzuwerfen."
+    ].join("\n")
+  },
+  {
+    id: "datenqualitaet",
+    titel: "Datenqualität: die unspektakuläre Vorbereitung vor jedem KI-Projekt",
+    datum: "2025-12-15",
+    lesezeitBasis: 0,
+    schlagwoerter: ["Datenqualität", "Grundlagen"],
+    teaser: "Bevor Modelle lernen können, müssen Dokumente gefunden, benannt und bereinigt werden. Ein Prüflauf in vier Schritten.",
+    markdown: [
+      "Der unpopulärste Teil jedes KI-Projekts ist der wichtigste: Ordnung in Bestände bringen. Ein Sprachmodell kann nicht aus einem Dokumentenfriedhof lernen, in dem sieben Versionen desselben Formulars kursieren.",
+      "",
+      "## Der Prüflauf in vier Schritten",
+      "",
+      "1. **Finden:** Sammeln Sie die Dokumente an einem Ort. Kein-cloud-als-aufgabe-Denken: Ein gemeinsames Verzeichnis reicht für den Anfang.",
+      "2. **Benennen:** Einheitliche Dateinamen mit Datum und Thema. Beispiel: `2025-11-preisliste-v3.pdf`.",
+      "3. **Bereinigen:** Veraltete Versionen in ein Archiv verschieben, nicht löschen. Das aktuelle Dokument muss eindeutig erkennbar sein.",
+      "4. **Benennen der Fachbegriffe:** Ein kleines Glossar, zehn Begriffe reichen. Was heißt bei Ihnen \"Angebot\" und was \"Kalkulation\"?",
+      "",
+      "## Warum Glossare so viel bringen",
+      "",
+      "Sprachsysteme raten bei mehrdeutigen Begriffen. Ein Glossar nimmt ihnen das Raten ab. Besonders in Betrieben mit traditioneller Fertigung und gleichzeitigem Vertriebsdeutsch lohnt sich die Übersetzungshilfe zwischen den Abteilungen.",
+      "",
+      "> Ein Glossar ist fertig, wenn ein neuer Mitarbeiter mit drei Fragen kein Drittes Mal nachfragen muss.",
+      "",
+      "## Ein minimalistisches Glossar im Codeblock",
+      "",
+      "```text",
+      "Angebot   = verbindliches Dokument mit Gültigkeit und Unterschrift",
+      "Kalkulation = interne Vorstufe, nicht nach außen",
+      "Rückstand  = offene Lieferung nach zugesagtem Termin",
+      "Bestand    = physisch vorhandene Menge, nicht disponiert",
+      "```",
+      "",
+      "## Häufige Stolpersteine",
+      "",
+      "- Scans ohne Textebene: Viele Werkzeuge können Bilder nicht lesen. Eine Texterkennung im Vorfeld spart später Wochen.",
+      "- Verwaiste Formulare: Alte Vorlagen, die nur noch in einem E-Mail-Postfach existieren, gehören ins Archiv.",
+      "- Sonderfälle als Ausreden: Wenn jeder Einwand ein Sonderfall ist, ist der Prozess nicht verstanden.",
+      "",
+      "## Übergang zum nächsten Beitrag",
+      "",
+      "Sobald der Bestand sauber ist, lohnt sich der Blick auf Rahmenbedingungen: Welche Regeln gelten beim Einsatz solcher Werkzeuge im Betrieb? Genau darum geht es im vierten Beitrag."
+    ].join("\n")
+  },
+  {
+    id: "rechtssicher-einsatz",
+    titel: "Rahmenbedingungen: KI-Werkzeuge besonnen einsetzen",
+    datum: "2026-01-12",
+    lesezeitBasis: 0,
+    schlagwoerter: ["Recht", "Datenschutz", "Strategie"],
+    teaser: "Welche Fragen Sie vor dem Einsatz klären sollten, welche Dokumente Pflicht sind und wo die Grenzen einer Demo wie dieser liegen.",
+    markdown: [
+      "Dieser Beitrag ist keine Rechtsberatung, sondern eine Checkliste für das Gespräch mit Ihrem Datenschutzverantwortlichen. Er ist bewusst in Fragen statt Antworten geschrieben, denn die Antworten hängen von Ihrem Betrieb ab.",
+      "",
+      "## Fünf Fragen vor dem ersten Werkzeug",
+      "",
+      "1. **Wo landen die Eingaben?** Ein KI-Werkzeug speichert oder lernt nur dann mit Ihren Daten, wenn der Vertrag es ausschließt oder erlaubt. Lesen Sie diese Klausel zuerst.",
+      "2. **Wer haftbar, wenn ein Entwurf fehlgeht?** Klären Sie intern, wer Ausgaben freigibt. Eine Freigabe-Regel ist wichtiger als jede Technikfrage.",
+      "3. **Welche Daten gehören nie hinein?** Personaldaten, Gesundheitsdaten, Vertragsdetails. Schreiben Sie es auf und hängen Sie die Liste an die Werkzeugkiste.",
+      "4. **Wie dokumentieren Sie den Einsatz?** Ein kurzes Verzeichnis: Werkzeug, Zweck, Datenkategorien, Verantwortliche Person, geprüfter Vertrag.",
+      "5. **Wie erfahren Betroffene davon?** Wenn Kundengespräche verarbeitet werden, braucht es einen ehrlichen Hinweis statt eines kleinen Sternchens.",
+      "",
+      "## Die drei Dokumente, die Sie bereithalten",
+      "",
+      "- **Interne Richtlinie** (eine Seite): was erlaubt ist, was verboten ist, wer fragt.",
+      "- **Verarbeitungsverzeichnis**-Eintrag: Werkzeug, Zweck, Datenkategorien, Empfänger, Löschfristen.",
+      "- **Vertragsnachweis:** Auftragsverarbeitungsvereinbarung oder vergleichbare Zusicherung des Anbieters.",
+      "",
+      "> Wenn eines dieser Dokumente fehlt, ist das kein Weltuntergang, aber ein Starttermin-Verschiebegrund.",
+      "",
+      "## Grenzen dieser Demo",
+      "",
+      "Diese Seite ist eine Vorlage mit Beispieldaten und kein rechtsgeprüfter Text. Alle Formulierungen zu Einwilligung, Impressum und Datenschutz sind als [PLATZHALTER] markiert und müssen vor Veröffentlichung geprüft werden. Impressum und Datenschutzhinweise finden Sie in den Dialogen am Seitenende.",
+      "",
+      "## Weiterlesen im eigenen Betrieb",
+      "",
+      "```text",
+      "Übung: Schreiben Sie die drei Dokumente der Checkliste für Ihr",
+      "eigenes Team in je zehn Zeilen. Wenn ein Dokument leer bleibt,",
+      "ist das ein Ergebnis, kein Versagen.",
+      "```",
+      "",
+      "Damit schließt sich der Kreis der vier Beispielbeiträge: ruhig anfangen, sortieren lassen, Daten in Ordnung bringen, Rahmen klären."
+    ].join("\n")
+  }
+];
+
+var SPEICHER_COOKIE = "meineapp-blog-cookie-hinweis-v1";
+var SPEICHER_NEWSLETTER = "meineapp-blog-newsletter-v1";
+var AUFLOESUNG_SUCHE = null;
+var aktivesSchlagwort = null;
+
+/* ================= Hilfsfunktionen ================= */
+function holeText(id) { return document.getElementById(id).textContent; }
+function zeigeMeldung(id, text, art) {
+  var box = document.getElementById(id);
+  box.className = "meldung " + (art || "");
+  box.textContent = text;
+}
+function verbergeMeldung(id) {
+  var box = document.getElementById(id);
+  box.className = "meldung";
+  box.textContent = "";
+}
+function htmlSichern(text) {
+  return String(text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function datumLang(iso) {
+  var teile = iso.split("-");
+  var namen = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+  return Number(teile[2]) + ". " + namen[Number(teile[1]) - 1] + " " + teile[0];
+}
+
+/* ================= Eigener kleiner Markdown-Umwandler =================
+   Erkennt: Überschriften, Absätze, Aufzählungen, Nummerierungen,
+   Blockzitate, Codeblöcke (```), Inline-Code, Fett, Kursiv und
+   interne Links [Text](#anker). Externe Links werden bewusst nicht
+   unterstützt, damit die Vorlage ohne Netzwerk bleibt. */
+function inlineZuHtml(zeile) {
+  var text = htmlSichern(zeile);
+  text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+  text = text.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  text = text.replace(/\[([^\]]+)\]\(#([^)\s]+)\)/g, function (ganz, beschriftung, ziel) {
+    return "<a href=\"#" + ziel + "\">" + beschriftung + "</a>";
+  });
+  return text;
+}
+function blockZuHtml(block) {
+  var zeilen = block.split("\n");
+  var html = "";
+  var listeOffen = null; // "ul" oder "ol"
+  var absatz = [];
+  function schliesseListe() {
+    if (listeOffen) { html += "</" + listeOffen + ">"; listeOffen = null; }
+  }
+  function schliesseAbsatz() {
+    if (absatz.length) { html += "<p>" + inlineZuHtml(absatz.join(" ")) + "</p>"; absatz = []; }
+  }
+  zeilen.forEach(function (zeile) {
+    var getrimmt = zeile.trim();
+    if (!getrimmt) { schliesseAbsatz(); schliesseListe(); return; }
+    var h = getrimmt.match(/^(#{1,4})\s+(.*)$/);
+    if (h) {
+      schliesseAbsatz(); schliesseListe();
+      var stufe = h[1].length + 1; // # im Beitragstext -> h2
+      if (stufe > 4) { stufe = 4; }
+      html += "<h" + stufe + ">" + inlineZuHtml(h[2]) + "</h" + stufe + ">";
+      return;
+    }
+    if (getrimmt.indexOf("> ") === 0) {
+      schliesseAbsatz(); schliesseListe();
+      html += "<blockquote>" + inlineZuHtml(getrimmt.slice(2)) + "</blockquote>";
+      return;
+    }
+    var ul = getrimmt.match(/^[-*]\s+(.*)$/);
+    if (ul) {
+      schliesseAbsatz();
+      if (listeOffen !== "ul") { schliesseListe(); html += "<ul>"; listeOffen = "ul"; }
+      html += "<li>" + inlineZuHtml(ul[1]) + "</li>";
+      return;
+    }
+    var ol = getrimmt.match(/^\d+[.)]\s+(.*)$/);
+    if (ol) {
+      schliesseAbsatz();
+      if (listeOffen !== "ol") { schliesseListe(); html += "<ol>"; listeOffen = "ol"; }
+      html += "<li>" + inlineZuHtml(ol[1]) + "</li>";
+      return;
+    }
+    schliesseListe();
+    absatz.push(getrimmt);
+  });
+  schliesseAbsatz(); schliesseListe();
+  return html;
+}
+function markdownZuHtml(md) {
+  var teile = String(md).split("```");
+  var html = "";
+  teile.forEach(function (teil, index) {
+    if (index % 2 === 1) {
+      var zeilen = teil.replace(/^\n/, "").split("\n");
+      var erste = zeilen[0].trim();
+      if (/^[a-z0-9+-]{1,20}$/i.test(erste) && zeilen.length > 1) { zeilen.shift(); }
+      html += "<pre><code>" + htmlSichern(zeilen.join("\n")) + "</code></pre>";
+    } else {
+      html += blockZuHtml(teil);
+    }
+  });
+  return html;
+}
+
+/* ================= Beitragsliste ================= */
+function lesezeit(markdown) {
+  var woerter = String(markdown).split(/\s+/).filter(function (w) { return w.length > 0; }).length;
+  return Math.max(1, Math.round(woerter / 180));
+}
+function baueSchlagwortLeiste() {
+  var leiste = document.getElementById("schlagwort-leiste");
+  leiste.textContent = "";
+  var menge = {};
+  BEITRAEGE.forEach(function (beitrag) {
+    beitrag.schlagwoerter.forEach(function (wort) { menge[wort] = true; });
+  });
+  Object.keys(menge).sort().forEach(function (wort) {
+    var knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.className = "chip";
+    knopf.textContent = wort;
+    knopf.setAttribute("aria-pressed", String(aktivesSchlagwort === wort));
+    knopf.addEventListener("click", function () {
+      aktivesSchlagwort = (aktivesSchlagwort === wort) ? null : wort;
+      baueSchlagwortLeiste();
+      baueBeitragsliste();
+    });
+    leiste.appendChild(knopf);
+  });
+}
+function gefilterteBeitraege() {
+  var suchText = AUFLOESUNG_SUCHE || "";
+  return BEITRAEGE.filter(function (beitrag) {
+    var passtSuche = !suchText ||
+      (beitrag.titel + " " + beitrag.teaser + " " + beitrag.markdown + " " + beitrag.schlagwoerter.join(" "))
+        .toLowerCase().indexOf(suchText.toLowerCase()) !== -1;
+    var passtWort = !aktivesSchlagwort || beitrag.schlagwoerter.indexOf(aktivesSchlagwort) !== -1;
+    return passtSuche && passtWort;
+  });
+}
+function baueBeitragsliste() {
+  var liste = gefilterteBeitraege();
+  var box = document.getElementById("beitragsliste");
+  box.textContent = "";
+  document.getElementById("treffer-zaehler").textContent =
+    liste.length + " von " + BEITRAEGE.length + " Beiträgen" +
+    (aktivesSchlagwort ? " mit Schlagwort „" + aktivesSchlagwort + "“" : "") + ".";
+  if (!liste.length) {
+    var leer = document.createElement("p");
+    leer.className = "leer";
+    leer.textContent = "Kein Beitrag passt zu dieser Suche. Andere Begriffe oder ein anderes Schlagwort versuchen.";
+    box.appendChild(leer);
+    return;
+  }
+  liste.forEach(function (beitrag) {
+    var karte = document.createElement("article");
+    karte.className = "karte";
+    var titel = document.createElement("h3");
+    titel.textContent = beitrag.titel;
+    var meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = datumLang(beitrag.datum) + " · " + lesezeit(beitrag.markdown) + " Min. Lesezeit · " + beitrag.schlagwoerter.join(", ");
+    var auszug = document.createElement("p");
+    auszug.className = "auszug";
+    auszug.textContent = beitrag.teaser;
+    var fuss = document.createElement("div");
+    fuss.className = "fuss";
+    var knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.className = "primaer";
+    knopf.textContent = "Weiterlesen";
+    knopf.addEventListener("click", function () { oeffneBeitrag(beitrag.id); });
+    fuss.appendChild(knopf);
+    karte.append(titel, meta, auszug, fuss);
+    box.appendChild(karte);
+  });
+}
+document.getElementById("suche").addEventListener("input", function (e) {
+  AUFLOESUNG_SUCHE = e.target.value.trim();
+  baueBeitragsliste();
+});
+
+/* ================= Beitragsansicht mit Inhaltsverzeichnis ================= */
+function oeffneBeitrag(id) {
+  var beitrag = null;
+  BEITRAEGE.forEach(function (kandidat) { if (kandidat.id === id) { beitrag = kandidat; } });
+  if (!beitrag) { return; }
+  document.getElementById("beitragsansicht").hidden = false;
+  document.getElementById("artikel-titel").textContent = beitrag.titel;
+  document.getElementById("artikel-meta").textContent =
+    "Erschienen am " + datumLang(beitrag.datum) + " · " + lesezeit(beitrag.markdown) +
+    " Minuten Lesezeit · Schlagwörter: " + beitrag.schlagwoerter.join(", ");
+  var inhalt = document.getElementById("artikel-inhalt");
+  inhalt.innerHTML = markdownZuHtml(beitrag.markdown);
+  // Inhaltsverzeichnis aus den h2-Überschriften bauen
+  var toc = document.getElementById("toc-liste");
+  toc.textContent = "";
+  var ueberschriften = inhalt.querySelectorAll("h2");
+  ueberschriften.forEach(function (ue, i) {
+    ue.id = "abschnitt-" + (i + 1);
+    var punkt = document.createElement("li");
+    var link = document.createElement("a");
+    link.href = "#abschnitt-" + (i + 1);
+    link.textContent = ue.textContent;
+    punkt.appendChild(link);
+    toc.appendChild(punkt);
+  });
+  document.getElementById("beitragsansicht").scrollIntoView({ behavior: "smooth", block: "start" });
+}
+document.getElementById("zurueck-knopf").addEventListener("click", function () {
+  document.getElementById("beitragsansicht").hidden = true;
+  document.getElementById("beitraege").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+/* ================= Newsletter mit Einwilligung ================= */
+document.getElementById("newsletter-formular").addEventListener("submit", function (ereignis) {
+  ereignis.preventDefault();
+  verbergeMeldung("nl-email-fehler");
+  verbergeMeldung("nl-check-fehler");
+  verbergeMeldung("nl-ergebnis");
+  var email = document.getElementById("nl-email").value.trim();
+  var name = document.getElementById("nl-name").value.trim();
+  var ok = true;
+  if (!email) {
+    zeigeMeldung("nl-email-fehler", "Bitte geben Sie eine E-Mail-Adresse ein.", "fehler");
+    ok = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    zeigeMeldung("nl-email-fehler", "Diese E-Mail-Adresse sieht unvollständig aus. Format: name@beispiel.de", "fehler");
+    ok = false;
+  }
+  if (!document.getElementById("nl-einwilligung").checked) {
+    zeigeMeldung("nl-check-fehler", "Ohne Einwilligung dürfen wir den Newsletter nicht zusenden. Bitte bestätigen Sie die Zeile oben.", "fehler");
+    ok = false;
+  }
+  if (!ok) { return; }
+  // Demo: Anmeldung nur im lokalen Speicher, kein Versand
+  try {
+    var stand = JSON.parse(localStorage.getItem(SPEICHER_NEWSLETTER) || "[]");
+    if (!Array.isArray(stand)) { stand = []; }
+    if (!stand.some(function (eintr) { return eintr.email === email; })) {
+      stand.push({ email: email, name: name, datum: new Date().toISOString() });
+      localStorage.setItem(SPEICHER_NEWSLETTER, JSON.stringify(stand));
+    }
+  } catch (fehler) { /* ohne Speicherung weiter */ }
+  zeigeMeldung("nl-ergebnis",
+    "Demo: nichts wurde gesendet. In einer echten Anwendung ginge jetzt eine Bestätigungs-E-Mail an " +
+    email + " (Double-Opt-in); die Anmeldung würde erst nach dem Bestätigungslink aktiv.", "ok");
+  ereignis.target.reset();
+});
+
+/* ================= RSS erzeugen, kopieren, herunterladen ================= */
+var RSS_BASIS = "https://www.example.com/"; // Platzhalter-Domain, nur im erzeugten Text
+function baueRss() {
+  var zeilen = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<rss version="2.0">',
+    "<channel>",
+    "<title>MeineApp – Blog (Beispiel)</title>",
+    "<link>" + RSS_BASIS + "</link>",
+    "<description>Beispiel-RSS der Vorlage: kurze Beiträge zu KI im Mittelstand (erfundene Inhalte).</description>",
+    "<language>de</language>",
+    "<lastBuildDate>" + new Date().toUTCString() + "</lastBuildDate>"
+  ];
+  BEITRAEGE.forEach(function (beitrag) {
+    var stunde = new Date(beitrag.datum + "T09:00:00Z");
+    zeilen.push("  <item>");
+    zeilen.push("    <title>" + htmlSichern(beitrag.titel) + "</title>");
+    zeilen.push("    <link>" + RSS_BASIS + "beitraege/" + encodeURIComponent(beitrag.id) + "</link>");
+    zeilen.push("    <guid>" + RSS_BASIS + "beitraege/" + encodeURIComponent(beitrag.id) + "</guid>");
+    zeilen.push("    <pubDate>" + stunde.toUTCString() + "</pubDate>");
+    zeilen.push("    <description>" + htmlSichern(beitrag.teaser) + "</description>");
+    beitrag.schlagwoerter.forEach(function (wort) {
+      zeilen.push("    <category>" + htmlSichern(wort) + "</category>");
+    });
+    zeilen.push("  </item>");
+  });
+  zeilen.push("</channel>");
+  zeilen.push("</rss>");
+  return zeilen.join("\n");
+}
+function fuelleRss() {
+  document.getElementById("rss-text").value = baueRss();
+}
+document.getElementById("rss-neu").addEventListener("click", function () {
+  fuelleRss();
+  zeigeMeldung("rss-meldung", "Feed wurde aus den aktuellen Beiträgen neu erzeugt.", "ok");
+});
+document.getElementById("rss-kopieren").addEventListener("click", function () {
+  var text = document.getElementById("rss-text").value;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      zeigeMeldung("rss-meldung", "RSS-Text wurde in die Zwischenablage kopiert.", "ok");
+    }, function () { kopiereErsatz(text); });
+  } else {
+    kopiereErsatz(text);
+  }
+});
+function kopiereErsatz(text) {
+  var feld = document.getElementById("rss-text");
+  feld.focus();
+  feld.select();
+  var gelang = false;
+  try { gelang = document.execCommand("copy"); } catch (fehler) { gelang = false; }
+  if (gelang) {
+    zeigeMeldung("rss-meldung", "RSS-Text wurde kopiert (Ersatzweg über die Auswahl).", "ok");
+  } else {
+    zeigeMeldung("rss-meldung", "Kopieren nicht möglich. Bitte den Text manuell markieren und mit Strg+C kopieren.", "fehler");
+  }
+}
+function herunterladen(inhalt, name, typ) {
+  var stueck = new Blob([inhalt], { type: typ });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+document.getElementById("rss-herunterladen").addEventListener("click", function () {
+  var text = document.getElementById("rss-text").value || baueRss();
+  herunterladen(text, "feed.xml", "application/rss+xml; charset=utf-8");
+  zeigeMeldung("rss-meldung", "Datei feed.xml wurde zum Herunterladen vorbereitet.", "ok");
+});
+
+/* ================= JSON-Export und -Import ================= */
+document.getElementById("json-export").addEventListener("click", function () {
+  herunterladen(JSON.stringify(BEITRAEGE, null, 2), "blog-beitraege.json", "application/json");
+  zeigeMeldung("daten-meldung", "Beitragsdaten wurden als JSON exportiert.", "ok");
+});
+document.getElementById("json-import").addEventListener("click", function () {
+  document.getElementById("json-datei").click();
+});
+document.getElementById("json-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var importiert = JSON.parse(String(leser.result));
+      if (!Array.isArray(importiert) || !importiert.length) { throw new Error("Erwartet wird ein Array mit Beiträgen."); }
+      importiert.forEach(function (b) {
+        if (!b.id || !b.titel || !b.markdown || !b.datum) { throw new Error("Beitrag unvollständig: id, titel, datum und markdown sind Pflicht."); }
+      });
+      BEITRAEGE.length = 0;
+      importiert.forEach(function (b) { BEITRAEGE.push(b); });
+      aktivesSchlagwort = null;
+      baueSchlagwortLeiste();
+      baueBeitragsliste();
+      fuelleRss();
+      zeigeMeldung("daten-meldung", importiert.length + " Beiträge importiert. Hinweis: Der Import gilt nur für diese Sitzung; dauerhaft ändern Sie die Beispieldaten im Skript.", "ok");
+    } catch (fehler) {
+      zeigeMeldung("daten-meldung", "Import fehlgeschlagen: " + fehler.message, "fehler");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+
+/* ================= Dialoge und Cookie-Hinweis ================= */
+function oeffneDialog(id) {
+  var dialog = document.getElementById(id);
+  if (typeof dialog.showModal === "function") { dialog.showModal(); } else { dialog.setAttribute("open", ""); }
+}
+var impressumLinks = ["oeffne-impressum", "fuss-impressum"];
+impressumLinks.forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function (e) {
+    e.preventDefault();
+    oeffneDialog("impressum-dialog");
+  });
+});
+["oeffne-datenschutz", "fuss-datenschutz", "cookie-info"].forEach(function (id) {
+  document.getElementById(id).addEventListener("click", function (e) {
+    if (id === "oeffne-datenschutz") { e.preventDefault(); }
+    oeffneDialog("datenschutz-dialog");
+  });
+});
+var banner = document.getElementById("cookie-banner");
+try {
+  if (localStorage.getItem(SPEICHER_COOKIE) === "ok") { banner.hidden = true; }
+} catch (fehler) { /* Banner bleibt sichtbar */ }
+document.getElementById("cookie-ok").addEventListener("click", function () {
+  banner.hidden = true;
+  try { localStorage.setItem(SPEICHER_COOKIE, "ok"); } catch (fehler) { /* ohne Speicherung weiter */ }
+});
+
+/* ================= Start ================= */
+fuelleRss();
+baueSchlagwortLeiste();
+baueBeitragsliste();
+</script>
+</body>
+</html>

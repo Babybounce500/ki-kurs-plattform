@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp · KI-Assistent Chat (Demo)</title>
+<meta name="description" content="Vorlage: Chat-Oberfläche für einen KI-Assistenten mit Seitenleiste, Markdown-Antworten, Codeblöcken zum Kopieren und Herunterladen, Bildvorschau und Sprachausgabe. Läuft ohne Server; Antworten sind feste Beispiele.">
+<style>
+/* ---------- Dunkles Grunddesign, eigene Hauptfarbe: Violett ---------- */
+:root{
+  --haupt:#7c3aed; --haupt-dunkel:#6d28d9; --haupt-float:rgba(139,92,246,.16);
+  --bg:#0a0e1a; --flaeche:#121829; --flaeche-2:#1a2238; --linie:#2b3552;
+  --text:#e6e9f5; --text-leise:#a8b2d0; --ok:#34d399; --fehler:#f87171;
+  --radius:12px; --abstand:1rem;
+  /* Schrift Orbitron als gewünschte Standardschrift: Ist sie lokal
+     installiert, wird sie benutzt, sonst greifen die Ersatzschriften.
+     Aus Gründen der Offline-Fähigkeit wird keine Webschrift geladen. */
+  --schrift:"Orbitron","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --code:"Consolas","JetBrains Mono",Menlo,monospace;
+}
+@media (prefers-color-scheme: light){
+  :root{
+    --bg:#131a2e; --flaeche:#18203a; --flaeche-2:#20294a; --linie:#313d63;
+    --text:#eef0fb; --text-leise:#b2bcda;
+  }
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;font-family:var(--schrift);background:var(--bg);color:var(--text);line-height:1.6;font-size:.95rem}
+:focus-visible{outline:3px solid var(--haupt);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+button{font:inherit}
+
+/* ---------- Gesamtrahmen ---------- */
+.app{display:flex;flex-direction:column;height:100vh;height:100dvh}
+.oberoerte{display:flex;align-items:center;gap:.6rem;padding:.6rem var(--abstand);background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.oberoerte h1{font-size:1.02rem;margin:0;letter-spacing:.06em}
+.oberoerte .stempel{color:var(--text-leise);font-size:.75rem;border:1px solid var(--linie);border-radius:999px;padding:.1rem .55rem}
+.oberoerte .zwischenraum{flex:1}
+.icon-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:8px;padding:.45rem .65rem;cursor:pointer}
+.icon-knopf:hover{border-color:var(--haupt)}
+
+.unterbau{flex:1;display:flex;min-height:0;position:relative}
+
+/* ---------- Seitenleiste ---------- */
+.seitenleiste{width:17rem;flex:none;background:var(--flaeche);border-right:1px solid var(--linie);display:flex;flex-direction:column;min-height:0}
+.seitenleiste.versteckt{display:none}
+@media (max-width: 700px){
+  .seitenleiste{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(17rem,80vw);box-shadow:0 0 24px rgba(0,0,0,.45)}
+  .oberoerte{flex-wrap:wrap;row-gap:.35rem}
+  .oberoerte h1{font-size:.9rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .oberoerte .stempel{display:none}
+  .icon-knopf{padding:.4rem .5rem;white-space:nowrap;flex-shrink:0}
+}
+.neu-knopf{margin:.8rem;background:var(--haupt);color:#fff;border:0;border-radius:9px;padding:.6rem .8rem;cursor:pointer;font-weight:700}
+.neu-knopf:hover{background:var(--haupt-dunkel)}
+.gespraechsliste{list-style:none;margin:0;padding:0 .5rem .5rem;overflow-y:auto;flex:1}
+.gespraechsliste li{margin-bottom:.3rem}
+.gespraechsliste button{width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);border-radius:9px;padding:.55rem .65rem;cursor:pointer}
+.gespraechsliste button:hover{background:var(--flaeche-2)}
+.gespraechsliste button[aria-current="true"]{background:var(--haupt-float);border-color:var(--haupt)}
+.gespraechsliste .titel{display:block;font-size:.88rem;font-weight:700}
+.gespraechsliste .kuerzel{display:block;font-size:.75rem;color:var(--text-leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leistenfuss{border-top:1px solid var(--linie);padding:.6rem .8rem;font-size:.72rem;color:var(--text-leise)}
+.leistenfuss button{background:none;border:0;color:var(--text-leise);cursor:pointer;text-decoration:underline;padding:0}
+
+/* ---------- Chatbereich ---------- */
+.chatbereich{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
+.gespraechskopf{display:flex;align-items:center;gap:.6rem;padding:.6rem var(--abstand);border-bottom:1px solid var(--linie);background:var(--flaeche)}
+.gespraechskopf h2{font-size:.95rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nachrichten{flex:1;overflow-y:auto;padding:1rem var(--abstand);display:flex;flex-direction:column;gap:.8rem}
+.blase{max-width:46rem;padding:.7rem .95rem;border-radius:var(--radius);font-size:.92rem;overflow-wrap:break-word}
+.blase.nutzer{align-self:flex-end;background:var(--haupt-float);border:1px solid var(--haupt);border-bottom-right-radius:4px;white-space:pre-wrap}
+.blase.assistent{align-self:flex-start;background:var(--flaeche-2);border:1px solid var(--linie);border-bottom-left-radius:4px}
+.blase .rolle{display:block;font-size:.7rem;color:var(--text-leise);margin-bottom:.3rem;letter-spacing:.08em;text-transform:uppercase}
+.blase p{margin:.4rem 0}
+.blase ul,.blase ol{margin:.4rem 0;padding-left:1.3rem}
+.blase :not(pre) > code{font-family:var(--code);font-size:.85em;background:rgba(139,92,246,.2);border-radius:4px;padding:.05rem .3rem}
+.blase img{max-width:min(18rem,100%);border-radius:8px;display:block;margin-top:.4rem}
+.blase .blasen-werkzeuge{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.mini-knopf{font-size:.75rem;background:var(--flaeche);border:1px solid var(--linie);color:var(--text-leise);border-radius:7px;padding:.25rem .55rem;cursor:pointer}
+.mini-knopf:hover{border-color:var(--haupt);color:var(--text)}
+.willkommen{color:var(--text-leise);font-size:.85rem;text-align:center;padding:.4rem 0}
+
+/* ---------- Codeblöcke ---------- */
+.codeblock{border:1px solid var(--linie);border-radius:9px;margin:.6rem 0;overflow:hidden}
+.codeblock .kopfzeile{display:flex;align-items:center;gap:.4rem;background:var(--flaeche);border-bottom:1px solid var(--linie);padding:.3rem .55rem}
+.codeblock .sprache{font-size:.72rem;color:var(--text-leise);flex:1;letter-spacing:.05em}
+.codeblock pre{margin:0;padding:.7rem .8rem;overflow-x:auto;background:#0b101f;font-family:var(--code);font-size:.8rem;color:#dbe2ff}
+@media (prefers-color-scheme: light){.codeblock pre{background:#0d1326}}
+
+/* ---------- Eingabeleiste ---------- */
+.eingabeleiste{border-top:1px solid var(--linie);background:var(--flaeche);padding:.6rem var(--abstand) .7rem}
+.vorschau{display:none;align-items:center;gap:.5rem;margin-bottom:.5rem}
+.vorschau.sichtbar{display:flex}
+.vorschau img{height:3.2rem;border-radius:7px;border:1px solid var(--linie)}
+.eingabe-zeile{display:flex;gap:.5rem;align-items:flex-end}
+#eingabefeld{flex:1;resize:none;background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:10px;padding:.6rem .75rem;font:inherit;min-height:2.9rem;max-height:9rem}
+.sende-knopf{background:var(--haupt);color:#fff;border:0;border-radius:10px;padding:.6rem .9rem;cursor:pointer;font-weight:700}
+.sende-knopf:hover{background:var(--haupt-dunkel)}
+.sende-knopf:disabled{opacity:.5;cursor:wait}
+.eingabe-hinweis{margin:.35rem 0 0;font-size:.72rem;color:var(--text-leise)}
+.ladestern{align-self:flex-start;color:var(--text-leise);font-size:.85rem;display:none}
+.ladestern.aktiv{display:block}
+
+/* ---------- Dialoge und Cookie-Hinweis ---------- */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--text)}
+dialog::backdrop{background:rgba(3,6,16,.75)}
+dialog h2{margin-top:0}
+dialog .schluss{margin-top:1rem;text-align:right}
+dialog button.schluss-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.cookie-hinweis{border-top:1px solid var(--linie);padding:.5rem var(--abstand);background:var(--flaeche);font-size:.78rem;color:var(--text-leise);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.cookie-hinweis[hidden]{display:none}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="oberoerte">
+    <button type="button" class="icon-knopf" id="leisten-knopf" aria-expanded="true" aria-controls="seitenleiste" aria-label="Seitenleiste ein- oder ausklappen">☰ <span aria-hidden="true">Gespräche</span></button>
+    <h1>MeineApp · KI-Assistent</h1>
+    <span class="stempel">Demo – feste Beispielantworten</span>
+    <span class="zwischenraum"></span>
+    <button type="button" class="icon-knopf" id="vorlesen-stopp" hidden>Vorlesen stoppen</button>
+    <button type="button" class="icon-knopf" id="daten-export">JSON export</button>
+    <button type="button" class="icon-knopf" id="daten-import">JSON import</button>
+    <input type="file" id="daten-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Gesprächen auswählen">
+  </header>
+
+  <div class="unterbau">
+    <nav class="seitenleiste" id="seitenleiste" aria-label="Gespeicherte Gespräche">
+      <button type="button" class="neu-knopf" id="neues-gespraech">+ Neues Gespräch</button>
+      <ul class="gespraechsliste" id="gespraechsliste"></ul>
+      <div class="leistenfuss">
+        <p style="margin:0 0 .3rem">Vorlage mit Beispieldaten · Alle Gespräche und Antworten sind erfunden und dienen der Demonstration.</p>
+        <button type="button" id="oeffne-impressum">Impressum</button> ·
+        <button type="button" id="oeffne-datenschutz">Datenschutz</button>
+      </div>
+    </nav>
+
+    <section class="chatbereich" aria-label="Chatverlauf">
+      <div class="gespraechskopf">
+        <h2 id="aktueller-titel">Neues Gespräch</h2>
+      </div>
+      <div class="nachrichten" id="nachrichten" aria-live="polite" aria-label="Nachrichtenverlauf"></div>
+      <p class="ladestern" id="ladestern">✶ Assistent denkt … (Beispielverzögerung)</p>
+      <form class="eingabeleiste" id="eingabe-formular">
+        <div class="vorschau" id="bild-vorschau">
+          <img id="vorschau-bild" alt="Vorschau des ausgewählten Bildes">
+          <span id="vorschau-name" aria-live="polite"></span>
+          <button type="button" class="mini-knopf" id="vorschau-entfernen">Bild entfernen</button>
+        </div>
+        <div class="eingabe-zeile">
+          <label class="sr-only" for="eingabefeld">Nachricht an den Assistenten</label>
+          <textarea id="eingabefeld" rows="1" placeholder="Nachricht schreiben …"></textarea>
+          <button type="button" class="icon-knopf" id="bild-knopf" aria-label="Bild auswählen">🖼️ Bild</button>
+          <input type="file" id="bild-datei" accept="image/*" class="sr-only">
+          <button type="submit" class="sende-knopf" id="sende-knopf">Senden</button>
+        </div>
+        <p class="eingabe-hinweis">Eingabe sendet, Umschalt+Eingabe erzeugt eine neue Zeile. Diese Demo sendet nichts: Der Assistent antwortet mit einer festen Beispielantwort.</p>
+      </form>
+    </section>
+  </div>
+
+  <div class="cookie-hinweis" id="cookie-hinweis" role="region" aria-label="Hinweis zum lokalen Speicher">
+    <span>Nur technisch notwendige Speicherung: Ihre Gespräche bleiben in diesem Browser (localStorage), es gibt keine Cookies und keine Übertragung.</span>
+    <button type="button" class="mini-knopf" id="cookie-ok">Verstanden</button>
+  </div>
+</div>
+
+<dialog id="impressum-dialog" aria-labelledby="imp-titel">
+  <h2 id="imp-titel">Impressum (Platzhalter)</h2>
+  <p><strong>[PLATZHALTER Firmenname]</strong> · [PLATZHALTER Anschrift] · [PLATZHALTER Kontakt]<br>
+     Vertreten durch: [PLATZHALTER Person] · USt-IdNr.: [PLATZHALTER]</p>
+  <p>Platzhaltertext der Vorlage; vor Veröffentlichung vollständige Pflichtangaben nach § 5 DDG ergänzen.</p>
+  <form method="dialog" class="schluss"><button class="schluss-knopf">Schließen</button></form>
+</dialog>
+
+<dialog id="datenschutz-dialog" aria-labelledby="ds-titel">
+  <h2 id="ds-titel">Datenschutz (Platzhalter)</h2>
+  <p>Diese Demo verarbeitet keine Daten auf einem Server. Gespeichert werden ausschließlich Gespräche und Einstellungen lokal im Browser (localStorage); das ist technisch notwendig, damit der Verlauf beim Neuladen erhalten bleibt. Löschen ist jederzeit über „Neues Gespräch“ (dauerhaft über den Löschen-Knopf je Gespräch) oder die Browser-Einstellungen möglich.</p>
+  <p><strong>[PLATZHALTER]</strong> In einer echten Anwendung: Rechtsgrundlage, Speicherdauer, Auftragsverarbeiter (auch der KI-Anbieter hinter dem eigenen Server), Betroffenenrechte und Datenschutzbeauftragte vor Veröffentlichung ergänzen. Das Aufrufen einer KI-Schnittstelle gehört auf einen eigenen Server, damit kein Schlüssel im Frontend landet.</p>
+  <form method="dialog" class="schluss"><button class="schluss-knopf">Schließen</button></form>
+</dialog>
+
+<script>
+"use strict";
+/* =====================================================================
+   Beispieldaten: 3 erfundene Gespräche. Zum Austauschen einfach neue
+   Objekte mit titel und nachrichten (rolle: "nutzer"|"assistent")
+   ergänzen oder entfernen.
+   ===================================================================== */
+var BEISPIEL_GESPRAECHE = [
+  {
+    id: 1,
+    titel: "Produktidee grob umreißen",
+    nachrichten: [
+      { rolle: "nutzer", text: "Hilf mir, eine Produktidee in drei Sätzen zu umreißen: eine App für Handwerksbetriebe, die Materialbestellungen vereinfacht." },
+      { rolle: "assistent", text: [
+        "Gerne! Hier ein Entwurf in drei Sätzen:",
+        "",
+        "1. **Die App** sammelt Materialbedarf direkt von der Baustelle aus – per Sprachnotiz, Foto oder Scan.",
+        "2. Eine **Bestellübersicht** bündelt alle Einträge je Lieferant und mahnt, wenn eine Mindestbestellmenge sinnvoll ist.",
+        "3. Der Betrieb behält den **Überblick**: offene Bestellungen, Ankünfte und Nachbestellungen an einem Ort.",
+        "",
+        "Soll ich daraus eine kleine Feature-Liste als Codeblock bauen?"
+      ].join("\n") },
+      { rolle: "nutzer", text: "Ja, zeig die Feature-Liste als JSON." },
+      { rolle: "assistent", text: [
+        "Sehr gern, hier ein Ausbaufähiger erster Wurf:",
+        "",
+        "```json",
+        "{",
+        "  \"features\": [",
+        "    \"Sprachnotiz erfassen\",",
+        "    \"Foto vom Lieferschein hochladen\",",
+        "    \"Bestellübersicht je Lieferant\",",
+        "    \"Erinnerung bei Mindestmenge\",",
+        "    \"Export als CSV\"",
+        "  ]",
+        "}",
+        "```",
+        "",
+        "Die Liste ist bewusst kurz gehalten – lieber drei Features gut als zehn halb."
+      ].join("\n") }
+    ]
+  },
+  {
+    id: 2,
+    titel: "E-Mail an Kundin umformulieren",
+    nachrichten: [
+      { rolle: "nutzer", text: "Formuliere bitte eine kurze, freundliche Antwort auf eine Anfrage, in der wir sagen, dass wir erst nächste Woche liefern können." },
+      { rolle: "assistent", text: [
+        "Hier ein Vorschlag:",
+        "",
+        "> Guten Tag Frau [PLATZHALTER],",
+        "> vielen Dank für Ihre Anfrage. Wir können Ihre Bestellung verlässlich **ab kommender Woche** ausliefern; ich melde mich mit dem genauen Termin. Sollte das dringend sein, sagen Sie kurz Bescheid, dann prüfen wir eine Priorisierung.",
+        "> Freundliche Grüße",
+        "",
+        "Der *Platzhalter* in eckigen Klammern wird vor dem Versand ersetzt."
+      ].join("\n") }
+    ]
+  },
+  {
+    id: 3,
+    titel: "Kleines Helferskript erklären",
+    nachrichten: [
+      { rolle: "nutzer", text: "Erkläre mir, was dieses Skript macht: zeilenweise Dateinamen lesen und zählen." },
+      { rolle: "assistent", text: [
+        "Das Skript macht drei Schritte:",
+        "",
+        "- **Einlesen:** Es nimmt eine Liste mit Dateinamen Zeile für Zeile.",
+        "- **Prüfen:** Leere Zeilen und Kommentare werden übersprungen.",
+        "- **Zählen:** Es zählt, wie viele Dateinamen übrig bleiben, und gibt die Zahl aus.",
+        "",
+        "So könnte der Kern in JavaScript aussehen:",
+        "",
+        "```javascript",
+        "function zaehleDateinamen(zeilen) {",
+        "  var liste = zeilen.filter(function (z) {",
+        "    var s = z.trim();",
+        "    return s.length > 0 && s.charAt(0) !== \"#\";",
+        "  });",
+        "  return liste.length;",
+        "}",
+        "```",
+        "",
+        "Der `#` am Zeilenanfang markiert in diesem Beispiel einen Kommentar."
+      ].join("\n") }
+    ]
+  }
+];
+
+var SPEICHER = "meineapp-chat-v1";
+var SPEICHER_COOKIE = "meineapp-chat-cookie-v1";
+var WILLKOMMEN = "Willkommen! Ich bin ein Demo-Assistent mit festen Beispielantworten. Schreiben Sie eine Nachricht – gesendet wird nichts, und die Antwort kommt aus dieser Datei. Mit den Knöpfen unter meinen Antworten können Sie Codeblöcke kopieren, herunterladen oder den Text vorlesen lassen.";
+
+var gespraeche = [];
+var aktivesGespraech = null;
+var naechsteId = 1;
+var auswahlBild = null;   // Daten-URL der gewählten Bilddatei
+var amVorlesen = false;
+
+/* ================= Speichern ================= */
+function speichereGespraeche() {
+  try {
+    // Bilder (Daten-URLs) werden bewusst nicht gespeichert, damit der
+    // lokale Speicher nicht überläuft; sie bleiben in der laufenden Sitzung.
+    var leicht = gespraeche.map(function (g) {
+      return {
+        id: g.id, titel: g.titel,
+        nachrichten: g.nachrichten.map(function (n) {
+          var kopie = { rolle: n.rolle, text: n.text };
+          if (n.bild) { kopie.bildHinweis = "(Bildvorschau wird nicht dauerhaft gespeichert)"; }
+          return kopie;
+        })
+      };
+    });
+    localStorage.setItem(SPEICHER, JSON.stringify({ gespraeche: leicht, naechsteId: naechsteId, aktiv: aktivesGespraech ? aktivesGespraech.id : null }));
+  } catch (fehler) { /* ohne Speicherung weiter */ }
+}
+function ladeGespraeche() {
+  try {
+    var roh = localStorage.getItem(SPEICHER);
+    if (roh) {
+      var daten = JSON.parse(roh);
+      if (daten && Array.isArray(daten.gespraeche) && daten.gespraeche.length) {
+        gespraeche = daten.gespraeche;
+        naechsteId = daten.naechsteId || (gespraeche.length + 1);
+        setzeAktiv(daten.aktiv || gespraeche[0].id, false);
+        return;
+      }
+    }
+  } catch (fehler) { /* Beispieldaten verwenden */ }
+  gespraeche = tiefKopie(BEISPIEL_GESPRAECHE);
+  naechsteId = gespraeche.length + 1;
+  setzeAktiv(gespraeche[0].id, false);
+  speichereGespraeche();
+}
+function tiefKopie(liste) {
+  return JSON.parse(JSON.stringify(liste));
+}
+function setzeAktiv(id, merken) {
+  aktivesGespraech = null;
+  gespraeche.forEach(function (g) { if (g.id === id) { aktivesGespraech = g; } });
+  if (!aktivesGespraech && gespraeche.length) { aktivesGespraech = gespraeche[0]; }
+  document.getElementById("aktueller-titel").textContent = aktivesGespraech ? aktivesGespraech.titel : "Neues Gespräch";
+  baueGespraechsliste();
+  rendereVerlauf();
+  if (merken !== false) { speichereGespraeche(); }
+}
+
+/* ================= Seitenleiste ================= */
+function baueGespraechsliste() {
+  var liste = document.getElementById("gespraechsliste");
+  liste.textContent = "";
+  gespraeche.forEach(function (g) {
+    var punkt = document.createElement("li");
+    var knopf = document.createElement("button");
+    knopf.type = "button";
+    knopf.setAttribute("aria-current", String(aktivesGespraech && aktivesGespraech.id === g.id));
+    var titel = document.createElement("span");
+    titel.className = "titel";
+    titel.textContent = g.titel;
+    var letzte = g.nachrichten.length ? g.nachrichten[g.nachrichten.length - 1].text : "";
+    var kuerzel = document.createElement("span");
+    kuerzel.className = "kuerzel";
+    kuerzel.textContent = String(letzte).replace(/\s+/g, " ").slice(0, 60);
+    knopf.append(titel, kuerzel);
+    knopf.addEventListener("click", function () { setzeAktiv(g.id); });
+    // Löschen-Knopf je Gespräch
+    var loeschen = document.createElement("button");
+    loeschen.type = "button";
+    loeschen.className = "mini-knopf";
+    loeschen.style.marginTop = ".25rem";
+    loeschen.setAttribute("aria-label", "Gespräch „" + g.titel + "“ löschen");
+    loeschen.textContent = "Dieses Gespräch löschen";
+    loeschen.addEventListener("click", function (e) {
+      e.stopPropagation();
+      gespraeche = gespraeche.filter(function (x) { return x.id !== g.id; });
+      if (!gespraeche.length) { neuesGespraech(); return; }
+      setzeAktiv(gespraeche[0].id);
+      speichereGespraeche();
+    });
+    punkt.appendChild(knopf);
+    punkt.appendChild(loeschen);
+    liste.appendChild(punkt);
+  });
+}
+function neuesGespraech() {
+  var g = { id: naechsteId++, titel: "Neues Gespräch", nachrichten: [] };
+  gespraeche.unshift(g);
+  setzeAktiv(g.id);
+}
+document.getElementById("neues-gespraech").addEventListener("click", neuesGespraech);
+document.getElementById("leisten-knopf").addEventListener("click", function () {
+  var leiste = document.getElementById("seitenleiste");
+  var versteckt = leiste.classList.toggle("versteckt");
+  this.setAttribute("aria-expanded", String(!versteckt));
+});
+/* Auf schmalen Screens startet die Seitenleiste eingeklappt, der Chat hat volle Breite */
+if (window.matchMedia("(max-width: 700px)").matches) {
+  document.getElementById("seitenleiste").classList.add("versteckt");
+  document.getElementById("leisten-knopf").setAttribute("aria-expanded", "false");
+}
+
+/* ================= Kleiner Markdown-Umwandler für Blasen =================
+   Unterstützt: Fett, Kursiv, Inline-Code, Aufzählungen, Nummerierungen,
+   Zitate (>) und Codeblöcke (```) mit Kopieren- und Download-Knopf. */
+function htmlSichern(text) {
+  return String(text)
+    .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+}
+function inlineHtml(zeile) {
+  var t = htmlSichern(zeile);
+  t = t.replace(/`([^`]+)`/g, "<code>$1</code>");
+  t = t.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  t = t.replace(/(^|[\s(])\*([^*\s][^*]*)\*/g, "$1<em>$2</em>");
+  return t;
+}
+function baueCodeblock(sprache, code) {
+  var wrap = document.createElement("div");
+  wrap.className = "codeblock";
+  var kopf = document.createElement("div");
+  kopf.className = "kopfzeile";
+  var label = document.createElement("span");
+  label.className = "sprache";
+  label.textContent = sprache || "text";
+  var kopier = document.createElement("button");
+  kopier.type = "button";
+  kopier.className = "mini-knopf";
+  kopier.textContent = "Kopieren";
+  kopier.addEventListener("click", function () { kopiereText(code, kopier); });
+  var lade = document.createElement("button");
+  lade.type = "button";
+  lade.className = "mini-knopf";
+  lade.textContent = "Herunterladen";
+  lade.setAttribute("aria-label", "Codeblock als Datei herunterladen");
+  lade.addEventListener("click", function () {
+    var endung = sprache === "json" ? ".json" : (sprache === "javascript" ? ".js" : ".txt");
+    ladeDatei(code, "codeblock" + endung, "text/plain; charset=utf-8");
+  });
+  var pre = document.createElement("pre");
+  var codeEl = document.createElement("code");
+  codeEl.textContent = code;
+  pre.appendChild(codeEl);
+  kopf.append(label, kopier, lade);
+  wrap.append(kopf, pre);
+  return wrap;
+}
+function markdownInElement(el, markdown) {
+  var teile = String(markdown).split("```");
+  teile.forEach(function (teil, index) {
+    if (index % 2 === 1) {
+      var zeilen = teil.replace(/^\n/, "").split("\n");
+      var erste = zeilen[0].trim();
+      var sprache = "";
+      if (/^[a-z0-9+-]{1,15}$/i.test(erste) && zeilen.length > 1) { sprache = erste; zeilen.shift(); }
+      el.appendChild(baueCodeblock(sprache, zeilen.join("\n")));
+      return;
+    }
+    var absatz = [];
+    var liste = null;
+    function absatzFertig() {
+      if (absatz.length) {
+        var p = document.createElement("p");
+        p.innerHTML = inlineHtml(absatz.join(" "));
+        el.appendChild(p);
+        absatz = [];
+      }
+    }
+    function listeFertig() {
+      if (liste) { el.appendChild(liste); liste = null; }
+    }
+    teil.split("\n").forEach(function (rohZeile) {
+      var zeile = rohZeile.trim();
+      if (!zeile) { absatzFertig(); listeFertig(); return; }
+      var ul = zeile.match(/^[-*]\s+(.*)$/);
+      var ol = zeile.match(/^\d+[.)]\s+(.*)$/);
+      var quote = zeile.match(/^>\s?(.*)$/);
+      if (ul || ol) {
+        absatzFertig();
+        var art = ul ? "ul" : "ol";
+        if (!liste || liste.tagName.toLowerCase() !== art) { listeFertig(); liste = document.createElement(art); }
+        var li = document.createElement("li");
+        li.innerHTML = inlineHtml(ul ? ul[1] : ol[1]);
+        liste.appendChild(li);
+        return;
+      }
+      if (quote) {
+        absatzFertig(); listeFertig();
+        var q = document.createElement("blockquote");
+        q.style.margin = ".4rem 0";
+        q.style.padding = ".3rem .8rem";
+        q.style.borderLeft = "3px solid var(--haupt)";
+        q.innerHTML = inlineHtml(quote[1]);
+        el.appendChild(q);
+        return;
+      }
+      listeFertig();
+      absatz.push(zeile);
+    });
+    absatzFertig(); listeFertig();
+  });
+}
+
+/* ================= Verlauf rendern ================= */
+function rendereVerlauf() {
+  var box = document.getElementById("nachrichten");
+  box.textContent = "";
+  var hinweis = document.createElement("p");
+  hinweis.className = "willkommen";
+  hinweis.textContent = WILLKOMMEN;
+  box.appendChild(hinweis);
+  if (aktivesGespraech) {
+    aktivesGespraech.nachrichten.forEach(function (n) {
+      box.appendChild(baueBlase(n));
+    });
+  }
+  scrolleNachUnten();
+}
+function baueBlase(n) {
+  var blase = document.createElement("div");
+  blase.className = "blase " + (n.rolle === "nutzer" ? "nutzer" : "assistent");
+  var rolle = document.createElement("span");
+  rolle.className = "rolle";
+  rolle.textContent = n.rolle === "nutzer" ? "Sie" : "Assistent";
+  blase.appendChild(rolle);
+  if (n.rolle === "nutzer") {
+    blase.appendChild(document.createTextNode(n.text));
+  } else {
+    markdownInElement(blase, n.text);
+  }
+  if (n.bild) {
+    var bild = document.createElement("img");
+    bild.src = n.bild;
+    bild.alt = "Vom Nutzer angehängtes Bild";
+    blase.appendChild(bild);
+  }
+  if (n.bildHinweis) {
+    var hinweis = document.createElement("p");
+    hinweis.style.color = "var(--text-leise)";
+    hinweis.style.fontSize = ".75rem";
+    hinweis.textContent = n.bildHinweis;
+    blase.appendChild(hinweis);
+  }
+  if (n.rolle === "assistent") {
+    var werkzeuge = document.createElement("div");
+    werkzeuge.className = "blasen-werkzeuge";
+    var vorlesen = document.createElement("button");
+    vorlesen.type = "button";
+    vorlesen.className = "mini-knopf";
+    vorlesen.textContent = "🔊 Vorlesen";
+    vorlesen.setAttribute("aria-label", "Antwort vorlesen");
+    vorlesen.addEventListener("click", function () { vorlesenText(n.text, vorlesen); });
+    werkzeuge.appendChild(vorlesen);
+    blase.appendChild(werkzeuge);
+  }
+  return blase;
+}
+function scrolleNachUnten() {
+  var box = document.getElementById("nachrichten");
+  box.scrollTop = box.scrollHeight;
+}
+
+/* ================= sendeAnKI(text) — EINZIGER Hook =================
+   ------------------------------------------------------------------
+   Hier steht später der echte Aufruf. Ablauf in der echten Anwendung:
+
+     1. Das Frontend ruft den eigenen Server auf, z. B.
+        "https://IHRE-DOMAIN/api/assistent" (Endpoint nur als Beispiel).
+     2. Der Server hält den Schnittstellenschlüssel und leitet die
+        Anfrage an den KI-Anbieter weiter. Der Schlüssel liegt NIE
+        im Frontend und niemals in dieser Datei.
+     3. sendeAnKI gibt ein Promise mit dem Antworttext zurück.
+
+   In dieser Demo tut die Funktion genau das nicht: sie wartet kurz
+   und liefert eine feste Beispieldarstellung zurück.
+   ------------------------------------------------------------------ */
+function sendeAnKI(text) {
+  var DEMO_ANTWORT = [
+    "Danke für Ihre Nachricht. Ich bin die **Beispielantwort** dieser Demo und antworte auf jeden Text gleich – gesendet wurde nichts.",
+    "",
+    "Zur Erinnerung, was die Vorlage kann:",
+    "",
+    "- Markdown in den Antworten (Fett, Listen, Zitate)",
+    "- Codeblöcke mit *Kopieren* und *Herunterladen*",
+    "- Bildanhänge mit Vorschau",
+    "- Vorlesen der Antworten",
+    "",
+    "Für eine echte Anbindung binden Sie sendeAnKI an Ihren eigenen Server an. Die Stelle ist im Quelltext mit Kommentar markiert; Schlüssel gehören dorthin nie hinein.",
+    "",
+    "Sie schrieben: „" + String(text).replace(/\s+/g, " ").trim().slice(0, 120) + "“"
+  ].join("\n");
+  return new Promise(function (loese) {
+    setTimeout(function () { loese(DEMO_ANTWORT); }, 700);
+  });
+}
+
+/* ================= Senden ================= */
+var formular = document.getElementById("eingabe-formular");
+var feld = document.getElementById("eingabefeld");
+formular.addEventListener("submit", function (ereignis) {
+  ereignis.preventDefault();
+  var text = feld.value.trim();
+  if (!text && !auswahlBild) {
+    feld.focus();
+    return;
+  }
+  if (!aktivesGespraech) { neuesGespraech(); }
+  if (aktivesGespraech.titel === "Neues Gespräch" && text) {
+    aktivesGespraech.titel = text.slice(0, 40) + (text.length > 40 ? " …" : "");
+    document.getElementById("aktueller-titel").textContent = aktivesGespraech.titel;
+  }
+  var nachricht = { rolle: "nutzer", text: text || "(Bild gesendet)" };
+  if (auswahlBild) { nachricht.bild = auswahlBild; }
+  aktivesGespraech.nachrichten.push(nachricht);
+  document.getElementById("nachrichten").appendChild(baueBlase(nachricht));
+  feld.value = "";
+  feld.style.height = "auto";
+  entferneBildauswahl();
+  scrolleNachUnten();
+  // Antwort anfordern
+  var sendeKnopf = document.getElementById("sende-knopf");
+  sendeKnopf.disabled = true;
+  document.getElementById("ladestern").classList.add("aktiv");
+  sendeAnKI(text || "(Bild gesendet)").then(function (antwort) {
+    var antwortNachricht = { rolle: "assistent", text: antwort };
+    aktivesGespraech.nachrichten.push(antwortNachricht);
+    document.getElementById("nachrichten").appendChild(baueBlase(antwortNachricht));
+    scrolleNachUnten();
+  }).finally(function () {
+    sendeKnopf.disabled = false;
+    document.getElementById("ladestern").classList.remove("aktiv");
+    baueGespraechsliste();
+    speichereGespraeche();
+    feld.focus();
+  });
+});
+feld.addEventListener("keydown", function (ereignis) {
+  if (ereignis.key === "Enter" && !ereignis.shiftKey) {
+    ereignis.preventDefault();
+    formular.requestSubmit();
+  }
+});
+feld.addEventListener("input", function () {
+  feld.style.height = "auto";
+  feld.style.height = Math.min(feld.scrollHeight, 144) + "px";
+});
+
+/* ================= Bildvorschau ================= */
+document.getElementById("bild-knopf").addEventListener("click", function () {
+  document.getElementById("bild-datei").click();
+});
+document.getElementById("bild-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  if (!/^image\//.test(datei.type)) {
+    window.alert("Bitte eine Bilddatei auswählen.");
+    e.target.value = "";
+    return;
+  }
+  if (datei.size > 4 * 1024 * 1024) {
+    window.alert("Das Bild ist größer als 4 MB. Bitte ein kleineres Bild wählen.");
+    e.target.value = "";
+    return;
+  }
+  var leser = new FileReader();
+  leser.onload = function () {
+    auswahlBild = String(leser.result);
+    document.getElementById("vorschau-bild").src = auswahlBild;
+    document.getElementById("vorschau-name").textContent = datei.name + " angehängt";
+    document.getElementById("bild-vorschau").classList.add("sichtbar");
+  };
+  leser.readAsDataURL(datei);
+  e.target.value = "";
+});
+function entferneBildauswahl() {
+  auswahlBild = null;
+  document.getElementById("bild-vorschau").classList.remove("sichtbar");
+}
+document.getElementById("vorschau-entfernen").addEventListener("click", entferneBildauswahl);
+
+/* ================= Kopieren und Herunterladen ================= */
+function kopiereText(text, knopf) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () { meldeKnopf(knopf, "Kopiert!"); }, function () { kopiereErsatz(text, knopf); });
+  } else {
+    kopiereErsatz(text, knopf);
+  }
+}
+function kopiereErsatz(text, knopf) {
+  var feld = document.createElement("textarea");
+  feld.value = text;
+  feld.className = "sr-only";
+  document.body.appendChild(feld);
+  feld.focus();
+  feld.select();
+  var gelang = false;
+  try { gelang = document.execCommand("copy"); } catch (fehler) { gelang = false; }
+  feld.remove();
+  meldeKnopf(knopf, gelang ? "Kopiert!" : "Manuell markieren");
+}
+function meldeKnopf(knopf, text) {
+  var vorher = knopf.textContent;
+  knopf.textContent = text;
+  setTimeout(function () { knopf.textContent = vorher; }, 1400);
+}
+function ladeDatei(inhalt, name, typ) {
+  var stueck = new Blob([inhalt], { type: typ });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+
+/* ================= Sprachausgabe ================= */
+function vorlesenText(markdown, knopf) {
+  if (!("speechSynthesis" in window)) {
+    window.alert("Sprachausgabe wird von diesem Browser nicht unterstützt.");
+    return;
+  }
+  if (amVorlesen) {
+    window.speechSynthesis.cancel();
+    amVorlesen = false;
+    dokumentVorleseKnopfZurueck();
+    if (knopf) { knopf.textContent = "🔊 Vorlesen"; }
+    return;
+  }
+  // Markdown-Zeichen aus dem Text für das Vorlesen entfernen
+  var rein = String(markdown)
+    .replace(/```[\s\S]*?```/g, " Codeblock übersprungen. ")
+    .replace(/[*_`>#]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+  var aussage = new SpeechSynthesisUtterance(rein);
+  aussage.lang = "de-DE";
+  aussage.rate = 1;
+  aussage.onend = function () {
+    amVorlesen = false;
+    dokumentVorleseKnopfZurueck();
+    if (knopf) { knopf.textContent = "🔊 Vorlesen"; }
+  };
+  amVorlesen = true;
+  if (knopf) { knopf.textContent = "⏹ Stopp"; }
+  document.getElementById("vorlesen-stopp").hidden = false;
+  window.speechSynthesis.speak(aussage);
+}
+function dokumentVorleseKnopfZurueck() {
+  document.getElementById("vorlesen-stopp").hidden = true;
+}
+document.getElementById("vorlesen-stopp").addEventListener("click", function () {
+  if ("speechSynthesis" in window) { window.speechSynthesis.cancel(); }
+  amVorlesen = false;
+  dokumentVorleseKnopfZurueck();
+  rendereVerlauf();
+});
+
+/* ================= JSON-Export/Import ================= */
+document.getElementById("daten-export").addEventListener("click", function () {
+  var kopie = gespraeche.map(function (g) {
+    return {
+      id: g.id, titel: g.titel,
+      nachrichten: g.nachrichten.map(function (n) {
+        var k = { rolle: n.rolle, text: n.text };
+        if (n.bildHinweis) { k.bildHinweis = n.bildHinweis; }
+        return k;
+      })
+    };
+  });
+  ladeDatei(JSON.stringify(kopie, null, 2), "chat-gespraeche.json", "application/json");
+});
+document.getElementById("daten-import").addEventListener("click", function () {
+  document.getElementById("daten-datei").click();
+});
+document.getElementById("daten-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var importiert = JSON.parse(String(leser.result));
+      if (!Array.isArray(importiert) || !importiert.length) { throw new Error("Erwartet wird ein Array mit Gesprächen."); }
+      importiert.forEach(function (g) {
+        if (!g.titel || !Array.isArray(g.nachrichten)) { throw new Error("Gespräch unvollständig: titel und nachrichten sind Pflicht."); }
+        g.nachrichten.forEach(function (n) {
+          if ((n.rolle !== "nutzer" && n.rolle !== "assistent") || typeof n.text !== "string") {
+            throw new Error("Nachricht unvollständig: rolle (nutzer|assistent) und text sind Pflicht.");
+          }
+        });
+      });
+      var hoechste = 0;
+      importiert.forEach(function (g) { hoechste = Math.max(hoechste, Number(g.id) || 0); });
+      importiert.forEach(function (g) {
+        if (!g.id || Number(g.id) < naechsteId) { g.id = naechsteId; }
+        naechsteId = Math.max(naechsteId, Number(g.id)) + 1;
+        gespraeche.unshift(g);
+      });
+      setzeAktiv(importiert[0].id);
+      speichereGespraeche();
+    } catch (fehler) {
+      window.alert("Import fehlgeschlagen: " + fehler.message);
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+
+/* ================= Dialoge und Cookie-Hinweis ================= */
+document.getElementById("oeffne-impressum").addEventListener("click", function () {
+  document.getElementById("impressum-dialog").showModal();
+});
+document.getElementById("oeffne-datenschutz").addEventListener("click", function () {
+  document.getElementById("datenschutz-dialog").showModal();
+});
+var cookieHinweis = document.getElementById("cookie-hinweis");
+try {
+  if (localStorage.getItem(SPEICHER_COOKIE) === "ok") { cookieHinweis.hidden = true; }
+} catch (fehler) { /* Hinweis bleibt sichtbar */ }
+document.getElementById("cookie-ok").addEventListener("click", function () {
+  cookieHinweis.hidden = true;
+  try { localStorage.setItem(SPEICHER_COOKIE, "ok"); } catch (fehler) { /* weiter */ }
+});
+
+/* ================= Start ================= */
+ladeGespraeche();
+baueGespraechsliste();
+rendereVerlauf();
+feld.focus();
+</script>
+</body>
+</html>

@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp · Terminplanung für Beratungstermine</title>
+<meta name="description" content="Vorlage: Wochenkalender mit freien und belegten Zeiten, Terminanfrage, Verwaltungsansicht, einstellbaren Puffer- und Pausenzeiten sowie .ics-Export. Alle Termine sind Beispieldaten.">
+<style>
+/* ---------- Grundvariablen (eigene Hauptfarbe: Petrol) ---------- */
+:root{
+  --haupt:#0f766e; --haupt-dunkel:#115e59; --haupt-flaeche:#ccfbf1;
+  --akzent:#b45309;
+  --text:#1c1917; --text-leise:#57534e; --hintergrund:#fafaf9; --karte:#ffffff;
+  --linie:#e0ddd8; --ok:#047857; --warn:#92400e; --fehler:#b91c1c;
+  --radius:10px; --abstand:1rem;
+  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --text:#e7e5e4; --text-leise:#a8a29e; --hintergrund:#0c0a09; --karte:#1c1917;
+    --linie:#44403c; --haupt-flaeche:#134e4a; --ok:#6ee7b7; --warn:#fcd34d; --fehler:#fca5a5;
+  }
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.55}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Kopf mit Reiternavigation ---------- */
+.kopf{background:var(--haupt);color:#fff;padding:.9rem var(--abstand)}
+.kopf-inhalt{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
+.kopf h1{font-size:1.25rem;margin:0}
+.kopf .slogan{font-size:.85rem;color:#c8faf1;margin:.1rem 0 0}
+.reiter{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.8rem 0 0;padding:0;max-width:1150px;margin-inline:auto}
+.reiter button{font:inherit;border:0;background:rgba(255,255,255,.14);color:#fff;padding:.5rem .9rem;border-radius:8px 8px 0 0;cursor:pointer}
+.reiter button[aria-current="true"]{background:var(--hintergrund);color:var(--haupt);font-weight:700}
+@media (max-width:640px){.reiter button{padding:.45rem .6rem;font-size:.9rem}}
+
+main{max-width:1150px;margin:0 auto;padding:1.2rem var(--abstand) 3rem}
+.reiterflaeche[hidden]{display:none}
+.reiterflaeche > h2{font-size:1.2rem;margin:.2rem 0 .8rem}
+.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+
+/* ---------- Wochensteuerung ---------- */
+.wochensteuerung{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.wochenanzeige{font-weight:700}
+.knopf{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
+.knopf:hover{border-color:var(--haupt);color:var(--haupt)}
+.knopf.primaer{background:var(--haupt);border-color:var(--haupt);color:#fff;font-weight:700}
+.knopf.primaer:hover{background:var(--haupt-dunkel);color:#fff}
+.knopf:disabled{opacity:.45;cursor:not-allowed}
+
+/* ---------- Kalender ---------- */
+.kalender{display:grid;gap:.5rem;grid-template-columns:1fr}
+@media (min-width:760px){.kalender{grid-template-columns:repeat(5,1fr)}}
+.tag{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.6rem;min-height:6rem}
+.tag h3{margin:0 0 .5rem;font-size:.95rem;display:flex;justify-content:space-between;gap:.3rem;align-items:baseline}
+.tag h3 .datum{color:var(--text-leise);font-weight:400;font-size:.82rem}
+.slotliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.slot{font:inherit;width:100%;text-align:left;border:1px solid var(--linie);background:var(--hintergrund);color:var(--text);border-radius:8px;padding:.4rem .55rem;cursor:pointer;font-size:.88rem}
+.slot:hover{border-color:var(--haupt);background:var(--haupt-flaeche)}
+.slot:disabled{cursor:not-allowed;opacity:.55}
+.belegt{border-radius:8px;padding:.4rem .55rem;font-size:.85rem;border:1px solid var(--linie)}
+.belegt.bestaetigt{background:var(--haupt-flaeche);border-left:5px solid var(--haupt)}
+.belegt.angefragt{background:#fef3c7;border-left:5px solid var(--akzent)}
+.belegt.abgesagt{background:transparent;border-style:dashed;color:var(--text-leise);text-decoration:line-through}
+@media (prefers-color-scheme: dark){.belegt.angefragt{background:#3f2d0d;color:#fde68a}}
+.pause{border-radius:8px;padding:.35rem .55rem;font-size:.82rem;background:repeating-linear-gradient(45deg,var(--hintergrund),var(--hintergrund) 6px,var(--linie) 6px,var(--linie) 12px);color:var(--text-leise)}
+.legende{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem;color:var(--text-leise);margin:.8rem 0 0}
+.legende span::before{content:"";display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.35rem;vertical-align:-.15em;border:1px solid var(--linie)}
+.legende .l-frei::before{background:var(--hintergrund)}
+.legende .l-fest::before{background:var(--haupt-flaeche);border-left:5px solid var(--haupt)}
+.legende .l-angefragt::before{background:#fef3c7;border-left:5px solid var(--akzent)}
+.legende .l-pause::before{background:repeating-linear-gradient(45deg,var(--hintergrund),var(--hintergrund) 4px,var(--linie) 4px,var(--linie) 8px)}
+
+/* ---------- Formulare ---------- */
+.feld{margin-bottom:.85rem}
+.feld label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem}
+.feld input,.feld select,.feld textarea{width:100%;max-width:30rem;padding:.55rem .7rem;font:inherit;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+.feld select{max-width:14rem}
+.meldung{display:none;margin:.8rem 0;padding:.65rem .85rem;border-radius:8px;font-size:.92rem}
+.meldung.fehler{display:block;background:#fee2e2;color:var(--fehler)}
+.meldung.ok{display:block;background:#d1fae5;color:var(--ok)}
+@media (prefers-color-scheme: dark){.meldung.fehler{background:#450a0a}.meldung.ok{background:#064e3b}}
+.gewaehlt{background:var(--haupt-flaeche);border:1px solid var(--haupt);border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem;font-size:.95rem}
+
+/* ---------- Verwaltung ---------- */
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--linie);vertical-align:top}
+@media (max-width:760px){
+  .tabelle-wrap table, .tabelle-wrap thead, .tabelle-wrap tbody, .tabelle-wrap th, .tabelle-wrap td, .tabelle-wrap tr{display:block}
+  .tabelle-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  .tabelle-wrap tr{border:1px solid var(--linie);border-radius:8px;margin-bottom:.6rem;padding:.5rem}
+  .tabelle-wrap td{border:0;padding:.2rem 0}
+  .tabelle-wrap td::before{content:attr(data-label);font-weight:700;margin-right:.4rem;font-size:.8rem;color:var(--text-leise)}
+}
+.status-badge{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:700}
+.status-bestaetigt{background:var(--haupt-flaeche);color:var(--haupt-dunkel)}
+.status-angefragt{background:#fef3c7;color:var(--warn)}
+.status-abgesagt{background:var(--linie);color:var(--text-leise)}
+@media (prefers-color-scheme: dark){.status-bestaetigt{color:#99f6e4}.status-angefragt{background:#3f2d0d;color:#fde68a}}
+td .knopf{padding:.3rem .6rem;font-size:.85rem}
+.tabelle-wrap{overflow-x:auto}
+
+/* ---------- Dialoge und Hinweise ---------- */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(12,10,9,.7)}
+dialog h2{margin-top:0}
+dialog .schluss{margin-top:1rem;text-align:right}
+footer{border-top:1px solid var(--linie);color:var(--text-leise);font-size:.85rem;text-align:center;padding:1.1rem var(--abstand) 2rem}
+footer .knopf{margin:0 .3rem}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <div class="kopf-inhalt">
+    <div>
+      <h1>MeineApp · Terminplanung</h1>
+      <p class="slogan">Beratungstermine Mo bis Fr, 9 bis 17 Uhr · Zeitzone Europe/Berlin</p>
+    </div>
+    <nav aria-label="Schnellzugriff">
+      <button type="button" class="knopf" id="kopf-anfrage">Termin anfragen</button>
+    </nav>
+  </div>
+  <ul class="reiter" role="list" aria-label="Bereiche">
+    <li><button type="button" data-reiter="kalender" aria-current="true">Kalender</button></li>
+    <li><button type="button" data-reiter="anfrage">Termin anfragen</button></li>
+    <li><button type="button" data-reiter="verwaltung">Verwaltung</button></li>
+    <li><button type="button" data-reiter="einstellungen">Einstellungen</button></li>
+    <li><button type="button" data-reiter="hinweise">Hinweise &amp; Recht</button></li>
+  </ul>
+</header>
+
+<main>
+  <!-- ================= Kalender ================= -->
+  <section class="reiterflaeche" id="flaeche-kalender" aria-labelledby="titel-kalender">
+    <h2 id="titel-kalender">Wochenkalender</h2>
+    <div class="wochensteuerung">
+      <span>
+        <button type="button" class="knopf" id="woche-zurueck">← Vorherige Woche</button>
+        <button type="button" class="knopf" id="woche-aktuell">Aktuelle Woche</button>
+        <button type="button" class="knopf" id="woche-vor">Nächste Woche →</button>
+      </span>
+      <span class="wochenanzeige" id="wochenanzeige" aria-live="polite"></span>
+    </div>
+    <div class="kalender" id="kalender"></div>
+    <p class="legende" aria-hidden="true">
+      <span class="l-frei">freier Slot (anklickbar)</span>
+      <span class="l-fest">bestätigt</span>
+      <span class="l-angefragt">angefragt</span>
+      <span class="l-pause">Pause</span>
+    </p>
+    <p class="meldung" id="kalender-meldung" role="status"></p>
+  </section>
+
+  <!-- ================= Terminanfrage ================= -->
+  <section class="reiterflaeche" id="flaeche-anfrage" hidden aria-labelledby="titel-anfrage">
+    <h2 id="titel-anfrage">Termin anfragen</h2>
+    <div class="panel">
+      <p>Wählen Sie im Kalender einen freien Slot oder geben Sie hier Ihren Wunsch an. Wir melden uns per E-Mail zurück; verbindlich wird der Termin erst nach unserer Bestätigung.</p>
+      <div class="gewaehlt" id="gewaehlter-slot">Kein Slot gewählt. Bitte zuerst im Kalender einen freien Slot anklicken.</div>
+      <form id="anfrage-formular" novalidate>
+        <div class="feld">
+          <label for="a-name">Name</label>
+          <input type="text" id="a-name" autocomplete="name" required aria-describedby="a-name-fehler">
+          <p class="meldung" id="a-name-fehler"></p>
+        </div>
+        <div class="feld">
+          <label for="a-email">E-Mail</label>
+          <input type="email" id="a-email" autocomplete="email" required aria-describedby="a-email-fehler">
+          <p class="meldung" id="a-email-fehler"></p>
+        </div>
+        <div class="feld">
+          <label for="a-wunsch">Ihr Anliegen (optional, ohne vertrauliche Daten)</label>
+          <textarea id="a-wunsch" rows="4" placeholder="Worum geht es ungefähr?"></textarea>
+        </div>
+        <button type="submit" class="knopf primaer">Anfrage absenden</button>
+        <p class="meldung" id="anfrage-meldung" role="status"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ================= Verwaltung ================= -->
+  <section class="reiterflaeche" id="flaeche-verwaltung" hidden aria-labelledby="titel-verwaltung">
+    <h2 id="titel-verwaltung">Verwaltungsansicht</h2>
+    <div class="panel">
+      <p>Alle Anfragen und Termine der Beispieldaten. „Bestätigen“ prüft erneut auf Überschneidungen inklusive Pufferzeit; eine Doppelbuchung ist damit ausgeschlossen.</p>
+      <div class="knopfzeile" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+        <button type="button" class="knopf primaer" id="ics-export">Bestätigte Termine als .ics exportieren</button>
+        <button type="button" class="knopf" id="json-export">JSON exportieren</button>
+        <button type="button" class="knopf" id="json-import">JSON importieren</button>
+        <button type="button" class="knopf" id="beispiel-zurueck">Beispieldaten zurücksetzen</button>
+        <input type="file" id="json-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Terminen auswählen">
+      </div>
+      <p class="meldung" id="verwaltung-meldung" role="status"></p>
+      <div class="tabelle-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Termin</th><th scope="col">Dauer</th><th scope="col">Name</th>
+              <th scope="col">Anliegen</th><th scope="col">Status</th><th scope="col">Aktionen</th>
+            </tr>
+          </thead>
+          <tbody id="verwaltung-koerper"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= Einstellungen ================= -->
+  <section class="reiterflaeche" id="flaeche-einstellungen" hidden aria-labelledby="titel-einstellungen">
+    <h2 id="titel-einstellungen">Puffer- und Pausenzeiten</h2>
+    <div class="panel">
+      <p>Die Einstellungen wirken sofort auf den Kalender und werden in diesem Browser gespeichert.</p>
+      <form id="einstellungen-formular">
+        <div class="feld">
+          <label for="e-dauer">Termindauer</label>
+          <select id="e-dauer">
+            <option value="30">30 Minuten</option>
+            <option value="45">45 Minuten</option>
+            <option value="60" selected>60 Minuten</option>
+          </select>
+        </div>
+        <div class="feld">
+          <label for="e-puffer">Pufferzeit zwischen Terminen</label>
+          <select id="e-puffer">
+            <option value="0">kein Puffer</option>
+            <option value="10">10 Minuten</option>
+            <option value="15" selected>15 Minuten</option>
+            <option value="30">30 Minuten</option>
+          </select>
+        </div>
+        <fieldset style="border:1px solid var(--linie);border-radius:8px;margin:0 0 .9rem;padding:.8rem">
+          <legend style="font-weight:600;font-size:.9rem;padding:0 .3rem">Pausen (ohne Buchung)</legend>
+          <p style="margin:.2rem 0 .6rem">
+            <label><input type="checkbox" id="e-pause-mittag" checked> Mittagspause 12:30 bis 13:15 Uhr</label>
+          </p>
+          <p style="margin:.2rem 0 .6rem">
+            <label><input type="checkbox" id="e-pause-kaffee" checked> Kaffeepause 10:00 bis 10:15 Uhr</label>
+          </p>
+        </fieldset>
+        <button type="submit" class="knopf primaer">Einstellungen übernehmen</button>
+        <p class="meldung" id="einstellungen-meldung" role="status"></p>
+      </form>
+      <h3 style="font-size:1rem">Zeitzone und Sommerzeit</h3>
+      <p style="font-size:.92rem;color:var(--text-leise)">
+        Alle Zeiten gelten für Europe/Berlin. Für den Übergang zwischen MEZ (UTC+1) und MESZ (UTC+2)
+        wertet die Vorlage die EU-Umstellungsregeln aus (letzte Sonntage im März und Oktober, 01:00 UTC).
+        Die .ics-Datei liefert zusätzlich eine vollständige Zeitzonendefinition mit, damit Termine in
+        Kalenderprogrammen auch über Sommerzeitgrenzen hinweg korrekt liegen.
+      </p>
+    </div>
+  </section>
+
+  <!-- ================= Hinweise & Recht ================= -->
+  <section class="reiterflaeche" id="flaeche-hinweise" hidden aria-labelledby="titel-hinweise">
+    <h2 id="titel-hinweise">Hinweise und Recht (Platzhalter)</h2>
+    <div class="panel">
+      <h3 style="font-size:1rem;margin-top:0">Demo-Charakter</h3>
+      <p style="font-size:.92rem">Diese Seite ist eine Vorlage mit erfundenen Terminen und Kontaktnamen. Es gibt keinen Server: Anfragen werden nur in diesem Browser gespeichert und nirgendwo hin gesendet.</p>
+      <h3 style="font-size:1rem">Datenschutz (Platzhalter)</h3>
+      <p style="font-size:.92rem">In einer echten Anwendung sind Namen und E-Mail-Adressen personenbezogene Daten. [PLATZHALTER] Rechtsgrundlage, Speicherdauer, Auftragsverarbeiter und Betroffenenrechte sind vor Veröffentlichung mit der zuständigen Stelle zu klären. In dieser Demo bleiben alle Eingaben lokal im Browser (localStorage) und können über „Beispieldaten zurücksetzen“ oder die Browser-Einstellungen gelöscht werden.</p>
+      <h3 style="font-size:1rem">Impressum (Platzhalter)</h3>
+      <p style="font-size:.92rem">[PLATZHALTER Firmenname], [PLATZHALTER Anschrift], [PLATZHALTER Kontakt]. Vollständige Pflichtangaben nach § 5 DDG vor Veröffentlichung ergänzen.</p>
+      <h3 style="font-size:1rem">Kleine Schrittanleitung</h3>
+      <ol style="font-size:.92rem">
+        <li>Im Kalender einen freien Slot anklicken – das Formular wird vorbelegt.</li>
+        <li>Anfrage absenden; sie erscheint in der Verwaltung als „angefragt“.</li>
+        <li>In der Verwaltung auf „Bestätigen“ klicken – der Slot ist danach belegt.</li>
+        <li>Über „.ics exportieren“ die bestätigten Termine in Ihren Kalender übernehmen.</li>
+      </ol>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <p>Vorlage mit Beispieldaten · 12 erfundene Termine, alle Angaben Demo · Daten bleiben in diesem Browser (localStorage)</p>
+  <p><button type="button" class="knopf" id="fuss-hinweise">Hinweise &amp; Recht anzeigen</button></p>
+</footer>
+
+<script>
+"use strict";
+/* =====================================================================
+   Beispieldaten: Öffnungszeiten Mo–Fr 9–17 Uhr und 12 erfundene
+   Termine. Die Beispieltermine werden relativ zum Montag der
+   aktuellen Woche erzeugt, damit der Kalender immer etwas zeigt.
+   Zum Austauschen: einfach weitere Objekte in dieser Funktion ergänzen.
+   ===================================================================== */
+var OEFFNUNG_START = 540;   // 9:00 in Minuten
+var OEFFNUNG_ENDE  = 1020;  // 17:00 in Minuten
+var SPEICHER = "meineapp-buchung-v1";
+
+var BEISPIEL_MUSTER = [
+  { tag: 0, start: "09:30", dauer: 60, name: "S. Brandt",    email: "brandt@beispiel.example",      wunsch: "Erstgespräch Werkzeugeinführung", status: "bestaetigt" },
+  { tag: 0, start: "11:00", dauer: 30, name: "T. Ilic",      email: "ilic@beispiel.example",        wunsch: "Kurze Rückfrage",                 status: "abgesagt" },
+  { tag: 1, start: "09:00", dauer: 60, name: "M. Özel",      email: "oelze@beispiel.example",       wunsch: "Beratung Datenaufbereitung",      status: "bestaetigt" },
+  { tag: 1, start: "13:30", dauer: 60, name: "L. Petersen",  email: "petersen@beispiel.example",    wunsch: "Folgetermin Angebot",             status: "angefragt" },
+  { tag: 2, start: "10:00", dauer: 60, name: "A. Nowak",     email: "nowak@beispiel.example",       wunsch: "Einführung im Team",              status: "bestaetigt" },
+  { tag: 2, start: "14:00", dauer: 45, name: "R. Steiner",   email: "steiner@beispiel.example",     wunsch: "Zwischenstand besprechen",        status: "bestaetigt" },
+  { tag: 3, start: "09:30", dauer: 45, name: "K. Jansen",    email: "jansen@beispiel.example",      wunsch: "Fragen zur Richtlinie",           status: "bestaetigt" },
+  { tag: 3, start: "11:15", dauer: 30, name: "P. Moreau",    email: "moreau@beispiel.example",      wunsch: "Kurzer Abgleich",                 status: "bestaetigt" },
+  { tag: 3, start: "15:00", dauer: 60, name: "B. Yildiz",    email: "yildiz@beispiel.example",      wunsch: "Konzeptreview",                   status: "angefragt" },
+  { tag: 4, start: "10:00", dauer: 60, name: "D. Fischer",   email: "fischer@beispiel.example",     wunsch: "Abschlussgespräch Beispielprojekt", status: "bestaetigt" },
+  { tag: 4, start: "13:00", dauer: 45, name: "H. van Dijk",  email: "vandijk@beispiel.example",     wunsch: "Ausweichtermin erörtern",         status: "abgesagt" }
+];
+
+var einstellungen = { dauer: 60, puffer: 15, pauseMittag: true, pauseKaffee: true };
+var buchungen = [];
+var naechsteId = 1;
+var wochenVersatz = 0;
+var gewaehlterSlot = null;
+
+/* ================= Zeitrechnung Europe/Berlin =================
+   Die Kalenderdaten sind Wanduhr-Zeiten (Europe/Berlin). Für "heute"
+   wird der Versatz MEZ/MESZ aus den EU-Regeln berechnet: Umstellung
+   jeweils am letzten Sonntag von März bzw. Oktober, 01:00 UTC. */
+function letzterSonntagUTC(jahr, monat) {
+  var d = new Date(Date.UTC(jahr, monat + 1, 0, 1, 0, 0));
+  while (d.getUTCDay() !== 0) { d.setUTCDate(d.getUTCDate() - 1); }
+  return d;
+}
+function berlinOffsetMin(datumUTC) {
+  var jahr = datumUTC.getUTCFullYear();
+  var meszAnfang = letzterSonntagUTC(jahr, 2);
+  var mezAnfang = letzterSonntagUTC(jahr, 9);
+  return (datumUTC >= meszAnfang && datumUTC < mezAnfang) ? 120 : 60;
+}
+function berlinJetzt() {
+  var jetzt = new Date();
+  return new Date(jetzt.getTime() + berlinOffsetMin(jetzt) * 60000);
+}
+function isoVonTeilen(jahr, monat, tag) {
+  var m = String(monat).padStart(2, "0");
+  var t = String(tag).padStart(2, "0");
+  return jahr + "-" + m + "-" + t;
+}
+function berlinHeuteIso() {
+  var b = berlinJetzt();
+  return isoVonTeilen(b.getUTCFullYear(), b.getUTCMonth() + 1, b.getUTCDate());
+}
+function berlinMinutenJetzt() {
+  var b = berlinJetzt();
+  return b.getUTCHours() * 60 + b.getUTCMinutes();
+}
+function montagIso(versatz) {
+  var b = berlinJetzt();
+  var wochentag = (b.getUTCDay() + 6) % 7; // Mo=0
+  var basis = new Date(Date.UTC(b.getUTCFullYear(), b.getUTCMonth(), b.getUTCDate()));
+  basis.setUTCDate(basis.getUTCDate() - wochentag + versatz * 7);
+  return isoVonTeilen(basis.getUTCFullYear(), basis.getUTCMonth() + 1, basis.getUTCDate());
+}
+function addiereTage(iso, tage) {
+  var teile = iso.split("-");
+  var d = new Date(Date.UTC(Number(teile[0]), Number(teile[1]) - 1, Number(teile[2])));
+  d.setUTCDate(d.getUTCDate() + tage);
+  return isoVonTeilen(d.getUTCFullYear(), d.getUTCMonth() + 1, d.getUTCDate());
+}
+function minutenVon(text) {
+  var teile = text.split(":");
+  return Number(teile[0]) * 60 + Number(teile[1]);
+}
+function textVonMinuten(min) {
+  var h = String(Math.floor(min / 60)).padStart(2, "0");
+  var m = String(min % 60).padStart(2, "0");
+  return h + ":" + m;
+}
+var TAGE_NAMEN = ["Montag","Dienstag","Mittwoch","Donnerstag","Freitag","Samstag","Sonntag"];
+var MONATE = ["Januar","Februar","März","April","Mai","Juni","Juli","August","September","Oktober","November","Dezember"];
+function datumKurz(iso) {
+  var teile = iso.split("-");
+  return Number(teile[2]) + ". " + MONATE[Number(teile[1]) - 1] + " " + teile[0];
+}
+function wochentagName(iso) {
+  var teile = iso.split("-");
+  var d = new Date(Date.UTC(Number(teile[0]), Number(teile[1]) - 1, Number(teile[2])));
+  return TAGE_NAMEN[(d.getUTCDay() + 6) % 7];
+}
+
+/* ================= Speichern und Laden ================= */
+function speichereAlles() {
+  try {
+    localStorage.setItem(SPEICHER, JSON.stringify({ einstellungen: einstellungen, buchungen: buchungen, naechsteId: naechsteId }));
+  } catch (fehler) { /* ohne Speicherung weiter */ }
+}
+function ladeAlles() {
+  var frisch = beispielBuchungen();
+  try {
+    var roh = localStorage.getItem(SPEICHER);
+    if (roh) {
+      var daten = JSON.parse(roh);
+      if (daten && Array.isArray(daten.buchungen) && daten.einstellungen) {
+        buchungen = daten.buchungen;
+        naechsteId = daten.naechsteId || (buchungen.length + 1);
+        Object.assign(einstellungen, daten.einstellungen);
+        return;
+      }
+    }
+  } catch (fehler) { /* Beispieldaten verwenden */ }
+  buchungen = frisch;
+  naechsteId = frisch.length + 1;
+  speichereAlles();
+}
+function beispielBuchungen() {
+  var montag = montagIso(0);
+  return BEISPIEL_MUSTER.map(function (m, i) {
+    return {
+      id: i + 1,
+      datum: addiereTage(montag, m.tag),
+      start: m.start,
+      dauer: m.dauer,
+      name: m.name,
+      email: m.email,
+      wunsch: m.wunsch,
+      status: m.status
+    };
+  });
+}
+
+/* ================= Verfügbarkeit: keine Doppelbuchung ================= */
+function aktiveBuchungen(datum, ignoreId) {
+  return buchungen.filter(function (b) {
+    return b.datum === datum && b.status !== "abgesagt" && b.id !== ignoreId;
+  });
+}
+function ueberschneidung(a1, a2, b1, b2) {
+  return a1 < b2 && b1 < a2;
+}
+function slotFrei(datum, startText, dauer, ignoreId) {
+  var start = minutenVon(startText);
+  var ende = start + dauer;
+  if (start < OEFFNUNG_START || ende > OEFFNUNG_ENDE) { return { frei: false, grund: "außerhalb der Öffnungszeiten" }; }
+  // Puffer beidseitig berücksichtigen
+  var pruefStart = start - einstellungen.puffer;
+  var pruefEnde = ende + einstellungen.puffer;
+  var pausen = pausenIntervalle();
+  for (var i = 0; i < pausen.length; i++) {
+    if (ueberschneidung(start, ende, pausen[i].von, pausen[i].bis)) {
+      return { frei: false, grund: "Pause", pause: pausen[i] };
+    }
+  }
+  var belegte = aktiveBuchungen(datum, ignoreId);
+  for (var j = 0; j < belegte.length; j++) {
+    var bStart = minutenVon(belegte[j].start);
+    var bEnde = bStart + belegte[j].dauer;
+    if (ueberschneidung(pruefStart, pruefEnde, bStart, bEnde)) {
+      return { frei: false, grund: "belegt", buchung: belegte[j] };
+    }
+  }
+  return { frei: true };
+}
+function pausenIntervalle() {
+  var liste = [];
+  if (einstellungen.pauseKaffee) { liste.push({ von: 600, bis: 615, label: "Kaffeepause" }); }
+  if (einstellungen.pauseMittag) { liste.push({ von: 750, bis: 795, label: "Mittagspause" }); }
+  return liste;
+}
+
+/* ================= Kalender rendern ================= */
+function zeigeMeldung(id, text, art) {
+  var box = document.getElementById(id);
+  box.className = "meldung " + (art || "");
+  box.textContent = text;
+}
+function verbergeMeldung(id) {
+  var box = document.getElementById(id);
+  box.className = "meldung";
+  box.textContent = "";
+}
+function slotAuswahl(datum, startText) {
+  gewaehlterSlot = { datum: datum, start: startText };
+  beschreibeGewaehltenSlot();
+  wechsleReiter("anfrage");
+}
+function beschreibeGewaehltenSlot() {
+  var box = document.getElementById("gewaehlter-slot");
+  if (!gewaehlterSlot) {
+    box.textContent = "Kein Slot gewählt. Bitte zuerst im Kalender einen freien Slot anklicken.";
+    return;
+  }
+  box.textContent = "Gewählt: " + wochentagName(gewaehlterSlot.datum) + ", " + datumKurz(gewaehlterSlot.datum) +
+    ", " + gewaehlterSlot.start + " bis " +
+    textVonMinuten(minutenVon(gewaehlterSlot.start) + einstellungen.dauer) + " Uhr.";
+}
+function baueKalender() {
+  var kalender = document.getElementById("kalender");
+  kalender.textContent = "";
+  var montag = montagIso(wochenVersatz);
+  var freitag = addiereTage(montag, 4);
+  document.getElementById("wochenanzeige").textContent =
+    "Woche vom " + datumKurz(montag) + " bis " + datumKurz(freitag) +
+    " · Dauer " + einstellungen.dauer + " Min · Puffer " + einstellungen.puffer + " Min";
+  var heute = berlinHeuteIso();
+  var jetztMin = berlinMinutenJetzt();
+  for (var i = 0; i < 5; i++) {
+    var datum = addiereTage(montag, i);
+    var tagBox = document.createElement("div");
+    tagBox.className = "tag";
+    var kopf = document.createElement("h3");
+    kopf.textContent = wochentagName(datum);
+    var datumsSpan = document.createElement("span");
+    datumsSpan.className = "datum";
+    datumsSpan.textContent = datumKurz(datum);
+    kopf.appendChild(datumsSpan);
+    tagBox.appendChild(kopf);
+    var liste = document.createElement("ul");
+    liste.className = "slotliste";
+    var vergeben = {}; // bereits angezeigte Blöcke
+    var vergangenerTag = datum < heute;
+    for (var t = OEFFNUNG_START; t + einstellungen.dauer <= OEFFNUNG_ENDE; t += 15) {
+      var startText = textVonMinuten(t);
+      var pruefung = slotFrei(datum, startText, einstellungen.dauer);
+      if (pruefung.frei) {
+        var punkt = document.createElement("li");
+        var knopf = document.createElement("button");
+        knopf.type = "button";
+        knopf.className = "slot";
+        var inVergangenheit = vergangenerTag || (datum === heute && t <= jetztMin);
+        knopf.textContent = startText + " – " + textVonMinuten(t + einstellungen.dauer) + " frei";
+        knopf.setAttribute("aria-label", "Freier Termin " + wochentagName(datum) + ", " + datumKurz(datum) + ", " +
+          startText + " bis " + textVonMinuten(t + einstellungen.dauer) + " Uhr");
+        if (inVergangenheit) {
+          knopf.disabled = true;
+          knopf.title = "Dieser Zeitpunkt liegt in der Vergangenheit.";
+        } else {
+          knopf.addEventListener("click", (function (d, s) {
+            return function () { slotAuswahl(d, s); };
+          })(datum, startText));
+        }
+        punkt.appendChild(knopf);
+        liste.appendChild(punkt);
+      } else if (pruefung.grund === "belegt" && !vergeben[pruefung.buchung.id]) {
+        vergeben[pruefung.buchung.id] = true;
+        var b = pruefung.buchung;
+        var block = document.createElement("li");
+        block.className = "belegt " + b.status;
+        var bEnde = minutenVon(b.start) + b.dauer;
+        block.textContent = b.start + "–" + textVonMinuten(bEnde) + " · " + b.name +
+          (b.status === "angefragt" ? " (angefragt)" : "") + (b.status === "abgesagt" ? " (abgesagt)" : "");
+        liste.appendChild(block);
+      } else if (pruefung.grund === "Pause" && !vergeben["p" + pruefung.pause.von]) {
+        vergeben["p" + pruefung.pause.von] = true;
+        var p = document.createElement("li");
+        p.className = "pause";
+        p.textContent = pruefung.pause.label + " " + textVonMinuten(pruefung.pause.von) + "–" + textVonMinuten(pruefung.pause.bis);
+        liste.appendChild(p);
+      }
+    }
+    tagBox.appendChild(liste);
+    kalender.appendChild(tagBox);
+  }
+}
+document.getElementById("woche-zurueck").addEventListener("click", function () { wochenVersatz--; baueKalender(); });
+document.getElementById("woche-vor").addEventListener("click", function () { wochenVersatz++; baueKalender(); });
+document.getElementById("woche-aktuell").addEventListener("click", function () { wochenVersatz = 0; baueKalender(); });
+document.getElementById("kopf-anfrage").addEventListener("click", function () { wechsleReiter("anfrage"); });
+
+/* ================= Reiternavigation ================= */
+function wechsleReiter(name) {
+  document.querySelectorAll("[data-reiter]").forEach(function (knopf) {
+    var aktiv = knopf.dataset.reiter === name;
+    knopf.setAttribute("aria-current", String(aktiv));
+  });
+  ["kalender","anfrage","verwaltung","einstellungen","hinweise"].forEach(function (bereich) {
+    document.getElementById("flaeche-" + bereich).hidden = (bereich !== name);
+  });
+  if (name === "verwaltung") { baueVerwaltung(); }
+  if (name === "kalender") { baueKalender(); }
+}
+document.querySelectorAll("[data-reiter]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () { wechsleReiter(knopf.dataset.reiter); });
+});
+document.getElementById("fuss-hinweise").addEventListener("click", function () { wechsleReiter("hinweise"); });
+
+/* ================= Terminanfrage ================= */
+document.getElementById("anfrage-formular").addEventListener("submit", function (ereignis) {
+  ereignis.preventDefault();
+  verbergeMeldung("a-name-fehler");
+  verbergeMeldung("a-email-fehler");
+  verbergeMeldung("anfrage-meldung");
+  var ok = true;
+  var name = document.getElementById("a-name").value.trim();
+  var email = document.getElementById("a-email").value.trim();
+  var wunsch = document.getElementById("a-wunsch").value.trim();
+  if (!gewaehlterSlot) {
+    zeigeMeldung("anfrage-meldung", "Bitte zuerst im Kalender einen freien Slot auswählen.", "fehler");
+    wechsleReiter("kalender");
+    return;
+  }
+  if (!name || name.length < 2) {
+    zeigeMeldung("a-name-fehler", "Bitte geben Sie Ihren Namen an (mind. 2 Zeichen).", "fehler");
+    ok = false;
+  }
+  if (!email) {
+    zeigeMeldung("a-email-fehler", "Bitte geben Sie eine E-Mail-Adresse an, damit wir antworten können.", "fehler");
+    ok = false;
+  } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    zeigeMeldung("a-email-fehler", "Diese E-Mail-Adresse sieht unvollständig aus. Format: name@beispiel.de", "fehler");
+    ok = false;
+  }
+  if (!ok) { return; }
+  // Erneute Prüfung: keine Doppelbuchung inklusive Puffer
+  var pruefung = slotFrei(gewaehlterSlot.datum, gewaehlterSlot.start, einstellungen.dauer);
+  if (!pruefung.frei) {
+    zeigeMeldung("anfrage-meldung",
+      "Dieser Slot ist inzwischen belegt oder liegt in einer Pause (" + pruefung.grund +
+      "). Bitte wählen Sie im Kalender einen anderen freien Slot.", "fehler");
+    wechsleReiter("kalender");
+    return;
+  }
+  buchungen.push({
+    id: naechsteId++,
+    datum: gewaehlterSlot.datum,
+    start: gewaehlterSlot.start,
+    dauer: einstellungen.dauer,
+    name: name,
+    email: email,
+    wunsch: wunsch,
+    status: "angefragt"
+  });
+  speichereAlles();
+  zeigeMeldung("anfrage-meldung",
+    "Demo: nichts wurde gesendet. Die Anfrage für " + wochentagName(gewaehlterSlot.datum) + ", " +
+    gewaehlterSlot.start + " Uhr wurde als Beispiel im Browser gespeichert und erscheint in der Verwaltung.", "ok");
+  ereignis.target.reset();
+  gewaehlterSlot = null;
+  beschreibeGewaehltenSlot();
+  baueKalender();
+});
+
+/* ================= Verwaltung ================= */
+function baueVerwaltung() {
+  var koerper = document.getElementById("verwaltung-koerper");
+  koerper.textContent = "";
+  var sortiert = buchungen.slice().sort(function (a, b) {
+    return (a.datum + a.start).localeCompare(b.datum + b.start);
+  });
+  if (!sortiert.length) {
+    var zeile = koerper.insertRow();
+    var zelle = zeile.insertCell();
+    zelle.colSpan = 6;
+    zelle.textContent = "Keine Termine vorhanden.";
+    return;
+  }
+  sortiert.forEach(function (b) {
+    var zeile = koerper.insertRow();
+    function zelleMit(label, inhalt) {
+      var td = zeile.insertCell();
+      td.dataset.label = label;
+      td.textContent = inhalt;
+      return td;
+    }
+    var ende = textVonMinuten(minutenVon(b.start) + b.dauer);
+    zelleMit("Termin", wochentagName(b.datum) + ", " + datumKurz(b.datum) + ", " + b.start + "–" + ende);
+    zelleMit("Dauer", b.dauer + " Min");
+    zelleMit("Name", b.name + " · " + b.email);
+    zelleMit("Anliegen", b.wunsch || "–");
+    var statusZelle = zeile.insertCell();
+    statusZelle.dataset.label = "Status";
+    var badge = document.createElement("span");
+    badge.className = "status-badge status-" + b.status;
+    badge.textContent = { bestaetigt: "bestätigt", angefragt: "angefragt", abgesagt: "abgesagt" }[b.status];
+    statusZelle.appendChild(badge);
+    var aktionZelle = zeile.insertCell();
+    aktionZelle.dataset.label = "Aktionen";
+    if (b.status === "angefragt") {
+      var bestaetige = document.createElement("button");
+      bestaetige.type = "button";
+      bestaetige.className = "knopf primaer";
+      bestaetige.textContent = "Bestätigen";
+      bestaetige.addEventListener("click", function () { bestaetigeBuchung(b.id); });
+      aktionZelle.appendChild(bestaetige);
+    }
+    if (b.status !== "abgesagt") {
+      var absage = document.createElement("button");
+      absage.type = "button";
+      absage.className = "knopf";
+      absage.textContent = "Absagen";
+      absage.addEventListener("click", function () { sageBuchungAb(b.id); });
+      aktionZelle.appendChild(absage);
+    }
+    var loesche = document.createElement("button");
+    loesche.type = "button";
+    loesche.className = "knopf";
+    loesche.textContent = "Löschen";
+    loesche.setAttribute("aria-label", "Termin von " + b.name + " am " + datumKurz(b.datum) + " löschen");
+    loesche.addEventListener("click", function () {
+      buchungen = buchungen.filter(function (x) { return x.id !== b.id; });
+      speichereAlles();
+      baueVerwaltung();
+      baueKalender();
+      zeigeMeldung("verwaltung-meldung", "Termin von " + b.name + " wurde gelöscht.", "ok");
+    });
+    aktionZelle.appendChild(loesche);
+  });
+}
+function bestaetigeBuchung(id) {
+  var ziel = null;
+  buchungen.forEach(function (b) { if (b.id === id) { ziel = b; } });
+  if (!ziel) { return; }
+  var pruefung = slotFrei(ziel.datum, ziel.start, ziel.dauer, id);
+  if (!pruefung.frei) {
+    zeigeMeldung("verwaltung-meldung",
+      "Konflikt: Der Termin von " + ziel.name + " überschneidet sich mit einer anderen Buchung oder Pause (" +
+      pruefung.grund + "). Erst konfliktfrei verschieben, dann bestätigen.", "fehler");
+    return;
+  }
+  ziel.status = "bestaetigt";
+  speichereAlles();
+  baueVerwaltung();
+  baueKalender();
+  zeigeMeldung("verwaltung-meldung", "Termin von " + ziel.name + " am " + datumKurz(ziel.datum) + " wurde bestätigt.", "ok");
+}
+function sageBuchungAb(id) {
+  var ziel = null;
+  buchungen.forEach(function (b) { if (b.id === id) { ziel = b; } });
+  if (!ziel) { return; }
+  ziel.status = "abgesagt";
+  speichereAlles();
+  baueVerwaltung();
+  baueKalender();
+  zeigeMeldung("verwaltung-meldung", "Termin von " + ziel.name + " wurde abgesagt. Der Slot ist wieder frei.", "ok");
+}
+
+/* ================= .ics-Export mit Zeitzonendefinition ================= */
+function icsZeitstempelUtc() {
+  var jetzt = new Date();
+  return jetzt.getUTCFullYear() +
+    String(jetzt.getUTCMonth() + 1).padStart(2, "0") +
+    String(jetzt.getUTCDate()).padStart(2, "0") + "T" +
+    String(jetzt.getUTCHours()).padStart(2, "0") +
+    String(jetzt.getUTCMinutes()).padStart(2, "0") +
+    String(jetzt.getUTCSeconds()).padStart(2, "0") + "Z";
+}
+function icsSichereText(text) {
+  return String(text).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/\n/g, "\\n");
+}
+function baueIcs() {
+  var zeilen = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//MeineApp//Terminvorlage//DE",
+    "CALSCALE:GREGORIAN",
+    "METHOD:PUBLISH",
+    "BEGIN:VTIMEZONE",
+    "TZID:Europe/Berlin",
+    "BEGIN:STANDARD",
+    "DTSTART:19701025T030000",
+    "TZOFFSETFROM:+0200",
+    "TZOFFSETTO:+0100",
+    "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+    "END:STANDARD",
+    "BEGIN:DAYLIGHT",
+    "DTSTART:19700329T020000",
+    "TZOFFSETFROM:+0100",
+    "TZOFFSETTO:+0200",
+    "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+    "END:DAYLIGHT",
+    "END:VTIMEZONE"
+  ];
+  var bestätigt = buchungen.filter(function (b) { return b.status === "bestaetigt"; });
+  var gestempelt = icsZeitstempelUtc();
+  bestätigt.forEach(function (b) {
+    var startMin = minutenVon(b.start);
+    var endeMin = startMin + b.dauer;
+    zeilen.push("BEGIN:VEVENT");
+    zeilen.push("UID:termin-" + b.id + "@meineapp.beispiel");
+    zeilen.push("DTSTAMP:" + gestempelt);
+    zeilen.push("DTSTART;TZID=Europe/Berlin:" + b.datum.replace(/-/g, "") + "T" + textVonMinuten(startMin).replace(":", "") + "00");
+    zeilen.push("DTEND;TZID=Europe/Berlin:" + b.datum.replace(/-/g, "") + "T" + textVonMinuten(endeMin).replace(":", "") + "00");
+    zeilen.push("SUMMARY:Beratung " + icsSichereText(b.name));
+    zeilen.push("DESCRIPTION:" + icsSichereText(b.wunsch || "Beratungstermin"));
+    zeilen.push("END:VEVENT");
+  });
+  zeilen.push("END:VCALENDAR");
+  return zeilen.join("\r\n") + "\r\n";
+}
+function herunterladen(inhalt, name, typ) {
+  var stueck = new Blob([inhalt], { type: typ });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+document.getElementById("ics-export").addEventListener("click", function () {
+  var anzahl = buchungen.filter(function (b) { return b.status === "bestaetigt"; }).length;
+  if (!anzahl) {
+    zeigeMeldung("verwaltung-meldung", "Es gibt keine bestätigten Termine zum Exportieren.", "fehler");
+    return;
+  }
+  herunterladen(baueIcs(), "beratungstermine.ics", "text/calendar; charset=utf-8");
+  zeigeMeldung("verwaltung-meldung", anzahl + " bestätigte Termine wurden als .ics-Datei exportiert.", "ok");
+});
+
+/* ================= JSON-Export/Import und Rücksetzen ================= */
+document.getElementById("json-export").addEventListener("click", function () {
+  herunterladen(JSON.stringify({ einstellungen: einstellungen, buchungen: buchungen }, null, 2),
+    "termine.json", "application/json");
+  zeigeMeldung("verwaltung-meldung", "Termin- und Einstellungsdaten wurden als JSON exportiert.", "ok");
+});
+document.getElementById("json-import").addEventListener("click", function () {
+  document.getElementById("json-datei").click();
+});
+document.getElementById("json-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var daten = JSON.parse(String(leser.result));
+      if (!daten || !Array.isArray(daten.buchungen)) { throw new Error("Erwartet wird ein Objekt mit dem Feld buchungen (Array)."); }
+      daten.buchungen.forEach(function (b) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(b.datum || "") || !/^\d{2}:\d{2}$/.test(b.start || "") || !b.name) {
+          throw new Error("Ungültiger Eintrag: datum (JJJJ-MM-TT), start (HH:MM) und name sind Pflicht.");
+        }
+        if (["bestaetigt","angefragt","abgesagt"].indexOf(b.status) === -1) { throw new Error("Unbekannter Status: " + b.status); }
+      });
+      // Doppelbuchungen im Import verhindern: konfliktbehaftete Einträge verwerfen
+      var verworfen = 0;
+      daten.buchungen.forEach(function (b, index) {
+        var dauer = Number(b.dauer) || einstellungen.dauer;
+        var pruefung = slotFrei(b.datum, b.start, dauer, -1);
+        if (pruefung.frei) {
+          buchungen.push({ id: naechsteId++, datum: b.datum, start: b.start, dauer: dauer,
+            name: b.name, email: b.email || "", wunsch: b.wunsch || "", status: b.status });
+          // Import wird in Reihenfolge geprüft, damit interne Konflikte ebenfalls auffallen
+        } else {
+          verworfen++;
+        }
+      });
+      if (daten.einstellungen) { Object.assign(einstellungen, daten.einstellungen); }
+      speichereAlles();
+      baueKalender();
+      baueVerwaltung();
+      zeigeMeldung("verwaltung-meldung",
+        "Import abgeschlossen. " + verworfen + " Einträge wurden verworfen, weil sie zu Konflikten geführt hätten.", "ok");
+    } catch (fehler) {
+      zeigeMeldung("verwaltung-meldung", "Import fehlgeschlagen: " + fehler.message, "fehler");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+document.getElementById("beispiel-zurueck").addEventListener("click", function () {
+  try { localStorage.removeItem(SPEICHER); } catch (fehler) { /* weiter */ }
+  wochenVersatz = 0;
+  ladeAlles();
+  baueKalender();
+  zeigeMeldung("verwaltung-meldung", "Beispieldaten wurden zurückgesetzt.", "ok");
+});
+
+/* ================= Einstellungen ================= */
+function fuelleEinstellungen() {
+  document.getElementById("e-dauer").value = String(einstellungen.dauer);
+  document.getElementById("e-puffer").value = String(einstellungen.puffer);
+  document.getElementById("e-pause-mittag").checked = einstellungen.pauseMittag;
+  document.getElementById("e-pause-kaffee").checked = einstellungen.pauseKaffee;
+}
+document.getElementById("einstellungen-formular").addEventListener("submit", function (ereignis) {
+  ereignis.preventDefault();
+  einstellungen.dauer = Number(document.getElementById("e-dauer").value);
+  einstellungen.puffer = Number(document.getElementById("e-puffer").value);
+  einstellungen.pauseMittag = document.getElementById("e-pause-mittag").checked;
+  einstellungen.pauseKaffee = document.getElementById("e-pause-kaffee").checked;
+  speichereAlles();
+  baueKalender();
+  zeigeMeldung("einstellungen-meldung",
+    "Übernommen: Dauer " + einstellungen.dauer + " Min, Puffer " + einstellungen.puffer +
+    " Min, Mittagspause " + (einstellungen.pauseMittag ? "an" : "aus") + ", Kaffeepause " +
+    (einstellungen.pauseKaffee ? "an" : "aus") + ".", "ok");
+});
+
+/* ================= Start ================= */
+ladeAlles();
+fuelleEinstellungen();
+baueKalender();
+</script>
+</body>
+</html>

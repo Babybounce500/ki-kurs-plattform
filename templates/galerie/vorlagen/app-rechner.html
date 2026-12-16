@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Angebotspreis-Rechner</title>
+<meta name="description" content="Vorlage: Rechner für Angebotspreise nach Leistungsumfang. Schieberegler, Live-Ergebnis mit Aufschlüsselung, Verlauf, Kopieren und Druckansicht. Alle Preise sind Beispieldaten.">
+<style>
+/* Farb- und Layout-Variablen: Hauptfarbe Blau #2563eb, App-Layout mit Panel links und Ergebnis rechts */
+:root{
+  --farbe:#2563eb; --farbe-dunkel:#1d4ed8; --farbe-flaeche:#dbeafe;
+  --text:#0f172a; --text-2:#64748b;
+  --hintergrund:#eef2f7; --karte:#ffffff; --linie:#cbd5e1;
+  --ok:#047857; --warn:#b45309;
+  --radius:10px; --abstand:1rem;
+  --schrift:"Trebuchet MS",system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --text:#e2e8f0; --text-2:#94a3b8;
+    --hintergrund:#0b1220; --karte:#16233b; --linie:#334155;
+    --farbe-flaeche:#1e3a5f;
+  }
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; font-family:var(--schrift); background:var(--hintergrund); color:var(--text);
+  line-height:1.55; font-size:16px;
+}
+:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
+
+/* Kopfzeile als schmale App-Leiste */
+.kopf{
+  background:var(--farbe); color:#fff; padding:.7rem var(--abstand);
+  display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem;
+  position:sticky; top:0; z-index:5;
+}
+.kopf h1{ font-size:1.1rem; margin:0; flex:1 1 auto; }
+.kopf .abzeichen{
+  font-size:.75rem; background:rgba(255,255,255,.18); border-radius:999px; padding:.2rem .7rem;
+}
+main{
+  max-width:1080px; margin:0 auto; padding:1rem var(--abstand) 3rem;
+  display:grid; gap:1rem;
+}
+@media (min-width:900px){
+  main{ grid-template-columns:minmax(0,5fr) minmax(0,4fr); align-items:start; }
+  .spalte-ergebnis{ position:sticky; top:4.2rem; }
+}
+
+.karte{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1rem 1.1rem; margin-bottom:1rem;
+}
+.karte h2{ font-size:1.05rem; margin:0 0 .4rem; }
+.karte > p.hinweis{ font-size:.88rem; color:var(--text-2); margin:.2rem 0 .8rem; }
+
+/* Regler */
+.regler{ margin:.9rem 0 1.1rem; }
+.regler .zeile{ display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
+.regler label{ font-weight:700; }
+.regler output{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--farbe-dunkel); }
+@media (prefers-color-scheme: dark){
+  .regler output{ color:#93c5fd; }
+}
+.regler input[type="range"]{ width:100%; accent-color:var(--farbe); margin-top:.35rem; }
+.regler .skala{ display:flex; justify-content:space-between; font-size:.75rem; color:var(--text-2); }
+
+.feldgruppe{ margin:.9rem 0 1.1rem; }
+.feldgruppe legend{ font-weight:700; padding:0; margin-bottom:.4rem; }
+.auswahl{
+  display:flex; flex-wrap:wrap; gap:.4rem;
+}
+.auswahl label.chip{
+  border:1px solid var(--linie); border-radius:999px; padding:.4rem .8rem; cursor:pointer;
+  font-size:.9rem; background:var(--hintergrund); user-select:none;
+}
+.auswahl input{ accent-color:var(--farbe); margin-right:.35rem; }
+.auswahl label.chip:hover{ border-color:var(--farbe); }
+select.feld, input.feld{
+  font:inherit; padding:.5rem .7rem; border:1px solid var(--linie); border-radius:8px;
+  background:var(--karte); color:var(--text); max-width:100%;
+}
+
+/* Ergebnis */
+.ergebnis-box{
+  background:var(--farbe-flaeche); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1rem; text-align:center;
+}
+@media (prefers-color-scheme: dark){
+  .ergebnis-box{ background:var(--farbe-flaeche); }
+}
+.ergebnis-box .gross{
+  font-size:2.1rem; font-weight:800; font-variant-numeric:tabular-nums; margin:.1rem 0;
+}
+.ergebnis-box .unterzeile{ font-size:.85rem; color:var(--text-2); }
+
+table.aufschluesselung{
+  width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.9rem;
+}
+table.aufschluesselung th, table.aufschluesselung td{
+  padding:.45rem .5rem; border-bottom:1px solid var(--linie); text-align:left;
+}
+table.aufschluesselung td.zahl, table.aufschluesselung th.zahl{
+  text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;
+}
+table.aufschluesselung tfoot td{ font-weight:800; border-top:2px solid var(--text); border-bottom:0; }
+table.aufschluesselung tfoot td.brutto{ color:var(--farbe-dunkel); font-size:1.05rem; }
+@media (prefers-color-scheme: dark){
+  table.aufschluesselung tfoot td.brutto{ color:#93c5fd; }
+}
+
+.knopfleiste{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem; }
+button.knopf{
+  font:inherit; cursor:pointer; border-radius:8px; padding:.55rem .95rem;
+  border:1px solid var(--linie); background:var(--karte); color:var(--text);
+}
+button.knopf:hover{ border-color:var(--farbe); color:var(--farbe-dunkel); }
+button.knopf.haupt{
+  background:var(--farbe); border-color:var(--farbe); color:#fff; font-weight:700;
+}
+button.knopf.haupt:hover{ background:var(--farbe-dunkel); color:#fff; }
+button.knopf.klein{ padding:.3rem .7rem; font-size:.85rem; }
+
+.meldung{
+  margin:.7rem 0 0; padding:.6rem .8rem; border-radius:8px; font-size:.9rem; display:none;
+}
+.meldung.zeigen{ display:block; }
+.meldung.gut{ background:#d1fae5; color:#065f46; }
+.meldung.schlecht{ background:#fee2e2; color:#991b1b; }
+@media (prefers-color-scheme: dark){
+  .meldung.gut{ background:#064e3b; color:#d1fae5; }
+  .meldung.schlecht{ background:#450a0a; color:#fecaca; }
+}
+
+/* Verlauf */
+ul.verlauf{ list-style:none; margin:.5rem 0 0; padding:0; }
+ul.verlauf li{
+  border:1px solid var(--linie); border-radius:8px; padding:.55rem .7rem; margin-bottom:.45rem;
+  display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:center; font-size:.9rem;
+}
+ul.verlauf li .wann{ color:var(--text-2); font-size:.8rem; flex-basis:100%; }
+ul.verlauf li .betrag{ font-weight:700; font-variant-numeric:tabular-nums; }
+ul.verlauf .stoss{ margin-left:auto; display:flex; gap:.35rem; }
+
+/* Formeln erklaert */
+dl.formeln dt{ font-weight:700; margin-top:.7rem; }
+dl.formeln dd{ margin:.15rem 0 0; }
+dl.formeln code{
+  display:inline-block; background:var(--hintergrund); border:1px solid var(--linie);
+  border-radius:6px; padding:.15rem .5rem; font-size:.88rem;
+}
+details.weiter{ margin-top:.8rem; font-size:.9rem; color:var(--text-2); }
+details.weiter summary{ cursor:pointer; color:var(--farbe-dunkel); }
+@media (prefers-color-scheme: dark){
+  details.weiter summary{ color:#93c5fd; }
+}
+
+.hinweis-box{
+  border-left:4px solid var(--warn); background:var(--karte); border-radius:0 var(--radius) var(--radius) 0;
+  padding:.7rem .9rem; font-size:.9rem; margin:1rem 0;
+}
+
+footer{
+  text-align:center; color:var(--text-2); font-size:.85rem; padding:1.2rem;
+}
+footer a{ color:var(--farbe-dunkel); }
+@media (prefers-color-scheme: dark){
+  footer a{ color:#93c5fd; }
+}
+
+dialog{
+  border:1px solid var(--linie); border-radius:var(--radius); padding:1.2rem;
+  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
+}
+dialog::backdrop{ background:rgba(2,8,23,.6); }
+dialog h2{ margin-top:0; font-size:1.1rem; }
+dialog .schluss{ margin-top:1rem; text-align:right; }
+
+/* Druckansicht: nur Eingaben-Steuerung und Verlauf ausblenden */
+@media print{
+  .kopf, .spalte-eingabe, .knopfleiste, footer, .hinweis-box, details.weiter{ display:none !important; }
+  body{ background:#fff; color:#000; font-size:12pt; }
+  .karte{ border:0; padding:.2rem 0; margin:0; break-inside:avoid; }
+  .spalte-ergebnis{ position:static; }
+  main{ display:block; max-width:none; padding:0; }
+}
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+</style>
+</head>
+<body>
+
+<header class="kopf">
+  <h1>MeineApp · Angebotspreis-Rechner</h1>
+  <span class="abzeichen">Beispielrechnung · keine Bindung</span>
+</header>
+
+<main>
+  <!-- Linke Spalte: alle Eingaben -->
+  <div class="spalte-eingabe">
+    <section class="karte" aria-labelledby="titel-eingaben">
+      <h2 id="titel-eingaben">1 · Leistungsumfang festlegen</h2>
+      <p class="hinweis">Alle Preise und Faktoren stehen am Anfang des Skripts im Objekt <code>PREISE</code> und lassen sich dort leicht austauschen.</p>
+
+      <form id="rechner-formular" novalidate>
+        <div class="regler">
+          <div class="zeile">
+            <label for="stunden">Geplante Stunden</label>
+            <output id="ausgabe-stunden" for="stunden">40 Stunden</output>
+          </div>
+          <input type="range" id="stunden" name="stunden" min="10" max="240" step="5" value="40"
+                 aria-describedby="hilfe-stunden">
+          <div class="skala" id="hilfe-stunden">
+            <span>10</span><span>240</span>
+          </div>
+        </div>
+
+        <fieldset class="feldgruppe">
+          <legend>Stundensatz</legend>
+          <div class="auswahl" role="radiogroup" aria-label="Stundensatz wählen">
+            <label class="chip"><input type="radio" name="satz" value="standard" checked> Standard</label>
+            <label class="chip"><input type="radio" name="satz" value="senior"> Senior-Fachkraft</label>
+            <label class="chip"><input type="radio" name="satz" value="spezialist"> Spezialist</label>
+          </div>
+        </fieldset>
+
+        <fieldset class="feldgruppe">
+          <legend>Zusatzmodule (Pauschalen)</legend>
+          <div class="auswahl">
+            <label class="chip"><input type="checkbox" name="modul" value="schulung"> Schulung</label>
+            <label class="chip"><input type="checkbox" name="modul" value="wartung"> Wartungspaket</label>
+            <label class="chip"><input type="checkbox" name="modul" value="doku"> Dokumentation</label>
+            <label class="chip"><input type="checkbox" name="modul" value="hosting"> Hosting einrichten</label>
+          </div>
+        </fieldset>
+
+        <div class="feldgruppe">
+          <label for="eiligkeit" style="font-weight:700;">Termindringlichkeit</label><br>
+          <select class="feld" id="eiligkeit" name="eiligkeit">
+            <option value="normal">Normaler Terminplan (kein Zuschlag)</option>
+            <option value="eilig">Eilig (Zuschlag)</option>
+            <option value="dringend">Sehr dringend (höherer Zuschlag)</option>
+          </select>
+        </div>
+      </form>
+    </section>
+
+    <section class="karte" aria-labelledby="titel-formeln">
+      <h2 id="titel-formeln">So wird gerechnet</h2>
+      <p class="hinweis">Es wird durchgehend mit ganzen Cent-Beträgen gerechnet; jedes Zwischenergebnis wird auf ganze Cent gerundet, damit sich keine Rundungsfehler aufsummieren.</p>
+      <dl class="formeln">
+        <dt>1. Zwischensumme</dt>
+        <dd><code>Zwischensumme = Grundpreis + Stunden × Stundensatz + Summe der Module</code></dd>
+        <dt>2. Eilzuschlag</dt>
+        <dd><code>Eilzuschlag = Zwischensumme × Zuschlagssatz ÷ 100</code> (je nach gewählter Dringlichkeit, siehe Objekt <code>PREISE</code>)</dd>
+        <dt>3. Mengenrabatt</dt>
+        <dd><code>Rabatt = (Zwischensumme + Eilzuschlag) × Rabattsatz ÷ 100</code> — der Rabattsatz hängt von der Stundenzahl ab (Staffel im Objekt <code>PREISE</code>).</dd>
+        <dt>4. Nettosumme</dt>
+        <dd><code>Netto = Zwischensumme + Eilzuschlag − Rabatt</code></dd>
+        <dt>5. Mehrwertsteuer</dt>
+        <dd><code>MwSt = Netto × 19 ÷ 100</code></dd>
+        <dt>6. Endpreis</dt>
+        <dd><code>Brutto = Netto + MwSt</code></dd>
+      </dl>
+      <details class="weiter">
+        <summary>Ideen für den weiteren Ausbau</summary>
+        <ul>
+          <li>Angebotspositionen frei umbenennen und eigene Module ergänzen.</li>
+          <li>Angebot als formatiertes Angebot-Dokument exportieren.</li>
+          <li>Mehrere Preistabellen (z. B. je Kundengruppe) anlegen und umschalten.</li>
+          <li>Verlauf als CSV herunterladen.</li>
+          <li>Später: Server-Anbindung für echte Angebotsnummern — die Stelle ist im Skript als Kommentar markiert.</li>
+        </ul>
+      </details>
+    </section>
+  </div>
+
+  <!-- Rechte Spalte: Ergebnis, Verlauf, Kopieren, Drucken -->
+  <div class="spalte-ergebnis">
+    <section class="karte" aria-labelledby="titel-ergebnis">
+      <h2 id="titel-ergebnis">2 · Ergebnis (live)</h2>
+      <div class="ergebnis-box">
+        <div class="unterzeile">Geschätzter Endpreis inkl. Mehrwertsteuer</div>
+        <div class="gross" id="brutto-anzeige" aria-live="polite">—</div>
+        <div class="unterzeile" id="netto-anzeige">—</div>
+      </div>
+
+      <table class="aufschluesselung">
+        <caption class="sr-only">Aufschlüsselung der Berechnung</caption>
+        <thead>
+          <tr><th scope="col">Position</th><th scope="col" class="zahl">Betrag</th></tr>
+        </thead>
+        <tbody id="tabellen-koerper"></tbody>
+        <tfoot>
+          <tr><td>Netto</td><td class="zahl" id="fuss-netto">—</td></tr>
+          <tr><td>zzgl. 19 % MwSt.</td><td class="zahl" id="fuss-mwst">—</td></tr>
+          <tr><td>Endpreis brutto</td><td class="zahl brutto" id="fuss-brutto">—</td></tr>
+        </tfoot>
+      </table>
+
+      <div class="knopfleiste">
+        <button type="button" class="knopf haupt" id="kopieren">Ergebnis kopieren</button>
+        <button type="button" class="knopf" id="drucken">Druckansicht / PDF</button>
+        <button type="button" class="knopf" id="verlauf-hinzu">In Verlauf speichern</button>
+      </div>
+      <p class="meldung" id="meldung" role="status"></p>
+    </section>
+
+    <section class="karte" aria-labelledby="titel-verlauf">
+      <h2 id="titel-verlauf">3 · Verlauf der Berechnungen</h2>
+      <p class="hinweis">Die letzten Berechnungen bleiben in diesem Browser gespeichert (localStorage) und lassen sich wieder in die Eingaben übernehmen.</p>
+      <ul class="verlauf" id="verlauf-liste">
+        <li id="verlauf-leer">Noch keine Berechnung gespeichert.</li>
+      </ul>
+      <div class="knopfleiste">
+        <button type="button" class="knopf" id="export-json">Verlauf als JSON exportieren</button>
+        <button type="button" class="knopf" id="import-json">JSON importieren</button>
+        <button type="button" class="knopf" id="verlauf-leeren">Verlauf löschen</button>
+        <input type="file" id="json-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Verlauf auswählen">
+      </div>
+    </section>
+
+    <div class="hinweis-box">
+      <strong>Unverbindlicher Hinweis:</strong> Dieses Ergebnis ist eine unverbindliche Beispielrechnung
+      auf Grundlage erfundener Beispielpreise. Es ist kein Angebot im rechtlichen Sinne und begründet
+      keinerlei Anspruch. Verbindliche Angaben liefert nur eine echte Angebotsanfrage.
+    </div>
+  </div>
+</main>
+
+<footer>
+  <p>MeineApp — Vorlage mit Beispieldaten · Alle Daten bleiben in diesem Browser.</p>
+  <p>
+    <button type="button" class="knopf klein" data-dialog="dialog-impressum">Impressum</button>
+    <button type="button" class="knopf klein" data-dialog="dialog-datenschutz">Datenschutz</button>
+  </p>
+</footer>
+
+<dialog id="dialog-impressum" aria-labelledby="impressum-titel">
+  <h2 id="impressum-titel">Impressum (Platzhalter)</h2>
+  <p>[PLATZHALTER] Firmenname, Rechtsform, Anschrift, Vertretungsberechtigte Person, Kontakt, Handelsregister, Umsatzsteuer-ID. Diese Angaben müssen vor Veröffentlichung durch echte Daten ersetzt werden.</p>
+  <p>Diese Datei ist eine Vorlage mit Beispieldaten; alle genannten Preise und Konditionen sind erfunden.</p>
+  <div class="schluss"><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="datenschutz-titel">
+  <h2 id="datenschutz-titel">Datenschutz (Platzhalter)</h2>
+  <p>[PLATZHALTER] Verantwortliche Stelle, Zwecke und Rechtsgrundlagen, Speicherdauer, Betroffenenrechte. Vor Veröffentlichung durch einen echten Datenschutztext ersetzen.</p>
+  <p>Diese Vorlage überträgt keine Daten: Eingaben und Verlauf liegen ausschließlich im lokalen Speicher Ihres Browsers (localStorage). Es gibt keine Cookies, keine Tracker und keinen Netzwerkzugriff.</p>
+  <div class="schluss"><button type="button" class="knopf" data-schliessen>Schließen</button></div>
+</dialog>
+
+<script>
+"use strict";
+/* ============================================================
+   Beispieldaten: alle Beträge in CENT (ganzzahlig), erfunden.
+   Objekt PREISE am Anfang des Skripts, leicht austauschbar.
+   ============================================================ */
+var PREISE = {
+  grundpreisCent: 45000,              // 450,00 € Projekt-Grundpreis
+  stundensaetzeCent: {                // Cent je Stunde
+    standard: 7500,                   // 75,00 €
+    senior: 9500,                     // 95,00 €
+    spezialist: 11500                 // 115,00 €
+  },
+  satznamen: {
+    standard: "Standard-Stundensatz",
+    senior: "Senior-Fachkraft",
+    spezialist: "Spezialist"
+  },
+  moduleCent: {                       // Pauschalen in Cent
+    schulung: 22000,                  // Schulung
+    wartung: 30000,                   // Wartungspaket
+    doku: 14000,                      // Dokumentation
+    hosting: 8000                     // Hosting einrichten
+  },
+  modulnamen: {
+    schulung: "Modul Schulung",
+    wartung: "Modul Wartungspaket",
+    doku: "Modul Dokumentation",
+    hosting: "Modul Hosting einrichten"
+  },
+  eilzuschlagProzent: {               // Zuschlag in Prozent
+    normal: 0,
+    eilig: 15,
+    dringend: 30
+  },
+  rabattstaffel: [                    // Staffel von oben nach unten prüfen
+    { abStunden: 150, prozent: 10 },
+    { abStunden: 75, prozent: 5 },
+    { abStunden: 0, prozent: 0 }
+  ],
+  mwstProzent: 19
+};
+
+var SPEICHER = "meineapp-rechner-verlauf-v1";
+var verlauf = ladeVerlauf();
+
+/* ---------- Hilfsfunktionen ---------- */
+function rundeCent(wert) {
+  return Math.round(wert); // ganzzahlige Cent-Beträge, keine Nachkommastellen
+}
+function euro(cent) {
+  return (cent / 100).toLocaleString("de-DE", {
+    minimumFractionDigits: 2, maximumFractionDigits: 2
+  }) + " €";
+}
+function zeigeMeldung(text, art) {
+  var box = document.getElementById("meldung");
+  box.textContent = text;
+  box.className = "meldung zeigen " + (art === "gut" ? "gut" : "schlecht");
+}
+function verbergeMeldung() {
+  var box = document.getElementById("meldung");
+  box.textContent = "";
+  box.className = "meldung";
+}
+function ladeVerlauf() {
+  try {
+    var roh = localStorage.getItem(SPEICHER);
+    if (roh) {
+      var daten = JSON.parse(roh);
+      if (Array.isArray(daten)) { return daten; }
+    }
+  } catch (fehler) {
+    /* defekte Daten werden ignoriert, der Verlauf startet leer */
+  }
+  return [];
+}
+function speichereVerlauf() {
+  try {
+    localStorage.setItem(SPEICHER, JSON.stringify(verlauf));
+  } catch (fehler) {
+    /* ohne Speicherung läuft der Rechner trotzdem weiter */
+  }
+}
+
+/* ---------- Eingaben lesen ---------- */
+function leseEingaben() {
+  var stunden = Number(document.getElementById("stunden").value);
+  var satz = document.querySelector('input[name="satz"]:checked').value;
+  var module = [];
+  document.querySelectorAll('input[name="modul"]:checked').forEach(function (f) {
+    module.push(f.value);
+  });
+  var eiligkeit = document.getElementById("eiligkeit").value;
+  if (!isFinite(stunden) || stunden < 0) { stunden = 0; }
+  return { stunden: stunden, satz: satz, module: module, eiligkeit: eiligkeit };
+}
+
+/* ---------- Berechnung (alles in Cent) ---------- */
+function berechne(eingaben) {
+  var satzCent = PREISE.stundensaetzeCent[eingaben.satz] || 0;
+  var positionen = [];
+  var zwischensumme = rundeCent(PREISE.grundpreisCent);
+  positionen.push({ name: "Grundpreis", cent: PREISE.grundpreisCent });
+
+  var stundenAnteil = rundeCent(eingaben.stunden * satzCent);
+  zwischensumme += stundenAnteil;
+  positionen.push({
+    name: eingaben.stunden + " Std. × " + euro(satzCent) + " (" + PREISE.satznamen[eingaben.satz] + ")",
+    cent: stundenAnteil
+  });
+
+  eingaben.module.forEach(function (schluessel) {
+    var cent = PREISE.moduleCent[schluessel] || 0;
+    zwischensumme += cent;
+    positionen.push({ name: PREISE.modulnamen[schluessel], cent: cent });
+  });
+
+  var zuschlagProzent = PREISE.eilzuschlagProzent[eingaben.eiligkeit] || 0;
+  var eilzuschlag = rundeCent(zwischensumme * zuschlagProzent / 100);
+  if (eilzuschlag > 0) {
+    positionen.push({ name: "Eilzuschlag (" + zuschlagProzent + " %)", cent: eilzuschlag });
+  }
+
+  var rabattProzent = 0;
+  PREISE.rabattstaffel.forEach(function (stufe) {
+    if (rabattProzent === 0 && eingaben.stunden >= stufe.abStunden) {
+      rabattProzent = stufe.prozent;
+    }
+  });
+  var rabatt = rundeCent((zwischensumme + eilzuschlag) * rabattProzent / 100);
+  if (rabatt > 0) {
+    positionen.push({ name: "Mengenrabatt (" + rabattProzent + " %, ab " + PREISE.rabattstaffel[1].abStunden + " Std. gestaffelt)", cent: -rabatt });
+  }
+
+  var netto = zwischensumme + eilzuschlag - rabatt;
+  var mwst = rundeCent(netto * PREISE.mwstProzent / 100);
+  var brutto = netto + mwst;
+
+  return {
+    positionen: positionen, netto: netto, mwst: mwst, brutto: brutto, eingaben: eingaben
+  };
+}
+
+/* ---------- Anzeige ---------- */
+function zeigeErgebnis(ergebnis) {
+  document.getElementById("brutto-anzeige").textContent = euro(ergebnis.brutto);
+  document.getElementById("netto-anzeige").textContent =
+    "Netto " + euro(ergebnis.netto) + " · zzgl. " + PREISE.mwstProzent + " % MwSt.";
+  document.getElementById("fuss-netto").textContent = euro(ergebnis.netto);
+  document.getElementById("fuss-mwst").textContent = euro(ergebnis.mwst);
+  document.getElementById("fuss-brutto").textContent = euro(ergebnis.brutto);
+
+  var koerper = document.getElementById("tabellen-koerper");
+  koerper.textContent = "";
+  ergebnis.positionen.forEach(function (position) {
+    var zeile = document.createElement("tr");
+    var name = document.createElement("td");
+    name.textContent = position.name;
+    var betrag = document.createElement("td");
+    betrag.className = "zahl";
+    betrag.textContent = (position.cent < 0 ? "− " : "") + euro(Math.abs(position.cent));
+    zeile.appendChild(name);
+    zeile.appendChild(betrag);
+    koerper.appendChild(zeile);
+  });
+}
+
+var aktuell = null;
+
+function rechneNeu() {
+  var eingaben = leseEingaben();
+  document.getElementById("ausgabe-stunden").textContent = eingaben.stunden + " Stunden";
+  aktuell = berechne(eingaben);
+  zeigeErgebnis(aktuell);
+  verbergeMeldung();
+}
+
+["stunden", "eiligkeit"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", rechneNeu);
+});
+document.querySelectorAll('input[name="satz"], input[name="modul"]').forEach(function (f) {
+  f.addEventListener("change", rechneNeu);
+});
+document.getElementById("rechner-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  rechneNeu();
+});
+
+/* ---------- Kopieren ---------- */
+function ergebnisAlsText(ergebnis) {
+  var zeilen = [];
+  zeilen.push("MeineApp · Angebotspreis-Rechner (unverbindliche Beispielrechnung)");
+  zeilen.push("Stunden: " + ergebnis.eingaben.stunden +
+    " · Stundensatz: " + PREISE.satznamen[ergebnis.eingaben.satz] +
+    " · Dringlichkeit: " + ergebnis.eingaben.eiligkeit);
+  if (ergebnis.eingaben.module.length) {
+    zeilen.push("Module: " + ergebnis.eingaben.module.map(function (m) {
+      return PREISE.modulnamen[m];
+    }).join(", "));
+  } else {
+    zeilen.push("Module: keine");
+  }
+  zeilen.push("");
+  ergebnis.positionen.forEach(function (p) {
+    zeilen.push(p.name + ": " + (p.cent < 0 ? "-" : "") + euro(Math.abs(p.cent)));
+  });
+  zeilen.push("Netto: " + euro(ergebnis.netto));
+  zeilen.push("MwSt " + PREISE.mwstProzent + " %: " + euro(ergebnis.mwst));
+  zeilen.push("ENDPREIS BRUTTO: " + euro(ergebnis.brutto));
+  zeilen.push("");
+  zeilen.push("Hinweis: unverbindliche Beispielrechnung mit Beispieldaten, kein Angebot.");
+  return zeilen.join("\n");
+}
+document.getElementById("kopieren").addEventListener("click", function () {
+  if (!aktuell) { return; }
+  var text = ergebnisAlsText(aktuell);
+  function mitFallback() {
+    try {
+      var feld = document.createElement("textarea");
+      feld.value = text;
+      feld.setAttribute("readonly", "readonly");
+      feld.style.position = "fixed";
+      feld.style.left = "-9999px";
+      document.body.appendChild(feld);
+      feld.select();
+      var ok = document.execCommand("copy");
+      feld.remove();
+      if (ok) { zeigeMeldung("Ergebnis in die Zwischenablage kopiert.", "gut"); }
+      else { zeigeMeldung("Kopieren nicht möglich. Bitte markieren Sie die Tabelle von Hand.", "schlecht"); }
+    } catch (fehler) {
+      zeigeMeldung("Kopieren nicht möglich. Bitte markieren Sie die Tabelle von Hand.", "schlecht");
+    }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function () {
+      zeigeMeldung("Ergebnis in die Zwischenablage kopiert.", "gut");
+    }, mitFallback);
+  } else {
+    mitFallback();
+  }
+});
+
+/* ---------- Druckansicht ---------- */
+document.getElementById("drucken").addEventListener("click", function () {
+  if (!aktuell) { return; }
+  rechneNeu();
+  window.print(); /* im Druckdialog kann "Als PDF speichern" gewählt werden */
+});
+
+/* ---------- Verlauf ---------- */
+function zeitstempel() {
+  return new Date().toLocaleString("de-DE", {
+    day: "2-digit", month: "2-digit", year: "numeric",
+    hour: "2-digit", minute: "2-digit"
+  });
+}
+function baueVerlauf() {
+  var liste = document.getElementById("verlauf-liste");
+  liste.textContent = "";
+  if (!verlauf.length) {
+    var leer = document.createElement("li");
+    leer.textContent = "Noch keine Berechnung gespeichert.";
+    liste.appendChild(leer);
+    return;
+  }
+  verlauf.forEach(function (eintrag, index) {
+    var punkt = document.createElement("li");
+    var beschreibung = document.createElement("span");
+    beschreibung.className = "betrag";
+    beschreibung.textContent = euro(eintrag.bruttoCent) + " · " + eintrag.stunden + " Std. · " +
+      PREISE.satznamen[eintrag.satz];
+    var wann = document.createElement("span");
+    wann.className = "wann";
+    wann.textContent = eintrag.zeit;
+    var stoss = document.createElement("span");
+    stoss.className = "stoss";
+    var uebernehmen = document.createElement("button");
+    uebernehmen.type = "button";
+    uebernehmen.className = "knopf klein";
+    uebernehmen.textContent = "Übernehmen";
+    uebernehmen.setAttribute("aria-label",
+      "Berechnung vom " + eintrag.zeit + " in die Eingaben übernehmen");
+    uebernehmen.addEventListener("click", function () {
+      document.getElementById("stunden").value = eintrag.stunden;
+      var radio = document.querySelector('input[name="satz"][value="' + eintrag.satz + '"]');
+      if (radio) { radio.checked = true; }
+      document.querySelectorAll('input[name="modul"]').forEach(function (f) {
+        f.checked = eintrag.module.indexOf(f.value) !== -1;
+      });
+      document.getElementById("eiligkeit").value = eintrag.eiligkeit;
+      rechneNeu();
+      zeigeMeldung("Berechnung vom " + eintrag.zeit + " übernommen.", "gut");
+    });
+    var entfernen = document.createElement("button");
+    entfernen.type = "button";
+    entfernen.className = "knopf klein";
+    entfernen.textContent = "Löschen";
+    entfernen.setAttribute("aria-label", "Berechnung vom " + eintrag.zeit + " aus dem Verlauf löschen");
+    entfernen.addEventListener("click", function () {
+      verlauf.splice(index, 1);
+      speichereVerlauf();
+      baueVerlauf();
+    });
+    stoss.appendChild(uebernehmen);
+    stoss.appendChild(entfernen);
+    punkt.appendChild(beschreibung);
+    punkt.appendChild(wann);
+    punkt.appendChild(stoss);
+    liste.appendChild(punkt);
+  });
+}
+document.getElementById("verlauf-hinzu").addEventListener("click", function () {
+  if (!aktuell) { return; }
+  verlauf.unshift({
+    zeit: zeitstempel(),
+    stunden: aktuell.eingaben.stunden,
+    satz: aktuell.eingaben.satz,
+    module: aktuell.eingaben.module,
+    eiligkeit: aktuell.eingaben.eiligkeit,
+    bruttoCent: aktuell.brutto
+  });
+  if (verlauf.length > 10) { verlauf.length = 10; }
+  speichereVerlauf();
+  baueVerlauf();
+  zeigeMeldung("Berechnung im Verlauf gespeichert (max. 10 Einträge).", "gut");
+});
+document.getElementById("verlauf-leeren").addEventListener("click", function () {
+  verlauf = [];
+  speichereVerlauf();
+  baueVerlauf();
+  zeigeMeldung("Verlauf gelöscht.", "gut");
+});
+
+/* ---------- JSON-Export und -Import ---------- */
+function herunterladen(inhalt, name) {
+  var stueck = new Blob([inhalt], { type: "application/json" });
+  var link = document.createElement("a");
+  link.href = URL.createObjectURL(stueck);
+  link.download = name;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  setTimeout(function () { URL.revokeObjectURL(link.href); }, 500);
+}
+document.getElementById("export-json").addEventListener("click", function () {
+  herunterladen(JSON.stringify(verlauf, null, 2), "rechner-verlauf.json");
+  zeigeMeldung("JSON-Datei mit dem Verlauf wurde erstellt.", "gut");
+});
+document.getElementById("import-json").addEventListener("click", function () {
+  document.getElementById("json-datei").click();
+});
+document.getElementById("json-datei").addEventListener("change", function (e) {
+  var datei = e.target.files && e.target.files[0];
+  if (!datei) { return; }
+  var leser = new FileReader();
+  leser.onload = function () {
+    try {
+      var importiert = JSON.parse(String(leser.result));
+      if (!Array.isArray(importiert)) {
+        throw new Error("Erwartet wird eine JSON-Liste von Berechnungen.");
+      }
+      var geprueft = importiert.filter(function (eintrag) {
+        return eintrag && isFinite(eintrag.bruttoCent) && typeof eintrag.zeit === "string" &&
+          typeof eintrag.stunden === "number" && typeof eintrag.satz === "string";
+      });
+      if (!geprueft.length) {
+        throw new Error("Die Datei enthält keine verwertbaren Berechnungen.");
+      }
+      verlauf = geprueft.slice(0, 10);
+      speichereVerlauf();
+      baueVerlauf();
+      zeigeMeldung(geprueft.length + " Berechnungen importiert.", "gut");
+    } catch (fehler) {
+      zeigeMeldung("Import fehlgeschlagen: " + fehler.message, "schlecht");
+    }
+  };
+  leser.readAsText(datei, "utf-8");
+  e.target.value = "";
+});
+
+/* ---------- Dialoge (Impressum, Datenschutz) ---------- */
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dlg = document.getElementById(knopf.dataset.dialog);
+    if (dlg && typeof dlg.showModal === "function") { dlg.showModal(); }
+  });
+});
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    knopf.closest("dialog").close();
+  });
+});
+
+/* ---------- Start ---------- */
+rechneNeu();
+baueVerlauf();
+</script>
+</body>
+</html>

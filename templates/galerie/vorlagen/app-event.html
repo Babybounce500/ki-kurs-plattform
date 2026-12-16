@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MeineApp — Webinar-Anmeldeseite mit Countdown und Kalender-Datei</title>
+<meta name="description" content="Vorlage: Anmeldeseite für ein Webinar mit Countdown, Zeitplan, Referenten-Platzhaltern, Demo-Anmeldeformular, .ics-Download und FAQ. Alle Daten sind Beispieldaten.">
+<style>
+/* ===== Grundgeruest: eigene Hauptfarbe Blau #2563eb ===== */
+:root{
+  --farbe:#2563eb; --farbe-dunkel:#1e40af; --farbe-hell:#dbeafe;
+  --akzent:#f59e0b;
+  --ok:#047857; --fehler:#b91c1c;
+  --text:#0f172a; --text-2:#475569; --hintergrund:#f8fafc; --karte:#ffffff;
+  --linie:#cbd5e1; --radius:16px;
+  --schrift:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --farbe:#60a5fa; --farbe-dunkel:#93c5fd; --farbe-hell:#1e3a8a;
+    --text:#e2e8f0; --text-2:#94a3b8; --hintergrund:#0b1220; --karte:#151e31;
+    --linie:#334155; --ok:#34d399; --fehler:#f87171;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.6}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.skip{position:absolute;left:-999px;top:0;background:var(--farbe);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip:focus{left:.5rem;top:.5rem}
+/* ===== Kopfbereich / Hero ===== */
+.hero{
+  background:linear-gradient(160deg,var(--farbe) 0%,var(--farbe-dunkel) 100%);
+  color:#fff;padding:2.5rem 1rem 3.5rem;text-align:center;
+}
+@media (prefers-color-scheme: dark){
+  .hero{background:linear-gradient(160deg,#1e3a8a 0%,#0f1f4d 100%)}
+}
+.hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);margin:0 0 .4rem;letter-spacing:-.02em}
+.hero .unterzeile{max-width:38rem;margin:0 auto 1.2rem;color:#e0eaff;font-size:1.05rem}
+.hero .meta{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.6rem}
+.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.3rem .9rem;font-size:.9rem}
+.countdown{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
+.countdown div{background:#fff;color:var(--farbe-dunkel);border-radius:var(--radius);min-width:4.6rem;padding:.7rem .4rem;box-shadow:0 6px 18px rgba(2,8,40,.25)}
+.countdown .zahl{font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.countdown .einheit{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
+@media (max-width: 480px){
+  .countdown{max-width:20rem;margin-left:auto;margin-right:auto}
+  .countdown div{flex:1 1 42%}
+}
+.countdown-hinweis{font-size:.85rem;color:#e0eaff;max-width:36rem;margin:0 auto}
+.hero .knopfreihe{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+/* ===== Knöpfe ===== */
+button{font:inherit;cursor:pointer}
+.knopf{border:0;border-radius:999px;padding:.75rem 1.6rem;font-weight:700;transition:transform .08s}
+.knopf:active{transform:scale(.97)}
+.knopf.primaer{background:var(--akzent);color:#1f1300}
+.knopf.sekundaer{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
+.knopf.umschlag{background:var(--karte);color:var(--farbe-dunkel);border:1px solid var(--linie);padding:.6rem 1.2rem;border-radius:10px;font-weight:600}
+.knopf.umschlag:hover{border-color:var(--farbe)}
+/* ===== Layout ===== */
+main{max-width:60rem;margin:0 auto;padding:1rem 1rem 2rem}
+.abschnitt{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;margin:1.2rem 0;scroll-margin-top:1rem}
+.abschnitt h2{margin:.1rem 0 .2rem;font-size:1.35rem;letter-spacing:-.01em}
+.abschnitt h2 + p{margin:.2rem 0 1rem;color:var(--text-2)}
+.kapitel-nummer{display:inline-block;background:var(--farbe-hell);color:var(--farbe-dunkel);border-radius:8px;font-size:.8rem;font-weight:700;padding:.15rem .6rem;margin-bottom:.5rem}
+@media (prefers-color-scheme: dark){ .kapitel-nummer{color:#bfdbfe} }
+/* ===== Programm (Zeitplan) ===== */
+.programm{list-style:none;margin:0;padding:0}
+.programm li{display:grid;grid-template-columns:5.5rem 1fr;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--linie)}
+.programm li:last-child{border-bottom:0}
+.programm time{font-weight:800;color:var(--farbe-dunkel);font-variant-numeric:tabular-nums}
+.programm .titel{font-weight:700}
+.programm .beschreibung{color:var(--text-2);font-size:.93rem;margin:.15rem 0 0}
+@media (max-width:480px){ .programm li{grid-template-columns:1fr} .programm time{font-size:.9rem} }
+/* ===== Referenten ===== */
+.referenten{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
+.referent{border:1px solid var(--linie);border-radius:12px;padding:1rem;text-align:center}
+.referent .portrait{width:5.5rem;height:5.5rem;border-radius:50%;margin:0 auto .6rem;background:linear-gradient(135deg,var(--farbe),var(--farbe-dunkel));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem}
+.referent h3{margin:.2rem 0;font-size:1.05rem}
+.referent .rolle{color:var(--text-2);font-size:.9rem;margin:.1rem 0 .5rem}
+/* ===== Formular ===== */
+.feld{margin-bottom:1rem}
+.feld label{display:block;font-weight:600;margin-bottom:.3rem}
+.feld input[type="text"],.feld input[type="email"],.feld select,.feld textarea{
+  width:100%;padding:.65rem .8rem;border:1px solid var(--linie);border-radius:10px;font:inherit;background:var(--hintergrund);color:var(--text)}
+.feld .hinweis{font-size:.85rem;color:var(--text-2);margin:.25rem 0 0}
+.fehler-text{color:var(--fehler);font-weight:600;font-size:.9rem;margin:.3rem 0 0;display:none}
+.feld.ungueltig input{border-color:var(--fehler);border-width:2px}
+.feld.ungueltig .fehler-text{display:block}
+.einwilligung{display:flex;gap:.6rem;align-items:flex-start}
+.einwilligung input{margin-top:.35rem;width:1.15rem;height:1.15rem;flex:none}
+.formular-meldung{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;font-weight:600;display:none}
+.formular-meldung.ok{background:var(--farbe-hell);color:var(--farbe-dunkel);display:block}
+@media (prefers-color-scheme: dark){ .formular-meldung.ok{color:#dbeafe} }
+.formular-meldung.fehler{background:var(--fehler);color:#fff;display:block}
+/* ===== FAQ ===== */
+.faq summary{font-weight:700;padding:.7rem 0;cursor:pointer}
+.faq summary:hover{color:var(--farbe)}
+.faq p{margin:0 0 .4rem;color:var(--text-2)}
+/* ===== Dialoge (Impressum/Datenschutz) ===== */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;max-width:34rem;background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(10,15,30,.6)}
+dialog h2{margin-top:0}
+dialog .schliessen{float:right}
+/* ===== Cookie-Hinweis ===== */
+.cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:36rem;margin:0 auto;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem;box-shadow:0 10px 30px rgba(2,8,40,.2);z-index:5;display:none}
+.cookie.sichtbar{display:block}
+.cookie p{margin:.2rem 0 .8rem;font-size:.9rem}
+/* ===== Export/Import Werkzeuge ===== */
+.werkzeuge{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+/* ===== Fuss ===== */
+footer{border-top:1px solid var(--linie);margin-top:2rem;padding:1.4rem 1rem 2.5rem;text-align:center;color:var(--text-2);font-size:.9rem}
+footer .beispieldaten{display:block;font-weight:700;color:var(--text)}
+footer nav{margin-top:.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+footer nav button{background:none;border:0;color:var(--text-2);text-decoration:underline;padding:0}
+</style>
+</head>
+<body>
+<a class="skip" href="#anmeldung">Direkt zur Anmeldung</a>
+
+<!-- ===== Hero mit Countdown ===== -->
+<header class="hero">
+  <h1>Webinar: Klug werben mit kleinen Budgets</h1>
+  <p class="unterzeile">Ein 90-minütiges Online-Seminar für Einsteigerinnen und Einsteiger — verständlich, praxisnah, ohne Fachchinesisch.</p>
+  <p class="meta">
+    <span id="meta-datum">Termin: 18.02.2027, 18:00 Uhr (Beispieldatum)</span>
+    <span>Dauer: ca. 90 Minuten</span>
+    <span>Ort: online</span>
+  </p>
+  <div class="countdown" role="timer" aria-label="Countdown bis zum Webinar" id="countdown" aria-live="off">
+    <div><div class="zahl" id="cd-tage">–</div><div class="einheit">Tage</div></div>
+    <div><div class="zahl" id="cd-stunden">–</div><div class="einheit">Std.</div></div>
+    <div><div class="zahl" id="cd-minuten">–</div><div class="einheit">Min.</div></div>
+    <div><div class="zahl" id="cd-sekunden">–</div><div class="einheit">Sek.</div></div>
+  </div>
+  <p class="countdown-hinweis" id="countdown-hinweis"></p>
+  <div class="knopfreihe">
+    <a class="knopf primaer" href="#anmeldung" style="text-decoration:none">Jetzt anmelden</a>
+    <button type="button" class="knopf sekundaer" id="ics-knopf">Termin als .ics speichern</button>
+  </div>
+</header>
+
+<main>
+  <!-- ===== Programm ===== -->
+  <section class="abschnitt" aria-labelledby="prog-titel">
+    <span class="kapitel-nummer">Programm</span>
+    <h2 id="prog-titel">Ablauf des Webinars</h2>
+    <p>Der Zeitplan als Beispieldaten — im JavaScript oben im Skript leicht austauschbar.</p>
+    <ol class="programm" id="programm-liste"></ol>
+  </section>
+
+  <!-- ===== Referenten ===== -->
+  <section class="abschnitt" aria-labelledby="ref-titel">
+    <span class="kapitel-nummer">Referenten</span>
+    <h2 id="ref-titel">Wer vorträgt</h2>
+    <p>Die Namen sind Platzhalter — bitte vor Veröffentlichung durch echte Angaben ersetzen.</p>
+    <div class="referenten" id="referenten-box"></div>
+  </section>
+
+  <!-- ===== Anmeldung ===== -->
+  <section class="abschnitt" aria-labelledby="anm-titel" id="anmeldung">
+    <span class="kapitel-nummer">Anmeldung</span>
+    <h2 id="anm-titel">Kostenlos anmelden</h2>
+    <p>Du erhältst nach der Anmeldung eine Bestätigung mit dem Zugangslink. Diese Vorlage sendet nichts — es ist eine Demo.</p>
+    <form id="anmelde-formular" novalidate>
+      <div class="feld" id="feld-name">
+        <label for="name">Vor- und Nachname</label>
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="name-fehler">
+        <p class="fehler-text" id="name-fehler">Bitte gib deinen Namen an (mindestens 2 Zeichen).</p>
+      </div>
+      <div class="feld" id="feld-mail">
+        <label for="mail">E-Mail-Adresse</label>
+        <input type="email" id="mail" name="mail" autocomplete="email" required aria-describedby="mail-fehler">
+        <p class="fehler-text" id="mail-fehler">Bitte gib eine gültige E-Mail-Adresse ein, z. B. name@beispiel.de.</p>
+      </div>
+      <div class="feld" id="feld-thema">
+        <label for="thema">Womit beschäftigst du dich am meisten?</label>
+        <select id="thema" name="thema">
+          <option value="social">Social Media</option>
+          <option value="suche">Suchmaschinen</option>
+          <option value="mail">E-Mail-Verteiler</option>
+          <option value="egal">Noch unklar</option>
+        </select>
+      </div>
+      <div class="feld" id="feld-einwilligung">
+        <div class="einwilligung">
+          <input type="checkbox" id="einwilligung" name="einwilligung" required aria-describedby="einw-fehler">
+          <label for="einwilligung">Ich bin damit einverstanden, dass meine Angaben zur Durchführung des Webinars gespeichert und mir der Zugangslink per E-Mail zugesandt wird. [PLATZHALTER: genaue Einwilligungstexte bitte mit der Datenschutzerklärung abstimmen.]</label>
+        </div>
+        <p class="fehler-text" id="einw-fehler">Ohne Einwilligung können wir dich leider nicht anmelden.</p>
+      </div>
+      <button type="submit" class="knopf primaer">Anmeldung abschicken</button>
+      <p class="formular-meldung" id="formular-meldung" role="status"></p>
+    </form>
+    <details class="faq" style="margin-top:1rem">
+      <summary>Angemeldete Personen dieser Demo anzeigen</summary>
+      <ul id="anmeldeliste" aria-live="polite"></ul>
+      <div class="werkzeuge">
+        <button type="button" class="knopf umschlag" id="export-knopf">Anmeldungen als JSON exportieren</button>
+        <button type="button" class="knopf umschlag" id="import-knopf">JSON importieren</button>
+        <input type="file" id="import-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Anmeldungen auswählen">
+      </div>
+    </details>
+  </section>
+
+  <!-- ===== FAQ ===== -->
+  <section class="abschnitt" aria-labelledby="faq-titel">
+    <span class="kapitel-nummer">Fragen und Antworten</span>
+    <h2 id="faq-titel">Häufige Fragen</h2>
+    <div class="faq">
+      <details>
+        <summary>Kostet das Webinar etwas?</summary>
+        <p>Nein, die Teilnahme ist kostenlos. [PLATZHALTER: falls es ein Eintrittspreis ist, hier ergänzen.]</p>
+      </details>
+      <details>
+        <summary>Bekomme ich eine Aufzeichnung?</summary>
+        <p>Ja, alle Angemeldeten erhalten nach dem Termin eine Aufzeichnung per E-Mail.</p>
+      </details>
+      <details>
+        <summary>Welche Technik brauche ich?</summary>
+        <p>Nur einen Browser und eine stabile Internetverbindung. Eine Kamera ist nicht nötig; Fragen kannst du über den Chat stellen.</p>
+      </details>
+      <details>
+        <summary>Kann ich Fragen vorab einreichen?</summary>
+        <p>Gerne: Antworte einfach auf die Bestätigungs-E-Mail, deine Fragen fließen in den Vortrag ein.</p>
+      </details>
+      <details>
+        <summary>Gibt es eine Teilnahmebescheinigung?</summary>
+        <p>Ja, auf Wunsch stellen wir nach dem Webinar eine einfache Bescheinigung aus. [PLATZHALTER]</p>
+      </details>
+      <details>
+        <summary>Wie melde ich mich ab, wenn ich doch nicht kann?</summary>
+        <p>In der Bestätigungs-E-Mail steht ein Abmeldelink. So geben wir deinen Platz weiter — es gibt keine Warteliste mit Knappheits-Hinweisen, die Anzahl der Plätze ist hier nicht begrenzt dargestellt.</p>
+      </details>
+    </div>
+  </section>
+</main>
+
+<!-- ===== Dialoge ===== -->
+<dialog id="dialog-impressum" aria-labelledby="imp-titel">
+  <button type="button" class="knopf umschlag schliessen" data-schliessen>Schließen</button>
+  <h2 id="imp-titel">Impressum [PLATZHALTER]</h2>
+  <p>Angaben gemäß § 5 TMG (Beispieltext, bitte ersetzen):</p>
+  <p>[PLATZHALTER: Firmenname, Rechtsform, Anschrift, Vertretungsberechtigte, Kontakt-E-Mail, Handelsregister, USt-IdNr.]</p>
+</dialog>
+<dialog id="dialog-datenschutz" aria-labelledby="ds-titel">
+  <button type="button" class="knopf umschlag schliessen" data-schliessen>Schließen</button>
+  <h2 id="ds-titel">Datenschutz [PLATZHALTER]</h2>
+  <p>Diese Demo-Seite speichert alle Angaben ausschließlich in deinem Browser (localStorage) und übermittelt nichts. [PLATZHALTER: echte Datenschutzerklärung mit Verantwortlichem, Zwecken, Rechtsgrundlagen, Speicherdauer und Rechten ergänzen.]</p>
+</dialog>
+
+<!-- ===== Cookie-Hinweis ===== -->
+<aside class="cookie" id="cookie-hinweis" role="region" aria-label="Hinweis zu Cookies">
+  <p><strong>Hinweis:</strong> Diese Demo nutzt nur technisch notwendige Daten im eigenen Browser, keine Tracking-Cookies. [PLATZHALTER]</p>
+  <button type="button" class="knopf primaer" id="cookie-ok">Verstanden</button>
+</aside>
+
+<footer>
+  <span class="beispieldaten">Vorlage mit Beispieldaten</span>
+  <span>Programm, Referenten und Formular sind Demo-Inhalte ohne echte Anmeldung.</span>
+  <nav aria-label="Rechtliches">
+    <button type="button" id="oeffne-impressum">Impressum</button>
+    <button type="button" id="oeffne-datenschutz">Datenschutz</button>
+  </nav>
+</footer>
+
+<script>
+"use strict";
+/* =========================================================
+   ABSCHNITT 1: Beispieldaten (leicht austauschbar)
+   ========================================================= */
+const EVENT = {
+  titel: "Webinar: Klug werben mit kleinen Budgets",
+  datum: "2027-02-18",       /* Beispieldatum in der Zukunft — vor Veröffentlichung ersetzen (Format JJJJ-MM-TT) */
+  uhrzeit: "18:00",          /* Beispielzeit — vor Veröffentlichung ersetzen (Format HH:MM) */
+  dauerMinuten: 90,
+  ort: "Online — Zugangslink folgt per E-Mail"
+};
+
+const PROGRAMM = [
+  { zeit: "18:00", titel: "Begrüßung und Überblick", beschreibung: "Was dieses Webinar leistet und wofür kleine Budgets reichen." },
+  { zeit: "18:10", titel: "Zielgruppe richtig verstehen", beschreibung: "Drei schnelle Übungen, um zu beschreiben, wen man eigentlich erreichen will." },
+  { zeit: "18:35", titel: "Kanäle vergleichen: Social, Suche, E-Mail", beschreibung: "Vorteile, Aufwand und typische Fehler je Kanal — ohne Fachbegriffe." },
+  { zeit: "18:55", titel: "Ein Beispielprojekt von Anfang bis Ende", beschreibung: "Vom ersten Text bis zur kleinen Anzeige: realistische Kosten und Zeitaufwand." },
+  { zeit: "19:20", titel: "Fragen und Ausblick", beschreibung: "Offene Fragen aus dem Chat und Tipps für die nächsten Schritte." }
+];
+
+const REFERENTEN = [
+  { name: "[PLATZHALTER]", rolle: "Referent/in — Marketing-Beratung [PLATZHALTER]", initial: "A" },
+  { name: "[PLATZHALTER]", rolle: "Referent/in — Praxisbeispiele [PLATZHALTER]", initial: "B" },
+  { name: "[PLATZHALTER]", rolle: "Moderation und Technik [PLATZHALTER]", initial: "C" }
+];
+
+/* =========================================================
+   ABSCHNITT 2: Countdown
+   Zielt auf EVENT.datum. Ist der [DATUM]-Platzhalter nicht
+   ersetzt, läuft ein Demo-Countdown auf 30 Tage ab heute.
+   ========================================================= */
+const cdHinweis = document.getElementById("countdown-hinweis");
+function countdownZiel(){
+  const test = new Date(EVENT.datum + "T" + (EVENT.uhrzeit || "18:00") + ":00");
+  if (!isNaN(test.getTime())) {
+    cdHinweis.textContent = "";
+    return test;
+  }
+  const demo = new Date();
+  demo.setDate(demo.getDate() + 30);
+  demo.setHours(18, 0, 0, 0);
+  cdHinweis.textContent = "Demo-Countdown auf ein Beispieldatum (30 Tage ab heute), weil im Code noch der Platzhalter [DATUM] steht.";
+  return demo;
+}
+function starteCountdown(){
+  const ziel = countdownZiel();
+  function tick(){
+    const rest = ziel - new Date();
+    if (!(rest > 0)) {
+      document.getElementById("cd-tage").textContent = "0";
+      document.getElementById("cd-stunden").textContent = "0";
+      document.getElementById("cd-minuten").textContent = "0";
+      document.getElementById("cd-sekunden").textContent = "0";
+      return;
+    }
+    const s = Math.floor(rest / 1000);
+    document.getElementById("cd-tage").textContent = String(Math.floor(s / 86400));
+    document.getElementById("cd-stunden").textContent = String(Math.floor((s % 86400) / 3600)).padStart(2, "0");
+    document.getElementById("cd-minuten").textContent = String(Math.floor((s % 3600) / 60)).padStart(2, "0");
+    document.getElementById("cd-sekunden").textContent = String(s % 60).padStart(2, "0");
+  }
+  tick();
+  setInterval(tick, 1000);
+}
+
+/* =========================================================
+   ABSCHNITT 3: Programm und Referenten rendern
+   ========================================================= */
+function rendereProgramm(){
+  const liste = document.getElementById("programm-liste");
+  const teile = PROGRAMM.map(function(p){
+    const li = document.createElement("li");
+    const time = document.createElement("time");
+    time.textContent = p.zeit;
+    const box = document.createElement("div");
+    const titel = document.createElement("p");
+    titel.className = "titel";
+    titel.textContent = p.titel;
+    const besch = document.createElement("p");
+    besch.className = "beschreibung";
+    besch.textContent = p.beschreibung;
+    box.append(titel, besch);
+    li.append(time, box);
+    return li;
+  });
+  liste.replaceChildren.apply(liste, teile);
+}
+function rendereReferenten(){
+  const box = document.getElementById("referenten-box");
+  REFERENTEN.forEach(function(r){
+    const karte = document.createElement("article");
+    karte.className = "referent";
+    const foto = document.createElement("div");
+    foto.className = "portrait";
+    foto.setAttribute("role", "img");
+    foto.setAttribute("aria-label", "Platzhalter-Portrait von " + r.name);
+    foto.textContent = r.initial;
+    const h3 = document.createElement("h3");
+    h3.textContent = r.name;
+    const rolle = document.createElement("p");
+    rolle.className = "rolle";
+    rolle.textContent = r.rolle;
+    karte.append(foto, h3, rolle);
+    box.append(karte);
+  });
+}
+
+/* =========================================================
+   ABSCHNITT 4: localStorage-Helfer (mit try/catch)
+   ========================================================= */
+function lade(key, ersatz){
+  try {
+    const roh = localStorage.getItem(key);
+    return roh ? JSON.parse(roh) : ersatz;
+  } catch (e) {
+    return ersatz;
+  }
+}
+function speichere(key, wert){
+  try {
+    localStorage.setItem(key, JSON.stringify(wert));
+    return true;
+  } catch (e) {
+    return false;
+  }
+}
+
+/* =========================================================
+   ABSCHNITT 5: Anmeldeformular (Demo) + Liste + JSON
+   ========================================================= */
+let anmeldungen = lade("event-anmeldungen", []);
+function rendereAnmeldeliste(){
+  const ul = document.getElementById("anmeldeliste");
+  ul.replaceChildren();
+  if (anmeldungen.length === 0) {
+    const li = document.createElement("li");
+    li.textContent = "Noch keine Demo-Anmeldungen gespeichert.";
+    ul.append(li);
+    return;
+  }
+  anmeldungen.forEach(function(a){
+    const li = document.createElement("li");
+    li.textContent = a.name + " · " + a.mail + " · " + a.thema;
+    ul.append(li);
+  });
+}
+function melde(text, art){
+  const box = document.getElementById("formular-meldung");
+  box.className = "formular-meldung " + art;
+  box.textContent = text;
+}
+function pruefeFormular(){
+  let gueltig = true;
+  const felder = [
+    { wrap: "feld-name", input: "name", ok: function(v){ return v.trim().length >= 2; } },
+    { wrap: "feld-mail", input: "mail", ok: function(v){ return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()); } }
+  ];
+  felder.forEach(function(f){
+    const input = document.getElementById(f.input);
+    const gut = f.ok(input.value);
+    document.getElementById(f.wrap).classList.toggle("ungueltig", !gut);
+    if (!gut) gueltig = false;
+  });
+  const einw = document.getElementById("einwilligung");
+  const einwOk = einw.checked;
+  document.getElementById("feld-einwilligung").classList.toggle("ungueltig", !einwOk);
+  if (!einwOk) gueltig = false;
+  return gueltig;
+}
+document.getElementById("anmelde-formular").addEventListener("submit", function(ev){
+  ev.preventDefault();
+  if (!pruefeFormular()) {
+    melde("Bitte prüfe die markierten Felder. Demo: nichts wurde gesendet.", "fehler");
+    return;
+  }
+  /* Stelle für spätere Server-Anbindung: hier würde ein sicheres
+     POST-Endpunkt aufgerufen werden — in dieser Demo nur localStorage. */
+  const eintrag = {
+    name: document.getElementById("name").value.trim(),
+    mail: document.getElementById("mail").value.trim(),
+    thema: document.getElementById("thema").value,
+    zeitpunkt: new Date().toISOString()
+  };
+  anmeldungen.push(eintrag);
+  if (speichere("event-anmeldungen", anmeldungen)) {
+    rendereAnmeldeliste();
+    ev.target.reset();
+    melde("Danke, " + eintrag.name + "! Demo: nichts wurde gesendet — die Demo-Anmeldung liegt nur in diesem Browser.", "ok");
+  } else {
+    melde("Speichern im Browser nicht möglich (z. B. privater Modus). Demo: nichts wurde gesendet.", "fehler");
+  }
+});
+document.getElementById("export-knopf").addEventListener("click", function(){
+  const blob = new Blob([JSON.stringify(anmeldungen, null, 2)], { type: "application/json" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "webinar-anmeldungen.json";
+  a.click();
+  URL.revokeObjectURL(url);
+});
+document.getElementById("import-knopf").addEventListener("click", function(){
+  document.getElementById("import-datei").click();
+});
+document.getElementById("import-datei").addEventListener("change", function(){
+  const datei = this.files[0];
+  if (!datei) return;
+  const leser = new FileReader();
+  leser.onload = function(){
+    try {
+      const daten = JSON.parse(leser.result);
+      if (Array.isArray(daten)) {
+        anmeldungen = anmeldungen.concat(daten);
+        speichere("event-anmeldungen", anmeldungen);
+        rendereAnmeldeliste();
+        melde(daten.length + " Einträge importiert. Demo: nichts wurde gesendet.", "ok");
+      } else {
+        melde("Datei enthält keine Liste. Demo: nichts wurde gesendet.", "fehler");
+      }
+    } catch (e) {
+      melde("Datei konnte nicht gelesen werden (kein gültiges JSON).", "fehler");
+    }
+  };
+  leser.readAsText(datei);
+  this.value = "";
+});
+
+/* =========================================================
+   ABSCHNITT 6: .ics-Download
+   ========================================================= */
+function icsZeit(datum, uhrzeit){
+  const d = new Date(datum + "T" + (uhrzeit || "18:00") + ":00");
+  if (isNaN(d.getTime())) return null;
+  const p = function(n){ return String(n).padStart(2, "0"); };
+  return "" + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + "T" + p(d.getHours()) + p(d.getMinutes()) + "00";
+}
+document.getElementById("ics-knopf").addEventListener("click", function(){
+  const start = icsZeit(EVENT.datum, EVENT.uhrzeit);
+  if (!start) {
+    /* Platzhalter-Datum: Demotermin 30 Tage ab heute erzeugen */
+    const demo = new Date();
+    demo.setDate(demo.getDate() + 30);
+    demo.setHours(18, 0, 0, 0);
+    const p = function(n){ return String(n).padStart(2, "0"); };
+    const demoStart = "" + demo.getFullYear() + p(demo.getMonth() + 1) + p(demo.getDate()) + "T180000";
+    demo.setMinutes(demo.getMinutes() + EVENT.dauerMinuten);
+    const demoEnde = "" + demo.getFullYear() + p(demo.getMonth() + 1) + p(demo.getDate()) + "T" + p(demo.getHours()) + p(demo.getMinutes()) + "00";
+    ladeIcsHerunter(demoStart, demoEnde, "Beispieltermin (Platzhalter [DATUM])");
+    return;
+  }
+  const ende = icsZeit(EVENT.datum, EVENT.uhrzeit);
+  const endeD = new Date(EVENT.datum + "T" + (EVENT.uhrzeit || "18:00") + ":00");
+  endeD.setMinutes(endeD.getMinutes() + EVENT.dauerMinuten);
+  const p2 = function(n){ return String(n).padStart(2, "0"); };
+  const endeText = "" + endeD.getFullYear() + p2(endeD.getMonth() + 1) + p2(endeD.getDate()) + "T" + p2(endeD.getHours()) + p2(endeD.getMinutes()) + "00";
+  ladeIcsHerunter(start, endeText, EVENT.titel);
+});
+function ladeIcsHerunter(start, ende, titel){
+  const zeilen = [
+    "BEGIN:VCALENDAR",
+    "VERSION:2.0",
+    "PRODID:-//MeineApp Demo//Webinar//DE",
+    "BEGIN:VEVENT",
+    "UID:webinar-demo-" + Date.now() + "@beispiel.lokal",
+    "SUMMARY:" + titel,
+    "DESCRIPTION:Beispieldaten — Zugangslink folgt nach der Demo-Anmeldung.",
+    "LOCATION:" + EVENT.ort,
+    "DTSTART:" + start,
+    "DTEND:" + ende,
+    "END:VEVENT",
+    "END:VCALENDAR"
+  ];
+  const blob = new Blob([zeilen.join("\r\n")], { type: "text/calendar" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "webinar-termin.ics";
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+/* =========================================================
+   ABSCHNITT 7: Dialoge und Cookie-Hinweis
+   ========================================================= */
+document.getElementById("oeffne-impressum").addEventListener("click", function(){
+  document.getElementById("dialog-impressum").showModal();
+});
+document.getElementById("oeffne-datenschutz").addEventListener("click", function(){
+  document.getElementById("dialog-datenschutz").showModal();
+});
+document.querySelectorAll("dialog [data-schliessen]").forEach(function(k){
+  k.addEventListener("click", function(){ k.closest("dialog").close(); });
+});
+const cookieBox = document.getElementById("cookie-hinweis");
+if (!lade("event-cookie-ok", false)) cookieBox.classList.add("sichtbar");
+document.getElementById("cookie-ok").addEventListener("click", function(){
+  speichere("event-cookie-ok", true);
+  cookieBox.classList.remove("sichtbar");
+});
+
+/* ===== Start ===== */
+rendereProgramm();
+rendereReferenten();
+rendereAnmeldeliste();
+starteCountdown();
+</script>
+</body>
+</html>

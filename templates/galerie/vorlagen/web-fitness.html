@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster GmbH — Fitnessstudio in Düsseldorf</title>
+<meta name="description" content="Vorlage: Seite eines Fitnessstudios mit Kursplan und Wochentag-Filter, Angeboten und Probetraining-Anmeldung. Alle Inhalte sind Beispieldaten.">
+<style>
+/* Eigene Gestaltung: Hauptfarbe Orange #ea580c, kräftige Flächen, Wochenplan-Tabelle mit Tagesfilter */
+:root{
+  --farbe:#ea580c; --farbe-tief:#c2410c; --farbe-flaeche:#ffedd5;
+  --text:#1c1917; --text-2:#6b6560;
+  --hintergrund:#faf7f2; --karte:#ffffff; --linie:#e7ddd2;
+  --dunkel:#1c1917;
+  --radius:6px; --abstand:1rem;
+  --schrift:Verdana,Geneva,Tahoma,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --farbe:#fb923c; --farbe-tief:#f97316; --farbe-flaeche:#431f0c;
+    --text:#f5f0ea; --text-2:#b8ada2;
+    --hintergrund:#161311; --karte:#211c18; --linie:#3d342c;
+    --dunkel:#211c18;
+  }
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--hintergrund); color:var(--text);
+  font-family:var(--schrift); line-height:1.6; font-size:15px;
+}
+:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
+h1,h2,h3{ line-height:1.2; letter-spacing:-.01em; }
+
+/* Kopfzeile */
+.leiste{
+  background:var(--dunkel); color:#fff; padding:.6rem var(--abstand);
+  display:flex; flex-wrap:wrap; gap:.4rem 1rem; align-items:center;
+  position:sticky; top:0; z-index:5;
+}
+.leiste .marke{
+  font-weight:700; text-transform:uppercase; letter-spacing:.12em; font-size:.95rem;
+  margin-right:auto; color:#fff;
+}
+.leiste .marke span{ color:var(--farbe); }
+.leiste a{ color:#fff; text-decoration:none; font-size:.9rem; padding:.25rem 0; }
+.leiste a:hover{ color:var(--farbe); text-decoration:underline; }
+@media (prefers-color-scheme: dark){
+  .leiste{ background:var(--karte); border-bottom:1px solid var(--linie); }
+}
+
+/* Hero mit Probetraining-Angebot */
+.hero{
+  background:
+    repeating-linear-gradient(-45deg, transparent 0 26px, rgba(234,88,12,.14) 26px 30px),
+    linear-gradient(120deg, var(--farbe-tief), var(--farbe));
+  color:#fff; padding:3rem var(--abstand) 3.2rem;
+}
+@media (prefers-color-scheme: dark){
+  .hero{ color:#1c1917; }
+}
+.hero-inhalt{ max-width:960px; margin:0 auto; }
+.hero h1{ font-size:2rem; margin:.3rem 0 .9rem; }
+.hero p{ max-width:44rem; margin:.5rem 0; }
+.hero .oberzeile{
+  text-transform:uppercase; letter-spacing:.18em; font-size:.78rem; font-weight:700;
+}
+.hero .knopf-reihe{ margin-top:1.4rem; display:flex; flex-wrap:wrap; gap:.7rem; }
+.knopf{
+  font:inherit; cursor:pointer; text-decoration:none; display:inline-block;
+  border-radius:var(--radius); padding:.75rem 1.5rem; font-weight:700;
+  text-transform:uppercase; letter-spacing:.06em; font-size:.85rem;
+  border:2px solid #fff;
+}
+.knopf.haupt{ background:#fff; color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .knopf.haupt{ color:#7c2d12; }
+}
+.knopf.haupt:hover{ background:var(--farbe-flaeche); }
+.knopf.ghost{ background:transparent; color:inherit; }
+.knopf.ghost:hover{ background:rgba(255,255,255,.18); }
+
+main{ max-width:960px; margin:0 auto; padding:1.8rem var(--abstand) 2rem; }
+section{ margin-bottom:3rem; }
+h2.blocktitel{
+  font-size:1.45rem; margin:0 0 .2rem; display:flex; align-items:center; gap:.7rem;
+}
+h2.blocktitel::after{
+  content:""; flex:1; height:4px; background:var(--farbe); border-radius:2px; min-width:2rem;
+}
+p.unterzeile{ color:var(--text-2); margin:0 0 1.4rem; }
+
+/* Angebote */
+.angebote{ display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:680px){ .angebote{ grid-template-columns:repeat(3,1fr); } }
+.angebot{
+  background:var(--karte); border:1px solid var(--linie); border-top:5px solid var(--farbe);
+  border-radius:var(--radius); padding:1.1rem;
+}
+.angebot h3{ margin:.1rem 0 .5rem; font-size:1.05rem; }
+.angebot p{ margin:0; font-size:.9rem; }
+.angebot .chipzeile{ margin-top:.7rem; display:flex; flex-wrap:wrap; gap:.35rem; }
+.angebot .chip{
+  font-size:.72rem; text-transform:uppercase; letter-spacing:.05em; font-weight:700;
+  background:var(--farbe-flaeche); color:var(--farbe-tief); border-radius:999px; padding:.2rem .6rem;
+}
+@media (prefers-color-scheme: dark){
+  .angebot .chip{ color:var(--farbe); }
+}
+
+/* Wochenplan mit Filter */
+.plan-steuer{
+  display:flex; flex-wrap:wrap; gap:.4rem; margin-bottom:1rem;
+}
+.plan-steuer button{
+  font:inherit; cursor:pointer; border-radius:var(--radius); padding:.45rem 1rem;
+  border:2px solid var(--linie); background:var(--karte); color:var(--text);
+  font-weight:700; text-transform:uppercase; font-size:.8rem; letter-spacing:.04em;
+}
+.plan-steuer button:hover{ border-color:var(--farbe); }
+.plan-steuer button[aria-pressed="true"]{
+  background:var(--farbe); border-color:var(--farbe); color:#fff;
+}
+@media (prefers-color-scheme: dark){
+  .plan-steuer button[aria-pressed="true"]{ color:#1c1917; }
+}
+.tabelle-huell{ overflow-x:auto; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); }
+table.plan{ width:100%; border-collapse:collapse; font-size:.9rem; min-width:540px; }
+table.plan th, table.plan td{
+  padding:.65rem .75rem; border-bottom:1px solid var(--linie); text-align:left; vertical-align:top;
+}
+table.plan thead th{
+  background:var(--dunkel); color:#fff; text-transform:uppercase; font-size:.75rem;
+  letter-spacing:.08em; border-bottom:0;
+}
+@media (prefers-color-scheme: dark){
+  table.plan thead th{ background:var(--linie); color:var(--text); }
+}
+table.plan td.zeit{ font-variant-numeric:tabular-nums; white-space:nowrap; font-weight:700; }
+table.plan tbody tr:nth-child(even){ background:var(--hintergrund); }
+.plan-leer{ padding:1rem; color:var(--text-2); }
+
+/* Trainerteam */
+.team{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); }
+.trainer{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1rem; text-align:center;
+}
+.trainer .kopf-bild{
+  width:80px; height:80px; margin:0 auto .7rem; border-radius:50%;
+  border:4px solid var(--farbe);
+  background:
+    radial-gradient(circle at 35% 30%, var(--farbe-flaeche) 0 28%, transparent 29%),
+    linear-gradient(160deg, var(--farbe-flaeche), var(--farbe));
+}
+@media (prefers-color-scheme: dark){
+  .trainer .kopf-bild{
+    background:
+      radial-gradient(circle at 35% 30%, #431f0c 0 28%, transparent 29%),
+      linear-gradient(160deg, #431f0c, var(--linie));
+  }
+}
+.trainer h3{ margin:.1rem 0 .3rem; font-size:1rem; }
+.trainer p{ margin:0; font-size:.85rem; color:var(--text-2); }
+
+/* Preise als Platzhaltertabelle */
+.preise{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden; }
+table.preise-tab{ width:100%; border-collapse:collapse; font-size:.92rem; }
+table.preise-tab th, table.preise-tab td{
+  padding:.7rem .8rem; border-bottom:1px solid var(--linie); text-align:left;
+}
+table.preise-tab thead th{ background:var(--farbe-flaeche); color:var(--farbe-tief); text-transform:uppercase; font-size:.78rem; letter-spacing:.06em; }
+@media (prefers-color-scheme: dark){
+  table.preise-tab thead th{ color:var(--farbe); }
+}
+table.preise-tab td.preis{ font-weight:700; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.hinweis-platzhalter{ font-size:.85rem; color:var(--text-2); padding:.8rem; margin:0; }
+
+/* Fragen und Antworten */
+.fragen details{
+  background:var(--karte); border:1px solid var(--linie); border-left:4px solid var(--farbe);
+  border-radius:var(--radius); padding:.8rem 1rem; margin-bottom:.6rem;
+}
+.fragen summary{ cursor:pointer; font-weight:700; }
+.fragen p{ margin:.4rem 0 0; font-size:.9rem; }
+
+/* Probetraining-Formular */
+.formular-bereich{
+  background:var(--dunkel); color:#fff; border-radius:var(--radius); padding:1.5rem;
+}
+@media (prefers-color-scheme: dark){
+  .formular-bereich{ background:var(--karte); border:1px solid var(--linie); }
+}
+.formular-bereich h2{ color:#fff; }
+@media (prefers-color-scheme: dark){
+  .formular-bereich h2{ color:var(--text); }
+}
+.formular-grid{ display:grid; gap:1rem; grid-template-columns:1fr; margin-top:1rem; }
+@media (min-width:640px){ .formular-grid{ grid-template-columns:1fr 1fr; } .formular-grid .ganz{ grid-column:1 / -1; } }
+.formular-grid label{ display:block; font-size:.85rem; font-weight:700; margin-bottom:.25rem; }
+.formular-grid input, .formular-grid select, .formular-grid textarea{
+  width:100%; font:inherit; padding:.6rem .7rem; border-radius:var(--radius);
+  border:2px solid transparent; background:#fff; color:#1c1917;
+}
+.formular-grid input:focus-visible, .formular-grid select:focus-visible, .formular-grid textarea:focus-visible{
+  outline:3px solid var(--farbe);
+}
+.formular-grid .fehler{ color:#fca5a5; font-size:.8rem; margin:.25rem 0 0; display:none; }
+.formular-grid .feld.ungueltig .fehler{ display:block; }
+.formular-grid .feld.ungueltig input, .formular-grid .feld.ungueltig select{ border-color:#ef4444; }
+.formular-grid .einwilligung{ font-size:.85rem; font-weight:400; }
+.formular-grid .einwilligung input{ width:auto; margin-right:.45rem; }
+.formular-bereich .absenden{
+  margin-top:1rem; background:var(--farbe); border-color:var(--farbe); color:#fff;
+}
+@media (prefers-color-scheme: dark){
+  .formular-bereich .absenden{ color:#1c1917; }
+}
+.formular-bereich .absenden:hover{ background:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .formular-bereich .absenden:hover{ background:#fdba74; }
+}
+.bestätigung{
+  display:none; margin-top:1rem; background:rgba(255,255,255,.1); border:2px solid var(--farbe);
+  border-radius:var(--radius); padding:1rem; font-size:.92rem;
+}
+@media (prefers-color-scheme: dark){
+  .bestätigung{ background:var(--farbe-flaeche); color:var(--text); }
+}
+.bestätigung.zeigen{ display:block; }
+
+/* Fuß */
+footer{
+  border-top:4px solid var(--farbe); padding:1.4rem var(--abstand) 2rem; text-align:center;
+  color:var(--text-2); font-size:.85rem;
+}
+footer p{ margin:.3rem 0; }
+footer button{
+  font:inherit; background:none; border:0; color:var(--farbe-tief); cursor:pointer;
+  text-decoration:underline; padding:.2rem;
+}
+@media (prefers-color-scheme: dark){
+  footer button{ color:var(--farbe); }
+}
+
+dialog{
+  border:1px solid var(--linie); border-radius:var(--radius); padding:1.3rem;
+  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
+}
+dialog::backdrop{ background:rgba(28,25,23,.65); }
+dialog h2{ margin-top:0; font-size:1.2rem; }
+dialog .schluss{ text-align:right; margin-top:1rem; }
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+</style>
+</head>
+<body>
+
+<nav class="leiste" aria-label="Hauptnavigation">
+  <span class="marke">Muster GmbH <span>· Move</span></span>
+  <a href="#angebote">Angebote</a>
+  <a href="#plan">Wochenplan</a>
+  <a href="#team">Trainer</a>
+  <a href="#preise">Preise</a>
+  <a href="#probetraining">Probetraining</a>
+</nav>
+
+<header class="hero">
+  <div class="hero-inhalt">
+    <p class="oberzeile">Düsseldorf · Probetraining</p>
+    <h1>Komm vorbei und probier aus, was zu dir passt.</h1>
+    <p>Kurse, Geräte und Betreuung in [PLATZHALTER: Stadtteil]. Such dir in den Beispielterminen
+       unten einen freien Slot aus und sichere dir dein Probetraining — unverbindlich und kostenlos.</p>
+    <p>Auf dieser Seite stehen nur Beispieldaten. Es gibt keine Aussagen zu Körpermaßen,
+       Gewichten oder Ergebnissen.</p>
+    <div class="knopf-reihe">
+      <a class="knopf haupt" href="#probetraining">Probetraining sichern</a>
+      <a class="knopf ghost" href="#plan">Zum Wochenplan</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Angebote und Kurse -->
+  <section id="angebote" aria-labelledby="angebote-titel">
+    <h2 class="blocktitel" id="angebote-titel">Angebote und Kurse</h2>
+    <p class="unterzeile">Beispielangebote eines Studios — Umfang und Zeiten frei anpassbar.</p>
+    <div class="angebote">
+      <article class="angebot">
+        <h3>Kursraum</h3>
+        <p>Gruppenkurse zu festen Zeiten: von entspannten Bewegungsstunden bis zu intensiven
+           Intervallformaten. Der vollständige Plan steht weiter unten.</p>
+        <div class="chipzeile">
+          <span class="chip">Gruppenkurse</span><span class="chip">Feste Zeiten</span>
+        </div>
+      </article>
+      <article class="angebot">
+        <h3>Gerätebereich</h3>
+        <p>Kraft- und Ausdauergeräte mit Einführung beim ersten Besuch. Pläne für zuhause gibt es
+           auf Wunsch dazu.</p>
+        <div class="chipzeile">
+          <span class="chip">Einführung inklusive</span><span class="chip">Betreuung vor Ort</span>
+        </div>
+      </article>
+      <article class="angebot">
+        <h3>Personal-Training</h3>
+        <p>Einzelsitzungen mit [PLATZHALTER] Trainer/in, nach Vereinbarung. Termine und Inhalte
+           werden individuell abgesprochen.</p>
+        <div class="chipzeile">
+          <span class="chip">Einzeltermin</span><span class="chip">Nach Vereinbarung</span>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Wochenplan -->
+  <section id="plan" aria-labelledby="plan-titel">
+    <h2 class="blocktitel" id="plan-titel">Wochenplan</h2>
+    <p class="unterzeile">Filtere die Tabelle nach Wochentag. Alle Kurse, Zeiten und Namen sind Beispieldaten.</p>
+
+    <div class="plan-steuer" role="group" aria-label="Wochenplan nach Wochentag filtern">
+      <button type="button" data-tag="alle" aria-pressed="true">Alle</button>
+      <button type="button" data-tag="Montag" aria-pressed="false">Mo</button>
+      <button type="button" data-tag="Dienstag" aria-pressed="false">Di</button>
+      <button type="button" data-tag="Mittwoch" aria-pressed="false">Mi</button>
+      <button type="button" data-tag="Donnerstag" aria-pressed="false">Do</button>
+      <button type="button" data-tag="Freitag" aria-pressed="false">Fr</button>
+      <button type="button" data-tag="Samstag" aria-pressed="false">Sa</button>
+      <button type="button" data-tag="Sonntag" aria-pressed="false">So</button>
+    </div>
+
+    <div class="tabelle-huell">
+      <table class="plan">
+        <caption class="sr-only">Wochenplan der Kurse, gefiltert nach Wochentag</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tag</th>
+            <th scope="col">Zeit</th>
+            <th scope="col">Kurs</th>
+            <th scope="col">Leitung</th>
+            <th scope="col">Ort</th>
+          </tr>
+        </thead>
+        <tbody id="plan-koerper"></tbody>
+      </table>
+      <p class="plan-leer" id="plan-leer" hidden>Für diesen Wochentag ist kein Kurs eingetragen.</p>
+    </div>
+  </section>
+
+  <!-- Trainerteam -->
+  <section id="team" aria-labelledby="team-titel">
+    <h2 class="blocktitel" id="team-titel">Trainerteam</h2>
+    <p class="unterzeile">Platzhalter — vor Veröffentlichung echte Namen, Lizenzen und Bilder einsetzen.</p>
+    <div class="team">
+      <div class="trainer">
+        <div class="kopf-bild" role="img" aria-label="Platzhalterbild: Trainer/in 1"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="trainer">
+        <div class="kopf-bild" role="img" aria-label="Platzhalterbild: Trainer/in 2"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="trainer">
+        <div class="kopf-bild" role="img" aria-label="Platzhalterbild: Trainer/in 3"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+      <div class="trainer">
+        <div class="kopf-bild" role="img" aria-label="Platzhalterbild: Trainer/in 4"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>[PLATZHALTER] Lizenzen, Schwerpunkte</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Preise -->
+  <section id="preise" aria-labelledby="preise-titel">
+    <h2 class="blocktitel" id="preise-titel">Preise</h2>
+    <p class="unterzeile">Alle Beträge sind Beispielwerte als Platzhalter — keine echten Konditionen.</p>
+    <div class="preise">
+      <table class="preise-tab">
+        <caption class="sr-only">Preisliste mit Platzhalter-Beträgen</caption>
+        <thead>
+          <tr>
+            <th scope="col">Tarif</th>
+            <th scope="col">Enthalten (Beispiel)</th>
+            <th scope="col">Beispielwert</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>Tarif A — Kursraum</td>
+            <td>Gruppenkurse nach Plan</td>
+            <td class="preis">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr>
+            <td>Tarif B — Kurs + Geräte</td>
+            <td>Gruppenkurse und Gerätebereich</td>
+            <td class="preis">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr>
+            <td>Tarif C — Alles</td>
+            <td>Alle Bereiche, plus Personal-Training-Einheiten [PLATZHALTER]</td>
+            <td class="preis">[PLATZHALTER] € / Monat</td>
+          </tr>
+          <tr>
+            <td>Probetraining</td>
+            <td>Ein Termin nach Vereinbarung</td>
+            <td class="preis">kostenlos (Beispielwert)</td>
+          </tr>
+        </tbody>
+      </table>
+      <p class="hinweis-platzhalter">Hinweis: Vertragslaufzeiten, Kündigungsfristen und Ermäßigungen
+         sind hier bewusst nicht angegeben. Vor Veröffentlichung echte Konditionen eintragen und
+         rechtlich prüfen lassen.</p>
+    </div>
+  </section>
+
+  <!-- Fragen und Antworten -->
+  <section id="fragen" class="fragen" aria-labelledby="fragen-titel">
+    <h2 class="blocktitel" id="fragen-titel">Fragen und Antworten</h2>
+    <details>
+      <summary>Wie läuft ein Probetraining ab?</summary>
+      <p>Du meldest dich über das Formular unten, wir schlagen Termine vor. Beim Termin gibt es eine
+         kurze Einführung und danach ein Probetraining im gewünschten Kurs oder Gerätebereich.</p>
+    </details>
+    <details>
+      <summary>Was soll ich mitbringen?</summary>
+      <p>Sportkleidung, Handtuch und ein Getränk. Alles Weitere besprechen wir vor Ort.</p>
+    </details>
+    <details>
+      <summary>Brauche ich Vorerfahrung?</summary>
+      <p>Nein. In jedem Beispielkurs gibt es Einstiegsformate; die Kursleitung bespricht im Termin,
+         was passt.</p>
+    </details>
+    <details>
+      <summary>Sind die Kurse verbindlich gebucht?</summary>
+      <p>In dieser Vorlage nicht — das Formular ist eine Demo und sendet nichts. Im echten Betrieb
+         steht hier, wie Kursplätze gebucht und freigehalten werden.</p>
+    </details>
+    <details>
+      <summary>Gibt es Angaben zu Ergebnissen oder Gewichten?</summary>
+      <p>Bewusst nein. Diese Seite macht keine Aussagen über Körpermaße, Gewichtsverläufe oder
+         Trainingsergebnisse. Solche Versprechen gehören nicht auf eine seriöse Studioseite.</p>
+    </details>
+  </section>
+
+  <!-- Probetraining -->
+  <section id="probetraining" aria-labelledby="probetraining-titel">
+    <div class="formular-bereich">
+      <h2 class="blocktitel" id="probetraining-titel">Probetraining anfragen</h2>
+      <p style="color:inherit;opacity:.85;margin:.6rem 0 0;">
+        Demo-Formular: Es wird nur lokal geprüft und nichts gesendet oder gespeichert.
+      </p>
+      <form id="probetraining-formular" class="formular-grid" novalidate>
+        <div class="feld" id="feld-name">
+          <label for="p-name">Vor- und Nachname</label>
+          <input type="text" id="p-name" name="name" autocomplete="name" required aria-describedby="fehler-p-name">
+          <p class="fehler" id="fehler-p-name">Bitte gib deinen Namen an.</p>
+        </div>
+        <div class="feld" id="feld-email">
+          <label for="p-email">E-Mail-Adresse</label>
+          <input type="email" id="p-email" name="email" autocomplete="email" required aria-describedby="fehler-p-email">
+          <p class="fehler" id="fehler-p-email">Bitte gib eine gültige E-Mail-Adresse an (z. B. name@beispiel.de).</p>
+        </div>
+        <div class="feld" id="feld-tag">
+          <label for="p-tag">Bevorzugter Wochentag</label>
+          <select id="p-tag" name="tag" required aria-describedby="fehler-p-tag">
+            <option value="">Bitte wählen …</option>
+            <option>Montag</option><option>Dienstag</option><option>Mittwoch</option>
+            <option>Donnerstag</option><option>Freitag</option><option>Samstag</option><option>Sonntag</option>
+          </select>
+          <p class="fehler" id="fehler-p-tag">Bitte wähle einen Wochentag.</p>
+        </div>
+        <div class="feld" id="feld-format">
+          <label for="p-format">Interesse an</label>
+          <select id="p-format" name="format" required aria-describedby="fehler-p-format">
+            <option value="">Bitte wählen …</option>
+            <option>Gruppenkurs (Beispielkurs aus dem Plan)</option>
+            <option>Gerätebereich</option>
+            <option>Personal-Training</option>
+            <option>Noch offen</option>
+          </select>
+          <p class="fehler" id="fehler-p-format">Bitte wähle ein Format.</p>
+        </div>
+        <div class="feld ganz" id="feld-nachricht">
+          <label for="p-nachricht">Nachricht (optional)</label>
+          <textarea id="p-nachricht" name="nachricht" rows="3" maxlength="400"
+                    placeholder="Zeitfenster, Fragen, Hinweise …"></textarea>
+        </div>
+        <div class="feld ganz" id="feld-zustimmung">
+          <label class="einwilligung" for="p-zustimmung">
+            <input type="checkbox" id="p-zustimmung" required aria-describedby="fehler-p-zustimmung">
+            Ich habe die [PLATZHALTER: Datenschutzerklärung] gelesen und bin einverstanden, dass meine
+            Angaben zur Bearbeitung dieser Anfrage genutzt werden.
+          </label>
+          <p class="fehler" id="fehler-p-zustimmung">Bitte bestätige die Einwilligung.</p>
+        </div>
+        <div class="ganz">
+          <button type="submit" class="knopf absenden">Probetraining anfragen</button>
+        </div>
+        <div class="ganz bestätigung" id="p-bestätigung" role="status">
+          <strong>Demo: nichts wurde gesendet.</strong><br>
+          Deine Angaben wurden nur lokal geprüft:
+          <span id="p-bestätigung-text"></span>
+          Später würde hier die Übergabe an einen Server erfolgen — im Quelltext ist die Stelle
+          als Kommentar markiert.
+        </div>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Muster GmbH · [PLATZHALTER] Anschrift, Düsseldorf — Vorlage mit Beispieldaten</p>
+  <p>Telefon: [Telefonnummer] · E-Mail: [E-Mail-Adresse]</p>
+  <p>
+    <button type="button" data-dialog="dialog-impressum">Impressum</button> ·
+    <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button> ·
+    <button type="button" data-dialog="dialog-cookies">Cookie-Hinweis</button>
+  </p>
+</footer>
+
+<dialog id="dialog-impressum" aria-labelledby="fit-impressum-titel">
+  <h2 id="fit-impressum-titel">Impressum (Platzhalter)</h2>
+  <p>[PLATZHALTER] Firmenname, Rechtsform, Anschrift, Vertretung, Kontakt, Registereintrag,
+     Aufsichtsbehörde (falls vorhanden), Umsatzsteuer-ID. Vor Veröffentlichung ausfüllen.</p>
+  <p>Diese Seite ist eine Vorlage mit Beispieldaten; Studio, Kurse, Zeiten und Preise sind erfunden.</p>
+  <div class="schluss"><button type="button" class="knopf haupt" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="fit-datenschutz-titel">
+  <h2 id="fit-datenschutz-titel">Datenschutz (Platzhalter)</h2>
+  <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen,
+     Speicherdauer, Betroffenenrechte. Vor Veröffentlichung durch echten Text ersetzen.</p>
+  <p>Diese Demo sendet nichts, speichert nichts, setzt keine Cookies und enthält keine Tracker.</p>
+  <div class="schluss"><button type="button" class="knopf haupt" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-cookies" aria-labelledby="fit-cookie-titel">
+  <h2 id="fit-cookie-titel">Cookie-Hinweis (Platzhalter)</h2>
+  <p>[PLATZHALTER] In einer echten Seite steht hier, welche Cookies oder lokalen Speicher gesetzt
+     werden und warum. Diese Vorlage setzt keine Cookies und lädt keine externen Dienste.</p>
+  <div class="schluss"><button type="button" class="knopf haupt" data-schliessen>Schließen</button></div>
+</dialog>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Wochenplan als JavaScript-Objekt — Beispieldaten,
+   leicht austauschbar. Nach Wochentag filterbar.
+   ============================================================ */
+var WOCHENPLAN = [
+  { tag: "Montag", zeit: "07:00–08:00", kurs: "Morgenkreis", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Montag", zeit: "18:00–19:00", kurs: "Kraftwerkstatt", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Montag", zeit: "19:15–20:15", kurs: "Rücken bewusst", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Dienstag", zeit: "17:30–18:30", kurs: "Step & Rhythmus", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Dienstag", zeit: "19:00–20:00", kurs: "Intervall Duo", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Mittwoch", zeit: "07:00–08:00", kurs: "Morgenkreis", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Mittwoch", zeit: "18:00–19:00", kurs: "Beweglich bleiben", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Mittwoch", zeit: "19:15–20:15", kurs: "Kraftwerkstatt", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Donnerstag", zeit: "17:30–18:30", kurs: "Zirkel 30", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Donnerstag", zeit: "19:00–20:00", kurs: "Ausdauer abends", leitung: "[PLATZHALTER]", ort: "Gerätebereich" },
+  { tag: "Freitag", zeit: "16:30–17:30", kurs: "Jugendstunde (12–16 J.)", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Freitag", zeit: "18:00–19:00", kurs: "Step & Rhythmus", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Samstag", zeit: "09:30–10:30", kurs: "Wochenendzirkel", leitung: "[PLATZHALTER]", ort: "Kursraum 1" },
+  { tag: "Samstag", zeit: "10:45–11:45", kurs: "Beweglich bleiben", leitung: "[PLATZHALTER]", ort: "Kursraum 2" },
+  { tag: "Sonntag", zeit: "10:00–11:00", kurs: "Ruhig starten", leitung: "[PLATZHALTER]", ort: "Kursraum 1" }
+];
+
+var aktuellerTag = "alle";
+
+function bauePlan() {
+  var koerper = document.getElementById("plan-koerper");
+  koerper.textContent = "";
+  var liste = WOCHENPLAN.filter(function (eintrag) {
+    return aktuellerTag === "alle" || eintrag.tag === aktuellerTag;
+  });
+  document.getElementById("plan-leer").hidden = liste.length > 0;
+
+  liste.forEach(function (eintrag) {
+    var zeile = document.createElement("tr");
+    [
+      eintrag.tag, eintrag.zeit, eintrag.kurs, eintrag.leitung, eintrag.ort
+    ].forEach(function (text, spalte) {
+      var zelle = document.createElement("td");
+      if (spalte === 1) { zelle.className = "zeit"; }
+      zelle.textContent = text;
+      zeile.appendChild(zelle);
+    });
+    koerper.appendChild(zeile);
+  });
+}
+
+/* Tagesfilter */
+document.querySelectorAll(".plan-steuer button").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    document.querySelectorAll(".plan-steuer button").forEach(function (anderer) {
+      anderer.setAttribute("aria-pressed", "false");
+    });
+    knopf.setAttribute("aria-pressed", "true");
+    aktuellerTag = knopf.dataset.tag;
+    bauePlan();
+  });
+});
+
+/* Probetraining-Kursliste mit Plan verknüpfen: Beispielkurse in das Formularfeld einfügen */
+function fuelleKursOptionen() {
+  var select = document.getElementById("p-format");
+  var gesehen = {};
+  WOCHENPLAN.forEach(function (eintrag) {
+    if (!gesehen[eintrag.kurs]) {
+      gesehen[eintrag.kurs] = true;
+      var option = document.createElement("option");
+      option.textContent = "Gruppenkurs: " + eintrag.kurs;
+      select.appendChild(option);
+    }
+  });
+}
+
+/* ---------- Formular (Demo, sendet nichts) ---------- */
+function feldPruefen(feldId, fehlerId, ok) {
+  document.getElementById(feldId).classList.toggle("ungueltig", !ok);
+  document.getElementById(fehlerId).style.display = ok ? "none" : "block";
+  return ok;
+}
+document.getElementById("probetraining-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("p-name").value.trim();
+  var email = document.getElementById("p-email").value.trim();
+  var tag = document.getElementById("p-tag").value;
+  var format = document.getElementById("p-format").value;
+  var zustimmung = document.getElementById("p-zustimmung").checked;
+  var emailMuster = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var ok = true;
+  ok = feldPruefen("feld-name", "fehler-p-name", name.length >= 2) && ok;
+  ok = feldPruefen("feld-email", "fehler-p-email", emailMuster.test(email)) && ok;
+  ok = feldPruefen("feld-tag", "fehler-p-tag", tag !== "") && ok;
+  ok = feldPruefen("feld-format", "fehler-p-format", format !== "") && ok;
+  ok = feldPruefen("feld-zustimmung", "fehler-p-zustimmung", zustimmung) && ok;
+
+  var box = document.getElementById("p-bestätigung");
+  if (!ok) {
+    box.classList.remove("zeigen");
+    var erstesFehlerfeld = document.querySelector(".formular-grid .feld.ungueltig input," +
+      " .formular-grid .feld.ungueltig select");
+    if (erstesFehlerfeld) { erstesFehlerfeld.focus(); }
+    return;
+  }
+  var nachricht = document.getElementById("p-nachricht").value.trim();
+  document.getElementById("p-bestätigung-text").textContent =
+    " Name: " + name + " · E-Mail: " + email + " · Tag: " + tag + " · Format: " + format +
+    (nachricht ? " · Nachricht: „" + nachricht + "“" : "") + ".";
+  box.classList.add("zeigen");
+
+  /* HIER SPÄTER: Anfrage an Server übergeben (noch nicht angebunden). */
+});
+/* Fehleranzeige zurücknehmen, sobald nachgebessert wird */
+[["p-name", "feld-name", "fehler-p-name"],
+ ["p-email", "feld-email", "fehler-p-email"],
+ ["p-tag", "feld-tag", "fehler-p-tag"],
+ ["p-format", "feld-format", "fehler-p-format"]].forEach(function (dreiklang) {
+  document.getElementById(dreiklang[0]).addEventListener("input", function () {
+    feldPruefen(dreiklang[1], dreiklang[2], true);
+  });
+});
+document.getElementById("p-zustimmung").addEventListener("change", function () {
+  feldPruefen("feld-zustimmung", "fehler-p-zustimmung", true);
+});
+
+/* ---------- Dialoge ---------- */
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dlg = document.getElementById(knopf.dataset.dialog);
+    if (dlg && typeof dlg.showModal === "function") { dlg.showModal(); }
+  });
+});
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    knopf.closest("dialog").close();
+  });
+});
+
+/* ---------- Start ---------- */
+bauePlan();
+fuelleKursOptionen();
+</script>
+</body>
+</html>

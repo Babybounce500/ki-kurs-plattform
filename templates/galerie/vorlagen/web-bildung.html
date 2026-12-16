@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Muster GmbH — Weiterbildung in Düsseldorf</title>
+<meta name="description" content="Vorlage: Kursanbieter-Seite für berufliche Weiterbildung. Kurse mit Filter, Ablauf, Lehrende, Fragen und Antworten und Anmeldeformular. Alle Inhalte sind Beispieldaten.">
+<style>
+/* Eigene Gestaltung: Hauptfarbe Petrol #0f766e, ruhige Kursübersicht mit Filterleiste */
+:root{
+  --farbe:#0f766e; --farbe-tief:#115e59; --farbe-flaeche:#ccfbf1;
+  --text:#134e4a; --text-2:#5f7470;
+  --hintergrund:#f7f9f8; --karte:#ffffff; --linie:#d7e2df;
+  --warn:#92400e;
+  --radius:14px; --abstand:1rem;
+  --schrift:Georgia,"Times New Roman",serif;
+  --schrift-ohne:system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --farbe:#2dd4bf; --farbe-tief:#14b8a6; --farbe-flaeche:#134e4a;
+    --text:#e6f2ef; --text-2:#9fb8b2;
+    --hintergrund:#0d1b19; --karte:#152723; --linie:#2a4540;
+  }
+}
+*{ box-sizing:border-box; }
+body{
+  margin:0; background:var(--hintergrund); color:var(--text);
+  font-family:var(--schrift-ohne); line-height:1.6;
+}
+h1,h2,h3{ font-family:var(--schrift); line-height:1.25; }
+:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
+@media (prefers-color-scheme: dark){
+  :focus-visible{ outline-color:var(--farbe-tief); }
+}
+
+/* Navigation */
+.navi{
+  background:var(--karte); border-bottom:1px solid var(--linie);
+  display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center;
+  padding:.7rem var(--abstand);
+  position:sticky; top:0; z-index:5;
+}
+.navi .marke{ font-family:var(--schrift); font-weight:700; font-size:1.1rem; margin-right:auto; }
+.navi a{
+  color:var(--text); text-decoration:none; font-size:.95rem; padding:.3rem .2rem;
+  border-bottom:2px solid transparent;
+}
+.navi a:hover{ border-bottom-color:var(--farbe); color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .navi a:hover{ color:var(--farbe); }
+}
+
+/* Kopfbereich */
+.kopf{
+  background:linear-gradient(160deg, var(--farbe) 0%, var(--farbe-tief) 100%);
+  color:#f0fdfa; padding:2.5rem var(--abstand) 2.8rem;
+}
+@media (prefers-color-scheme: dark){
+  .kopf{ color:#0d1b19; }
+}
+.kopf-inhalt{ max-width:1000px; margin:0 auto; }
+.kopf h1{ font-size:1.9rem; margin:.2rem 0 .8rem; }
+.kopf p{ max-width:42rem; margin:.4rem 0; }
+.kopf .vorspann{
+  text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; font-weight:700;
+}
+.kopf .knopf-reihe{ margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:.6rem; }
+
+.knopf{
+  font:inherit; cursor:pointer; border-radius:999px; padding:.65rem 1.3rem;
+  border:1px solid var(--farbe-tief); font-weight:700; text-decoration:none;
+  display:inline-block;
+}
+.knopf.voll{ background:var(--farbe); color:#fff; border-color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .knopf.voll{ color:#0d1b19; }
+}
+.knopf.voll:hover{ background:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .knopf.voll:hover{ background:#5eead4; }
+}
+.knopf.rahmen{ background:transparent; color:inherit; }
+.knopf.rahmen:hover{ background:rgba(255,255,255,.15); }
+.knopf.leise{
+  background:var(--karte); color:var(--text); border:1px solid var(--linie); font-weight:400;
+  padding:.5rem 1rem;
+}
+.knopf.leise:hover{ border-color:var(--farbe); color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .knopf.leise:hover{ color:var(--farbe); }
+}
+
+main{ max-width:1000px; margin:0 auto; padding:1.5rem var(--abstand) 2rem; }
+section{ margin-bottom:2.8rem; }
+h2.abschnitt{
+  font-size:1.5rem; margin:0 0 .3rem; color:var(--farbe-tief);
+}
+@media (prefers-color-scheme: dark){
+  h2.abschnitt{ color:var(--farbe); }
+}
+p.einleitung{ color:var(--text-2); margin:0 0 1.4rem; max-width:46rem; }
+
+/* Kursfilter */
+.filterleiste{
+  display:flex; flex-wrap:wrap; gap:.5rem .7rem; align-items:center; margin-bottom:1.2rem;
+  padding:.8rem 1rem; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+}
+.filterleiste .etikett{ font-size:.85rem; color:var(--text-2); font-weight:700; }
+.filter-chip{
+  font:inherit; font-size:.9rem; cursor:pointer; border-radius:999px; padding:.35rem .9rem;
+  border:1px solid var(--linie); background:var(--hintergrund); color:var(--text);
+}
+.filter-chip:hover{ border-color:var(--farbe); }
+.filter-chip[aria-pressed="true"]{
+  background:var(--farbe); border-color:var(--farbe); color:#fff; font-weight:700;
+}
+@media (prefers-color-scheme: dark){
+  .filter-chip[aria-pressed="true"]{ color:#0d1b19; }
+}
+.filterleiste select{ font:inherit; padding:.4rem .6rem; border-radius:8px; border:1px solid var(--linie); background:var(--karte); color:var(--text); }
+
+/* Kurskarten */
+.kurse{ display:grid; gap:1rem; grid-template-columns:1fr; }
+@media (min-width:700px){ .kurse{ grid-template-columns:1fr 1fr; } }
+@media (min-width:960px){ .kurse{ grid-template-columns:repeat(3,1fr); } }
+.kurs{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1.1rem; display:flex; flex-direction:column; gap:.5rem;
+}
+.kurs .bild{
+  height:7rem; border-radius:10px; margin:-.2rem -.2rem .2rem;
+  background:linear-gradient(140deg, var(--farbe-flaeche), var(--farbe));
+  display:flex; align-items:center; justify-content:center;
+}
+@media (prefers-color-scheme: dark){
+  .kurs .bild{ background:linear-gradient(140deg, #134e4a, #2a4540); }
+}
+.kurs .bild svg{ width:44%; height:auto; }
+.kurs h3{ margin:0; font-size:1.1rem; }
+.kurs .meta{ font-size:.85rem; color:var(--text-2); display:flex; flex-wrap:wrap; gap:.3rem .8rem; }
+.kurs .label{
+  display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase;
+  letter-spacing:.06em; color:var(--farbe-tief); background:var(--farbe-flaeche);
+  border-radius:999px; padding:.15rem .6rem; align-self:flex-start;
+}
+@media (prefers-color-scheme: dark){
+  .kurs .label{ color:var(--farbe); }
+}
+.kurs p{ margin:0; font-size:.93rem; }
+.kurs .fuss{ margin-top:auto; padding-top:.5rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
+.kurs .preis{ font-weight:700; }
+.kurs .preis .uhr{ display:block; font-size:.78rem; font-weight:400; color:var(--text-2); }
+.leerer-text{ padding:1rem; border:1px dashed var(--linie); border-radius:var(--radius); color:var(--text-2); }
+
+/* Ablauf */
+.ablauf{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
+@media (min-width:720px){ .ablauf{ grid-template-columns:repeat(2,1fr); } }
+.ablauf li{
+  background:var(--karte); border:1px solid var(--linie); border-left:5px solid var(--farbe);
+  border-radius:var(--radius); padding:1rem 1.1rem; display:flex; gap:.9rem;
+}
+.ablauf .nummer{
+  flex:0 0 auto; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--farbe);
+  color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;
+  font-family:var(--schrift-ohne);
+}
+@media (prefers-color-scheme: dark){
+  .ablauf .nummer{ color:#0d1b19; }
+}
+.ablauf h3{ margin:.1rem 0 .3rem; font-size:1.05rem; }
+.ablauf p{ margin:0; font-size:.93rem; }
+
+/* Lehrende */
+.team{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
+.person{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1rem; text-align:center;
+}
+.person .bildchen{
+  width:72px; height:72px; border-radius:50%; margin:0 auto .6rem;
+  background:repeating-linear-gradient(45deg, var(--farbe-flaeche) 0 8px, var(--farbe) 8px 16px);
+}
+@media (prefers-color-scheme: dark){
+  .person .bildchen{ background:repeating-linear-gradient(45deg, #134e4a 0 8px, #2a4540 8px 16px); }
+}
+.person h3{ margin:.1rem 0; font-size:1rem; }
+.person p{ margin:.2rem 0 0; font-size:.87rem; color:var(--text-2); }
+
+/* Fragen und Antworten */
+.fragen details{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:.85rem 1.1rem; margin-bottom:.6rem;
+}
+.fragen summary{ cursor:pointer; font-weight:700; }
+.fragen details[open] summary{ margin-bottom:.4rem; }
+.fragen p{ margin:.3rem 0 0; font-size:.93rem; }
+
+.foerderung{
+  border:1px dashed var(--warn); border-radius:var(--radius); padding:.9rem 1.1rem;
+  font-size:.9rem; margin-top:1.4rem;
+}
+
+/* Anmeldung */
+.anmeldung{
+  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
+  padding:1.3rem; max-width:640px;
+}
+.anmeldung .feld{ margin-bottom:1rem; }
+.anmeldung label{ display:block; font-weight:700; font-size:.95rem; margin-bottom:.25rem; }
+.anmeldung input, .anmeldung select, .anmeldung textarea{
+  width:100%; font:inherit; padding:.6rem .75rem; border:1px solid var(--linie);
+  border-radius:8px; background:var(--hintergrund); color:var(--text);
+}
+.anmeldung .fehler{ color:#b91c1c; font-size:.85rem; margin:.25rem 0 0; display:none; }
+@media (prefers-color-scheme: dark){
+  .anmeldung .fehler{ color:#fca5a5; }
+}
+.anmeldung .feld.ungueltig input, .anmeldung .feld.ungueltig select{
+  border-color:#b91c1c; border-width:2px;
+}
+@media (prefers-color-scheme: dark){
+  .anmeldung .feld.ungueltig input, .anmeldung .feld.ungueltig select{ border-color:#fca5a5; }
+}
+.anmeldung .feld.ungueltig .fehler{ display:block; }
+.bestätigung{
+  display:none; background:var(--farbe-flaeche); border:1px solid var(--farbe);
+  border-radius:var(--radius); padding:1rem 1.1rem; margin-top:1rem;
+}
+.bestätigung.zeigen{ display:block; }
+.bestätigung strong{ color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  .bestätigung strong{ color:var(--farbe); }
+}
+
+/* Kontaktzeile und Fuß */
+.kontakt{
+  background:var(--farbe-flaeche); border-radius:var(--radius); padding:1.1rem 1.3rem;
+  display:flex; flex-wrap:wrap; gap:.4rem 2rem; align-items:center;
+}
+.kontakt .zeile{ font-size:.95rem; }
+footer{
+  border-top:1px solid var(--linie); padding:1.4rem var(--abstand) 2rem; text-align:center;
+  color:var(--text-2); font-size:.88rem;
+}
+footer p{ margin:.3rem 0; }
+footer button{
+  font:inherit; background:none; border:0; color:var(--farbe-tief); cursor:pointer;
+  text-decoration:underline; padding:.2rem;
+}
+@media (prefers-color-scheme: dark){
+  footer button{ color:var(--farbe); }
+}
+
+dialog{
+  border:1px solid var(--linie); border-radius:var(--radius); padding:1.3rem;
+  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
+}
+dialog::backdrop{ background:rgba(19,78,74,.55); }
+dialog h2{ margin-top:0; font-size:1.2rem; color:var(--farbe-tief); }
+@media (prefers-color-scheme: dark){
+  dialog h2{ color:var(--farbe); }
+}
+dialog .schluss{ text-align:right; margin-top:1rem; }
+
+.cookie-hinweis{
+  position:fixed; left:var(--abstand); right:var(--abstand); bottom:var(--abstand);
+  max-width:620px; margin:0 auto; background:var(--karte); border:1px solid var(--linie);
+  border-radius:var(--radius); padding:1rem 1.1rem; box-shadow:0 8px 24px rgba(0,0,0,.18);
+  z-index:20;
+}
+.cookie-hinweis .reihe{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.7rem; }
+.sr-only{
+  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
+  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+}
+</style>
+</head>
+<body>
+
+<nav class="navi" aria-label="Hauptnavigation">
+  <span class="marke">Muster GmbH · Weiterbildung</span>
+  <a href="#kurse">Kurse</a>
+  <a href="#ablauf">Ablauf</a>
+  <a href="#team">Lehrende</a>
+  <a href="#fragen">Fragen und Antworten</a>
+  <a href="#anmeldung">Anmeldung</a>
+</nav>
+
+<header class="kopf">
+  <div class="kopf-inhalt">
+    <p class="vorspann">Berufliche Weiterbildung · Düsseldorf</p>
+    <h1>Weiterbilden Sie sich, ohne den Job an den Nagel zu hängen.</h1>
+    <p>Die Muster GmbH bietet Abend- und Wochenendkurse für Berufstätige. Kleine Lerngruppen,
+       klare Themen, realistische Zeitpläne. Die Kurse finden als Präsenz- und Onlineformate statt.</p>
+    <p>Alle Kurse, Termine und Preise auf dieser Seite sind Beispieldaten einer Vorlage.</p>
+    <div class="knopf-reihe">
+      <a class="knopf voll" href="#kurse">Kurse ansehen</a>
+      <a class="knopf rahmen" href="#anmeldung">Direkt anmelden</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <!-- Kursübersicht mit Filter -->
+  <section id="kurse" aria-labelledby="kurse-titel">
+    <h2 class="abschnitt" id="kurse-titel">Kursübersicht</h2>
+    <p class="einleitung">Filtern Sie nach Thema und Niveau. Jede Karte nennt Umfang, Format und den Beispielkurspreis.</p>
+
+    <div class="filterleiste" role="group" aria-label="Kurse filtern">
+      <span class="etikett" id="thema-etikett">Thema:</span>
+      <button type="button" class="filter-chip" data-thema="alle" aria-pressed="true">Alle</button>
+      <button type="button" class="filter-chip" data-thema="Sprachen" aria-pressed="false">Sprachen</button>
+      <button type="button" class="filter-chip" data-thema="Technik" aria-pressed="false">Technik</button>
+      <button type="button" class="filter-chip" data-thema="Verwaltung" aria-pressed="false">Verwaltung</button>
+      <span class="etikett">
+        <label for="niveau-filter">Niveau:</label>
+      </span>
+      <select id="niveau-filter">
+        <option value="alle">Alle Niveaus</option>
+        <option value="Einsteiger">Einsteiger</option>
+        <option value="Fortgeschritten">Fortgeschritten</option>
+      </select>
+      <output id="kurs-zaehler" for="niveau-filter" style="font-size:.85rem;color:var(--text-2);"></output>
+    </div>
+
+    <div class="kurse" id="kurs-liste"></div>
+    <p class="leerer-text" id="kurse-leer" hidden>Für diese Filterkombination ist gerade kein Kurs eingetragen. Bitte wählen Sie ein anderes Thema oder Niveau.</p>
+
+    <div class="foerderung">
+      <strong>Fördermöglichkeiten:</strong> [PLATZHALTER] — An dieser Stelle kann später ein neutraler
+      Hinweis auf Förderprogramme stehen. Es werden hier keine Zusagen über Förderhöhen oder
+      Erstattungen gemacht; bitte informieren Sie sich bei der zuständigen Stelle.
+    </div>
+  </section>
+
+  <!-- Ablauf -->
+  <section id="ablauf" aria-labelledby="ablauf-titel">
+    <h2 class="abschnitt" id="ablauf-titel">So läuft es ab</h2>
+    <p class="einleitung">Vom ersten Kontakt bis zum Kursende in vier Schritten.</p>
+    <ol class="ablauf">
+      <li>
+        <span class="nummer" aria-hidden="true">1</span>
+        <div>
+          <h3>Anmelden</h3>
+          <p>Sie füllen das Anmeldeformular unten aus. Wir bestätigen den Eingang und melden uns mit
+             freien Plätzen und Terminen.</p>
+        </div>
+      </li>
+      <li>
+        <span class="nummer" aria-hidden="true">2</span>
+        <div>
+          <h3>Kennenlernen</h3>
+          <p>In einem kurzen Gespräch klären wir Niveau, Ziele und Zeitbudget. Das ist kostenlos und
+             unverbindlich.</p>
+        </div>
+      </li>
+      <li>
+        <span class="nummer" aria-hidden="true">3</span>
+        <div>
+          <h3>Kurs besuchen</h3>
+          <p>Der Unterricht findet abends oder am Wochenende statt, in kleinen Gruppen. Materialien
+             werden im Kurs bereitgestellt.</p>
+        </div>
+      </li>
+      <li>
+        <span class="nummer" aria-hidden="true">4</span>
+        <div>
+          <h3>Abschlussgespräch</h3>
+          <p>Am Ende besprechen wir, was passt und was fehlt. Auf Wunsch erhalten Sie eine
+             Teilnahmebestätigung.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <!-- Lehrende -->
+  <section id="team" aria-labelledby="team-titel">
+    <h2 class="abschnitt" id="team-titel">Lehrende</h2>
+    <p class="einleitung">Alle Personen sind Platzhalter. Vor Veröffentlichung echte Namen, Qualifikationen und Fotos einsetzen.</p>
+    <div class="team">
+      <div class="person">
+        <div class="bildchen" role="img" aria-label="Platzhalterbild: Person 1"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>Dozent/in für [KURSTHEMA]. [PLATZHALTER] Qualifikation.</p>
+      </div>
+      <div class="person">
+        <div class="bildchen" role="img" aria-label="Platzhalterbild: Person 2"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>Dozent/in für [KURSTHEMA]. [PLATZHALTER] Qualifikation.</p>
+      </div>
+      <div class="person">
+        <div class="bildchen" role="img" aria-label="Platzhalterbild: Person 3"></div>
+        <h3>[PLATZHALTER] Name</h3>
+        <p>Dozent/in für [KURSTHEMA]. [PLATZHALTER] Qualifikation.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Fragen und Antworten -->
+  <section id="fragen" class="fragen" aria-labelledby="fragen-titel">
+    <h2 class="abschnitt" id="fragen-titel">Fragen und Antworten</h2>
+    <details>
+      <summary>Muss ich Vorkenntnisse mitbringen?</summary>
+      <p>Das steht bei jedem Kurs in der Karte. Einsteigerkurse setzen keine Vorkenntnisse voraus;
+         bei Fortgeschrittenenkursen helfen wir im Kennenlerngespräch, das passende Niveau zu finden.</p>
+    </details>
+    <details>
+      <summary>Wie viel Zeit braucht ein Kurs pro Woche?</summary>
+      <p>Der Umfang steht in jeder Kurskarte, meist zwei bis vier Abendstunden pro Woche.
+         Hausaufgaben fallen nur an, wo es im Kurs ausdrücklich vereinbart wird.</p>
+    </details>
+    <details>
+      <summary>Kann ich online teilnehmen?</summary>
+      <p>Jeder Kurs ist als Präsenz- oder Onlineformat gekennzeichnet. Einige Kurse bieten beides an;
+         fragen Sie im Zweifel gern über das Anmeldeformular nach.</p>
+    </details>
+    <details>
+      <summary>Was passiert mit meinen Daten aus dem Formular?</summary>
+      <p>In dieser Vorlage werden Formulardaten nicht übertragen und nicht gespeichert — die Anmeldung
+         ist eine Demo. Für den späteren Echtbetrieb gehört hier ein Verweis auf die
+         Datenschutzerklärung.</p>
+    </details>
+    <details>
+      <summary>Gibt es Teilnahmebescheinigungen?</summary>
+      <p>Ja, auf Wunsch nach Kursende. Eine Bescheinigung sagt nichts über Prüfungsergebnisse aus und
+         ersetzt keine staatlich geregelte Qualifikation.</p>
+    </details>
+  </section>
+
+  <!-- Anmeldung -->
+  <section id="anmeldung" aria-labelledby="anmeldung-titel">
+    <h2 class="abschnitt" id="anmeldung-titel">Anmeldung</h2>
+    <p class="einleitung">Demo-Formular: Die Eingaben werden nur auf dieser Seite geprüft und nicht gesendet.</p>
+
+    <form class="anmeldung" id="anmelde-formular" novalidate>
+      <div class="feld" id="feld-name">
+        <label for="name">Vor- und Nachname</label>
+        <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="fehler-name">
+        <p class="fehler" id="fehler-name">Bitte geben Sie Ihren Namen an.</p>
+      </div>
+      <div class="feld" id="feld-email">
+        <label for="email">E-Mail-Adresse</label>
+        <input type="email" id="email" name="email" autocomplete="email" required aria-describedby="fehler-email">
+        <p class="fehler" id="fehler-email">Bitte geben Sie eine gültige E-Mail-Adresse an (z. B. name@beispiel.de).</p>
+      </div>
+      <div class="feld" id="feld-kurs">
+        <label for="kurs">Gewünschter Kurs</label>
+        <select id="kurs" name="kurs" required aria-describedby="fehler-kurs">
+          <option value="">Bitte wählen …</option>
+        </select>
+        <p class="fehler" id="fehler-kurs">Bitte wählen Sie einen Kurs aus.</p>
+      </div>
+      <div class="feld" id="feld-nachricht">
+        <label for="nachricht">Nachricht (optional)</label>
+        <textarea id="nachricht" name="nachricht" rows="4" maxlength="500"
+                  placeholder="Wünsche zu Terminen, Niveau oder Format …"></textarea>
+      </div>
+      <div class="feld" id="feld-zustimmung">
+        <label for="zustimmung" style="font-weight:400;">
+          <input type="checkbox" id="zustimmung" required style="width:auto;margin-right:.4rem;"
+                 aria-describedby="fehler-zustimmung">
+          Ich habe die [PLATZHALTER: Datenschutzerklärung] gelesen und bin mit der Verarbeitung
+          meiner Angaben zur Bearbeitung der Anfrage einverstanden.
+        </label>
+        <p class="fehler" id="fehler-zustimmung">Bitte bestätigen Sie die Einwilligung.</p>
+      </div>
+      <button type="submit" class="knopf voll">Anmeldung absenden</button>
+      <div class="bestätigung" id="anmelde-bestätigung" role="status">
+        <strong>Demo: nichts wurde gesendet.</strong><br>
+        Ihre Eingaben wurden nur lokal geprüft:
+        <span id="bestätigung-text"></span>
+        In einer echten Anwendung würde die Anmeldung hier an einen Server übergeben —
+        diese Stelle ist im Quelltext als Kommentar markiert.
+      </div>
+    </form>
+  </section>
+
+  <!-- Kontakt -->
+  <section aria-labelledby="kontakt-titel">
+    <h2 class="abschnitt" id="kontakt-titel">Kontakt</h2>
+    <div class="kontakt">
+      <p class="zeile">Telefon: <strong>[Telefonnummer]</strong></p>
+      <p class="zeile">E-Mail: <strong>[E-Mail-Adresse]</strong></p>
+      <p class="zeile">Adresse: [PLATZHALTER] Muster GmbH, Düsseldorf</p>
+      <p class="zeile">Erreichbar: [PLATZHALTER] Tageszeit/Wochentage</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Muster GmbH — Vorlage mit Beispieldaten · Alle Kurse, Termine und Preise sind erfunden.</p>
+  <p>
+    <button type="button" data-dialog="dialog-impressum">Impressum</button> ·
+    <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button>
+  </p>
+</footer>
+
+<div class="cookie-hinweis" id="cookie-hinweis" role="region" aria-label="Hinweis zu Cookies">
+  <p style="margin:0;font-size:.9rem;">Hinweis (Platzhalter): Diese Vorlage setzt keine Cookies und
+     lädt keine externen Inhalte. Hier könnte später ein echter Cookie-Hinweis stehen.</p>
+  <div class="reihe">
+    <button type="button" class="knopf leise" id="cookie-ok">Verstanden</button>
+  </div>
+</div>
+
+<dialog id="dialog-impressum" aria-labelledby="impressum-titel">
+  <h2 id="impressum-titel">Impressum (Platzhalter)</h2>
+  <p>[PLATZHALTER] Vollständige Anbieterkennzeichnung: Firmenname, Rechtsform, Anschrift,
+     Vertretungsberechtigung, Kontakt, Registereintrag, Umsatzsteuer-ID.
+     Vor Veröffentlichung mit echten Angaben füllen.</p>
+  <p>Diese Seite ist eine Vorlage mit Beispieldaten; Kurse, Termine und Preise sind erfunden.</p>
+  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+</dialog>
+
+<dialog id="dialog-datenschutz" aria-labelledby="datenschutz-titel">
+  <h2 id="datenschutz-titel">Datenschutz (Platzhalter)</h2>
+  <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen,
+     Speicherdauer und Betroffenenrechte — vor Veröffentlichung durch einen echten Text ersetzen.</p>
+  <p>Diese Demo überträgt keine Daten, verwendet keine Cookies und keine Tracker.</p>
+  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+</dialog>
+
+<script>
+"use strict";
+
+/* ============================================================
+   Kurse als JSON-Objekt — Beispieldaten, leicht austauschbar.
+   ============================================================ */
+var KURSE = [
+  {
+    titel: "Deutsch für den Berufsalltag B1",
+    thema: "Sprachen", niveau: "Einsteiger",
+    format: "Präsenz, abends", dauer: "10 Wochen, 2 Abende/pro Woche",
+    umfang: "40 Unterrichtsstunden", preis: "ab 390 € (Beispielwert)",
+    beschreibung: "Wortschatz und Gesprächssituationen aus dem Arbeitsalltag üben: Telefonate, Meetings und kurze E-Mails."
+  },
+  {
+    titel: "Business-Englisch Auffrischung",
+    thema: "Sprachen", niveau: "Fortgeschritten",
+    format: "Online", dauer: "6 Wochen, 1 Abend/pro Woche",
+    umfang: "18 Unterrichtsstunden", preis: "ab 260 € (Beispielwert)",
+    beschreibung: "Grammatik wiederholen und schriftliche Kommunikation im Beruf trainieren, mit Feedback zu eigenen Texten."
+  },
+  {
+    titel: "Tabellenkalkulation Grundlagen",
+    thema: "Technik", niveau: "Einsteiger",
+    format: "Präsenz, Wochenende", dauer: "2 Samstage",
+    umfang: "16 Unterrichtsstunden", preis: "ab 240 € (Beispielwert)",
+    beschreibung: "Tabellen aufbauen, Formeln verstehen und einfache Auswertungen erstellen — ohne Vorkenntnisse."
+  },
+  {
+    titel: "Datenanalyse mit Tabellen, Teil 2",
+    thema: "Technik", niveau: "Fortgeschritten",
+    format: "Präsenz, abends", dauer: "8 Wochen, 1 Abend/pro Woche",
+    umfang: "24 Unterrichtsstunden", preis: "ab 340 € (Beispielwert)",
+    beschreibung: "Pivot-Auswertungen, Diagramme und saubere Datenpflege für alle, die die Grundlagen schon nutzen."
+  },
+  {
+    titel: "Office-Organisation und Ablage",
+    thema: "Verwaltung", niveau: "Einsteiger",
+    format: "Online", dauer: "4 Wochen, 1 Abend/pro Woche",
+    umfang: "12 Unterrichtsstunden", preis: "ab 190 € (Beispielwert)",
+    beschreibung: "Dateien, Fristen und Aufgaben ordnen: ein System für den Schreibtisch und den Rechner."
+  },
+  {
+    titel: "Vorbereitung auf Bürokaufmann/-frau (extern)",
+    thema: "Verwaltung", niveau: "Fortgeschritten",
+    format: "Präsenz, abends", dauer: "12 Wochen, 2 Abende/pro Woche",
+    umfang: "48 Unterrichtsstunden", preis: "ab 590 € (Beispielwert)",
+    beschreibung: "Begleitung zur externen Prüfung: Fachinhalte wiederholen, Prüfungsaufgaben üben. Hinweis: keine Zusage auf Bestehen."
+  }
+];
+
+var KURSLEER = "Für diese Filterkombination ist gerade kein Kurs eingetragen.";
+
+/* ---------- Kursliste aufbauen ---------- */
+var themaFilter = "alle";
+var niveauFilter = "alle";
+
+function baueKursAuswahl(filterListe) {
+  var select = document.getElementById("kurs");
+  var gemerkt = select.value;
+  select.textContent = "";
+  var leer = document.createElement("option");
+  leer.value = "";
+  leer.textContent = "Bitte wählen …";
+  select.appendChild(leer);
+  filterListe.forEach(function (kurs) {
+    var option = document.createElement("option");
+    option.value = kurs.titel;
+    option.textContent = kurs.titel;
+    select.appendChild(option);
+  });
+  if (gemerkt) { select.value = gemerkt; }
+}
+
+function baueKurse() {
+  var liste = KURSE.filter(function (kurs) {
+    var themaOk = themaFilter === "alle" || kurs.thema === themaFilter;
+    var niveauOk = niveauFilter === "alle" || kurs.niveau === niveauFilter;
+    return themaOk && niveauOk;
+  });
+
+  var box = document.getElementById("kurs-liste");
+  box.textContent = "";
+
+  var leerHinweis = document.getElementById("kurse-leer");
+  leerHinweis.hidden = liste.length > 0;
+
+  document.getElementById("kurs-zaehler").textContent =
+    liste.length + (liste.length === 1 ? " Kurs" : " Kurse") + " gefunden";
+
+  liste.forEach(function (kurs) {
+    var karte = document.createElement("article");
+    karte.className = "kurs";
+
+    var bild = document.createElement("div");
+    bild.className = "bild";
+    bild.setAttribute("role", "img");
+    bild.setAttribute("aria-label", "Dekoratives Platzhalterbild zum Kurs " + kurs.titel);
+    /* Inline-SVG als Platzhalterbild, kein Netzwerkzugriff */
+    bild.innerHTML =
+      '<svg viewBox="0 0 120 60" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">' +
+      '<rect x="18" y="10" width="84" height="40" rx="4" fill="none" stroke="rgba(255,255,255,.85)" stroke-width="2.5"/>' +
+      '<line x1="28" y1="22" x2="80" y2="22" stroke="rgba(255,255,255,.85)" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<line x1="28" y1="32" x2="66" y2="32" stroke="rgba(255,255,255,.85)" stroke-width="2.5" stroke-linecap="round"/>' +
+      '<circle cx="94" cy="36" r="7" fill="rgba(255,255,255,.85)"/>' +
+      "</svg>";
+    karte.appendChild(bild);
+
+    var label = document.createElement("span");
+    label.className = "label";
+    label.textContent = kurs.niveau + " · " + kurs.thema;
+    karte.appendChild(label);
+
+    var titel = document.createElement("h3");
+    titel.textContent = kurs.titel;
+    karte.appendChild(titel);
+
+    var meta = document.createElement("p");
+    meta.className = "meta";
+    meta.textContent = kurs.format + " · " + kurs.dauer;
+    karte.appendChild(meta);
+
+    var text = document.createElement("p");
+    text.textContent = kurs.beschreibung;
+    karte.appendChild(text);
+
+    var fuss = document.createElement("div");
+    fuss.className = "fuss";
+    var preis = document.createElement("span");
+    preis.className = "preis";
+    preis.textContent = kurs.preis;
+    var umfang = document.createElement("span");
+    umfang.className = "uhr";
+    umfang.textContent = kurs.umfang;
+    preis.appendChild(umfang);
+    fuss.appendChild(preis);
+    karte.appendChild(fuss);
+
+    box.appendChild(karte);
+  });
+
+  baueKursAuswahl(liste);
+}
+
+/* Filterleiste: Themen-Chips umschalten */
+document.querySelectorAll(".filter-chip").forEach(function (chip) {
+  chip.addEventListener("click", function () {
+    document.querySelectorAll(".filter-chip").forEach(function (c) {
+      c.setAttribute("aria-pressed", "false");
+    });
+    chip.setAttribute("aria-pressed", "true");
+    themaFilter = chip.dataset.thema;
+    baueKurse();
+  });
+});
+document.getElementById("niveau-filter").addEventListener("change", function (e) {
+  niveauFilter = e.target.value;
+  baueKurse();
+});
+
+/* ---------- Anmeldeformular (Demo, sendet nichts) ---------- */
+function zeigeFeldfehler(feldId, fehlerId, zeigen) {
+  document.getElementById(feldId).classList.toggle("ungueltig", zeigen);
+  document.getElementById(fehlerId).style.display = zeigen ? "block" : "none";
+}
+document.getElementById("anmelde-formular").addEventListener("submit", function (e) {
+  e.preventDefault();
+  var name = document.getElementById("name").value.trim();
+  var email = document.getElementById("email").value.trim();
+  var kurs = document.getElementById("kurs").value;
+  var zustimmung = document.getElementById("zustimmung").checked;
+  var emailMuster = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+
+  var gueltig = true;
+  zeigeFeldfehler("feld-name", "fehler-name", name.length < 2);
+  if (name.length < 2) { gueltig = false; }
+  zeigeFeldfehler("feld-email", "fehler-email", !emailMuster.test(email));
+  if (!emailMuster.test(email)) { gueltig = false; }
+  zeigeFeldfehler("feld-kurs", "fehler-kurs", !kurs);
+  if (!kurs) { gueltig = false; }
+  zeigeFeldfehler("feld-zustimmung", "fehler-zustimmung", !zustimmung);
+  if (!zustimmung) { gueltig = false; }
+
+  var box = document.getElementById("anmelde-bestätigung");
+  if (!gueltig) {
+    box.classList.remove("zeigen");
+    return;
+  }
+  var nachricht = document.getElementById("nachricht").value.trim();
+  document.getElementById("bestätigung-text").textContent =
+    " Name: " + name + " · E-Mail: " + email + " · Kurs: " + kurs +
+    (nachricht ? " · Nachricht: „" + nachricht + "“" : "") + ".";
+  box.classList.add("zeigen");
+
+  /* HIER SPÄTER: Anmeldung an Server übergeben (noch nicht angebunden). */
+});
+/* Eingabefelder beruhigen, sobald korrigiert */
+["name", "email", "kurs"].forEach(function (id) {
+  document.getElementById(id).addEventListener("input", function () {
+    var map = { name: ["feld-name", "fehler-name"], email: ["feld-email", "fehler-email"], kurs: ["feld-kurs", "fehler-kurs"] };
+    zeigeFeldfehler(map[id][0], map[id][1], false);
+  });
+});
+document.getElementById("zustimmung").addEventListener("change", function () {
+  zeigeFeldfehler("feld-zustimmung", "fehler-zustimmung", false);
+});
+
+/* ---------- Dialoge ---------- */
+document.querySelectorAll("[data-dialog]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    var dlg = document.getElementById(knopf.dataset.dialog);
+    if (dlg && typeof dlg.showModal === "function") { dlg.showModal(); }
+  });
+});
+document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
+  knopf.addEventListener("click", function () {
+    knopf.closest("dialog").close();
+  });
+});
+document.getElementById("cookie-ok").addEventListener("click", function () {
+  document.getElementById("cookie-hinweis").style.display = "none";
+});
+
+/* ---------- Start ---------- */
+baueKurse();
+</script>
+</body>
+</html>
