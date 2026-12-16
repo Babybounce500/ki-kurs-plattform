@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Schnelle Reaktion auf neue Anfragen</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--tx:#1c2333;--mu:#5b6478;--ac:#0e7c5b;--li:#e7efec}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.6 Inter,system-ui,sans-serif}
+.w{max-width:820px;margin:0 auto;padding:32px 18px 70px}h1{font-size:28px;margin:8px 0 6px}h2{font-size:18px;margin:0 0 8px}
+.sub,.mu{color:var(--mu)}.mu{font-size:13px}a{color:var(--ac)}
+.c{background:var(--card);border-radius:12px;box-shadow:0 1px 3px rgba(20,30,60,.08);padding:20px 22px;margin:0 0 16px}
+.btn{display:inline-block;background:var(--ac);color:#fff;border:0;border-radius:8px;padding:10px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none}
+.btn.z{background:#fff;color:var(--ac);border:1px solid var(--ac)}
+pre{white-space:pre-wrap;background:var(--li);border-radius:8px;padding:14px;font:14px/1.55 ui-monospace,Consolas,monospace}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid #e3e6ee;padding:7px 6px;text-align:right}th:first-child,td:first-child{text-align:left}
+input{width:100%;min-width:64px;border:1px solid #c9cfdd;border-radius:6px;padding:6px;font:inherit;text-align:right}.sc{overflow-x:auto}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="mu"><a href="../ads/index.html">&larr; Zurück</a> · Arbeitsvorlage für das Team</p>
+<h1>Schnelle Reaktion auf neue Anfragen</h1>
+<p class="sub">Ziel: antworten, solange die Person noch beim Thema ist. Am selben Tag, möglichst innerhalb weniger Minuten.</p>
+<div class="c"><h2>Ablauf</h2><ol>
+<li>Benachrichtigung für neue Mails mit dem Betreff „Anfrage Kurs plus Begleitung“ einschalten.</li>
+<li>Kurz prüfen: passend, Rückfrage oder Absage.</li>
+<li>Passende Vorlage kopieren, einen Satz zum genannten Projekt ergänzen, absenden.</li>
+<li>Anfrage in der <a href="kennzahlen.html">Kennzahlen-Tabelle</a> zählen.</li>
+<li>Anrufen nur, wenn das Häkchen für Telefonkontakt gesetzt ist.</li></ol></div>
+<div class="c"><h2>Passend: zum Termin</h2><pre id="t1">Guten Tag [Name],
+
+danke für Ihre Anfrage. Zu [Projekt] würde ich gern kurz mit Ihnen sprechen.
+Suchen Sie sich hier eine Zeit aus: [Kalender-Link]
+
+Viele Grüße
+Daniel</pre><button class="btn z" data-kopie="t1">Text kopieren</button></div>
+<div class="c"><h2>Rückfrage</h2><pre id="t2">Guten Tag [Name],
+
+danke für Ihre Anfrage. Eine Frage vorab, damit das Gespräch passt: [Frage]
+
+Viele Grüße
+Daniel</pre><button class="btn z" data-kopie="t2">Text kopieren</button></div>
+<div class="c"><h2>Passt nicht</h2><pre id="t3">Guten Tag [Name],
+
+danke für Ihre Anfrage. Für Ihr Vorhaben können wir die Begleitung nicht anbieten.
+Unser kostenloses E-Book finden Sie hier: https://babybounce500.github.io/ki-kurs-plattform/ebooks/robo-reasoning.html
+
+Viele Grüße
+Daniel</pre><button class="btn z" data-kopie="t3">Text kopieren</button></div>
+
+</div>
+<script>
+document.querySelectorAll('[data-kopie]').forEach(function(b){b.onclick=function(){
+navigator.clipboard.writeText(document.getElementById(b.dataset.kopie).textContent).then(function(){b.textContent='Kopiert';setTimeout(function(){b.textContent='Text kopieren'},1500)})}});
+</script>
+</body>
+</html>
