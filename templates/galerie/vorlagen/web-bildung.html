@@ -1,385 +1,305 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Bulma 1 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muster GmbH — Weiterbildung in Düsseldorf</title>
 <meta name="description" content="Vorlage: Kursanbieter-Seite für berufliche Weiterbildung. Kurse mit Filter, Ablauf, Lehrende, Fragen und Antworten und Anmeldeformular. Alle Inhalte sind Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css">
 <style>
-/* Eigene Gestaltung: Hauptfarbe Petrol #0f766e, ruhige Kursübersicht mit Filterleiste */
+/* ── Eigene Farbwelt „Lern-Atelier": Tinten-Violett, Markierer-Gelb, warmes Papier ── */
 :root{
-  --farbe:#0f766e; --farbe-tief:#115e59; --farbe-flaeche:#ccfbf1;
-  --text:#134e4a; --text-2:#5f7470;
-  --hintergrund:#f7f9f8; --karte:#ffffff; --linie:#d7e2df;
-  --warn:#92400e;
-  --radius:14px; --abstand:1rem;
-  --schrift:Georgia,"Times New Roman",serif;
-  --schrift-ohne:system-ui,-apple-system,"Segoe UI",sans-serif;
+  --tinte:oklch(32% .08 292); --tinte-tief:oklch(25% .07 292);
+  --gelb:oklch(87% .15 97); --gelb-tief:oklch(70% .14 90);
+  --text:oklch(25% .04 290); --text-2:oklch(45% .03 290);
+  --grund:oklch(97.7% .01 95); --flaeche:oklch(100% 0 0); --linie:oklch(88% .02 95);
+  --fehler:oklch(48% .19 25);
+  --schatten:0 20px 50px -28px oklch(25% .07 292 / .5);
+  --radius:1.1rem;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --farbe:#2dd4bf; --farbe-tief:#14b8a6; --farbe-flaeche:#134e4a;
-    --text:#e6f2ef; --text-2:#9fb8b2;
-    --hintergrund:#0d1b19; --karte:#152723; --linie:#2a4540;
+html[data-theme=dark]{
+  --tinte:oklch(82% .09 292); --tinte-tief:oklch(88% .07 292);
+  --gelb:oklch(80% .15 97); --gelb-tief:oklch(86% .12 97);
+  --text:oklch(93% .012 290); --text-2:oklch(70% .02 290);
+  --grund:oklch(18% .03 290); --flaeche:oklch(23% .035 290); --linie:oklch(34% .04 290);
+  --fehler:oklch(75% .12 25);
+  --schatten:0 20px 50px -28px oklch(0% 0 0 / .85);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-padding-top:5rem}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--grund);color:var(--text);line-height:1.65;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3{letter-spacing:-.02em;line-height:1.15;text-wrap:balance;color:var(--text)}
+:focus-visible{outline:3px solid var(--tinte);outline-offset:3px;border-radius:4px}
+mark{background:linear-gradient(transparent 12%,var(--gelb) 12% 88%,transparent 88%);color:inherit;padding:0 .12em;border-radius:.15em}
+html[data-theme=dark] mark{color:oklch(20% .04 290)}
+.kicker{font-size:.75rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--text-2)}
+
+/* ── Navigation: flache, sticky Leiste ── */
+.navi{position:sticky;top:0;z-index:40;background:color-mix(in oklab,var(--flaeche) 88%,transparent);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--linie)}
+.navi-innen{max-width:1140px;margin:0 auto;padding:.65rem 1rem;display:flex;flex-wrap:wrap;gap:.2rem .9rem;align-items:center}
+.marke{font-weight:800;font-size:1.05rem;letter-spacing:-.02em;color:var(--text);text-decoration:none;margin-right:auto;display:flex;align-items:center;gap:.5rem}
+.marke .punkt{width:1.7rem;height:1.7rem;border-radius:.5rem;background:var(--gelb);display:grid;place-items:center;color:oklch(25% .05 292);font-size:.95rem}
+.navi a.link{color:var(--text-2);text-decoration:none;font-size:.95rem;font-weight:600;padding:.55rem .15rem;border-bottom:3px solid transparent}
+.navi-links{display:flex;flex-wrap:wrap;gap:0 .7rem;align-items:center}
+.navi a.link:hover{color:var(--text);border-bottom-color:var(--gelb-tief)}
+.thema-knopf{font:inherit;font-size:1.1rem;line-height:1;width:2.75rem;height:2.75rem;display:grid;place-items:center;border:1.5px solid var(--linie);border-radius:.8rem;background:var(--flaeche);color:var(--text);cursor:pointer;transition:transform .2s}
+.thema-knopf:hover{transform:rotate(-18deg);border-color:var(--tinte)}
+@media(max-width:760px){
+  .navi-innen{display:grid;grid-template-columns:1fr auto;grid-template-areas:"marke thema" "links links";align-items:center;row-gap:.1rem;padding:.6rem 1rem}
+  .navi .marke{grid-area:marke}
+  .navi .thema-knopf{grid-area:thema}
+  .navi-links{grid-area:links;display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;padding-bottom:.15rem}
+  .navi-links::-webkit-scrollbar{display:none}
+  .navi a.link{white-space:nowrap;flex:0 0 auto;padding:.55rem .7rem;border-bottom:0;border-radius:.6rem}
+  .navi a.link:hover{background:color-mix(in oklab,var(--gelb) 30%,var(--flaeche));border-bottom:0}
+}
+
+main{flex:1}
+.wrap{max-width:1140px;margin:0 auto;padding:0 1rem}
+
+/* ── Held: füllt den ersten Bildschirm ── */
+.held{display:grid;gap:2.5rem;align-items:center;min-height:calc(92svh - 4rem);padding:clamp(2rem,6vh,4.5rem) 1rem}
+@media(min-width:920px){.held{grid-template-columns:1.1fr .9fr}}
+.held h1{font-size:clamp(2.4rem,5.8vw,4.2rem);font-weight:800;margin:.5rem 0 1rem}
+.held .vorspann{max-width:44ch;color:var(--text-2);font-size:clamp(1rem,1.4vw,1.15rem);margin:0}
+.held .beispiel{font-size:.9rem;color:var(--text-2);margin:.9rem 0 0}
+.held-aktionen{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.6rem}
+.held-bild{position:relative;justify-self:center;width:min(100%,30rem)}
+.held-bild img{display:block;width:100%;height:auto;border-radius:calc(var(--radius) + .5rem);border:1px solid var(--linie);box-shadow:var(--schatten);transform:rotate(1.5deg)}
+.held-bild .sticker{position:absolute;top:-1rem;right:-.4rem;background:var(--gelb);color:oklch(25% .05 292);font-weight:800;font-size:.85rem;padding:.5rem .9rem;border-radius:999px;transform:rotate(6deg);box-shadow:var(--schatten)}
+
+/* ── Knöpfe ── */
+.knopf{font:inherit;font-weight:800;font-size:1rem;border:2px solid var(--tinte);border-radius:.9rem;padding:.8rem 1.5rem;min-height:44px;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:transform .2s,box-shadow .2s,background .2s,color .2s}
+.knopf.voll{background:var(--tinte);color:var(--gelb)}
+.knopf.voll:hover{transform:translateY(-3px);box-shadow:0 14px 30px -14px var(--tinte)}
+html[data-theme=dark] .knopf.voll{color:oklch(20% .04 290)}
+.knopf.rahmen{background:transparent;color:var(--text)}
+.knopf.rahmen:hover{background:var(--gelb);color:oklch(25% .05 292);border-color:var(--gelb-tief)}
+.knopf.leise{background:var(--flaeche);color:var(--text);border-color:var(--linie);font-weight:600;padding:.55rem 1.1rem}
+.knopf.leise:hover{border-color:var(--tinte);color:var(--tinte)}
+html[data-theme=dark] .knopf.leise:hover{color:var(--tinte)}
+
+/* ── Abschnitte ── */
+.abschnitt{padding:clamp(2.4rem,7vh,4.5rem) 0}
+.abschnitt-kopf{max-width:52ch;margin-bottom:1.8rem}
+.abschnitt-kopf h2{font-size:clamp(1.8rem,3.4vw,2.7rem);font-weight:800;margin:.3rem 0 .5rem}
+.abschnitt-kopf p{color:var(--text-2);margin:0}
+
+/* ── Kursfilter + Kurskarten (Karten werden vom Script erzeugt) ── */
+.filterleiste{display:flex;flex-wrap:wrap;gap:.5rem .7rem;align-items:center;background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:.8rem 1rem;margin-bottom:1.3rem}
+.filterleiste .etikett{font-size:.85rem;color:var(--text-2);font-weight:700}
+.filter-chip{font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;border-radius:999px;padding:.5rem 1rem;min-height:44px;border:1.5px solid var(--linie);background:var(--grund);color:var(--text);transition:border-color .2s,background .2s}
+.filter-chip:hover{border-color:var(--tinte)}
+.filter-chip[aria-pressed="true"]{background:var(--gelb);border-color:var(--gelb-tief);color:oklch(25% .05 292);font-weight:800}
+.filterleiste select{font:inherit;padding:.55rem .7rem;min-height:44px;border-radius:.6rem;border:1.5px solid var(--linie);background:var(--grund);color:var(--text)}
+.filterleiste select:focus{border-color:var(--tinte);outline:3px solid color-mix(in oklab,var(--tinte) 40%,transparent);outline-offset:1px}
+#kurs-zaehler{font-size:.88rem;color:var(--text-2);font-weight:700}
+
+.kurse{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:700px){.kurse{grid-template-columns:1fr 1fr}}
+@media(min-width:1000px){.kurse{grid-template-columns:repeat(3,1fr)}}
+.kurs{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.kurs:hover{transform:translateY(-6px);border-color:var(--tinte);box-shadow:var(--schatten)}
+.kurs .bild{height:7rem;border-radius:.7rem;margin:-.2rem -.2rem .3rem;background:linear-gradient(135deg,var(--tinte) 0%,oklch(45% .11 300) 60%,oklch(55% .13 85) 130%);display:flex;align-items:center;justify-content:center}
+.kurs .bild svg{width:44%;height:auto}
+.kurs .label{display:inline-block;font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:oklch(25% .05 292);background:var(--gelb);border-radius:999px;padding:.22rem .7rem;align-self:flex-start}
+.kurs h3{margin:.1rem 0 0;font-size:1.12rem}
+.kurs p{margin:0;font-size:.93rem}
+.kurs p.meta{font-size:.85rem;color:var(--text-2)}
+.kurs .fuss{margin-top:auto;padding-top:.55rem;display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap;border-top:1px dashed var(--linie)}
+.kurs .preis{font-weight:800;color:var(--text)}
+.kurs .preis .uhr{display:block;font-size:.78rem;font-weight:400;color:var(--text-2)}
+.leerer-text{padding:1.2rem;border:2px dashed var(--linie);border-radius:var(--radius);color:var(--text-2);margin-top:1rem}
+
+.foerderung{border:2px dashed var(--gelb-tief);border-radius:var(--radius);padding:1rem 1.2rem;font-size:.92rem;margin-top:1.6rem;background:color-mix(in oklab,var(--gelb) 18%,var(--flaeche))}
+
+/* ── Ablauf ── */
+.ablauf{list-style:none;margin:0;padding:0;display:grid;gap:1rem}
+@media(min-width:720px){.ablauf{grid-template-columns:repeat(2,1fr)}}
+.ablauf li{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.1rem 1.2rem;display:flex;gap:1rem;transition:transform .3s,box-shadow .3s}
+.ablauf li:hover{transform:translateY(-4px);box-shadow:var(--schatten)}
+.ablauf .nummer{flex:0 0 auto;width:2.5rem;height:2.5rem;border-radius:.8rem;background:var(--tinte);color:var(--gelb);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.05rem}
+html[data-theme=dark] .ablauf .nummer{color:oklch(20% .04 290)}
+.ablauf h3{margin:.1rem 0 .3rem;font-size:1.08rem}
+.ablauf p{margin:0;font-size:.93rem;color:var(--text-2)}
+
+/* ── Lehrende ── */
+.team{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr))}
+.person{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.2rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.person:hover{transform:translateY(-4px);box-shadow:var(--schatten)}
+.person .bildchen{width:76px;height:76px;border-radius:50%;margin:0 auto .7rem;background:repeating-linear-gradient(45deg,var(--gelb) 0 9px,var(--tinte) 9px 18px);border:3px solid var(--flaeche);box-shadow:0 0 0 1.5px var(--linie)}
+.person h3{margin:.1rem 0;font-size:1.02rem}
+.person p{margin:.25rem 0 0;font-size:.88rem;color:var(--text-2)}
+
+/* ── Fragen und Antworten ── */
+.fragen details{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:.2rem 1.1rem;margin-bottom:.6rem}
+.fragen details[open]{border-color:var(--tinte)}
+.fragen summary{cursor:pointer;font-weight:700;padding:.7rem 0}
+.fragen summary::marker{color:var(--tinte)}
+.fragen p{margin:.2rem 0 .9rem;font-size:.94rem;color:var(--text-2)}
+
+/* ── Anmeldung ── */
+.anmeldung{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.5rem;max-width:40rem;box-shadow:var(--schatten)}
+.anmeldung .feld{margin-bottom:1.05rem}
+.anmeldung label{display:block;font-weight:700;font-size:.95rem;margin-bottom:.3rem}
+.anmeldung input[type=text],.anmeldung input[type=email],.anmeldung select,.anmeldung textarea{width:100%;font:inherit;padding:.7rem .85rem;min-height:44px;border:1.5px solid var(--linie);border-radius:.7rem;background:var(--grund);color:var(--text)}
+.anmeldung input:focus,.anmeldung select:focus,.anmeldung textarea:focus{border-color:var(--tinte);outline:3px solid color-mix(in oklab,var(--tinte) 40%,transparent);outline-offset:1px}
+.anmeldung .fehler{color:var(--fehler);font-size:.85rem;font-weight:600;margin:.3rem 0 0;display:none}
+.anmeldung .feld.ungueltig input,.anmeldung .feld.ungueltig select{border-color:var(--fehler);border-width:2px}
+.anmeldung .feld.ungueltig .fehler{display:block}
+.anmeldung .feld-zustimmung label{display:flex;gap:.6rem;font-weight:400;font-size:.93rem;align-items:flex-start}
+.anmeldung input[type=checkbox]{width:1.3rem;height:1.3rem;min-width:1.3rem;min-height:1.3rem;margin-top:.15rem;accent-color:var(--tinte)}
+.bestätigung{display:none;background:color-mix(in oklab,var(--gelb) 25%,var(--flaeche));border:1.5px solid var(--gelb-tief);border-radius:var(--radius);padding:1rem 1.2rem;margin-top:1rem}
+.bestätigung.zeigen{display:block}
+
+/* ── Kontakt, Fuß, Cookie, Dialoge ── */
+.kontakt{background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.2rem 1.4rem;display:flex;flex-wrap:wrap;gap:.4rem 2rem;align-items:center}
+.kontakt .zeile{font-size:.95rem;margin:.2rem 0}
+.fusszeile{border-top:1px solid var(--linie);margin-top:1.5rem;padding:1.5rem 1rem 6.5rem;text-align:center;color:var(--text-2);font-size:.88rem}
+.fusszeile p{margin:.35rem 0}
+.fusszeile button{font:inherit;font-size:.88rem;background:none;border:0;color:var(--tinte);cursor:pointer;text-decoration:underline;padding:.5rem;min-height:44px}
+.fusszeile button:hover{color:var(--gelb-tief)}
+.cookie-hinweis{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:620px;margin:0 auto;background:var(--flaeche);border:1.5px solid var(--linie);border-radius:var(--radius);padding:1rem 1.1rem;box-shadow:var(--schatten);z-index:30}
+.cookie-hinweis p{margin:0;font-size:.9rem}
+.cookie-hinweis .reihe{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.7rem}
+dialog{border:1.5px solid var(--linie);border-radius:var(--radius);padding:1.4rem;max-width:34rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--text);box-shadow:var(--schatten)}
+dialog::backdrop{background:oklch(20% .05 290 / .65);backdrop-filter:blur(3px)}
+dialog h2{margin:0 0 .6rem;font-size:1.25rem}
+dialog .schluss{text-align:right;margin-top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* Einblenden beim Scrollen — aus bei reduzierter Bewegung */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 40%}
   }
 }
-*{ box-sizing:border-box; }
-body{
-  margin:0; background:var(--hintergrund); color:var(--text);
-  font-family:var(--schrift-ohne); line-height:1.6;
-}
-h1,h2,h3{ font-family:var(--schrift); line-height:1.25; }
-:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
-@media (prefers-color-scheme: dark){
-  :focus-visible{ outline-color:var(--farbe-tief); }
-}
-
-/* Navigation */
-.navi{
-  background:var(--karte); border-bottom:1px solid var(--linie);
-  display:flex; flex-wrap:wrap; gap:.4rem 1.2rem; align-items:center;
-  padding:.7rem var(--abstand);
-  position:sticky; top:0; z-index:5;
-}
-.navi .marke{ font-family:var(--schrift); font-weight:700; font-size:1.1rem; margin-right:auto; }
-.navi a{
-  color:var(--text); text-decoration:none; font-size:.95rem; padding:.3rem .2rem;
-  border-bottom:2px solid transparent;
-}
-.navi a:hover{ border-bottom-color:var(--farbe); color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .navi a:hover{ color:var(--farbe); }
-}
-
-/* Kopfbereich */
-.kopf{
-  background:linear-gradient(160deg, var(--farbe) 0%, var(--farbe-tief) 100%);
-  color:#f0fdfa; padding:2.5rem var(--abstand) 2.8rem;
-}
-@media (prefers-color-scheme: dark){
-  .kopf{ color:#0d1b19; }
-}
-.kopf-inhalt{ max-width:1000px; margin:0 auto; }
-.kopf h1{ font-size:1.9rem; margin:.2rem 0 .8rem; }
-.kopf p{ max-width:42rem; margin:.4rem 0; }
-.kopf .vorspann{
-  text-transform:uppercase; letter-spacing:.14em; font-size:.8rem; font-weight:700;
-}
-.kopf .knopf-reihe{ margin-top:1.3rem; display:flex; flex-wrap:wrap; gap:.6rem; }
-
-.knopf{
-  font:inherit; cursor:pointer; border-radius:999px; padding:.65rem 1.3rem;
-  border:1px solid var(--farbe-tief); font-weight:700; text-decoration:none;
-  display:inline-block;
-}
-.knopf.voll{ background:var(--farbe); color:#fff; border-color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .knopf.voll{ color:#0d1b19; }
-}
-.knopf.voll:hover{ background:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .knopf.voll:hover{ background:#5eead4; }
-}
-.knopf.rahmen{ background:transparent; color:inherit; }
-.knopf.rahmen:hover{ background:rgba(255,255,255,.15); }
-.knopf.leise{
-  background:var(--karte); color:var(--text); border:1px solid var(--linie); font-weight:400;
-  padding:.5rem 1rem;
-}
-.knopf.leise:hover{ border-color:var(--farbe); color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .knopf.leise:hover{ color:var(--farbe); }
-}
-
-main{ max-width:1000px; margin:0 auto; padding:1.5rem var(--abstand) 2rem; }
-section{ margin-bottom:2.8rem; }
-h2.abschnitt{
-  font-size:1.5rem; margin:0 0 .3rem; color:var(--farbe-tief);
-}
-@media (prefers-color-scheme: dark){
-  h2.abschnitt{ color:var(--farbe); }
-}
-p.einleitung{ color:var(--text-2); margin:0 0 1.4rem; max-width:46rem; }
-
-/* Kursfilter */
-.filterleiste{
-  display:flex; flex-wrap:wrap; gap:.5rem .7rem; align-items:center; margin-bottom:1.2rem;
-  padding:.8rem 1rem; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-}
-.filterleiste .etikett{ font-size:.85rem; color:var(--text-2); font-weight:700; }
-.filter-chip{
-  font:inherit; font-size:.9rem; cursor:pointer; border-radius:999px; padding:.35rem .9rem;
-  border:1px solid var(--linie); background:var(--hintergrund); color:var(--text);
-}
-.filter-chip:hover{ border-color:var(--farbe); }
-.filter-chip[aria-pressed="true"]{
-  background:var(--farbe); border-color:var(--farbe); color:#fff; font-weight:700;
-}
-@media (prefers-color-scheme: dark){
-  .filter-chip[aria-pressed="true"]{ color:#0d1b19; }
-}
-.filterleiste select{ font:inherit; padding:.4rem .6rem; border-radius:8px; border:1px solid var(--linie); background:var(--karte); color:var(--text); }
-
-/* Kurskarten */
-.kurse{ display:grid; gap:1rem; grid-template-columns:1fr; }
-@media (min-width:700px){ .kurse{ grid-template-columns:1fr 1fr; } }
-@media (min-width:960px){ .kurse{ grid-template-columns:repeat(3,1fr); } }
-.kurs{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1.1rem; display:flex; flex-direction:column; gap:.5rem;
-}
-.kurs .bild{
-  height:7rem; border-radius:10px; margin:-.2rem -.2rem .2rem;
-  background:linear-gradient(140deg, var(--farbe-flaeche), var(--farbe));
-  display:flex; align-items:center; justify-content:center;
-}
-@media (prefers-color-scheme: dark){
-  .kurs .bild{ background:linear-gradient(140deg, #134e4a, #2a4540); }
-}
-.kurs .bild svg{ width:44%; height:auto; }
-.kurs h3{ margin:0; font-size:1.1rem; }
-.kurs .meta{ font-size:.85rem; color:var(--text-2); display:flex; flex-wrap:wrap; gap:.3rem .8rem; }
-.kurs .label{
-  display:inline-block; font-size:.75rem; font-weight:700; text-transform:uppercase;
-  letter-spacing:.06em; color:var(--farbe-tief); background:var(--farbe-flaeche);
-  border-radius:999px; padding:.15rem .6rem; align-self:flex-start;
-}
-@media (prefers-color-scheme: dark){
-  .kurs .label{ color:var(--farbe); }
-}
-.kurs p{ margin:0; font-size:.93rem; }
-.kurs .fuss{ margin-top:auto; padding-top:.5rem; display:flex; justify-content:space-between; align-items:center; gap:.5rem; flex-wrap:wrap; }
-.kurs .preis{ font-weight:700; }
-.kurs .preis .uhr{ display:block; font-size:.78rem; font-weight:400; color:var(--text-2); }
-.leerer-text{ padding:1rem; border:1px dashed var(--linie); border-radius:var(--radius); color:var(--text-2); }
-
-/* Ablauf */
-.ablauf{ list-style:none; margin:0; padding:0; display:grid; gap:1rem; }
-@media (min-width:720px){ .ablauf{ grid-template-columns:repeat(2,1fr); } }
-.ablauf li{
-  background:var(--karte); border:1px solid var(--linie); border-left:5px solid var(--farbe);
-  border-radius:var(--radius); padding:1rem 1.1rem; display:flex; gap:.9rem;
-}
-.ablauf .nummer{
-  flex:0 0 auto; width:2.2rem; height:2.2rem; border-radius:50%; background:var(--farbe);
-  color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700;
-  font-family:var(--schrift-ohne);
-}
-@media (prefers-color-scheme: dark){
-  .ablauf .nummer{ color:#0d1b19; }
-}
-.ablauf h3{ margin:.1rem 0 .3rem; font-size:1.05rem; }
-.ablauf p{ margin:0; font-size:.93rem; }
-
-/* Lehrende */
-.team{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); }
-.person{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1rem; text-align:center;
-}
-.person .bildchen{
-  width:72px; height:72px; border-radius:50%; margin:0 auto .6rem;
-  background:repeating-linear-gradient(45deg, var(--farbe-flaeche) 0 8px, var(--farbe) 8px 16px);
-}
-@media (prefers-color-scheme: dark){
-  .person .bildchen{ background:repeating-linear-gradient(45deg, #134e4a 0 8px, #2a4540 8px 16px); }
-}
-.person h3{ margin:.1rem 0; font-size:1rem; }
-.person p{ margin:.2rem 0 0; font-size:.87rem; color:var(--text-2); }
-
-/* Fragen und Antworten */
-.fragen details{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:.85rem 1.1rem; margin-bottom:.6rem;
-}
-.fragen summary{ cursor:pointer; font-weight:700; }
-.fragen details[open] summary{ margin-bottom:.4rem; }
-.fragen p{ margin:.3rem 0 0; font-size:.93rem; }
-
-.foerderung{
-  border:1px dashed var(--warn); border-radius:var(--radius); padding:.9rem 1.1rem;
-  font-size:.9rem; margin-top:1.4rem;
-}
-
-/* Anmeldung */
-.anmeldung{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1.3rem; max-width:640px;
-}
-.anmeldung .feld{ margin-bottom:1rem; }
-.anmeldung label{ display:block; font-weight:700; font-size:.95rem; margin-bottom:.25rem; }
-.anmeldung input, .anmeldung select, .anmeldung textarea{
-  width:100%; font:inherit; padding:.6rem .75rem; border:1px solid var(--linie);
-  border-radius:8px; background:var(--hintergrund); color:var(--text);
-}
-.anmeldung .fehler{ color:#b91c1c; font-size:.85rem; margin:.25rem 0 0; display:none; }
-@media (prefers-color-scheme: dark){
-  .anmeldung .fehler{ color:#fca5a5; }
-}
-.anmeldung .feld.ungueltig input, .anmeldung .feld.ungueltig select{
-  border-color:#b91c1c; border-width:2px;
-}
-@media (prefers-color-scheme: dark){
-  .anmeldung .feld.ungueltig input, .anmeldung .feld.ungueltig select{ border-color:#fca5a5; }
-}
-.anmeldung .feld.ungueltig .fehler{ display:block; }
-.bestätigung{
-  display:none; background:var(--farbe-flaeche); border:1px solid var(--farbe);
-  border-radius:var(--radius); padding:1rem 1.1rem; margin-top:1rem;
-}
-.bestätigung.zeigen{ display:block; }
-.bestätigung strong{ color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .bestätigung strong{ color:var(--farbe); }
-}
-
-/* Kontaktzeile und Fuß */
-.kontakt{
-  background:var(--farbe-flaeche); border-radius:var(--radius); padding:1.1rem 1.3rem;
-  display:flex; flex-wrap:wrap; gap:.4rem 2rem; align-items:center;
-}
-.kontakt .zeile{ font-size:.95rem; }
-footer{
-  border-top:1px solid var(--linie); padding:1.4rem var(--abstand) 2rem; text-align:center;
-  color:var(--text-2); font-size:.88rem;
-}
-footer p{ margin:.3rem 0; }
-footer button{
-  font:inherit; background:none; border:0; color:var(--farbe-tief); cursor:pointer;
-  text-decoration:underline; padding:.2rem;
-}
-@media (prefers-color-scheme: dark){
-  footer button{ color:var(--farbe); }
-}
-
-dialog{
-  border:1px solid var(--linie); border-radius:var(--radius); padding:1.3rem;
-  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
-}
-dialog::backdrop{ background:rgba(19,78,74,.55); }
-dialog h2{ margin-top:0; font-size:1.2rem; color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  dialog h2{ color:var(--farbe); }
-}
-dialog .schluss{ text-align:right; margin-top:1rem; }
-
-.cookie-hinweis{
-  position:fixed; left:var(--abstand); right:var(--abstand); bottom:var(--abstand);
-  max-width:620px; margin:0 auto; background:var(--karte); border:1px solid var(--linie);
-  border-radius:var(--radius); padding:1rem 1.1rem; box-shadow:0 8px 24px rgba(0,0,0,.18);
-  z-index:20;
-}
-.cookie-hinweis .reihe{ display:flex; gap:.6rem; flex-wrap:wrap; margin-top:.7rem; }
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-  clip:rect(0 0 0 0); white-space:nowrap; border:0;
-}
+@keyframes auf{from{opacity:0;transform:translateY(2.2rem)}}
 </style>
 </head>
 <body>
 
 <nav class="navi" aria-label="Hauptnavigation">
-  <span class="marke">Muster GmbH · Weiterbildung</span>
-  <a href="#kurse">Kurse</a>
-  <a href="#ablauf">Ablauf</a>
-  <a href="#team">Lehrende</a>
-  <a href="#fragen">Fragen und Antworten</a>
-  <a href="#anmeldung">Anmeldung</a>
+  <div class="navi-innen">
+    <a class="marke" href="#top"><span class="punkt" aria-hidden="true">✎</span>Muster GmbH · Weiterbildung</a>
+    <div class="navi-links">
+      <a class="link" href="#kurse">Kurse</a>
+      <a class="link" href="#ablauf">Ablauf</a>
+      <a class="link" href="#team">Lehrende</a>
+      <a class="link" href="#fragen">Fragen und Antworten</a>
+      <a class="link" href="#anmeldung">Anmeldung</a>
+    </div>
+    <button id="thema" class="thema-knopf" type="button" aria-label="Hell oder dunkel umschalten">◐</button>
+  </div>
 </nav>
 
-<header class="kopf">
-  <div class="kopf-inhalt">
-    <p class="vorspann">Berufliche Weiterbildung · Düsseldorf</p>
-    <h1>Weiterbilden Sie sich, ohne den Job an den Nagel zu hängen.</h1>
-    <p>Die Muster GmbH bietet Abend- und Wochenendkurse für Berufstätige. Kleine Lerngruppen,
-       klare Themen, realistische Zeitpläne. Die Kurse finden als Präsenz- und Onlineformate statt.</p>
-    <p>Alle Kurse, Termine und Preise auf dieser Seite sind Beispieldaten einer Vorlage.</p>
-    <div class="knopf-reihe">
-      <a class="knopf voll" href="#kurse">Kurse ansehen</a>
-      <a class="knopf rahmen" href="#anmeldung">Direkt anmelden</a>
+<main id="top">
+
+  <header class="wrap held" aria-labelledby="titel-held">
+    <div>
+      <p class="kicker">Berufliche Weiterbildung · Düsseldorf</p>
+      <h1 id="titel-held">Weiterbilden Sie sich, <mark>ohne den Job an den Nagel zu hängen.</mark></h1>
+      <p class="vorspann">Die Muster GmbH bietet Abend- und Wochenendkurse für Berufstätige. Kleine Lerngruppen, klare Themen, realistische Zeitpläne. Die Kurse finden als Präsenz- und Onlineformate statt.</p>
+      <p class="beispiel">Alle Kurse, Termine und Preise auf dieser Seite sind Beispieldaten einer Vorlage.</p>
+      <div class="held-aktionen">
+        <a class="knopf voll" href="#kurse">Kurse ansehen</a>
+        <a class="knopf rahmen" href="#anmeldung">Direkt anmelden</a>
+      </div>
     </div>
-  </div>
-</header>
+    <div class="held-bild">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/bildung-lernen.webp" alt="Beispielbild: Person lernt am Laptop mit Notizheft" width="1280" height="853" style="height:auto">
+      <span class="sticker" aria-hidden="true">Kleine Gruppen</span>
+    </div>
+  </header>
 
-<main>
+  <section class="wrap abschnitt" id="kurse" aria-labelledby="kurse-titel">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Kurse</p>
+      <h2 id="kurse-titel">Kursübersicht</h2>
+      <p>Filtern Sie nach Thema und Niveau. Jede Karte nennt Umfang, Format und den Beispielkurspreis.</p>
+    </div>
 
-  <!-- Kursübersicht mit Filter -->
-  <section id="kurse" aria-labelledby="kurse-titel">
-    <h2 class="abschnitt" id="kurse-titel">Kursübersicht</h2>
-    <p class="einleitung">Filtern Sie nach Thema und Niveau. Jede Karte nennt Umfang, Format und den Beispielkurspreis.</p>
-
-    <div class="filterleiste" role="group" aria-label="Kurse filtern">
+    <div class="filterleiste zeigt" role="group" aria-label="Kurse filtern">
       <span class="etikett" id="thema-etikett">Thema:</span>
       <button type="button" class="filter-chip" data-thema="alle" aria-pressed="true">Alle</button>
       <button type="button" class="filter-chip" data-thema="Sprachen" aria-pressed="false">Sprachen</button>
       <button type="button" class="filter-chip" data-thema="Technik" aria-pressed="false">Technik</button>
       <button type="button" class="filter-chip" data-thema="Verwaltung" aria-pressed="false">Verwaltung</button>
-      <span class="etikett">
-        <label for="niveau-filter">Niveau:</label>
-      </span>
+      <span class="etikett"><label for="niveau-filter">Niveau:</label></span>
       <select id="niveau-filter">
         <option value="alle">Alle Niveaus</option>
         <option value="Einsteiger">Einsteiger</option>
         <option value="Fortgeschritten">Fortgeschritten</option>
       </select>
-      <output id="kurs-zaehler" for="niveau-filter" style="font-size:.85rem;color:var(--text-2);"></output>
+      <output id="kurs-zaehler" for="niveau-filter"></output>
     </div>
 
-    <div class="kurse" id="kurs-liste"></div>
+    <div class="kurse zeigt" id="kurs-liste"></div>
     <p class="leerer-text" id="kurse-leer" hidden>Für diese Filterkombination ist gerade kein Kurs eingetragen. Bitte wählen Sie ein anderes Thema oder Niveau.</p>
 
-    <div class="foerderung">
+    <div class="foerderung zeigt">
       <strong>Fördermöglichkeiten:</strong> [PLATZHALTER] — An dieser Stelle kann später ein neutraler
       Hinweis auf Förderprogramme stehen. Es werden hier keine Zusagen über Förderhöhen oder
       Erstattungen gemacht; bitte informieren Sie sich bei der zuständigen Stelle.
     </div>
+    <div class="zwei-bilder zeigt" style="margin-top:1.2rem;display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,18rem),1fr))">
+      <figure style="margin:0;overflow:hidden;border-radius:var(--radius,1rem)">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/bildung-stifte.webp" width="1280" height="854" loading="lazy" decoding="async" alt="Beispielbild: Schreibstifte und Notizbuch auf einem Tisch" style="width:100%;height:auto;display:block">
+      </figure>
+      <figure style="margin:0;overflow:hidden;border-radius:var(--radius,1rem)">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/wissen.webp" width="800" height="533" loading="lazy" decoding="async" alt="Beispielbild: offenes Buch" style="width:100%;height:auto;display:block">
+      </figure>
+    </div>
   </section>
 
-  <!-- Ablauf -->
-  <section id="ablauf" aria-labelledby="ablauf-titel">
-    <h2 class="abschnitt" id="ablauf-titel">So läuft es ab</h2>
-    <p class="einleitung">Vom ersten Kontakt bis zum Kursende in vier Schritten.</p>
-    <ol class="ablauf">
+  <section class="wrap abschnitt" id="ablauf" aria-labelledby="ablauf-titel">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Ablauf</p>
+      <h2 id="ablauf-titel">So läuft es ab</h2>
+      <p>Vom ersten Kontakt bis zum Kursende in vier Schritten.</p>
+    </div>
+    <ol class="ablauf zeigt">
       <li>
         <span class="nummer" aria-hidden="true">1</span>
         <div>
           <h3>Anmelden</h3>
-          <p>Sie füllen das Anmeldeformular unten aus. Wir bestätigen den Eingang und melden uns mit
-             freien Plätzen und Terminen.</p>
+          <p>Sie füllen das Anmeldeformular unten aus. Wir bestätigen den Eingang und melden uns mit freien Plätzen und Terminen.</p>
         </div>
       </li>
       <li>
         <span class="nummer" aria-hidden="true">2</span>
         <div>
           <h3>Kennenlernen</h3>
-          <p>In einem kurzen Gespräch klären wir Niveau, Ziele und Zeitbudget. Das ist kostenlos und
-             unverbindlich.</p>
+          <p>In einem kurzen Gespräch klären wir Niveau, Ziele und Zeitbudget. Das ist kostenlos und unverbindlich.</p>
         </div>
       </li>
       <li>
         <span class="nummer" aria-hidden="true">3</span>
         <div>
           <h3>Kurs besuchen</h3>
-          <p>Der Unterricht findet abends oder am Wochenende statt, in kleinen Gruppen. Materialien
-             werden im Kurs bereitgestellt.</p>
+          <p>Der Unterricht findet abends oder am Wochenende statt, in kleinen Gruppen. Materialien werden im Kurs bereitgestellt.</p>
         </div>
       </li>
       <li>
         <span class="nummer" aria-hidden="true">4</span>
         <div>
           <h3>Abschlussgespräch</h3>
-          <p>Am Ende besprechen wir, was passt und was fehlt. Auf Wunsch erhalten Sie eine
-             Teilnahmebestätigung.</p>
+          <p>Am Ende besprechen wir, was passt und was fehlt. Auf Wunsch erhalten Sie eine Teilnahmebestätigung.</p>
         </div>
       </li>
     </ol>
   </section>
 
-  <!-- Lehrende -->
-  <section id="team" aria-labelledby="team-titel">
-    <h2 class="abschnitt" id="team-titel">Lehrende</h2>
-    <p class="einleitung">Alle Personen sind Platzhalter. Vor Veröffentlichung echte Namen, Qualifikationen und Fotos einsetzen.</p>
-    <div class="team">
+  <section class="wrap abschnitt" id="team" aria-labelledby="team-titel">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Lehrende</p>
+      <h2 id="team-titel">Die Menschen hinter den Kursen</h2>
+      <p>Alle Personen sind Platzhalter. Vor Veröffentlichung echte Namen, Qualifikationen und Fotos einsetzen.</p>
+    </div>
+    <div class="team zeigt">
       <div class="person">
         <div class="bildchen" role="img" aria-label="Platzhalterbild: Person 1"></div>
         <h3>[PLATZHALTER] Name</h3>
@@ -398,43 +318,43 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
     </div>
   </section>
 
-  <!-- Fragen und Antworten -->
-  <section id="fragen" class="fragen" aria-labelledby="fragen-titel">
-    <h2 class="abschnitt" id="fragen-titel">Fragen und Antworten</h2>
-    <details>
-      <summary>Muss ich Vorkenntnisse mitbringen?</summary>
-      <p>Das steht bei jedem Kurs in der Karte. Einsteigerkurse setzen keine Vorkenntnisse voraus;
-         bei Fortgeschrittenenkursen helfen wir im Kennenlerngespräch, das passende Niveau zu finden.</p>
-    </details>
-    <details>
-      <summary>Wie viel Zeit braucht ein Kurs pro Woche?</summary>
-      <p>Der Umfang steht in jeder Kurskarte, meist zwei bis vier Abendstunden pro Woche.
-         Hausaufgaben fallen nur an, wo es im Kurs ausdrücklich vereinbart wird.</p>
-    </details>
-    <details>
-      <summary>Kann ich online teilnehmen?</summary>
-      <p>Jeder Kurs ist als Präsenz- oder Onlineformat gekennzeichnet. Einige Kurse bieten beides an;
-         fragen Sie im Zweifel gern über das Anmeldeformular nach.</p>
-    </details>
-    <details>
-      <summary>Was passiert mit meinen Daten aus dem Formular?</summary>
-      <p>In dieser Vorlage werden Formulardaten nicht übertragen und nicht gespeichert — die Anmeldung
-         ist eine Demo. Für den späteren Echtbetrieb gehört hier ein Verweis auf die
-         Datenschutzerklärung.</p>
-    </details>
-    <details>
-      <summary>Gibt es Teilnahmebescheinigungen?</summary>
-      <p>Ja, auf Wunsch nach Kursende. Eine Bescheinigung sagt nichts über Prüfungsergebnisse aus und
-         ersetzt keine staatlich geregelte Qualifikation.</p>
-    </details>
+  <section class="wrap abschnitt fragen" id="fragen" aria-labelledby="fragen-titel">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Fragen</p>
+      <h2 id="fragen-titel">Fragen und Antworten</h2>
+    </div>
+    <div class="zeigt">
+      <details>
+        <summary>Muss ich Vorkenntnisse mitbringen?</summary>
+        <p>Das steht bei jedem Kurs in der Karte. Einsteigerkurse setzen keine Vorkenntnisse voraus; bei Fortgeschrittenenkursen helfen wir im Kennenlerngespräch, das passende Niveau zu finden.</p>
+      </details>
+      <details>
+        <summary>Wie viel Zeit braucht ein Kurs pro Woche?</summary>
+        <p>Der Umfang steht in jeder Kurskarte, meist zwei bis vier Abendstunden pro Woche. Hausaufgaben fallen nur an, wo es im Kurs ausdrücklich vereinbart wird.</p>
+      </details>
+      <details>
+        <summary>Kann ich online teilnehmen?</summary>
+        <p>Jeder Kurs ist als Präsenz- oder Onlineformat gekennzeichnet. Einige Kurse bieten beides an; fragen Sie im Zweifel gern über das Anmeldeformular nach.</p>
+      </details>
+      <details>
+        <summary>Was passiert mit meinen Daten aus dem Formular?</summary>
+        <p>In dieser Vorlage werden Formulardaten nicht übertragen und nicht gespeichert — die Anmeldung ist eine Demo. Für den späteren Echtbetrieb gehört hier ein Verweis auf die Datenschutzerklärung.</p>
+      </details>
+      <details>
+        <summary>Gibt es Teilnahmebescheinigungen?</summary>
+        <p>Ja, auf Wunsch nach Kursende. Eine Bescheinigung sagt nichts über Prüfungsergebnisse aus und ersetzt keine staatlich geregelte Qualifikation.</p>
+      </details>
+    </div>
   </section>
 
-  <!-- Anmeldung -->
-  <section id="anmeldung" aria-labelledby="anmeldung-titel">
-    <h2 class="abschnitt" id="anmeldung-titel">Anmeldung</h2>
-    <p class="einleitung">Demo-Formular: Die Eingaben werden nur auf dieser Seite geprüft und nicht gesendet.</p>
+  <section class="wrap abschnitt" id="anmeldung" aria-labelledby="anmeldung-titel">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Anmeldung</p>
+      <h2 id="anmeldung-titel">Anmeldung</h2>
+      <p>Demo-Formular: Die Eingaben werden nur auf dieser Seite geprüft und nicht gesendet.</p>
+    </div>
 
-    <form class="anmeldung" id="anmelde-formular" novalidate>
+    <form class="anmeldung zeigt" id="anmelde-formular" novalidate>
       <div class="feld" id="feld-name">
         <label for="name">Vor- und Nachname</label>
         <input type="text" id="name" name="name" autocomplete="name" required aria-describedby="fehler-name">
@@ -454,15 +374,12 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
       </div>
       <div class="feld" id="feld-nachricht">
         <label for="nachricht">Nachricht (optional)</label>
-        <textarea id="nachricht" name="nachricht" rows="4" maxlength="500"
-                  placeholder="Wünsche zu Terminen, Niveau oder Format …"></textarea>
+        <textarea id="nachricht" name="nachricht" rows="4" maxlength="500" placeholder="Wünsche zu Terminen, Niveau oder Format …"></textarea>
       </div>
-      <div class="feld" id="feld-zustimmung">
-        <label for="zustimmung" style="font-weight:400;">
-          <input type="checkbox" id="zustimmung" required style="width:auto;margin-right:.4rem;"
-                 aria-describedby="fehler-zustimmung">
-          Ich habe die [PLATZHALTER: Datenschutzerklärung] gelesen und bin mit der Verarbeitung
-          meiner Angaben zur Bearbeitung der Anfrage einverstanden.
+      <div class="feld feld-zustimmung" id="feld-zustimmung">
+        <label for="zustimmung">
+          <input type="checkbox" id="zustimmung" required aria-describedby="fehler-zustimmung">
+          <span>Ich habe die [PLATZHALTER: Datenschutzerklärung] gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden.</span>
         </label>
         <p class="fehler" id="fehler-zustimmung">Bitte bestätigen Sie die Einwilligung.</p>
       </div>
@@ -471,16 +388,17 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
         <strong>Demo: nichts wurde gesendet.</strong><br>
         Ihre Eingaben wurden nur lokal geprüft:
         <span id="bestätigung-text"></span>
-        In einer echten Anwendung würde die Anmeldung hier an einen Server übergeben —
-        diese Stelle ist im Quelltext als Kommentar markiert.
+        In einer echten Anwendung würde die Anmeldung hier an einen Server übergeben — diese Stelle ist im Quelltext als Kommentar markiert.
       </div>
     </form>
   </section>
 
-  <!-- Kontakt -->
-  <section aria-labelledby="kontakt-titel">
-    <h2 class="abschnitt" id="kontakt-titel">Kontakt</h2>
-    <div class="kontakt">
+  <section class="wrap abschnitt" aria-labelledby="kontakt-titel" style="padding-top:0">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Kontakt</p>
+      <h2 id="kontakt-titel">Kontakt</h2>
+    </div>
+    <div class="kontakt zeigt">
       <p class="zeile">Telefon: <strong>[Telefonnummer]</strong></p>
       <p class="zeile">E-Mail: <strong>[E-Mail-Adresse]</strong></p>
       <p class="zeile">Adresse: [PLATZHALTER] Muster GmbH, Düsseldorf</p>
@@ -490,7 +408,7 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
 
 </main>
 
-<footer>
+<footer class="fusszeile">
   <p>Muster GmbH — Vorlage mit Beispieldaten · Alle Kurse, Termine und Preise sind erfunden.</p>
   <p>
     <button type="button" data-dialog="dialog-impressum">Impressum</button> ·
@@ -499,8 +417,7 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
 </footer>
 
 <div class="cookie-hinweis" id="cookie-hinweis" role="region" aria-label="Hinweis zu Cookies">
-  <p style="margin:0;font-size:.9rem;">Hinweis (Platzhalter): Diese Vorlage setzt keine Cookies und
-     lädt keine externen Inhalte. Hier könnte später ein echter Cookie-Hinweis stehen.</p>
+  <p>Hinweis (Platzhalter): Diese Vorlage setzt keine Cookies und lädt keine externen Inhalte. Hier könnte später ein echter Cookie-Hinweis stehen.</p>
   <div class="reihe">
     <button type="button" class="knopf leise" id="cookie-ok">Verstanden</button>
   </div>
@@ -508,17 +425,14 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
 
 <dialog id="dialog-impressum" aria-labelledby="impressum-titel">
   <h2 id="impressum-titel">Impressum (Platzhalter)</h2>
-  <p>[PLATZHALTER] Vollständige Anbieterkennzeichnung: Firmenname, Rechtsform, Anschrift,
-     Vertretungsberechtigung, Kontakt, Registereintrag, Umsatzsteuer-ID.
-     Vor Veröffentlichung mit echten Angaben füllen.</p>
+  <p>[PLATZHALTER] Vollständige Anbieterkennzeichnung: Firmenname, Rechtsform, Anschrift, Vertretungsberechtigung, Kontakt, Registereintrag, Umsatzsteuer-ID. Vor Veröffentlichung mit echten Angaben füllen.</p>
   <p>Diese Seite ist eine Vorlage mit Beispieldaten; Kurse, Termine und Preise sind erfunden.</p>
   <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
 </dialog>
 
 <dialog id="dialog-datenschutz" aria-labelledby="datenschutz-titel">
   <h2 id="datenschutz-titel">Datenschutz (Platzhalter)</h2>
-  <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen,
-     Speicherdauer und Betroffenenrechte — vor Veröffentlichung durch einen echten Text ersetzen.</p>
+  <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen, Speicherdauer und Betroffenenrechte — vor Veröffentlichung durch einen echten Text ersetzen.</p>
   <p>Diese Demo überträgt keine Daten, verwendet keine Cookies und keine Tracker.</p>
   <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
 </dialog>
@@ -748,6 +662,14 @@ document.getElementById("cookie-ok").addEventListener("click", function () {
 
 /* ---------- Start ---------- */
 baueKurse();
+// Ergänzung: Hell/Dunkel-Umschalter (Bulma bringt kein JS mit)
+(() => {
+  const wurzel = document.documentElement;
+  wurzel.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.getElementById("thema").addEventListener("click", () => {
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+  });
+})();
 </script>
 </body>
 </html>

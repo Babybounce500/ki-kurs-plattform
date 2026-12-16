@@ -1,201 +1,226 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Pico CSS 2 + Open Props 1 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp — Angebotspreis-Rechner</title>
 <meta name="description" content="Vorlage: Rechner für Angebotspreise nach Leistungsumfang. Schieberegler, Live-Ergebnis mit Aufschlüsselung, Verlauf, Kopieren und Druckansicht. Alle Preise sind Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1/open-props.min.css">
 <style>
-/* Farb- und Layout-Variablen: Hauptfarbe Blau #2563eb, App-Layout mit Panel links und Ergebnis rechts */
+/* ============================================================
+   Werkstatt-Optik: kühles Grau, Tinten-Grün, Petrol-Akzent.
+   Design-Token aus Open Props, Basis Pico 2 (data-theme hell/dunkel).
+   ============================================================ */
+
+/* --- Eigene Token je Theme --- */
 :root{
-  --farbe:#2563eb; --farbe-dunkel:#1d4ed8; --farbe-flaeche:#dbeafe;
-  --text:#0f172a; --text-2:#64748b;
-  --hintergrund:#eef2f7; --karte:#ffffff; --linie:#cbd5e1;
-  --ok:#047857; --warn:#b45309;
-  --radius:10px; --abstand:1rem;
-  --schrift:"Trebuchet MS",system-ui,-apple-system,sans-serif;
+  --grund:#edf2f0; --grund-tief:#e2eae7; --karte:#fbfdfc;
+  --tinte:#152b26; --tinte-leise:#51655f; --linie:#c7d5d0;
+  --akzent:#0b7a63; --akzent-stark:#07604e; --akzent-flaeche:#d9ece6;
+  --akzent-kontrast:#f4fbf9;
+  --ok:#1c6b45; --ok-flaeche:#d9efe2; --schlecht:#93312c; --schlecht-flaeche:#f6dfdd;
+  --dunkelfeld:#122a24; --dunkelfeld-text:#d9efe8; --inline-code:#07564a;
+  --radius:12px;
+  --schrift-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --schrift-zahl:"Cascadia Code","SF Mono",Consolas,Menlo,monospace;
+  --schatten:0 1px 2px rgb(21 43 38 / .05),0 12px 32px -20px rgb(21 43 38 / .4);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --text:#e2e8f0; --text-2:#94a3b8;
-    --hintergrund:#0b1220; --karte:#16233b; --linie:#334155;
-    --farbe-flaeche:#1e3a5f;
-  }
+[data-theme=dark]{
+  --grund:#0e1614; --grund-tief:#141f1c; --karte:#182420;
+  --tinte:#e2efea; --tinte-leise:#9db3ac; --linie:#2d3f39;
+  --akzent:#4cc29a; --akzent-stark:#7ad4b4; --akzent-flaeche:#1d332c;
+  --akzent-kontrast:#08211a;
+  --ok:#7fd3a8; --ok-flaeche:#163023;
+  --schlecht:#f0a49f; --schlecht-flaeche:#3a1f1d;
+  --dunkelfeld:#0a1210; --dunkelfeld-text:#cfe8df; --inline-code:#8fe0c3;
+  --schatten:0 1px 2px rgb(0 0 0 / .45),0 12px 32px -20px rgb(0 0 0 / .8);
+  color-scheme:dark;
 }
-*{ box-sizing:border-box; }
-body{
-  margin:0; font-family:var(--schrift); background:var(--hintergrund); color:var(--text);
-  line-height:1.55; font-size:16px;
-}
-:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
+[data-theme=light]{ color-scheme:light; }
 
-/* Kopfzeile als schmale App-Leiste */
-.kopf{
-  background:var(--farbe); color:#fff; padding:.7rem var(--abstand);
-  display:flex; flex-wrap:wrap; align-items:center; gap:.6rem .9rem;
-  position:sticky; top:0; z-index:5;
+/* --- Pico auf die eigene Farbwelt setzen --- */
+:root:not([data-theme=dark]),[data-theme=light]{
+  --pico-background-color:var(--grund);
+  --pico-color:var(--tinte);
+  --pico-muted-color:var(--tinte-leise);
+  --pico-muted-border-color:var(--linie);
+  --pico-h1-color:var(--tinte);
+  --pico-h2-color:var(--tinte);
+  --pico-h3-color:var(--tinte);
+  --pico-primary:var(--akzent);
+  --pico-primary-background:var(--akzent);
+  --pico-primary-border:var(--akzent-stark);
+  --pico-primary-hover:var(--akzent-stark);
+  --pico-primary-hover-background:var(--akzent-stark);
+  --pico-primary-focus:rgb(11 122 99 / .35);
+  --pico-primary-inverse:var(--akzent-kontrast);
+  --pico-border-radius:9px;
+  --pico-form-element-background-color:var(--karte);
+  --pico-form-element-border-color:var(--linie);
+  --pico-form-element-active-border-color:var(--akzent);
+  --pico-form-element-focus-color:rgb(11 122 99 / .25);
+  --pico-form-element-placeholder-color:var(--tinte-leise);
+  --pico-range-thumb-color:var(--akzent);
+  --pico-range-active-color:var(--akzent-flaeche);
+  --pico-range-track-color:var(--linie);
 }
-.kopf h1{ font-size:1.1rem; margin:0; flex:1 1 auto; }
-.kopf .abzeichen{
-  font-size:.75rem; background:rgba(255,255,255,.18); border-radius:999px; padding:.2rem .7rem;
+[data-theme=dark]{
+  --pico-background-color:var(--grund);
+  --pico-color:var(--tinte);
+  --pico-muted-color:var(--tinte-leise);
+  --pico-muted-border-color:var(--linie);
+  --pico-h1-color:var(--tinte);
+  --pico-h2-color:var(--tinte);
+  --pico-h3-color:var(--tinte);
+  --pico-primary:var(--akzent);
+  --pico-primary-background:var(--akzent);
+  --pico-primary-border:var(--akzent-stark);
+  --pico-primary-hover:var(--akzent-stark);
+  --pico-primary-hover-background:var(--akzent-stark);
+  --pico-primary-focus:rgb(76 194 154 / .4);
+  --pico-primary-inverse:var(--akzent-kontrast);
+  --pico-border-radius:9px;
+  --pico-form-element-background-color:var(--grund-tief);
+  --pico-form-element-border-color:var(--linie);
+  --pico-form-element-active-border-color:var(--akzent);
+  --pico-form-element-focus-color:rgb(76 194 154 / .3);
+  --pico-form-element-placeholder-color:var(--tinte-leise);
+  --pico-range-thumb-color:var(--akzent);
+  --pico-range-active-color:var(--akzent-flaeche);
+  --pico-range-track-color:var(--linie);
 }
-main{
-  max-width:1080px; margin:0 auto; padding:1rem var(--abstand) 3rem;
-  display:grid; gap:1rem;
-}
+
+/* --- Grund --- */
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--schrift-text);background:var(--grund);color:var(--tinte);line-height:1.6;font-size:16px}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px;border-radius:4px}
+a{color:var(--akzent)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0;margin:-1px;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* --- Kopfzeile als schmale App-Leiste --- */
+.kopf{position:sticky;top:0;z-index:10;background:color-mix(in oklab,var(--grund) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--linie)}
+.kopf-inhalt{max-width:1080px;margin:0 auto;padding:.5rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .8rem}
+.kopf h1{font-size:1.08rem;margin:0;font-weight:800;letter-spacing:-.02em}
+.kopf h1 .punkt{color:var(--akzent)}
+.abzeichen{font-size:.74rem;font-weight:600;background:var(--akzent-flaeche);color:var(--akzent-stark);border:1px solid color-mix(in oklab,var(--akzent) 35%,transparent);border-radius:999px;padding:.25rem .7rem;white-space:nowrap}
+.thema-knopf{width:44px;height:44px;padding:0;margin-left:auto;margin-bottom:0;display:grid;place-items:center;font-size:1.05rem;line-height:1;border-radius:10px;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);cursor:pointer;transition:transform 180ms var(--op-ease-3,ease),border-color 180ms}
+.thema-knopf:hover{border-color:var(--akzent);transform:rotate(-14deg)}
+
+main{max-width:1080px;margin:0 auto;padding:1rem 1rem 3rem;display:grid;gap:1rem}
 @media (min-width:900px){
-  main{ grid-template-columns:minmax(0,5fr) minmax(0,4fr); align-items:start; }
-  .spalte-ergebnis{ position:sticky; top:4.2rem; }
+  main{grid-template-columns:minmax(0,5fr) minmax(0,4fr);align-items:start}
+  .spalte-ergebnis{position:sticky;top:4.4rem}
+}
+section{scroll-margin-top:4.5rem}
+
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:1rem;box-shadow:var(--schatten)}
+.karte h2{font-size:1.05rem;margin:0 0 .4rem}
+.karte > p.hinweis{font-size:.87rem;color:var(--tinte-leise);margin:.2rem 0 .8rem}
+
+/* --- Einblenden beim Scrollen --- */
+@media (prefers-reduced-motion:no-preference){
+  .versteckt-start{opacity:0;transform:translateY(1rem);transition:opacity .55s var(--op-ease-3,ease),transform .55s var(--op-ease-3,ease)}
+  .sichtbar{opacity:1;transform:none}
+  .karte{transition:transform .25s var(--op-ease-3,ease),box-shadow .25s,border-color .25s}
+  .karte:hover{border-color:var(--akzent)}
 }
 
-.karte{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1rem 1.1rem; margin-bottom:1rem;
-}
-.karte h2{ font-size:1.05rem; margin:0 0 .4rem; }
-.karte > p.hinweis{ font-size:.88rem; color:var(--text-2); margin:.2rem 0 .8rem; }
+/* --- Regler --- */
+.regler{margin:1rem 0 1.2rem}
+.regler .zeile{display:flex;justify-content:space-between;align-items:baseline;gap:.6rem;flex-wrap:wrap}
+.regler label{font-weight:700;font-size:.95rem}
+.regler output{font-family:var(--schrift-zahl);font-variant-numeric:tabular-nums;font-weight:700;color:var(--akzent-stark);background:var(--akzent-flaeche);border-radius:8px;padding:.15rem .6rem}
+.regler input[type="range"]{width:100%;accent-color:var(--akzent);margin-top:.5rem;min-height:44px}
+.regler .skala{display:flex;justify-content:space-between;font-size:.74rem;color:var(--tinte-leise)}
 
-/* Regler */
-.regler{ margin:.9rem 0 1.1rem; }
-.regler .zeile{ display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap; }
-.regler label{ font-weight:700; }
-.regler output{ font-variant-numeric:tabular-nums; font-weight:700; color:var(--farbe-dunkel); }
-@media (prefers-color-scheme: dark){
-  .regler output{ color:#93c5fd; }
-}
-.regler input[type="range"]{ width:100%; accent-color:var(--farbe); margin-top:.35rem; }
-.regler .skala{ display:flex; justify-content:space-between; font-size:.75rem; color:var(--text-2); }
+/* --- Auswahl-Chips (Radio/Kontrollkästchen) --- */
+.feldgruppe{margin:1rem 0 1.2rem;border:0;padding:0}
+.feldgruppe legend{font-weight:700;padding:0;margin-bottom:.45rem;font-size:.95rem}
+.auswahl{display:flex;flex-wrap:wrap;gap:.45rem}
+.auswahl label.chip{display:inline-flex;align-items:center;gap:.4rem;border:1px solid var(--linie);border-radius:999px;padding:.5rem .95rem;cursor:pointer;font-size:.9rem;font-weight:600;background:var(--grund);user-select:none;min-height:44px;transition:border-color 150ms,background 150ms}
+.auswahl label.chip:hover{border-color:var(--akzent)}
+.auswahl label.chip:has(input:checked){background:var(--akzent-flaeche);border-color:var(--akzent);color:var(--akzent-stark)}
+.auswahl input{accent-color:var(--akzent);margin:0;width:1.1rem;height:1.1rem;flex:none}
+select.feld{font:inherit;min-height:44px;padding:.5rem .7rem;border:1px solid var(--linie);border-radius:9px;background:var(--karte);color:var(--tinte);max-width:100%;width:100%}
+.feldgruppe > label[for="eiligkeit"]{display:block;font-weight:700;font-size:.95rem;margin-bottom:.4rem}
 
-.feldgruppe{ margin:.9rem 0 1.1rem; }
-.feldgruppe legend{ font-weight:700; padding:0; margin-bottom:.4rem; }
-.auswahl{
-  display:flex; flex-wrap:wrap; gap:.4rem;
-}
-.auswahl label.chip{
-  border:1px solid var(--linie); border-radius:999px; padding:.4rem .8rem; cursor:pointer;
-  font-size:.9rem; background:var(--hintergrund); user-select:none;
-}
-.auswahl input{ accent-color:var(--farbe); margin-right:.35rem; }
-.auswahl label.chip:hover{ border-color:var(--farbe); }
-select.feld, input.feld{
-  font:inherit; padding:.5rem .7rem; border:1px solid var(--linie); border-radius:8px;
-  background:var(--karte); color:var(--text); max-width:100%;
-}
+/* --- Formel-Karte mit Bild --- */
+.formel-bild{width:100%;height:auto;border-radius:9px;border:1px solid var(--linie);aspect-ratio:16/7;object-fit:cover;margin-bottom:.9rem;display:block}
 
-/* Ergebnis */
-.ergebnis-box{
-  background:var(--farbe-flaeche); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1rem; text-align:center;
-}
-@media (prefers-color-scheme: dark){
-  .ergebnis-box{ background:var(--farbe-flaeche); }
-}
-.ergebnis-box .gross{
-  font-size:2.1rem; font-weight:800; font-variant-numeric:tabular-nums; margin:.1rem 0;
-}
-.ergebnis-box .unterzeile{ font-size:.85rem; color:var(--text-2); }
+/* --- Ergebnis --- */
+.ergebnis-box{background:var(--akzent-flaeche);border:1px solid color-mix(in oklab,var(--akzent) 35%,transparent);border-radius:var(--radius);padding:1rem;text-align:center}
+.ergebnis-box .gross{font-family:var(--schrift-zahl);font-size:clamp(1.7rem,4vw,2.2rem);font-weight:800;font-variant-numeric:tabular-nums;margin:.1rem 0;color:var(--akzent-stark)}
+.ergebnis-box .unterzeile{font-size:.84rem;color:var(--tinte-leise)}
 
-table.aufschluesselung{
-  width:100%; border-collapse:collapse; font-size:.92rem; margin-top:.9rem;
-}
-table.aufschluesselung th, table.aufschluesselung td{
-  padding:.45rem .5rem; border-bottom:1px solid var(--linie); text-align:left;
-}
-table.aufschluesselung td.zahl, table.aufschluesselung th.zahl{
-  text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap;
-}
-table.aufschluesselung tfoot td{ font-weight:800; border-top:2px solid var(--text); border-bottom:0; }
-table.aufschluesselung tfoot td.brutto{ color:var(--farbe-dunkel); font-size:1.05rem; }
-@media (prefers-color-scheme: dark){
-  table.aufschluesselung tfoot td.brutto{ color:#93c5fd; }
-}
+table.aufschluesselung{width:100%;border-collapse:collapse;font-size:.9rem;margin-top:1rem}
+table.aufschluesselung th,table.aufschluesselung td{padding:.45rem .5rem;border-bottom:1px solid var(--linie);text-align:left}
+table.aufschluesselung td.zahl,table.aufschluesselung th.zahl{text-align:right;font-variant-numeric:tabular-nums;font-family:var(--schrift-zahl);white-space:nowrap}
+table.aufschluesselung tfoot td{font-weight:800;border-top:2px solid var(--tinte);border-bottom:0}
+table.aufschluesselung tfoot td.brutto{color:var(--akzent-stark);font-size:1.05rem}
 
-.knopfleiste{ display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.9rem; }
-button.knopf{
-  font:inherit; cursor:pointer; border-radius:8px; padding:.55rem .95rem;
-  border:1px solid var(--linie); background:var(--karte); color:var(--text);
-}
-button.knopf:hover{ border-color:var(--farbe); color:var(--farbe-dunkel); }
-button.knopf.haupt{
-  background:var(--farbe); border-color:var(--farbe); color:#fff; font-weight:700;
-}
-button.knopf.haupt:hover{ background:var(--farbe-dunkel); color:#fff; }
-button.knopf.klein{ padding:.3rem .7rem; font-size:.85rem; }
+/* --- Knöpfe und Meldungen --- */
+.knopfleiste{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
+button.knopf{font:inherit;cursor:pointer;border-radius:9px;padding:.6rem 1rem;min-height:44px;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);font-weight:600;margin-bottom:0;transition:border-color 150ms,color 150ms,background 150ms}
+button.knopf:hover{border-color:var(--akzent);color:var(--akzent-stark)}
+button.knopf.haupt{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-kontrast);font-weight:700}
+button.knopf.haupt:hover{background:var(--akzent-stark);color:var(--akzent-kontrast)}
+button.knopf.klein{padding:.35rem .75rem;min-height:36px;font-size:.84rem}
 
-.meldung{
-  margin:.7rem 0 0; padding:.6rem .8rem; border-radius:8px; font-size:.9rem; display:none;
-}
-.meldung.zeigen{ display:block; }
-.meldung.gut{ background:#d1fae5; color:#065f46; }
-.meldung.schlecht{ background:#fee2e2; color:#991b1b; }
-@media (prefers-color-scheme: dark){
-  .meldung.gut{ background:#064e3b; color:#d1fae5; }
-  .meldung.schlecht{ background:#450a0a; color:#fecaca; }
-}
+.meldung{margin:.8rem 0 0;padding:.65rem .85rem;border-radius:9px;font-size:.9rem;display:none}
+.meldung.zeigen{display:block}
+.meldung.gut{background:var(--ok-flaeche);color:var(--ok);border:1px solid color-mix(in oklab,var(--ok) 40%,transparent)}
+.meldung.schlecht{background:var(--schlecht-flaeche);color:var(--schlecht);border:1px solid color-mix(in oklab,var(--schlecht) 40%,transparent)}
 
-/* Verlauf */
-ul.verlauf{ list-style:none; margin:.5rem 0 0; padding:0; }
-ul.verlauf li{
-  border:1px solid var(--linie); border-radius:8px; padding:.55rem .7rem; margin-bottom:.45rem;
-  display:flex; flex-wrap:wrap; gap:.4rem .7rem; align-items:center; font-size:.9rem;
-}
-ul.verlauf li .wann{ color:var(--text-2); font-size:.8rem; flex-basis:100%; }
-ul.verlauf li .betrag{ font-weight:700; font-variant-numeric:tabular-nums; }
-ul.verlauf .stoss{ margin-left:auto; display:flex; gap:.35rem; }
+/* --- Verlauf --- */
+ul.verlauf{list-style:none;margin:.5rem 0 0;padding:0}
+ul.verlauf li{border:1px solid var(--linie);border-radius:9px;padding:.55rem .75rem;margin-bottom:.45rem;display:flex;flex-wrap:wrap;gap:.4rem .7rem;align-items:center;font-size:.9rem;background:var(--grund)}
+ul.verlauf li .wann{color:var(--tinte-leise);font-size:.78rem;flex-basis:100%;font-variant-numeric:tabular-nums}
+ul.verlauf li .betrag{font-weight:700;font-variant-numeric:tabular-nums}
+ul.verlauf .stoss{margin-left:auto;display:flex;gap:.35rem}
 
-/* Formeln erklaert */
-dl.formeln dt{ font-weight:700; margin-top:.7rem; }
-dl.formeln dd{ margin:.15rem 0 0; }
-dl.formeln code{
-  display:inline-block; background:var(--hintergrund); border:1px solid var(--linie);
-  border-radius:6px; padding:.15rem .5rem; font-size:.88rem;
-}
-details.weiter{ margin-top:.8rem; font-size:.9rem; color:var(--text-2); }
-details.weiter summary{ cursor:pointer; color:var(--farbe-dunkel); }
-@media (prefers-color-scheme: dark){
-  details.weiter summary{ color:#93c5fd; }
-}
+/* --- Formeln erklaert --- */
+dl.formeln dt{font-weight:700;margin-top:.7rem}
+dl.formeln dd{margin:.15rem 0 0;font-size:.92rem}
+dl.formeln code{display:inline-block;background:var(--grund);border:1px solid var(--linie);border-radius:6px;padding:.15rem .5rem;font-size:.86rem;font-family:var(--schrift-zahl);color:var(--inline-code)}
+details.weiter{margin-top:.9rem;font-size:.9rem;color:var(--tinte-leise)}
+details.weiter summary{cursor:pointer;color:var(--akzent-stark);font-weight:600;min-height:44px;display:flex;align-items:center}
 
-.hinweis-box{
-  border-left:4px solid var(--warn); background:var(--karte); border-radius:0 var(--radius) var(--radius) 0;
-  padding:.7rem .9rem; font-size:.9rem; margin:1rem 0;
-}
+.hinweis-box{background:var(--karte);border:1px solid var(--linie);border-left:4px solid var(--akzent);border-radius:0 var(--radius) var(--radius) 0;padding:.75rem .95rem;font-size:.9rem;margin:0;color:var(--tinte-leise)}
+.hinweis-box strong{color:var(--tinte)}
 
-footer{
-  text-align:center; color:var(--text-2); font-size:.85rem; padding:1.2rem;
-}
-footer a{ color:var(--farbe-dunkel); }
-@media (prefers-color-scheme: dark){
-  footer a{ color:#93c5fd; }
-}
+footer{text-align:center;color:var(--tinte-leise);font-size:.85rem;padding:1.2rem 1rem 2rem}
+footer button.knopf{margin-bottom:0}
 
-dialog{
-  border:1px solid var(--linie); border-radius:var(--radius); padding:1.2rem;
-  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
-}
-dialog::backdrop{ background:rgba(2,8,23,.6); }
-dialog h2{ margin-top:0; font-size:1.1rem; }
-dialog .schluss{ margin-top:1rem; text-align:right; }
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:560px;width:calc(100% - 2rem);background:var(--karte);color:var(--tinte);box-shadow:var(--schatten)}
+dialog::backdrop{background:rgb(6 14 12 / .62);backdrop-filter:blur(3px)}
+dialog h2{margin-top:0;font-size:1.1rem}
+dialog .schluss{margin-top:1rem;text-align:right}
+dialog .schluss button{margin-bottom:0}
 
 /* Druckansicht: nur Eingaben-Steuerung und Verlauf ausblenden */
 @media print{
-  .kopf, .spalte-eingabe, .knopfleiste, footer, .hinweis-box, details.weiter{ display:none !important; }
-  body{ background:#fff; color:#000; font-size:12pt; }
-  .karte{ border:0; padding:.2rem 0; margin:0; break-inside:avoid; }
-  .spalte-ergebnis{ position:static; }
-  main{ display:block; max-width:none; padding:0; }
+  .kopf,.spalte-eingabe,.knopfleiste,footer,.hinweis-box,details.weiter,.formel-bild{display:none !important}
+  body{background:#fff;color:#000;font-size:12pt}
+  .karte{border:0;box-shadow:none;padding:.2rem 0;margin:0;break-inside:avoid}
+  .spalte-ergebnis{position:static}
+  main{display:block;max-width:none;padding:0}
 }
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-  clip:rect(0 0 0 0); white-space:nowrap; border:0;
+@media (max-width:899px){
+  .spalte-eingabe,.spalte-ergebnis{min-width:0}
 }
 </style>
 </head>
 <body>
 
 <header class="kopf">
-  <h1>MeineApp · Angebotspreis-Rechner</h1>
-  <span class="abzeichen">Beispielrechnung · keine Bindung</span>
+  <div class="kopf-inhalt">
+    <h1>MeineApp<span class="punkt"> · </span>Angebotspreis-Rechner</h1>
+    <span class="abzeichen">Beispielrechnung · keine Bindung</span>
+    <button type="button" class="thema-knopf" id="thema" aria-label="Zwischen hellem und dunklem Aussehen wechseln" title="Hell/Dunkel umschalten">◐</button>
+  </div>
 </header>
 
 <main>
@@ -238,7 +263,7 @@ dialog .schluss{ margin-top:1rem; text-align:right; }
         </fieldset>
 
         <div class="feldgruppe">
-          <label for="eiligkeit" style="font-weight:700;">Termindringlichkeit</label><br>
+          <label for="eiligkeit">Termindringlichkeit</label>
           <select class="feld" id="eiligkeit" name="eiligkeit">
             <option value="normal">Normaler Terminplan (kein Zuschlag)</option>
             <option value="eilig">Eilig (Zuschlag)</option>
@@ -250,6 +275,7 @@ dialog .schluss{ margin-top:1rem; text-align:right; }
 
     <section class="karte" aria-labelledby="titel-formeln">
       <h2 id="titel-formeln">So wird gerechnet</h2>
+      <img class="formel-bild" src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/dashboard.webp" width="1120" height="490" alt="Abstrakte Illustration: Diagramme und Kennzahlen auf dunkelblauem Grund">
       <p class="hinweis">Es wird durchgehend mit ganzen Cent-Beträgen gerechnet; jedes Zwischenergebnis wird auf ganze Cent gerundet, damit sich keine Rundungsfehler aufsummieren.</p>
       <dl class="formeln">
         <dt>1. Zwischensumme</dt>
@@ -750,6 +776,41 @@ document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
 /* ---------- Start ---------- */
 rechneNeu();
 baueVerlauf();
+</script>
+<script>
+/* Ergänzung (Original-Script unangetastet): Hell/Dunkel-Umschalter (id thema)
+   mit Merken im localStorage und sanftem Einblenden der Karten beim Scrollen. */
+(function () {
+  "use strict";
+  var wurzel = document.documentElement;
+  var SCHLUESSEL = "meineapp-rechner-theme-v1";
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(SCHLUESSEL); } catch (e) { /* ohne Speicher weiter */ }
+  if (gespeichert === "dark" || gespeichert === "light") {
+    wurzel.dataset.theme = gespeichert;
+  } else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) {
+    wurzel.dataset.theme = "dark";
+  }
+  document.getElementById("thema").addEventListener("click", function () {
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(SCHLUESSEL, wurzel.dataset.theme); } catch (e) { /* ohne Speicher weiter */ }
+  });
+
+  /* Einblenden beim Scrollen (ohne prefers-reduced-motion) */
+  var karten = document.querySelectorAll("main section, main .hinweis-box");
+  var reduziert = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduziert) { return; }
+  karten.forEach(function (karte) { karte.classList.add("versteckt-start"); });
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (eintrag) {
+      if (eintrag.isIntersecting) {
+        eintrag.target.classList.add("sichtbar");
+        beobachter.unobserve(eintrag.target);
+      }
+    });
+  }, { threshold: 0.06 });
+  karten.forEach(function (karte) { beobachter.observe(karte); });
+})();
 </script>
 </body>
 </html>

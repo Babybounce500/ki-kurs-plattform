@@ -1,175 +1,226 @@
 <!DOCTYPE html>
+<!-- Framework: Tailwind v4 per Browser-CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Das Browser-Script ist nur zum Entwickeln gedacht. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Immo Muster GmbH — Objekte und kostenlose Bewertung</title>
 <meta name="description" content="Vorlage: Maklerbüro-Website mit Objektliste aus Beispieldaten, Filtern nach Ort, Preis und Zimmern, Detail-Dialog und Bewertungsanfrage für Eigentümer.">
-<style>
-:root{
-  --farbe:#2563eb; --farbe-dunkel:#1e40af; --farbe-hell:#dbeafe; --akzent:#1d4ed8;
-  --text:#111827; --text-2:#4b5563; --hintergrund:#f8fafc; --karte:#ffffff; --linie:#cbd5e1;
-  --fehler:#b91c1c; --ok:#15803d; --radius:14px; --abstand:1rem;
-  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+/* ===== Design-Token: Tannengrün + Messing, warmes Papier ===== */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(96.5% .013 100), oklch(15.5% .016 165));
+  --surface: light-dark(oklch(100% 0 0), oklch(21% .02 165));
+  --ink: light-dark(oklch(23% .035 168), oklch(94% .012 105));
+  --muted: light-dark(oklch(44% .03 168), oklch(73% .025 105));
+  --line: light-dark(oklch(23% .035 168 / .14), oklch(94% .012 105 / .15));
+  --brand: light-dark(oklch(40% .085 162), oklch(75% .1 163));
+  --on-brand: light-dark(oklch(98% .008 105), oklch(16% .03 168));
+  --gold: light-dark(oklch(58% .105 80), oklch(79% .12 88));
+  /* Von den SVG-Platzhaltern im Original-Script genutzte Variablen */
+  --farbe: var(--brand);
+  --akzent: light-dark(oklch(52% .095 158), oklch(66% .11 160));
+  --farbe-dunkel: light-dark(oklch(29% .07 165), oklch(58% .095 162));
+  --farbe-hell: light-dark(oklch(90% .04 120), oklch(31% .035 168));
 }
-@media (prefers-color-scheme: dark){
-  :root{ --farbe:#60a5fa; --farbe-dunkel:#bfdbfe; --farbe-hell:#1e3a8a; --akzent:#93c5fd;
-         --text:#e5e7eb; --text-2:#94a3b8; --hintergrund:#0f172a; --karte:#1e293b; --linie:#334155;
-         --fehler:#fca5a5; --ok:#4ade80; }
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --color-gold: var(--gold);
+  --font-display: "Segoe UI Variable Display", "Avenir Next", "Segoe UI", system-ui, sans-serif;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
 }
-*{ box-sizing:border-box }
-body{ margin:0; font-family:var(--schrift); background:var(--hintergrund); color:var(--text); line-height:1.6 }
-:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px }
-.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 }
-h1,h2,h3{ line-height:1.25 }
-h2{ font-size:1.5rem; margin:0 0 .4rem }
-h3{ font-size:1.05rem; margin:0 0 .3rem }
-p{ margin:.4rem 0 }
-.kopf{ background:var(--karte); border-bottom:1px solid var(--linie) }
-.kopf-innen{ max-width:1080px; margin:0 auto; padding:.7rem var(--abstand); display:flex; flex-wrap:wrap; gap:.6rem 1rem; align-items:center; justify-content:space-between }
-.marke{ display:flex; align-items:center; gap:.55rem; font-weight:800; font-size:1.1rem; text-decoration:none; color:var(--text) }
-.marke svg{ width:2rem; height:2rem }
-.navi{ display:flex; flex-wrap:wrap; gap:.2rem .4rem }
-.navi a{ color:var(--text-2); text-decoration:none; padding:.4rem .6rem; border-radius:8px; font-size:.95rem }
-.navi a:hover{ background:var(--farbe-hell); color:var(--farbe-dunkel) }
-.held{ background:linear-gradient(160deg, var(--farbe-dunkel), var(--farbe)); color:#fff }
-@media (prefers-color-scheme: dark){ .held{ background:linear-gradient(160deg,#172554,#1e3a8a); color:#eff6ff } }
-.held-innen{ max-width:1080px; margin:0 auto; padding:2.4rem var(--abstand) 2.6rem }
-.held h1{ font-size:1.8rem; margin:0 0 .5rem }
-.held p.leitsatz{ max-width:34rem; font-size:1.05rem; margin:0 0 1.2rem }
-.suchbox{ background:var(--karte); color:var(--text); border-radius:var(--radius); padding:1rem; display:grid; gap:.7rem; max-width:46rem; box-shadow:0 10px 30px rgba(15,23,42,.25) }
-@media (min-width:720px){ .suchbox{ grid-template-columns:2fr 1fr 1fr auto; align-items:end } }
-.feld label{ display:block; font-size:.8rem; font-weight:700; color:var(--text-2); margin-bottom:.25rem; text-transform:uppercase; letter-spacing:.04em }
-.feld input, .feld select, form textarea{ width:100%; font:inherit; padding:.55rem .7rem; border:1px solid var(--linie); border-radius:8px; background:var(--hintergrund); color:var(--text) }
-button.knopf{ font:inherit; font-weight:700; border:0; border-radius:9px; padding:.62rem 1.1rem; background:var(--farbe); color:#fff; cursor:pointer }
-@media (prefers-color-scheme: dark){ button.knopf{ color:#0b1220 } }
-button.knopf:hover{ background:var(--akzent) }
-button.rahmen{ font:inherit; border:1px solid var(--linie); background:var(--karte); color:var(--text); border-radius:9px; padding:.55rem .9rem; cursor:pointer }
-button.rahmen:hover{ border-color:var(--farbe); color:var(--farbe-dunkel) }
-main{ max-width:1080px; margin:0 auto; padding:0 var(--abstand) 3rem }
-section{ padding:1.8rem 0 .4rem }
-.streifen-titel{ display:flex; align-items:baseline; gap:.8rem; flex-wrap:wrap; margin-bottom:.8rem }
-.zaehler{ color:var(--text-2); font-size:.95rem }
-.filterreihe{ display:flex; flex-wrap:wrap; gap:.7rem; align-items:end; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:.9rem; margin-bottom:1rem }
-.filterreihe .feld{ flex:1 1 9rem }
-.filterreihe button{ align-self:end }
-.objekt-raster{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)) }
-.objekt{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden; display:flex; flex-direction:column }
-.objekt figure{ margin:0; position:relative }
-.objekt figure svg{ display:block; width:100%; height:auto }
-.preisschild{ position:absolute; left:.7rem; bottom:.7rem; background:var(--karte); color:var(--text); font-weight:800; font-size:.9rem; padding:.25rem .6rem; border-radius:8px; border:1px solid var(--linie) }
-.objekt-innen{ padding:.85rem .9rem 1rem; display:flex; flex-direction:column; gap:.35rem; flex:1 }
-.objekt-innen ul{ list-style:none; display:flex; flex-wrap:wrap; gap:.3rem .8rem; margin:.1rem 0 .5rem; padding:0; color:var(--text-2); font-size:.9rem }
-.objekt-innen button{ margin-top:auto; align-self:start }
-.leer{ color:var(--text-2); background:var(--karte); border:1px dashed var(--linie); border-radius:var(--radius); padding:1.4rem; text-align:center }
-.ablauf{ counter-reset:schritt; list-style:none; margin:.6rem 0 0; padding:0; display:grid; gap:.8rem }
-@media (min-width:700px){ .ablauf{ grid-template-columns:repeat(2,1fr) } }
-.ablauf li{ counter-increment:schritt; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1rem 1rem 1rem 3.4rem; position:relative }
-.ablauf li::before{ content:counter(schritt); position:absolute; left:1rem; top:1rem; width:1.7rem; height:1.7rem; border-radius:50%; background:var(--farbe); color:#fff; font-weight:800; display:grid; place-items:center }
-@media (prefers-color-scheme: dark){ .ablauf li::before{ color:#0b1220 } }
-.grossformular{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem; max-width:44rem }
-.grossformular .zeile{ display:grid; gap:.8rem; margin-bottom:.8rem }
-@media (min-width:680px){ .grossformular .zeile.zwei{ grid-template-columns:1fr 1fr } }
-.grossformular label{ display:block; font-weight:700; font-size:.9rem; margin-bottom:.2rem }
-.grossformular .pflicht{ color:var(--fehler) }
-.grossformular small{ color:var(--text-2) }
-.hinweis{ border-left:4px solid var(--farbe); background:var(--farbe-hell); border-radius:8px; padding:.7rem .9rem; font-size:.95rem; margin:0 0 .9rem }
-.fehlermeldung{ display:none; background:var(--fehler); color:#fff; border-radius:8px; padding:.6rem .8rem; margin-bottom:.8rem; font-size:.95rem }
-.fehlermeldung.sichtbar{ display:block }
-.bestätigung{ display:none; background:var(--ok); color:#fff; border-radius:8px; padding:.7rem .9rem; margin-bottom:.8rem; font-weight:700 }
-@media (prefers-color-scheme: dark){ .bestätigung{ color:#06210f } }
-.bestätigung.sichtbar{ display:block }
-.team-raster{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(220px,1fr)); margin-top:.8rem }
-.teamkarte{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1rem; text-align:center }
-.teamkarte svg{ width:5rem; height:5rem; border-radius:50%; display:block; margin:0 auto .6rem }
-.teamkarte .rolle{ color:var(--text-2); font-size:.9rem }
-.kontakt-raster{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fit,minmax(230px,1fr)) }
-.kontaktkarte{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1rem }
-.kontaktkarte a{ color:var(--farbe-dunkel); font-weight:700 }
-dialog{ border:0; border-radius:var(--radius); padding:0; max-width:38rem; width:calc(100% - 2rem); background:var(--karte); color:var(--text) }
-dialog::backdrop{ background:rgba(15,23,42,.6) }
-.dialog-innen{ padding:1.2rem }
-dialog table{ width:100%; border-collapse:collapse; font-size:.95rem; margin:.6rem 0 }
-dialog th, dialog td{ text-align:left; padding:.45rem .5rem; border-bottom:1px solid var(--linie); vertical-align:top }
-dialog th{ color:var(--text-2); font-weight:700; width:12rem }
-.dialog-fuss{ display:flex; flex-wrap:wrap; gap:.6rem; justify-content:flex-end; margin-top:1rem }
-.schliessen-x{ float:right; font:inherit; font-size:1.4rem; line-height:1; border:0; background:none; color:var(--text-2); cursor:pointer; padding:.2rem .4rem }
-.schliessen-x:hover{ color:var(--fehler) }
-.fusszeile{ border-top:1px solid var(--linie); margin-top:2.5rem; padding:1.4rem var(--abstand) 2rem; text-align:center; color:var(--text-2); font-size:.9rem }
-.fusszeile .fuss-links{ display:flex; flex-wrap:wrap; gap:.3rem .9rem; justify-content:center; margin-bottom:.6rem }
-.fusszeile button{ font:inherit; font-size:.9rem; border:0; background:none; color:var(--text-2); text-decoration:underline; cursor:pointer; padding:.2rem }
-.fusszeile button:hover{ color:var(--farbe-dunkel) }
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  html, body { overflow-x: clip; }
+  body { background: var(--bg); color: var(--ink); text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--gold); outline-offset: 3px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl bg-brand px-6 py-3 font-bold text-on-brand transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/25 active:translate-y-0; }
+  .btn-ghost { @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-6 py-3 font-bold text-white backdrop-blur transition duration-300 hover:-translate-y-0.5 hover:bg-white/20 active:translate-y-0; }
+  .rahmen { @apply inline-flex min-h-11 cursor-pointer items-center justify-center rounded-xl border border-line bg-surface px-5 py-2.5 font-semibold text-ink transition duration-200 hover:border-brand hover:text-brand; }
+  .link-knopf { @apply min-h-11 cursor-pointer rounded-lg px-1 py-2 font-semibold underline decoration-line decoration-2 underline-offset-4 transition hover:decoration-gold; }
+  .eyebrow { @apply text-xs font-bold uppercase tracking-[.28em] text-gold; }
+  .h2 { @apply mt-3 font-display text-[clamp(2rem,4.6vw,3.4rem)] font-bold leading-[1.02] tracking-tight; }
+  .feld-label { @apply mb-1 block text-[.72rem] font-bold uppercase tracking-[.08em] text-muted; }
+  .pflicht { @apply font-bold text-red-700; }
+  .hinweis { @apply rounded-r-2xl border-l-4 border-gold bg-gold/10 p-4 text-sm leading-relaxed; }
+  .leer { @apply rounded-2xl border border-dashed border-line bg-surface p-8 text-center text-muted; }
+  .fehlermeldung { display: none; border-radius: .8rem; background: light-dark(#b91c1c, #dc2626); color: #fff; padding: .7rem .9rem; margin-bottom: .9rem; font-size: .95rem; }
+  .fehlermeldung.sichtbar { display: block; }
+  .bestätigung { display: none; border-radius: .8rem; background: light-dark(#166534, #3f6212); color: #fff; padding: .8rem .95rem; margin-bottom: .9rem; font-weight: 700; }
+  .bestätigung.sichtbar { display: block; }
+  .link-knopf { color: inherit; }
+}
+
+/* ===== Vom Script erzeugte Objektkarten ===== */
+.objekt-raster { display: grid; gap: 1.1rem; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); }
+.objekt { background: var(--surface); border: 1px solid var(--line); border-radius: 1.4rem; overflow: hidden; display: flex; flex-direction: column; transition: transform .3s ease, box-shadow .3s ease, border-color .3s ease; }
+.objekt:hover { transform: translateY(-4px); border-color: color-mix(in oklch, var(--brand) 55%, var(--line)); box-shadow: 0 24px 48px oklch(20% .05 165 / .18); }
+.objekt figure { position: relative; margin: 0; }
+.objekt figure svg { display: block; width: 100%; height: auto; }
+.objekt-innen { padding: 1rem 1.1rem 1.2rem; display: flex; flex-direction: column; gap: .3rem; flex: 1; }
+.objekt-innen h3 { font-size: 1.12rem; font-weight: 700; }
+.objekt-innen ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem .8rem; margin: .15rem 0 .7rem; padding: 0; color: var(--muted); font-size: .9rem; }
+.objekt-innen button { margin-top: auto; align-self: start; }
+.preisschild { position: absolute; left: .7rem; bottom: .7rem; background: var(--surface); color: var(--ink); font-weight: 700; font-size: .88rem; padding: .32rem .65rem; border-radius: .6rem; border: 1px solid var(--line); }
+
+/* ===== Formular-Eingaben ===== */
+.eingabe { width: 100%; min-height: 2.9rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); border-radius: .8rem; padding: .65rem .8rem; font: inherit; transition: border-color .2s, box-shadow .2s; }
+select.eingabe { cursor: pointer; }
+.eingabe:hover { border-color: color-mix(in oklch, var(--brand) 45%, var(--line)); }
+.eingabe:focus-visible { outline: 3px solid var(--gold); outline-offset: 1px; border-color: var(--brand); }
+textarea.eingabe { resize: vertical; }
+input[type="checkbox"].eingabe { width: 1.25rem; min-height: 1.25rem; height: 1.25rem; padding: 0; accent-color: var(--brand); cursor: pointer; }
+
+/* ===== Filterleiste ===== */
+.filterreihe { display: flex; flex-wrap: wrap; gap: .9rem; align-items: end; background: var(--surface); border: 1px solid var(--line); border-radius: 1.4rem; padding: 1.1rem; }
+.filterreihe > div { flex: 1 1 10rem; }
+
+/* ===== Verkaufsablauf: nummerierte Schritte im Kontrastband ===== */
+.schritt { position: relative; counter-increment: schritt; border-radius: 1.2rem; padding: 1.1rem 1.1rem 1.1rem 3.6rem; background: color-mix(in oklch, var(--bg) 9%, transparent); border: 1px solid color-mix(in oklch, var(--bg) 20%, transparent); transition: background .3s; }
+.schritt:hover { background: color-mix(in oklch, var(--bg) 16%, transparent); }
+.schritt::before { content: counter(schritt); position: absolute; left: 1rem; top: 1.1rem; width: 1.8rem; height: 1.8rem; border-radius: 50%; background: var(--gold); color: oklch(20% .04 165); font-weight: 800; display: grid; place-items: center; }
+.ablauf { counter-reset: schritt; }
+
+/* ===== Dialoge (Objektdetails, Impressum, Datenschutz, Cookies) ===== */
+dialog { border: 0; padding: 0; border-radius: 1.4rem; background: var(--surface); color: var(--ink); width: min(92vw, 38rem); box-shadow: 0 40px 80px oklch(10% .03 165 / .5); }
+dialog::backdrop { background: oklch(12% .03 165 / .62); backdrop-filter: blur(4px); }
+.dialog-innen { padding: 1.8rem; position: relative; }
+#dialog-objekt table { width: 100%; border-collapse: collapse; font-size: .95rem; margin: .8rem 0 .2rem; }
+#dialog-objekt th, #dialog-objekt td { text-align: left; padding: .5rem .4rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+#dialog-objekt th { color: var(--muted); font-weight: 600; width: 12rem; }
+#dialog-objekt figure { margin: 0 0 .8rem; }
+#dialog-objekt figure svg { display: block; width: 100%; height: auto; border-radius: 1rem; }
+
+/* ===== Kopfbereich: Tannengrün-Verlauf über dem Bild ===== */
+.held-flaeche {
+  background:
+    linear-gradient(102deg, oklch(19% .035 165 / .94) 18%, oklch(21% .045 163 / .78) 55%, oklch(23% .05 85 / .38)),
+    url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/immo-neubau.webp") center/cover no-repeat,
+    radial-gradient(58% 68% at 12% 18%, oklch(38% .08 165 / .9), transparent 72%),
+    radial-gradient(48% 58% at 88% 12%, oklch(52% .09 85 / .55), transparent 70%),
+    oklch(19% .035 165);
+}
+.korn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .16; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* ===== Einblenden beim Scrollen und Auftakt ===== */
+@media (prefers-reduced-motion: no-preference) {
+  .auftritt { animation: auftritt 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  @supports (animation-timeline: view()) {
+    .zeigt { animation: auftritt both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes auftritt { from { opacity: 0; transform: translateY(2.5rem); } }
 </style>
 </head>
-<body>
+<body class="font-sans antialiased">
+<a href="#objekte" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">Zum Inhalt</a>
 
-<header class="kopf">
-  <div class="kopf-innen">
-    <a class="marke" href="#objekte">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="var(--farbe)" d="M12 3 2 10h3v10h6v-6h2v6h6V10h3z"/></svg>
-      Immo Muster GmbH
+<header class="fixed inset-x-0 top-3 z-40 px-3">
+  <nav aria-label="Hauptnavigation" class="mx-auto flex max-w-6xl items-center gap-1.5 rounded-2xl border border-line bg-surface/85 py-2 pl-4 pr-2 shadow-xl shadow-black/10 backdrop-blur-xl">
+    <a href="#objekte" class="mr-auto flex min-h-11 items-center gap-2 font-display text-lg font-bold tracking-tight">
+      <svg class="size-7 text-brand" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 3 2 10h3v10h6v-6h2v6h6V10h3z"/></svg>
+      Immo Muster
     </a>
-    <nav class="navi" aria-label="Hauptnavigation">
-      <a href="#objekte">Objekte</a>
-      <a href="#ablauf">Verkaufsablauf</a>
-      <a href="#bewertung">Bewertung</a>
-      <a href="#team">Team</a>
-      <a href="#kontakt">Kontakt</a>
-    </nav>
-  </div>
+    <ul id="menue" class="hidden gap-1 text-sm font-semibold max-lg:absolute max-lg:inset-x-3 max-lg:top-full max-lg:mt-2 max-lg:flex-col max-lg:rounded-2xl max-lg:border max-lg:border-line max-lg:bg-surface max-lg:p-3 max-lg:shadow-2xl lg:flex">
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#objekte">Objekte</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#ablauf">Verkaufsablauf</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#bewertung">Bewertung</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#team">Team</a></li>
+      <li><a class="flex min-h-11 items-center rounded-xl px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#kontakt">Kontakt</a></li>
+    </ul>
+    <button id="thema" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl transition hover:bg-brand/10" aria-label="Helles oder dunkles Design umschalten">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor" stroke="none"/></svg>
+    </button>
+    <button id="menue-knopf" type="button" class="grid size-11 cursor-pointer place-items-center rounded-xl transition hover:bg-brand/10 lg:hidden" aria-expanded="false" aria-controls="menue" aria-label="Menü öffnen oder schließen">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
 </header>
 
-<div class="held">
-  <div class="held-innen">
-    <h1>Ihre Immobilie verdient eine fundierte Bewertung</h1>
-    <p class="leitsatz">Wir begleiten Eigentümer in Düsseldorf und Umgebung vom ersten Gespräch bis zur Übergabe. Die Objektliste unten zeigt Beispieldaten — anfragen können Sie jederzeit.</p>
-    <form class="suchbox" id="held-suche" aria-label="Schnellsuche in der Objektliste">
-      <div class="feld">
-        <label for="held-ort">Ort / Stadtteil</label>
-        <input id="held-ort" name="ort" type="text" placeholder="z. B. Bilk" autocomplete="address-level2">
+<div class="korn held-flaeche relative flex min-h-svh items-end overflow-hidden text-white">
+  <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-10 px-5 pb-14 pt-36 lg:grid-cols-[1.2fr_.8fr]">
+    <div>
+      <p class="auftritt inline-flex items-center gap-2 rounded-full border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold backdrop-blur">
+        <svg class="size-4 text-gold" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 0 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+        Maklerbüro für Düsseldorf und Umgebung
+      </p>
+      <h1 class="auftritt mt-6 font-display text-[clamp(2.9rem,7.5vw,6rem)] font-bold leading-[.96] tracking-tight [--d:.1s]">Ihre Immobilie verdient eine <span class="text-gold">fundierte Bewertung</span></h1>
+      <p class="auftritt mt-6 max-w-xl text-lg text-white/85 [--d:.2s]">Wir begleiten Eigentümer in Düsseldorf und Umgebung vom ersten Gespräch bis zur Übergabe. Die Objektliste unten zeigt Beispieldaten — anfragen können Sie jederzeit.</p>
+      <div class="auftritt mt-8 flex flex-wrap gap-3 [--d:.3s]">
+        <a href="#bewertung" class="btn !bg-white !text-[oklch(24%_.04_165)]">Kostenlose Bewertung anfragen</a>
+        <a href="#objekte" class="btn-ghost">Objekte ansehen</a>
       </div>
-      <div class="feld">
-        <label for="held-preis">Preis bis</label>
-        <select id="held-preis" name="preis">
-          <option value="">beliebig</option>
-          <option value="300000">bis 300.000 €</option>
-          <option value="450000">bis 450.000 €</option>
-          <option value="600000">bis 600.000 €</option>
-          <option value="800000">bis 800.000 €</option>
-        </select>
+    </div>
+    <form id="held-suche" aria-label="Schnellsuche in der Objektliste" class="auftritt mx-auto w-full max-w-md rounded-3xl border border-white/20 bg-surface/95 p-5 text-ink shadow-2xl shadow-black/30 backdrop-blur lg:max-w-none lg:p-6 [--d:.25s]">
+      <p class="font-display text-xl font-bold">Objekt finden</p>
+      <div class="mt-4 grid gap-3">
+        <div>
+          <label class="feld-label" for="held-ort">Ort / Stadtteil</label>
+          <input id="held-ort" name="ort" type="text" placeholder="z. B. Bilk" autocomplete="address-level2" class="eingabe">
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="feld-label" for="held-preis">Preis bis</label>
+            <select id="held-preis" name="preis" class="eingabe">
+              <option value="">beliebig</option>
+              <option value="300000">bis 300.000 €</option>
+              <option value="450000">bis 450.000 €</option>
+              <option value="600000">bis 600.000 €</option>
+              <option value="800000">bis 800.000 €</option>
+            </select>
+          </div>
+          <div>
+            <label class="feld-label" for="held-zimmer">Zimmer</label>
+            <select id="held-zimmer" name="zimmer" class="eingabe">
+              <option value="">beliebig</option>
+              <option value="1">1+</option>
+              <option value="2">2+</option>
+              <option value="3">3+</option>
+              <option value="4">4+</option>
+              <option value="5">5+</option>
+            </select>
+          </div>
+        </div>
+        <button class="btn w-full" type="submit">Objekte finden</button>
       </div>
-      <div class="feld">
-        <label for="held-zimmer">Zimmer</label>
-        <select id="held-zimmer" name="zimmer">
-          <option value="">beliebig</option>
-          <option value="1">1+</option>
-          <option value="2">2+</option>
-          <option value="3">3+</option>
-          <option value="4">4+</option>
-          <option value="5">5+</option>
-        </select>
-      </div>
-      <button class="knopf" type="submit">Objekte finden</button>
     </form>
   </div>
 </div>
 
-<main>
+<main class="mx-auto max-w-6xl px-5">
 
-  <section id="objekte" aria-labelledby="titel-objekte">
-    <div class="streifen-titel">
-      <h2 id="titel-objekte">Ausgewählte Objekte</h2>
-      <span class="zaehler" id="objekt-zaehler" aria-live="polite"></span>
+  <section id="objekte" aria-labelledby="titel-objekte" class="py-20 md:py-28">
+    <div class="zeigt flex flex-wrap items-end justify-between gap-4">
+      <div><p class="eyebrow">Portfolio</p><h2 id="titel-objekte" class="h2">Ausgewählte Objekte</h2></div>
+      <span id="objekt-zaehler" aria-live="polite" class="rounded-full border border-line bg-surface px-4 py-2 text-sm font-semibold text-muted"></span>
     </div>
-    <p class="hinweis">Alle Preise und Angaben sind <strong>Beispielwerte</strong> für diese Vorlage und entsprechen keinen realen Angeboten. Energieausweis-Angaben stehen als [PLATZHALTER], bis echte Unterlagen vorliegen.</p>
-    <div class="filterreihe" role="group" aria-label="Objekte filtern">
-      <div class="feld">
-        <label for="filter-ort">Ort / Stadtteil</label>
-        <input id="filter-ort" type="search" placeholder="Ort eingeben">
+    <p class="hinweis zeigt mt-8">Alle Preise und Angaben sind <strong>Beispielwerte</strong> für diese Vorlage und entsprechen keinen realen Angeboten. Energieausweis-Angaben stehen als [PLATZHALTER], bis echte Unterlagen vorliegen.</p>
+    <div class="filterreihe zeigt mt-6" role="group" aria-label="Objekte filtern">
+      <div>
+        <label class="feld-label" for="filter-ort">Ort / Stadtteil</label>
+        <input id="filter-ort" type="search" placeholder="Ort eingeben" class="eingabe">
       </div>
-      <div class="feld">
-        <label for="filter-preis">Preis bis</label>
-        <select id="filter-preis">
+      <div>
+        <label class="feld-label" for="filter-preis">Preis bis</label>
+        <select id="filter-preis" class="eingabe">
           <option value="">beliebig</option>
           <option value="300000">bis 300.000 €</option>
           <option value="450000">bis 450.000 €</option>
@@ -177,9 +228,9 @@ dialog th{ color:var(--text-2); font-weight:700; width:12rem }
           <option value="800000">bis 800.000 €</option>
         </select>
       </div>
-      <div class="feld">
-        <label for="filter-zimmer">Zimmer mindestens</label>
-        <select id="filter-zimmer">
+      <div>
+        <label class="feld-label" for="filter-zimmer">Zimmer mindestens</label>
+        <select id="filter-zimmer" class="eingabe">
           <option value="">beliebig</option>
           <option value="1">1+</option>
           <option value="2">2+</option>
@@ -188,47 +239,56 @@ dialog th{ color:var(--text-2); font-weight:700; width:12rem }
           <option value="5">5+</option>
         </select>
       </div>
-      <button class="rahmen" type="button" id="filter-zuruecksetzen">Filter zurücksetzen</button>
+      <button type="button" id="filter-zuruecksetzen" class="rahmen">Filter zurücksetzen</button>
     </div>
-    <div class="objekt-raster" id="objekt-raster"></div>
-    <p class="leer" id="objekt-leer" hidden>Kein Objekt entspricht diesen Filtern. Bitte erweitern Sie die Suche oder setzen Sie die Filter zurück.</p>
+    <div class="objekt-raster zeigt mt-6" id="objekt-raster"></div>
+    <p class="leer mt-6" id="objekt-leer" hidden>Kein Objekt entspricht diesen Filtern. Bitte erweitern Sie die Suche oder setzen Sie die Filter zurück.</p>
   </section>
 
-  <section id="ablauf" aria-labelledby="titel-ablauf">
-    <h2 id="titel-ablauf">So läuft der Verkauf bei uns</h2>
-    <p>Vier Schritte, ohne Überraschungen. Sie entscheiden in jedem Schritt selbst, ob und wie es weitergeht.</p>
-    <ol class="ablauf">
-      <li><h3>Kennenlernen</h3><p>Wir besichtigen die Immobilie gemeinsam und klären Ihre Ziele: Zeitrahmen, Preisvorstellung, besondere Umstände.</p></li>
-      <li><h3>Bewertung</h3><p>Auf Basis von Lage, Zustand und Vergleichswerten erhalten Sie eine begründete Einschätzung — transparent und ohne Verkaufsdruck.</p></li>
-      <li><h3>Vermarktung</h3><p>Exposé, Fotos und Besichtigungen organisieren wir. Sie bekommen regelmäßige Rückmeldung über den Stand.</p></li>
-      <li><h3>Notar und Übergabe</h3><p>Wir bereiten Kaufvertrag und Termin beim Notar vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
+  <section id="ablauf" aria-labelledby="titel-ablauf" class="rounded-[2.5rem] bg-ink px-5 py-16 text-bg md:px-12 md:py-20">
+    <div class="zeigt max-w-2xl">
+      <p class="eyebrow">Verkaufsablauf</p>
+      <h2 id="titel-ablauf" class="h2">So läuft der Verkauf bei uns</h2>
+      <p class="mt-4 text-lg opacity-80">Vier Schritte, ohne Überraschungen. Sie entscheiden in jedem Schritt selbst, ob und wie es weitergeht.</p>
+    </div>
+    <ol class="ablauf zeigt mt-10 grid gap-4 md:grid-cols-2">
+      <li class="schritt"><h3 class="font-display text-xl font-bold">Kennenlernen</h3><p class="mt-1 opacity-80">Wir besichtigen die Immobilie gemeinsam und klären Ihre Ziele: Zeitrahmen, Preisvorstellung, besondere Umstände.</p></li>
+      <li class="schritt"><h3 class="font-display text-xl font-bold">Bewertung</h3><p class="mt-1 opacity-80">Auf Basis von Lage, Zustand und Vergleichswerten erhalten Sie eine begründete Einschätzung — transparent und ohne Verkaufsdruck.</p></li>
+      <li class="schritt"><h3 class="font-display text-xl font-bold">Vermarktung</h3><p class="mt-1 opacity-80">Exposé, Fotos und Besichtigungen organisieren wir. Sie bekommen regelmäßige Rückmeldung über den Stand.</p></li>
+      <li class="schritt"><h3 class="font-display text-xl font-bold">Notar und Übergabe</h3><p class="mt-1 opacity-80">Wir bereiten Kaufvertrag und Termin beim Notar vor und begleiten Sie bis zur Schlüsselübergabe.</p></li>
     </ol>
   </section>
 
-  <section id="bewertung" aria-labelledby="titel-bewertung">
-    <h2 id="titel-bewertung">Bewertungsanfrage für Eigentümer</h2>
-    <p>Unverbindlich und kostenlos. Wir melden uns in der Regel innerhalb von zwei Werktagen.</p>
-    <form class="grossformular" id="bewertungs-formular" novalidate>
+  <section id="bewertung" aria-labelledby="titel-bewertung" class="grid gap-10 py-20 md:py-28 lg:grid-cols-[.85fr_1.15fr] lg:gap-14">
+    <div class="zeigt">
+      <p class="eyebrow">Für Eigentümer</p>
+      <h2 id="titel-bewertung" class="h2">Bewertungsanfrage für Eigentümer</h2>
+      <p class="mt-4 text-lg text-muted">Unverbindlich und kostenlos. Wir melden uns in der Regel innerhalb von zwei Werktagen.</p>
+      <ul class="mt-8 grid gap-3 text-sm">
+        <li class="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3"><svg class="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Begründete Einschätzung statt Bauchgefühl</li>
+        <li class="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3"><svg class="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Lage, Zustand und Vergleichswerte fließen ein</li>
+        <li class="flex items-center gap-3 rounded-2xl border border-line bg-surface px-4 py-3"><svg class="size-5 shrink-0 text-brand" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5"/></svg>Keine Verpflichtung, kein Verkaufsdruck</li>
+      </ul>
+    </div>
+    <form class="grossformular zeigt rounded-[1.8rem] border border-line bg-surface p-5 shadow-2xl shadow-black/10 md:p-8" id="bewertungs-formular" novalidate>
       <p class="bestätigung" id="bewertung-bestätigung" role="status"></p>
       <p class="fehlermeldung" id="bewertung-fehler" role="alert"></p>
-      <div class="zeile zwei">
+      <div class="grid gap-4 md:grid-cols-2">
         <div>
-          <label for="b-name">Name <span class="pflicht" aria-hidden="true">*</span></label>
-          <input id="b-name" name="name" type="text" autocomplete="name" required aria-required="true">
+          <label class="feld-label" for="b-name">Name <span class="pflicht" aria-hidden="true">*</span></label>
+          <input id="b-name" name="name" type="text" autocomplete="name" required aria-required="true" class="eingabe">
         </div>
         <div>
-          <label for="b-mail">E-Mail-Adresse <span class="pflicht" aria-hidden="true">*</span></label>
-          <input id="b-mail" name="mail" type="email" autocomplete="email" required aria-required="true">
-        </div>
-      </div>
-      <div class="zeile zwei">
-        <div>
-          <label for="b-telefon">Telefonnummer</label>
-          <input id="b-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="Optional">
+          <label class="feld-label" for="b-mail">E-Mail-Adresse <span class="pflicht" aria-hidden="true">*</span></label>
+          <input id="b-mail" name="mail" type="email" autocomplete="email" required aria-required="true" class="eingabe">
         </div>
         <div>
-          <label for="b-objekt">Objekt <span class="pflicht" aria-hidden="true">*</span></label>
-          <select id="b-objekt" name="objekt" required aria-required="true">
+          <label class="feld-label" for="b-telefon">Telefonnummer</label>
+          <input id="b-telefon" name="telefon" type="tel" autocomplete="tel" placeholder="Optional" class="eingabe">
+        </div>
+        <div>
+          <label class="feld-label" for="b-objekt">Objekt <span class="pflicht" aria-hidden="true">*</span></label>
+          <select id="b-objekt" name="objekt" required aria-required="true" class="eingabe">
             <option value="">Bitte wählen</option>
             <option>Eigentumswohnung</option>
             <option>Einfamilienhaus</option>
@@ -237,90 +297,90 @@ dialog th{ color:var(--text-2); font-weight:700; width:12rem }
             <option>Sonstiges</option>
           </select>
         </div>
-      </div>
-      <div class="zeile">
-        <div>
-          <label for="b-lage">Ort der Immobilie <span class="pflicht" aria-hidden="true">*</span></label>
-          <input id="b-lage" name="lage" type="text" required aria-required="true" placeholder="Stadt, Stadtteil">
+        <div class="md:col-span-2">
+          <label class="feld-label" for="b-lage">Ort der Immobilie <span class="pflicht" aria-hidden="true">*</span></label>
+          <input id="b-lage" name="lage" type="text" required aria-required="true" placeholder="Stadt, Stadtteil" class="eingabe">
+        </div>
+        <div class="md:col-span-2">
+          <label class="feld-label" for="b-nachricht">Ihre Nachricht</label>
+          <textarea id="b-nachricht" name="nachricht" rows="4" maxlength="1000" placeholder="Worum geht es? Was ist Ihr Zeitrahmen?" class="eingabe"></textarea>
         </div>
       </div>
-      <div class="zeile">
-        <div>
-          <label for="b-nachricht">Ihre Nachricht</label>
-          <textarea id="b-nachricht" name="nachricht" rows="4" maxlength="1000" placeholder="Worum geht es? Was ist Ihr Zeitrahmen?"></textarea>
-        </div>
-      </div>
-      <div class="zeile">
-        <label for="b-datenschutz">
-          <input id="b-datenschutz" name="datenschutz" type="checkbox" required aria-required="true">
-          Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. <span class="pflicht" aria-hidden="true">*</span>
-        </label>
-      </div>
-      <p><small>Felder mit * sind Pflichtfelder. Es werden keine Gesundheitsdaten oder besonderen Kategorien personenbezogener Daten abgefragt.</small></p>
-      <button class="knopf" type="submit">Anfrage absenden</button>
+      <label class="mt-4 flex items-start gap-3 text-sm" for="b-datenschutz">
+        <input id="b-datenschutz" name="datenschutz" type="checkbox" required aria-required="true" class="eingabe mt-0.5 shrink-0">
+        <span>Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Angaben zur Bearbeitung der Anfrage einverstanden. <span class="pflicht" aria-hidden="true">*</span></span>
+      </label>
+      <p class="mt-3 text-sm text-muted"><small>Felder mit * sind Pflichtfelder. Es werden keine Gesundheitsdaten oder besonderen Kategorien personenbezogener Daten abgefragt.</small></p>
+      <button class="btn mt-5 w-full" type="submit">Anfrage absenden</button>
     </form>
   </section>
 
-  <section id="team" aria-labelledby="titel-team">
-    <h2 id="titel-team">Team</h2>
-    <p>Hier stehen später die echten Namen und Funktionen — in dieser Vorlage sind alle Angaben Platzhalter.</p>
-    <div class="team-raster">
-      <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 1"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--farbe)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--farbe)"/></svg>
-        <h3>[PLATZHALTER Name 1]</h3>
-        <p class="rolle">Geschäftsführung</p>
+  <section id="team" aria-labelledby="titel-team" class="pb-20 md:pb-28">
+    <div class="zeigt">
+      <p class="eyebrow">Menschen</p>
+      <h2 id="titel-team" class="h2">Team</h2>
+      <p class="mt-4 max-w-xl text-muted">Hier stehen später die echten Namen und Funktionen — in dieser Vorlage sind alle Angaben Platzhalter.</p>
+    </div>
+    <div class="team-raster zeigt mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+      <div class="group rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-2xl hover:shadow-brand/15">
+        <svg class="mx-auto mb-3 size-20" viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 1"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--farbe)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--farbe)"/></svg>
+        <h3 class="font-display text-lg font-bold">[PLATZHALTER Name 1]</h3>
+        <p class="text-muted">Geschäftsführung</p>
       </div>
-      <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 2"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--akzent)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--akzent)"/></svg>
-        <h3>[PLATZHALTER Name 2]</h3>
-        <p class="rolle">Beratung Eigentümer</p>
+      <div class="group rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-2xl hover:shadow-brand/15">
+        <svg class="mx-auto mb-3 size-20" viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 2"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--akzent)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--akzent)"/></svg>
+        <h3 class="font-display text-lg font-bold">[PLATZHALTER Name 2]</h3>
+        <p class="text-muted">Beratung Eigentümer</p>
       </div>
-      <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 3"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--farbe-dunkel)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--farbe-dunkel)"/></svg>
-        <h3>[PLATZHALTER Name 3]</h3>
-        <p class="rolle">Vermarktung und Exposés</p>
+      <div class="group rounded-[1.4rem] border border-line bg-surface p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-2xl hover:shadow-brand/15 sm:col-span-2 lg:col-span-1">
+        <svg class="mx-auto mb-3 size-20" viewBox="0 0 80 80" role="img" aria-label="Stilisiertes Porträt: Platzhalter für Teamfoto 3"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="30" r="13" fill="var(--farbe-dunkel)"/><path d="M14 74c4-16 16-22 26-22s22 6 26 22" fill="var(--farbe-dunkel)"/></svg>
+        <h3 class="font-display text-lg font-bold">[PLATZHALTER Name 3]</h3>
+        <p class="text-muted">Vermarktung und Exposés</p>
       </div>
     </div>
   </section>
 
-  <section id="kontakt" aria-labelledby="titel-kontakt">
-    <h2 id="titel-kontakt">Kontakt</h2>
-    <div class="kontakt-raster">
-      <div class="kontaktkarte">
-        <h3>Büro</h3>
-        <p>Immo Muster GmbH<br>[PLATZHALTER Straße und Hausnummer]<br>[PLATZHALTER PLZ] Düsseldorf</p>
+  <section id="kontakt" aria-labelledby="titel-kontakt" class="pb-20 md:pb-28">
+    <div class="zeigt"><p class="eyebrow">Erreichbarkeit</p><h2 id="titel-kontakt" class="h2">Kontakt</h2></div>
+    <div class="zeigt mt-10 grid gap-4 md:grid-cols-3">
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 transition hover:border-brand md:col-span-2">
+        <h3 class="font-display text-xl font-bold">Büro</h3>
+        <p class="mt-2 text-muted">Immo Muster GmbH<br>[PLATZHALTER Straße und Hausnummer]<br>[PLATZHALTER PLZ] Düsseldorf</p>
+        <p class="mt-4 rounded-2xl border border-dashed border-line p-5 text-center text-sm text-muted">[PLATZHALTER] Anfahrtsskizze oder Kartenlink</p>
       </div>
-      <div class="kontaktkarte">
-        <h3>Direkt</h3>
-        <p>Telefon: <a href="tel:+4900000000000">[Telefonnummer]</a><br>E-Mail: <a href="mailto:[E-Mail-Adresse]">[E-Mail-Adresse]</a></p>
+      <div class="rounded-[1.4rem] bg-ink p-6 text-bg">
+        <h3 class="font-display text-xl font-bold">Direkt</h3>
+        <p class="mt-2">Telefon: <a class="font-bold underline decoration-gold decoration-2 underline-offset-4" href="tel:+4900000000000">[Telefonnummer]</a><br>E-Mail: <a class="font-bold underline decoration-gold decoration-2 underline-offset-4" href="mailto:[E-Mail-Adresse]">[E-Mail-Adresse]</a></p>
       </div>
-      <div class="kontaktkarte">
-        <h3>Termine</h3>
-        <p>Besichtigungen und Beratungstermine nach Vereinbarung. Bitte nutzen Sie vorzugsweise das Formular oben.</p>
+      <div class="rounded-[1.4rem] border border-line bg-surface p-6 transition hover:border-brand md:col-span-3">
+        <h3 class="font-display text-xl font-bold">Termine</h3>
+        <p class="mt-2 text-muted">Besichtigungen und Beratungstermine nach Vereinbarung. Bitte nutzen Sie vorzugsweise das Formular oben.</p>
       </div>
     </div>
   </section>
 
 </main>
 
-<footer class="fusszeile">
-  <div class="fuss-links">
-    <button type="button" data-dialog="dialog-impressum">Impressum</button>
-    <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button>
-    <button type="button" data-dialog="dialog-cookies">Cookie-Hinweis</button>
+<footer class="border-t border-line bg-surface">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-8 gap-y-3 px-5 py-8 text-sm text-muted">
+    <p>Immo Muster GmbH — Vorlage mit Beispieldaten. Alle Objektdaten sind frei erfundene Beispielwerte.</p>
+    <p class="flex flex-wrap items-center gap-x-6 gap-y-1">
+      <button type="button" data-dialog="dialog-impressum" class="link-knopf">Impressum</button>
+      <button type="button" data-dialog="dialog-datenschutz" class="link-knopf">Datenschutz</button>
+      <button type="button" data-dialog="dialog-cookies" class="link-knopf">Cookie-Hinweis</button>
+    </p>
   </div>
-  <p>Immo Muster GmbH — Vorlage mit Beispieldaten. Alle Objektdaten sind frei erfundene Beispielwerte.</p>
 </footer>
 
 <!-- Detail-Dialog für ein Objekt -->
 <dialog id="dialog-objekt" aria-labelledby="detail-titel">
   <div class="dialog-innen">
-    <button class="schliessen-x" type="button" data-schliessen="dialog-objekt" aria-label="Dialog schließen">×</button>
-    <h2 id="detail-titel">Objektdetails</h2>
+    <button class="schliessen-x absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-brand/10 hover:text-brand" type="button" data-schliessen="dialog-objekt" aria-label="Dialog schließen">×</button>
+    <h2 id="detail-titel" class="font-display text-2xl font-bold">Objektdetails</h2>
     <div id="detail-inhalt"></div>
-    <div class="dialog-fuss">
+    <div class="mt-4 flex flex-wrap justify-end gap-3">
       <button class="rahmen" type="button" data-schliessen="dialog-objekt">Schließen</button>
-      <button class="knopf" type="button" id="detail-zur-bewertung">Bewertung anfragen</button>
+      <button class="btn" type="button" id="detail-zur-bewertung">Bewertung anfragen</button>
     </div>
   </div>
 </dialog>
@@ -328,30 +388,30 @@ dialog th{ color:var(--text-2); font-weight:700; width:12rem }
 <!-- Impressum (Platzhalter) -->
 <dialog id="dialog-impressum" aria-labelledby="impressum-titel">
   <div class="dialog-innen">
-    <button class="schliessen-x" type="button" data-schliessen="dialog-impressum" aria-label="Dialog schließen">×</button>
-    <h2 id="impressum-titel">Impressum [PLATZHALTER]</h2>
-    <p>Angaben gemäß § 5 DDG (Platzhaltertext): Immo Muster GmbH, [PLATZHALTER Straße und Hausnummer], [PLATZHALTER PLZ] Düsseldorf. Vertreten durch: [PLATZHALTER Geschäftsführung]. Handelsregister: [PLATZHALTER Registergericht und Nummer]. Umsatzsteuer-ID: [PLATZHALTER].</p>
-    <div class="dialog-fuss"><button class="rahmen" type="button" data-schliessen="dialog-impressum">Schließen</button></div>
+    <button class="schliessen-x absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-brand/10 hover:text-brand" type="button" data-schliessen="dialog-impressum" aria-label="Dialog schließen">×</button>
+    <h2 id="impressum-titel" class="font-display text-2xl font-bold">Impressum [PLATZHALTER]</h2>
+    <p class="mt-3 text-muted">Angaben gemäß § 5 DDG (Platzhaltertext): Immo Muster GmbH, [PLATZHALTER Straße und Hausnummer], [PLATZHALTER PLZ] Düsseldorf. Vertreten durch: [PLATZHALTER Geschäftsführung]. Handelsregister: [PLATZHALTER Registergericht und Nummer]. Umsatzsteuer-ID: [PLATZHALTER].</p>
+    <div class="mt-5 flex justify-end"><button class="rahmen" type="button" data-schliessen="dialog-impressum">Schließen</button></div>
   </div>
 </dialog>
 
 <!-- Datenschutz (Platzhalter) -->
 <dialog id="dialog-datenschutz" aria-labelledby="datenschutz-titel">
   <div class="dialog-innen">
-    <button class="schliessen-x" type="button" data-schliessen="dialog-datenschutz" aria-label="Dialog schließen">×</button>
-    <h2 id="datenschutz-titel">Datenschutz [PLATZHALTER]</h2>
-    <p>Dies ist eine Vorlage ohne Tracker und ohne externe Ressourcen. In einer echten Website gehören hier die vollständigen Datenschutzhinweise gemäß DSGVO: Verantwortliche Stelle, Zwecke und Rechtsgrundlagen, Empfänger, Speicherdauer und Ihre Rechte. [PLATZHALTER: vollständige Datenschutzerklärung]</p>
-    <div class="dialog-fuss"><button class="rahmen" type="button" data-schliessen="dialog-datenschutz">Schließen</button></div>
+    <button class="schliessen-x absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-brand/10 hover:text-brand" type="button" data-schliessen="dialog-datenschutz" aria-label="Dialog schließen">×</button>
+    <h2 id="datenschutz-titel" class="font-display text-2xl font-bold">Datenschutz [PLATZHALTER]</h2>
+    <p class="mt-3 text-muted">Dies ist eine Vorlage ohne Tracker und ohne externe Ressourcen. In einer echten Website gehören hier die vollständigen Datenschutzhinweise gemäß DSGVO: Verantwortliche Stelle, Zwecke und Rechtsgrundlagen, Empfänger, Speicherdauer und Ihre Rechte. [PLATZHALTER: vollständige Datenschutzerklärung]</p>
+    <div class="mt-5 flex justify-end"><button class="rahmen" type="button" data-schliessen="dialog-datenschutz">Schließen</button></div>
   </div>
 </dialog>
 
 <!-- Cookie-Hinweis (Platzhalter) -->
 <dialog id="dialog-cookies" aria-labelledby="cookies-titel">
   <div class="dialog-innen">
-    <button class="schliessen-x" type="button" data-schliessen="dialog-cookies" aria-label="Dialog schließen">×</button>
-    <h2 id="cookies-titel">Cookie-Hinweis [PLATZHALTER]</h2>
-    <p>Diese Vorlage setzt keine Cookies und speichert keine Tracking-Daten. Für eine echte Website gehört hier ein Hinweis auf technisch notwendige Cookies sowie auf optionale Dienste mit Einwilligung. [PLATZHALTER: Cookie-Einstellungen]</p>
-    <div class="dialog-fuss"><button class="rahmen" type="button" data-schliessen="dialog-cookies">Verstanden</button></div>
+    <button class="schliessen-x absolute right-4 top-4 grid size-11 cursor-pointer place-items-center rounded-full text-muted transition hover:bg-brand/10 hover:text-brand" type="button" data-schliessen="dialog-cookies" aria-label="Dialog schließen">×</button>
+    <h2 id="cookies-titel" class="font-display text-2xl font-bold">Cookie-Hinweis [PLATZHALTER]</h2>
+    <p class="mt-3 text-muted">Diese Vorlage setzt keine Cookies und speichert keine Tracking-Daten. Für eine echte Website gehört hier ein Hinweis auf technisch notwendige Cookies sowie auf optionale Dienste mit Einwilligung. [PLATZHALTER: Cookie-Einstellungen]</p>
+    <div class="mt-5 flex justify-end"><button class="rahmen" type="button" data-schliessen="dialog-cookies">Verstanden</button></div>
   </div>
 </dialog>
 
@@ -571,6 +631,25 @@ document.getElementById("bewertungs-formular").addEventListener("submit", functi
 });
 
 wendeFilterAn();
+</script>
+
+<script>
+"use strict";
+// Ergänzung unter dem Original-Script (das Original-Script selbst wurde nicht geändert):
+// Hell/Dunkel-Umschalter (#thema) und mobiles Menü (#menue-knopf) für das neue Design.
+document.getElementById("thema").addEventListener("click", function () {
+  var wurzel = document.documentElement;
+  var dunkel = wurzel.style.colorScheme ? wurzel.style.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  wurzel.style.colorScheme = dunkel ? "light" : "dark";
+});
+var menue = document.getElementById("menue"), menueKnopf = document.getElementById("menue-knopf");
+function menueSetzen(auf) {
+  menue.classList.toggle("hidden", !auf);
+  menueKnopf.setAttribute("aria-expanded", String(auf));
+}
+menueKnopf.addEventListener("click", function () { menueSetzen(menueKnopf.getAttribute("aria-expanded") !== "true"); });
+menue.addEventListener("click", function () { menueSetzen(false); });
+document.addEventListener("keydown", function (e) { if (e.key === "Escape") menueSetzen(false); });
 </script>
 </body>
 </html>

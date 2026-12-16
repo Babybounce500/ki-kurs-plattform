@@ -1,276 +1,306 @@
 <!DOCTYPE html>
+<!-- Framework: Tailwind v4 per Browser-CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Das Browser-Script ist nur zum Entwickeln gedacht. -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Restaurant Muster — Hausmannskost in Düsseldorf</title>
+<title>Restaurant Muster — Saisonküche in Düsseldorf</title>
 <meta name="description" content="Vorlage für ein Restaurant oder Café: Speisekarte mit Filter, Reservierungsanfrage, Galerie und Anfahrt. Alle Angaben sind Beispieldaten.">
-<style>
-:root{
-  --farbe:#9a3412; --farbe-dunkel:#7c2d12; --farbe-hell:#fff1e7;
-  --akzent:#c2410c; --text:#292524; --text-2:#78716c;
-  --hintergrund:#fffbf5; --karte:#ffffff; --linie:#f0dcc8;
-  --radius:16px; --abstand:1.25rem;
-  --schrift:"Georgia","Times New Roman",serif;
-  --schrift-text:system-ui,-apple-system,"Segoe UI",sans-serif;
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style type="text/tailwindcss">
+
+/* ===== Design-Token: hier Farben und Schriften ändern ===== */
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(oklch(97.5% .012 75), oklch(16% .018 45));
+  --surface: light-dark(oklch(100% 0 0), oklch(21% .022 45));
+  --ink: light-dark(oklch(23% .03 40), oklch(95% .015 75));
+  --muted: light-dark(oklch(46% .03 45), oklch(75% .03 65));
+  --line: light-dark(oklch(23% .03 40 / .12), oklch(95% .015 75 / .13));
+  --brand: light-dark(oklch(52% .17 40), oklch(76% .15 55));
+  --on-brand: light-dark(oklch(99% .01 75), oklch(18% .03 45));
 }
-@media (prefers-color-scheme: dark){
-  :root{ --text:#f5f0ea; --text-2:#c9beb3; --hintergrund:#231a14; --karte:#2f241c; --linie:#4a382b; --farbe-hell:#3a2013; --akzent:#f97316; }
-  body .filtergruppe button[aria-pressed="true"]{background:#fce9dc;border-color:#fce9dc;color:#7c2d12}
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-brand: var(--brand);
+  --color-on-brand: var(--on-brand);
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-sans: "Segoe UI Variable Text", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--schrift-text);color:var(--text);background:var(--hintergrund);line-height:1.65}
-h1,h2,h3{font-family:var(--schrift);line-height:1.2;margin:0 0 .5em}
-h1{font-size:clamp(2rem,6vw,3rem)}
-h2{font-size:clamp(1.5rem,4vw,2rem)}
-a{color:var(--akzent)}
-:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
-section{padding:2.5rem var(--abstand);max-width:1050px;margin:0 auto}
-header.hero{background:linear-gradient(rgba(60,20,5,.72),rgba(60,20,5,.72)),radial-gradient(circle at 30% 30%,#c2410c,#7c2d12);color:#fff;text-align:center;padding:4.5rem var(--abstand)}
-header.hero p{color:#ffe4cf;font-size:1.15rem;max-width:36em;margin:0 auto 1.5rem}
-.btn{display:inline-block;background:var(--farbe);color:#fff;border:0;border-radius:999px;padding:.9rem 1.7rem;font:inherit;font-weight:700;text-decoration:none;cursor:pointer}
-.btn:hover{background:var(--farbe-dunkel)}
-.btn-hell{background:#fff;color:var(--farbe-dunkel)}
-nav{background:var(--karte);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:10}
-nav ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem;margin:0;padding:.5rem}
-nav a{display:block;padding:.5rem .9rem;border-radius:999px;text-decoration:none;font-weight:600}
-nav a:hover{background:var(--farbe-hell)}
-.zeiten-box{display:flex;flex-wrap:wrap;gap:1rem;justify-content:center;margin-top:1.5rem;font-size:.95rem}
-.zeiten-box span{background:rgba(255,255,255,.14);border-radius:999px;padding:.35rem 1rem}
-.filtergruppe{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem 0 1.5rem}
-.filtergruppe button{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}
-.filtergruppe button[aria-pressed="true"]{background:var(--farbe);border-color:var(--farbe);color:#fff}
-.speise{display:grid;gap:.8rem}
-.gericht{display:flex;justify-content:space-between;gap:1rem;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem 1.2rem}
-.gericht h3{margin:0;font-size:1.05rem}
-.gericht .preis{font-weight:700;white-space:nowrap;font-family:var(--schrift)}
-.gericht .beschreibung{margin:.2rem 0 0;color:var(--text-2);font-size:.95rem}
-.allergene{display:inline-block;font-size:.75rem;color:var(--text-2);margin-top:.3rem}
-.zwei-spalten{display:grid;gap:1.5rem}
-@media(min-width:760px){.zwei-spalten{grid-template-columns:1fr 1fr}}
-.galerie{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.galerie figure{margin:0;border-radius:var(--radius);overflow:hidden;border:1px solid var(--linie)}
-.galerie .bild{height:140px;display:flex;align-items:center;justify-content:center}
-.galerie .bild svg{opacity:.5}
-.b1{background:linear-gradient(135deg,#fdba74,#c2410c)}
-.b2{background:linear-gradient(135deg,#fcd9b8,#9a3412)}
-.b3{background:linear-gradient(135deg,#fee2b3,#b45309)}
-form{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem}
-label{display:block;font-weight:600;margin:.9rem 0 .25rem}
-input,textarea,select{width:100%;padding:.75rem;font:inherit;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
-.fehler{color:#b91c1c;font-size:.9rem;min-height:1.1em;margin:.2rem 0 0}
-@media (prefers-color-scheme: dark){ .fehler{color:#fca5a5} }
-.erfolg{background:#166534;color:#fff;border-radius:8px;padding:1rem;margin-top:1rem;display:none}
-.hinweis{color:var(--text-2);font-size:.9rem;margin-top:1rem}
-dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;max-width:560px;width:90%;background:var(--karte);color:var(--text)}
-dialog::backdrop{background:rgba(40,10,0,.6)}
-table{width:100%;border-collapse:collapse;background:var(--karte);border-radius:var(--radius);overflow:hidden}
-th,td{padding:.7rem .9rem;text-align:left;border-bottom:1px solid var(--linie)}
-th{background:var(--farbe-hell)}
-footer{border-top:1px solid var(--linie);padding:1.5rem;text-align:center;color:var(--text-2);font-size:.9rem}
-footer button{background:none;border:0;color:var(--akzent);cursor:pointer;font:inherit;text-decoration:underline;padding:0}
+
+@layer base {
+  html { scroll-behavior: smooth; scroll-padding-top: 6rem; }
+  body { background: var(--bg); color: var(--ink); text-wrap: pretty; }
+  h1, h2, h3 { text-wrap: balance; }
+  :focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+}
+
+@layer components {
+  .btn { @apply inline-flex items-center justify-center gap-2 rounded-full bg-brand px-7 py-3.5 font-semibold text-on-brand transition duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-brand/30 active:translate-y-0 cursor-pointer; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/30 bg-white/10 px-7 py-3.5 font-semibold text-white backdrop-blur transition hover:bg-white/20; }
+  .eyebrow { @apply text-xs font-semibold uppercase tracking-[.25em] text-brand; }
+  .h2 { @apply mt-3 font-display text-[clamp(2.2rem,6vw,4.5rem)] leading-[.95] tracking-tight; }
+  .feld { @apply w-full rounded-2xl border border-line bg-bg px-4 pb-2.5 pt-6 text-ink transition focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none; }
+  .feld-label { @apply pointer-events-none absolute left-4 top-2 text-xs font-semibold text-muted; }
+  .fehler { @apply mt-1 min-h-5 text-sm text-[light-dark(#b91c1c,#fca5a5)]; }
+}
+
+/* Warmer Verlaufshintergrund im Kopfbereich, darüber ein abgedunkeltes Bild */
+.mesh {
+  background:
+    linear-gradient(100deg, oklch(19% .045 35 / .9) 20%, oklch(19% .045 35 / .55) 60%, oklch(19% .045 35 / .3)),
+    url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/gold-dunkel.webp") center/cover no-repeat,
+    radial-gradient(60% 70% at 15% 20%, oklch(58% .19 40 / .85), transparent 70%),
+    radial-gradient(50% 60% at 85% 15%, oklch(52% .16 15 / .8), transparent 70%),
+    radial-gradient(70% 70% at 70% 90%, oklch(66% .15 70 / .55), transparent 70%),
+    oklch(19% .045 35);
+}
+.korn::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .18; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.kachel { view-transition-class: gericht; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .dreht { animation: dreht 60s linear infinite; }
+  .laeuft { animation: laeuft 28s linear infinite; }
+  .auftritt { animation: auftritt 1s cubic-bezier(.2,.8,.2,1) both; animation-delay: var(--d, 0s); }
+  @supports (animation-timeline: view()) {
+    .zeigt { animation: auftritt both; animation-timeline: view(); animation-range: entry 0% entry 45%; }
+  }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@keyframes dreht { to { transform: rotate(1turn); } }
+@keyframes laeuft { to { transform: translateX(-50%); } }
+@keyframes auftritt { from { opacity: 0; transform: translateY(2.5rem); } }
 </style>
 </head>
-<body>
-<nav aria-label="Hauptnavigation">
-  <ul>
-    <li><a href="#speisekarte">Speisekarte</a></li>
-    <li><a href="#reservierung">Reservieren</a></li>
-    <li><a href="#galerie">Galerie</a></li>
-    <li><a href="#anfahrt">Anfahrt</a></li>
-    <li><a href="#veranstaltungen">Veranstaltungen</a></li>
-  </ul>
-</nav>
+<body class="font-sans antialiased">
+<a href="#inhalt" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-brand focus:px-4 focus:py-2 focus:text-on-brand">Zum Inhalt</a>
 
-<header class="hero">
-  <h1>Restaurant Muster</h1>
-  <p>Gutbürgerliche Küche mit wechselnden Saison-Gerichten, mitten in Düsseldorf. Wir kochen mit Zutaten aus der Region — kommen Sie vorbei.</p>
-  <a class="btn btn-hell" href="#reservierung">Tisch anfragen</a>
-  <div class="zeiten-box">
-    <span>Di – Fr: 17 – 23 Uhr</span>
-    <span>Sa + So: 12 – 23 Uhr</span>
-    <span>Mo: Ruhetag</span>
-  </div>
+<header class="fixed inset-x-0 top-3 z-40 px-3">
+  <nav aria-label="Hauptnavigation" class="mx-auto flex max-w-5xl items-center gap-2 rounded-full border border-line bg-surface/75 py-2 pl-5 pr-2 shadow-lg shadow-black/10 backdrop-blur-xl">
+    <a href="#top" class="mr-auto font-display text-lg font-bold tracking-tight">Muster<span class="text-brand">.</span></a>
+    <ul id="menue" class="hidden gap-1 text-sm font-medium max-md:absolute max-md:inset-x-3 max-md:top-full max-md:mt-2 max-md:flex-col max-md:rounded-3xl max-md:border max-md:border-line max-md:bg-surface max-md:p-3 md:flex">
+      <li><a class="block rounded-full px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#speisekarte">Speisekarte</a></li>
+      <li><a class="block rounded-full px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#galerie">Galerie</a></li>
+      <li><a class="block rounded-full px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#veranstaltungen">Veranstaltungen</a></li>
+      <li><a class="block rounded-full px-4 py-2 transition hover:bg-brand/10 hover:text-brand" href="#anfahrt">Anfahrt</a></li>
+    </ul>
+    <button id="thema" type="button" class="grid size-10 cursor-pointer place-items-center rounded-full transition hover:bg-brand/10" aria-label="Hell oder dunkel umschalten">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 3v18a9 9 0 0 0 0-18z" fill="currentColor"/></svg>
+    </button>
+    <a href="#reservierung" class="btn !px-5 !py-2 text-sm">Reservieren</a>
+    <button id="menue-knopf" type="button" class="grid size-10 cursor-pointer place-items-center rounded-full md:hidden" aria-expanded="false" aria-controls="menue" aria-label="Menü">
+      <svg class="size-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+  </nav>
 </header>
 
-<main>
-<section id="speisekarte" aria-labelledby="titel-karte">
-  <h2 id="titel-karte">Speisekarte</h2>
-  <div class="filtergruppe" role="group" aria-label="Speisekarte nach Kategorie filtern">
-    <button type="button" data-kat="alle" aria-pressed="true">Alles</button>
-    <button type="button" data-kat="vorspeise" aria-pressed="false">Vorspeisen</button>
-    <button type="button" data-kat="hauptgang" aria-pressed="false">Hauptgerichte</button>
-    <button type="button" data-kat="nachtisch" aria-pressed="false">Nachtisch</button>
-    <button type="button" data-kat="getraenk" aria-pressed="false">Getränke</button>
-  </div>
-  <div class="speise" id="speisenliste" aria-live="polite"></div>
-  <p class="hinweis">Allergenkennzeichnung: [PLATZHALTER] — vor Veröffentlichung die Kennnummern je Gericht ergänzen. Preise inkl. MwSt. Beispieldaten.</p>
-</section>
-
-<section id="reservierung" aria-labelledby="titel-reservierung">
-  <h2 id="titel-reservierung">Tisch anfragen</h2>
-  <p>Sie erhalten von uns eine persönliche Bestätigung — diese Anfrage ist noch keine verbindliche Reservierung.</p>
-  <form id="reservierungsformular" novalidate>
-    <div class="zwei-spalten">
-      <div>
-        <label for="r-name">Name</label>
-        <input id="r-name" type="text" autocomplete="name" required aria-describedby="f-r-name">
-        <p class="fehler" id="f-r-name" role="alert"></p>
-      </div>
-      <div>
-        <label for="r-email">E-Mail</label>
-        <input id="r-email" type="email" autocomplete="email" required aria-describedby="f-r-email">
-        <p class="fehler" id="f-r-email" role="alert"></p>
-      </div>
-      <div>
-        <label for="r-datum">Datum</label>
-        <input id="r-datum" type="date" required aria-describedby="f-r-datum">
-        <p class="fehler" id="f-r-datum" role="alert"></p>
-      </div>
-      <div>
-        <label for="r-personen">Personen</label>
-        <select id="r-personen" required aria-describedby="f-r-personen">
-          <option value="">Bitte wählen</option>
-          <option>2</option><option>3</option><option>4</option><option>5</option><option>6</option>
-          <option>mehr als 6 (Wir melden uns)</option>
-        </select>
-        <p class="fehler" id="f-r-personen" role="alert"></p>
+<div id="top" class="mesh korn relative flex min-h-svh items-center overflow-hidden text-white">
+  <div class="relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12 px-5 pb-20 pt-32 lg:grid-cols-[1.25fr_1fr]">
+    <div>
+      <p class="auftritt inline-flex items-center gap-2 rounded-full border border-white/20 bg-white/10 px-4 py-2 text-sm backdrop-blur">
+        <span id="status-punkt" class="size-2 rounded-full bg-amber-300"></span><span id="status">Öffnungszeiten unten</span>
+      </p>
+      <h1 class="auftritt mt-6 font-display text-[clamp(3.4rem,11vw,8.5rem)] leading-[.88] tracking-tighter [--d:.1s]">Essen, das <em class="bg-gradient-to-r from-amber-200 via-orange-300 to-rose-300 bg-clip-text pr-2 text-transparent">bleibt.</em></h1>
+      <p class="auftritt mt-6 max-w-xl text-lg text-white/80 [--d:.2s]">Restaurant Muster: Saisonküche mitten in Düsseldorf, mit Zutaten aus der Region. Kommen Sie hungrig.</p>
+      <div class="auftritt mt-9 flex flex-wrap gap-3 [--d:.3s]">
+        <a href="#reservierung" class="btn !bg-white !text-stone-900">Tisch anfragen</a>
+        <a href="#speisekarte" class="btn-ghost">Speisekarte ansehen</a>
       </div>
     </div>
-    <label for="r-notiz">Anmerkung (optional)</label>
-    <textarea id="r-notiz" rows="3"></textarea>
-    <p class="hinweis">Wir nutzen Ihre Angaben nur zur Bearbeitung der Anfrage: <button type="button" class="ds-knopf">Datenschutz</button></p>
-    <p><button class="btn" type="submit">Anfrage senden</button></p>
-    <p class="erfolg" id="r-erfolg" role="status">Vielen Dank! Ihre Anfrage ist vollständig. Demo: nichts wurde gesendet — die Anfrage geht später per Mail an das Restaurant.</p>
+    <div class="auftritt relative mx-auto aspect-square w-full max-w-md [--d:.25s] max-lg:hidden" role="img" aria-label="Illustration: gedeckter Teller">
+      <svg viewBox="0 0 400 400" class="size-full drop-shadow-2xl">
+        <defs>
+          <radialGradient id="teller" cx="40%" cy="35%"><stop offset="0" stop-color="#fffaf2"/><stop offset="1" stop-color="#e6d3bd"/></radialGradient>
+          <path id="kreis" d="M200 200m-178 0a178 178 0 1 1 356 0a178 178 0 1 1-356 0"/>
+        </defs>
+        <circle cx="200" cy="200" r="150" fill="url(#teller)"/>
+        <circle cx="200" cy="200" r="112" fill="none" stroke="#c9ad8f" stroke-width="1.5"/>
+        <path d="M128 224c10-62 70-96 122-70 34 17 36 66 6 88-36 27-112 30-128-18z" fill="#c2410c"/>
+        <path d="M150 208c18-30 58-40 86-22" fill="none" stroke="#fdba74" stroke-width="10" stroke-linecap="round"/>
+        <g fill="#4d7c0f"><ellipse cx="244" cy="160" rx="30" ry="13" transform="rotate(-35 244 160)"/><ellipse cx="270" cy="178" rx="24" ry="10" transform="rotate(12 270 178)"/></g>
+        <g fill="#7f1d1d"><circle cx="160" cy="262" r="9"/><circle cx="180" cy="272" r="6"/><circle cx="262" cy="244" r="7"/></g>
+        <g class="dreht origin-center" fill="#fde6cc" font-size="17" letter-spacing="7"><text><textPath href="#kreis">SAISONAL · REGIONAL · HAUSGEMACHT · SAISONAL · REGIONAL ·</textPath></text></g>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<div class="overflow-hidden border-y border-line bg-brand py-3 text-on-brand" aria-hidden="true">
+  <div class="laeuft flex w-max gap-10 whitespace-nowrap font-display text-2xl italic">
+    <span>Kürbis ✦ Wild ✦ Maronen ✦ Winteräpfel ✦ Rotkohl ✦ Zimt ✦ Kürbis ✦ Wild ✦ Maronen ✦</span>
+    <span>Kürbis ✦ Wild ✦ Maronen ✦ Winteräpfel ✦ Rotkohl ✦ Zimt ✦ Kürbis ✦ Wild ✦ Maronen ✦</span>
+  </div>
+</div>
+
+<main id="inhalt">
+<section id="speisekarte" aria-labelledby="titel-karte" class="mx-auto max-w-6xl px-5 py-24 md:py-32">
+  <div class="zeigt flex flex-wrap items-end justify-between gap-6">
+    <div><p class="eyebrow">Aus der Küche</p><h2 id="titel-karte" class="h2">Die Karte</h2></div>
+    <div class="filtergruppe flex flex-wrap gap-1 rounded-full border border-line bg-surface p-1.5 max-sm:rounded-3xl" role="group" aria-label="Speisekarte nach Kategorie filtern">
+      <button type="button" data-kat="alle" aria-pressed="true" class="cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition aria-pressed:bg-ink aria-pressed:text-bg">Alles</button>
+      <button type="button" data-kat="vorspeise" aria-pressed="false" class="cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition aria-pressed:bg-ink aria-pressed:text-bg">Vorspeisen</button>
+      <button type="button" data-kat="hauptgang" aria-pressed="false" class="cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition aria-pressed:bg-ink aria-pressed:text-bg">Hauptgerichte</button>
+      <button type="button" data-kat="nachtisch" aria-pressed="false" class="cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition aria-pressed:bg-ink aria-pressed:text-bg">Nachtisch</button>
+      <button type="button" data-kat="getraenk" aria-pressed="false" class="cursor-pointer rounded-full px-5 py-2 text-sm font-semibold transition aria-pressed:bg-ink aria-pressed:text-bg">Getränke</button>
+    </div>
+  </div>
+  <div id="speisenliste" aria-live="polite" class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"></div>
+  <p class="mt-6 text-sm text-muted">Allergenkennzeichnung: [PLATZHALTER], vor Veröffentlichung je Gericht ergänzen. Preise inkl. MwSt. Beispieldaten.</p>
+</section>
+
+<section id="galerie" aria-labelledby="titel-galerie" class="mx-auto max-w-6xl px-5 pb-24 md:pb-32">
+  <div class="zeigt"><p class="eyebrow">Impressionen</p><h2 id="titel-galerie" class="h2">Ein Abend bei uns</h2></div>
+  <div class="mt-12 grid auto-rows-[11rem] grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
+    <figure class="zeigt group relative col-span-2 row-span-2 overflow-hidden rounded-3xl"><img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/gastro-gastraum.webp" alt="Beispielbild: heller Gastraum mit runden Tischen und Klavier" width="900" height="853" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-110"><figcaption class="absolute bottom-4 left-4 rounded-full bg-black/40 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Gastraum</figcaption></figure>
+    <figure class="zeigt group relative col-span-2 overflow-hidden rounded-3xl"><img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/gastro-teller.webp" alt="Beispielbild: gedeckter Tisch mit Tellern und Weingläsern" width="920" height="850" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-110"><figcaption class="absolute bottom-4 left-4 rounded-full bg-black/40 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Am Tisch</figcaption></figure>
+    <figure class="zeigt group relative overflow-hidden rounded-3xl"><img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/gastro-gericht.webp" alt="Beispielbild: angerichtetes Gericht" width="1200" height="800" loading="lazy" class="h-full w-full object-cover transition duration-700 group-hover:scale-110"><figcaption class="absolute bottom-4 left-4 rounded-full bg-black/40 px-4 py-2 text-sm font-semibold text-white backdrop-blur">Aus der Küche</figcaption></figure>
+    <figure class="zeigt relative grid place-items-center overflow-hidden rounded-3xl border border-line bg-surface p-4 text-center"><p class="font-display text-xl italic">Hier kommen Ihre Fotos hin.</p></figure>
+  </div>
+</section>
+
+<section id="veranstaltungen" aria-labelledby="titel-veranstaltungen" class="border-y border-line bg-surface">
+  <div class="mx-auto max-w-6xl px-5 py-24">
+    <div class="zeigt"><p class="eyebrow">Beispieltermine</p><h2 id="titel-veranstaltungen" class="h2">Was ansteht</h2></div>
+    <ol class="mt-10 divide-y divide-line">
+      <li class="zeigt group grid items-center gap-2 py-7 transition hover:px-4 md:grid-cols-[12rem_1fr_auto] md:gap-8"><span class="font-display text-3xl text-brand">[DATUM]</span><div><h3 class="font-display text-3xl">Winzerabend</h3><p class="text-muted">Mit [ANZAHL] Weinen, Anmeldung am Tresen</p></div><a href="#reservierung" class="font-semibold underline decoration-brand decoration-2 underline-offset-8">Platz anfragen</a></li>
+      <li class="zeigt group grid items-center gap-2 py-7 transition hover:px-4 md:grid-cols-[12rem_1fr_auto] md:gap-8"><span class="font-display text-3xl text-brand">[DATUM]</span><div><h3 class="font-display text-3xl">Stammtisch Küche</h3><p class="text-muted">Offene Küche, Fragen an das Team</p></div><a href="#reservierung" class="font-semibold underline decoration-brand decoration-2 underline-offset-8">Platz anfragen</a></li>
+    </ol>
+  </div>
+</section>
+
+<section id="reservierung" aria-labelledby="titel-reservierung" class="mx-auto grid max-w-6xl gap-10 px-5 py-24 md:py-32 lg:grid-cols-[1fr_1.3fr]">
+  <div class="zeigt"><p class="eyebrow">Reservierung</p><h2 id="titel-reservierung" class="h2">Ihr Tisch wartet</h2><p class="mt-5 max-w-sm text-muted">Sie erhalten eine persönliche Bestätigung. Diese Anfrage ist noch keine verbindliche Reservierung.</p></div>
+  <form id="reservierungsformular" novalidate class="zeigt @container rounded-[2rem] border border-line bg-surface p-5 shadow-2xl shadow-black/10 md:p-9">
+    <div class="grid gap-x-4 gap-y-2 @lg:grid-cols-2">
+      <div><div class="relative"><input id="r-name" class="feld" type="text" autocomplete="name" required aria-describedby="f-r-name"><label class="feld-label" for="r-name">Name</label></div><p class="fehler" id="f-r-name" role="alert"></p></div>
+      <div><div class="relative"><input id="r-email" class="feld" type="email" autocomplete="email" required aria-describedby="f-r-email"><label class="feld-label" for="r-email">E-Mail</label></div><p class="fehler" id="f-r-email" role="alert"></p></div>
+      <div><div class="relative"><input id="r-datum" class="feld" type="date" required aria-describedby="f-r-datum"><label class="feld-label" for="r-datum">Datum</label></div><p class="fehler" id="f-r-datum" role="alert"></p></div>
+      <div><div class="relative"><select id="r-personen" class="feld" required aria-describedby="f-r-personen"><option value="">Bitte wählen</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>mehr als 6 (wir melden uns)</option></select><label class="feld-label" for="r-personen">Personen</label></div><p class="fehler" id="f-r-personen" role="alert"></p></div>
+    </div>
+    <div class="relative"><textarea id="r-notiz" class="feld" rows="3"></textarea><label class="feld-label" for="r-notiz">Anmerkung (optional)</label></div>
+    <button class="btn mt-6 w-full" type="submit">Anfrage senden</button>
+    <p class="mt-4 text-center text-sm text-muted">Ihre Angaben dienen nur der Anfrage. <button type="button" class="ds-knopf cursor-pointer underline">Datenschutz</button></p>
+    <p id="r-erfolg" role="status" hidden class="mt-4 rounded-2xl bg-emerald-800 p-4 text-white">Vielen Dank! Ihre Anfrage ist vollständig. Demo: Es wurde nichts gesendet.</p>
   </form>
 </section>
 
-<section id="galerie" aria-labelledby="titel-galerie">
-  <h2 id="titel-galerie">Impressionen</h2>
-  <p>Platzhalter — hier kommen echte Fotos von Gastraum, Terrasse und Gerichten hin.</p>
-  <div class="galerie">
-    <figure><div class="bild b1" role="img" aria-label="Platzhalterbild: Gastraum"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption style="padding:.6rem;font-size:.9rem">Gastraum</figcaption></figure>
-    <figure><div class="bild b2" role="img" aria-label="Platzhalterbild: Terrasse"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption style="padding:.6rem;font-size:.9rem">Terrasse</figcaption></figure>
-    <figure><div class="bild b3" role="img" aria-label="Platzhalterbild: Gericht"><svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 15l6-6 5 5 3-3 4 4"/></svg></div><figcaption style="padding:.6rem;font-size:.9rem">Saisongericht</figcaption></figure>
+<section id="anfahrt" aria-labelledby="titel-anfahrt" class="mx-auto grid max-w-6xl gap-4 px-5 pb-24 md:grid-cols-2">
+  <div class="zeigt rounded-[2rem] border border-line bg-surface p-8">
+    <p class="eyebrow">Anfahrt</p><h2 id="titel-anfahrt" class="mt-3 font-display text-4xl">Musterweg 12</h2>
+    <p class="mt-3 text-muted">[PLZ] Düsseldorf. Zwei Gehminuten von der Haltestelle [HALTESTELLE]. Parken in der [STRASSE], [ENTFERNUNG] Minuten zu Fuß.</p>
+    <p class="mt-6 rounded-2xl border border-dashed border-line p-6 text-center text-sm text-muted">[PLATZHALTER] Karte oder Routenlink</p>
   </div>
-</section>
-
-<section id="anfahrt" aria-labelledby="titel-anfahrt">
-  <h2 id="titel-anfahrt">Anfahrt</h2>
-  <p>Restaurant Muster, Musterweg 12, [PLZ] Düsseldorf. Zwei Gehminuten von der Haltestelle [HALTESTELLE]. Parkplätze in der [STRASSE], [ENTFERNUNG] Fußminuten entfernt.</p>
-  <p>[PLATZHALTER] — hier eine Karte oder ein Routenlink ergänzen.</p>
-</section>
-
-<section id="veranstaltungen" aria-labelledby="titel-veranstaltungen">
-  <h2 id="titel-veranstaltungen">Veranstaltungen</h2>
-  <table>
-    <caption class="hinweis" style="caption-side:top;text-align:left">Beispieldaten — richtige Termine hier eintragen.</caption>
-    <thead><tr><th scope="col">Datum</th><th scope="col">Was</th><th scope="col">Hinweis</th></tr></thead>
-    <tbody>
-      <tr><td>[DATUM]</td><td>Winzerabend</td><td>Mit [ANZAHL] Weinen, Anmeldung am Tresen</td></tr>
-      <tr><td>[DATUM]</td><td>Stammtisch Küche</td><td>Offene Küche, Fragen an das Team</td></tr>
-    </tbody>
-  </table>
+  <div class="zeigt rounded-[2rem] bg-ink p-8 text-bg">
+    <p class="text-xs font-semibold uppercase tracking-[.25em] opacity-70">Öffnungszeiten</p>
+    <dl class="mt-6 divide-y divide-bg/15 font-display text-2xl">
+      <div class="flex justify-between py-4"><dt>Di bis Fr</dt><dd>17 – 23 Uhr</dd></div>
+      <div class="flex justify-between py-4"><dt>Sa und So</dt><dd>12 – 23 Uhr</dd></div>
+      <div class="flex justify-between py-4 opacity-60"><dt>Montag</dt><dd>Ruhetag</dd></div>
+    </dl>
+  </div>
 </section>
 </main>
 
-<footer>
-  <p style="margin:0 0 .4rem">Vorlage mit Beispieldaten</p>
-  <p style="margin:0">Restaurant Muster GmbH, Musterweg 12, Düsseldorf · [Telefonnummer] ·
-  <button type="button" class="ds-knopf">Impressum</button> · <button type="button" class="ds-knopf">Datenschutz</button></p>
+<footer class="overflow-hidden border-t border-line px-5 pt-10">
+  <div class="mx-auto flex max-w-6xl flex-wrap justify-between gap-3 text-sm text-muted">
+    <p>Vorlage mit Beispieldaten · Restaurant Muster GmbH · [Telefonnummer] · [E-Mail-Adresse]</p>
+    <p><button type="button" class="ds-knopf cursor-pointer underline">Impressum</button> · <button type="button" class="ds-knopf cursor-pointer underline">Datenschutz</button></p>
+  </div>
+  <p aria-hidden="true" class="mt-6 translate-y-[18%] select-none text-center font-display text-[20vw] font-bold leading-none tracking-tighter text-brand/15">Muster</p>
 </footer>
 
-<dialog id="dialog-recht" aria-labelledby="recht-titel">
-  <h2 id="recht-titel">Impressum und Datenschutz (Platzhalter)</h2>
-  <div id="recht-inhalt">
-    <p>[PLATZHALTER] — hier stehen die Pflichtangaben nach § 5 DDG sowie die Datenschutzhinweise nach DSGVO: Verantwortlicher, Zwecke, Rechtsgrundlagen, Speicherdauer, Ihre Rechte.</p>
-  </div>
-  <p><button class="btn" data-schliessen>Schließen</button></p>
+<dialog id="dialog-recht" aria-labelledby="recht-titel" class="m-auto w-[min(92vw,34rem)] rounded-3xl border border-line bg-surface p-8 text-ink shadow-2xl backdrop:bg-black/60 backdrop:backdrop-blur-sm">
+  <h2 id="recht-titel" class="font-display text-2xl">Impressum und Datenschutz (Platzhalter)</h2>
+  <p class="mt-3 text-muted">[PLATZHALTER] Pflichtangaben nach § 5 DDG und Datenschutzhinweise nach DSGVO: Verantwortlicher, Zwecke, Rechtsgrundlagen, Speicherdauer, Ihre Rechte.</p>
+  <button class="btn mt-6" type="button" data-schliessen>Schließen</button>
 </dialog>
 
 <script>
 "use strict";
 // Beispieldaten: Speisekarte als Objekt, Preise leicht austauschbar
-var SPEISENKARTE = [
-  { titel: "Kürbissuppe", beschreibung: "Mit Kürbiskernen und einem Schuss Sahne", preis: "6,50 €", kat: "vorspeise", allergene: "[ALLERGENE]" },
-  { titel: "Bunter Blattsalat", beschreibung: "Mit Honig-Senf-Dressing", preis: "7,90 €", kat: "vorspeise", allergene: "[ALLERGENE]" },
-  { titel: "Schweinebraten", beschreibung: "Geschmort, mit Knödeln und Rotkohl", preis: "16,90 €", kat: "hauptgang", allergene: "[ALLERGENE]" },
-  { titel: "Ofengemüse mit Hirtenkäse", beschreibung: "Saisonal, mit Kräuterdip", preis: "14,50 €", kat: "hauptgang", allergene: "[ALLERGENE]" },
-  { titel: "Rinderroulade", beschreibung: "Hausgemacht, mit Kartoffelpüree", preis: "18,90 €", kat: "hauptgang", allergene: "[ALLERGENE]" },
-  { titel: "Apfelstrudel", beschreibung: "Warm, mit Vanillesoße", preis: "6,90 €", kat: "nachtisch", allergene: "[ALLERGENE]" },
-  { titel: "Panna Cotta", beschreibung: "Mit Beerensoße", preis: "6,50 €", kat: "nachtisch", allergene: "[ALLERGENE]" },
-  { titel: "Apfelschorle", beschreibung: "0,4 Liter", preis: "3,80 €", kat: "getraenk", allergene: "—" },
-  { titel: "Pils vom Fass", beschreibung: "0,3 Liter", preis: "3,50 €", kat: "getraenk", allergene: "[ALLERGENE]" }
+const SPEISEKARTE = [
+  { titel: "Kürbissuppe", text: "Mit Kürbiskernen und einem Schuss Sahne", preis: "6,50 €", kat: "vorspeise" },
+  { titel: "Bunter Blattsalat", text: "Mit Honig-Senf-Dressing", preis: "7,90 €", kat: "vorspeise" },
+  { titel: "Schweinebraten", text: "Geschmort, mit Knödeln und Rotkohl", preis: "16,90 €", kat: "hauptgang" },
+  { titel: "Ofengemüse mit Hirtenkäse", text: "Saisonal, mit Kräuterdip", preis: "14,50 €", kat: "hauptgang" },
+  { titel: "Rinderroulade", text: "Hausgemacht, mit Kartoffelpüree", preis: "18,90 €", kat: "hauptgang" },
+  { titel: "Apfelstrudel", text: "Warm, mit Vanillesoße", preis: "6,90 €", kat: "nachtisch" },
+  { titel: "Panna Cotta", text: "Mit Beerensoße", preis: "6,50 €", kat: "nachtisch" },
+  { titel: "Apfelschorle", text: "0,4 Liter", preis: "3,80 €", kat: "getraenk" },
+  { titel: "Pils vom Fass", text: "0,3 Liter", preis: "3,50 €", kat: "getraenk" }
 ];
+const $ = (s) => document.querySelector(s);
+const liste = $("#speisenliste");
 
-// Speisen rendern und nach Kategorie filtern
-var liste = document.getElementById("speisenliste");
-function karteAnzeigen(kategorie) {
-  liste.textContent = "";
-  SPEISENKARTE.forEach(function (gericht) {
-    if (kategorie !== "alle" && gericht.kat !== kategorie) { return; }
-    var eintrag = document.createElement("article");
-    eintrag.className = "gericht";
-    var links = document.createElement("div");
-    var titel = document.createElement("h3");
-    titel.textContent = gericht.titel;
-    var beschreibung = document.createElement("p");
-    beschreibung.className = "beschreibung";
-    beschreibung.textContent = gericht.beschreibung;
-    var allergen = document.createElement("span");
-    allergen.className = "allergene";
-    allergen.textContent = "Allergene: " + gericht.allergene;
-    links.append(titel, beschreibung, allergen);
-    var preis = document.createElement("span");
-    preis.className = "preis";
-    preis.textContent = gericht.preis;
-    eintrag.append(links, preis);
-    liste.appendChild(eintrag);
-  });
-  if (!liste.children.length) {
-    liste.textContent = "Keine Gerichte in dieser Kategorie.";
-  }
+function karteAnzeigen(kat) {
+  liste.replaceChildren(...SPEISEKARTE.filter((g) => kat === "alle" || g.kat === kat).map((g, i) => {
+    const el = document.createElement("article");
+    el.className = "kachel group flex flex-col rounded-3xl border border-line bg-surface p-6 transition duration-300 hover:-translate-y-1 hover:border-brand hover:shadow-2xl hover:shadow-brand/15";
+    el.style.viewTransitionName = "g" + SPEISEKARTE.indexOf(g);
+    el.innerHTML = '<div class="flex items-start justify-between gap-4"><h3 class="font-display text-2xl leading-tight"></h3><span class="shrink-0 rounded-full bg-brand/10 px-3 py-1 text-sm font-bold text-brand"></span></div><p class="mt-3 text-muted"></p><p class="mt-auto pt-6 text-xs text-muted">Allergene: [ALLERGENE]</p>';
+    el.querySelector("h3").textContent = g.titel;
+    el.querySelector("span").textContent = g.preis;
+    el.querySelector("p").textContent = g.text;
+    return el;
+  }));
 }
 karteAnzeigen("alle");
-document.querySelectorAll(".filtergruppe button").forEach(function (knopf) {
-  knopf.addEventListener("click", function () {
-    document.querySelectorAll(".filtergruppe button").forEach(function (anderer) {
-      anderer.setAttribute("aria-pressed", "false");
-    });
-    knopf.setAttribute("aria-pressed", "true");
-    karteAnzeigen(knopf.dataset.kat);
-  });
-});
 
-// Reservierungsformular: nur prüfen, nichts senden
-var formular = document.getElementById("reservierungsformular");
-function pruefen(feldId, meldung) {
-  var feld = document.getElementById(feldId);
-  var hinweis = document.getElementById("f-" + feldId);
-  if (!feld.checkValidity()) {
-    hinweis.textContent = meldung;
-    return false;
+document.querySelectorAll(".filtergruppe button").forEach((knopf) => knopf.addEventListener("click", () => {
+  document.querySelectorAll(".filtergruppe button").forEach((b) => b.setAttribute("aria-pressed", String(b === knopf)));
+  const neu = () => karteAnzeigen(knopf.dataset.kat);
+  const ruhig = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (document.startViewTransition && !ruhig) document.startViewTransition(neu); else neu();
+}));
+
+// Geöffnet-Anzeige aus den Öffnungszeiten
+(function status() {
+  const d = new Date(), tag = d.getDay(), h = d.getHours();
+  const von = tag === 1 ? null : (tag === 0 || tag === 6 ? 12 : 17);
+  const offen = von !== null && h >= von && h < 23;
+  $("#status").textContent = offen ? "Jetzt geöffnet bis 23 Uhr" : von === null ? "Heute Ruhetag" : h < von ? "Heute ab " + von + " Uhr geöffnet" : "Für heute geschlossen";
+  $("#status-punkt").classList.toggle("bg-emerald-400", offen);
+  $("#status-punkt").classList.toggle("bg-amber-300", !offen);
+})();
+
+// Hell/Dunkel und mobiles Menü
+$("#thema").addEventListener("click", () => {
+  const wurzel = document.documentElement;
+  const dunkel = wurzel.style.colorScheme ? wurzel.style.colorScheme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  wurzel.style.colorScheme = dunkel ? "light" : "dark";
+});
+const menue = $("#menue"), menueKnopf = $("#menue-knopf");
+function menueSetzen(auf) { menue.classList.toggle("hidden", !auf); menue.classList.toggle("flex", auf); menueKnopf.setAttribute("aria-expanded", String(auf)); }
+menueKnopf.addEventListener("click", () => menueSetzen(menueKnopf.getAttribute("aria-expanded") !== "true"));
+menue.addEventListener("click", () => menueSetzen(false));
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") menueSetzen(false); });
+
+// Reservierung: nur prüfen, nichts senden
+const heute = new Date();
+$("#r-datum").min = new Date(heute - heute.getTimezoneOffset() * 60000).toISOString().slice(0, 10);
+const REGELN = { "r-name": "Bitte geben Sie Ihren Namen an.", "r-email": "Bitte geben Sie eine gültige E-Mail-Adresse an.", "r-datum": "Bitte wählen Sie ein Datum ab heute.", "r-personen": "Bitte wählen Sie die Personenzahl." };
+$("#reservierungsformular").addEventListener("submit", (e) => {
+  e.preventDefault();
+  let ok = true;
+  for (const [id, meldung] of Object.entries(REGELN)) {
+    const feld = document.getElementById(id), gut = feld.checkValidity();
+    document.getElementById("f-" + id).textContent = gut ? "" : meldung;
+    feld.setAttribute("aria-invalid", String(!gut));
+    ok = ok && gut;
   }
-  hinweis.textContent = "";
-  return true;
-}
-formular.addEventListener("submit", function (ereignis) {
-  ereignis.preventDefault();
-  var ok = true;
-  ok = pruefen("r-name", "Bitte geben Sie Ihren Namen an.") && ok;
-  ok = pruefen("r-email", "Bitte geben Sie eine gültige E-Mail-Adresse an.") && ok;
-  ok = pruefen("r-datum", "Bitte wählen Sie ein Datum in der Zukunft.") && ok;
-  ok = pruefen("r-personen", "Bitte wählen Sie die Personenzahl.") && ok;
-  var erfolg = document.getElementById("r-erfolg");
-  erfolg.style.display = ok ? "block" : "none";
+  $("#r-erfolg").hidden = !ok;
 });
 
-// Impressum und Datenschutz als Dialog
-var dialog = document.getElementById("dialog-recht");
-document.querySelectorAll(".ds-knopf").forEach(function (knopf) {
-  knopf.addEventListener("click", function () { dialog.showModal(); });
-});
-dialog.querySelector("[data-schliessen]").addEventListener("click", function () { dialog.close(); });
+const dialog = $("#dialog-recht");
+document.querySelectorAll(".ds-knopf").forEach((k) => k.addEventListener("click", () => dialog.showModal()));
+$("[data-schliessen]").addEventListener("click", () => dialog.close());
 </script>
 </body>
 </html>

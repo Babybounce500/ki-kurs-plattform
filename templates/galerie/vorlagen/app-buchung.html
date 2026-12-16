@@ -1,114 +1,125 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Bootstrap 5.3 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-bs-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp · Terminplanung für Beratungstermine</title>
 <meta name="description" content="Vorlage: Wochenkalender mit freien und belegten Zeiten, Terminanfrage, Verwaltungsansicht, einstellbaren Puffer- und Pausenzeiten sowie .ics-Export. Alle Termine sind Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css">
 <style>
-/* ---------- Grundvariablen (eigene Hauptfarbe: Petrol) ---------- */
-:root{
-  --haupt:#0f766e; --haupt-dunkel:#115e59; --haupt-flaeche:#ccfbf1;
-  --akzent:#b45309;
-  --text:#1c1917; --text-leise:#57534e; --hintergrund:#fafaf9; --karte:#ffffff;
-  --linie:#e0ddd8; --ok:#047857; --warn:#92400e; --fehler:#b91c1c;
-  --radius:10px; --abstand:1rem;
-  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+/* Eigene Farbwelt „Petrol & Kupfer“: dichte App-Oberfläche, kein Framework-Blau */
+:root,[data-bs-theme]{
+  --petrol:oklch(52% .07 200);
+  --petrol-tief:oklch(40% .06 205);
+  --kupfer:oklch(62% .11 55);
+  --nacht:oklch(24% .02 220);
+  --bs-body-font-family:"Segoe UI Variable Text",system-ui,sans-serif;
+  --bs-border-radius:0.7rem;--bs-border-radius-lg:0.9rem;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --text:#e7e5e4; --text-leise:#a8a29e; --hintergrund:#0c0a09; --karte:#1c1917;
-    --linie:#44403c; --haupt-flaeche:#134e4a; --ok:#6ee7b7; --warn:#fcd34d; --fehler:#fca5a5;
-  }
+[data-bs-theme=light]{
+  --bs-body-bg:#f2f4f3;--bs-body-color:#1c2422;--flaeche:#ffffff;
+  --bs-primary:#146c74;--bs-border-color:#d7dedb;color-scheme:light;
+  --kopf-verlauf:linear-gradient(120deg,oklch(34% .05 210),oklch(45% .08 195));
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.55}
-:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+[data-bs-theme=dark]{
+  --bs-body-bg:#141a19;--bs-body-color:#e8edeb;--flaeche:#1c2423;
+  --bs-primary:#5fc6cf;--bs-border-color:#31403d;color-scheme:dark;
+  --kopf-verlauf:linear-gradient(120deg,oklch(22% .03 220),oklch(30% .05 200));
+}
+html{color-scheme:light dark}
+body{font-size:.94rem}
+h1,h2,h3{letter-spacing:-.02em;font-weight:700}
+:focus-visible{outline:3px solid var(--kupfer);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ---------- Kopf mit Reiternavigation ---------- */
-.kopf{background:var(--haupt);color:#fff;padding:.9rem var(--abstand)}
-.kopf-inhalt{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between}
-.kopf h1{font-size:1.25rem;margin:0}
-.kopf .slogan{font-size:.85rem;color:#c8faf1;margin:.1rem 0 0}
-.reiter{display:flex;flex-wrap:wrap;gap:.3rem;list-style:none;margin:.8rem 0 0;padding:0;max-width:1150px;margin-inline:auto}
-.reiter button{font:inherit;border:0;background:rgba(255,255,255,.14);color:#fff;padding:.5rem .9rem;border-radius:8px 8px 0 0;cursor:pointer}
-.reiter button[aria-current="true"]{background:var(--hintergrund);color:var(--haupt);font-weight:700}
-@media (max-width:640px){.reiter button{padding:.45rem .6rem;font-size:.9rem}}
+/* Kopf: App-Leiste mit Reitern */
+.kopf{background:var(--kopf-verlauf);color:#fff;padding:.8rem 1rem 0}
+.kopf-inhalt{max-width:1180px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+.kopf h1{font-size:1.15rem;margin:0}
+.kopf .slogan{font-size:.8rem;color:#c9e8e6;margin:.1rem 0 0}
+.reiter{display:flex;flex-wrap:wrap;gap:.25rem;list-style:none;margin:.9rem 0 0;padding:0;max-width:1180px;margin-inline:auto}
+.reiter button{font:inherit;border:0;background:#ffffff1f;color:#eaf6f5;padding:.55rem .95rem;min-height:44px;border-radius:.7rem .7rem 0 0;cursor:pointer;transition:background .2s}
+.reiter button:hover{background:#ffffff33}
+.reiter button[aria-current="true"]{background:var(--bs-body-bg);color:var(--bs-body-color);font-weight:700}
+@media(max-width:640px){.reiter button{padding:.45rem .6rem;font-size:.88rem}}
 
-main{max-width:1150px;margin:0 auto;padding:1.2rem var(--abstand) 3rem}
+main{max-width:1180px;margin:0 auto;padding:1.1rem 1rem 3rem}
 .reiterflaeche[hidden]{display:none}
-.reiterflaeche > h2{font-size:1.2rem;margin:.2rem 0 .8rem}
-.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem}
+.reiterflaeche > h2{font-size:1.15rem;margin:.2rem 0 .8rem}
+.panel{background:var(--flaeche);border:1px solid var(--bs-border-color);border-radius:.9rem;padding:1rem}
 
-/* ---------- Wochensteuerung ---------- */
-.wochensteuerung{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
-.wochenanzeige{font-weight:700}
-.knopf{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
-.knopf:hover{border-color:var(--haupt);color:var(--haupt)}
-.knopf.primaer{background:var(--haupt);border-color:var(--haupt);color:#fff;font-weight:700}
-.knopf.primaer:hover{background:var(--haupt-dunkel);color:#fff}
+/* Knöpfe (auch vom Script erzeugte .knopf) */
+.knopf{font:inherit;min-height:44px;border:1px solid var(--bs-border-color);background:var(--flaeche);color:var(--bs-body-color);border-radius:.7rem;padding:.45rem .85rem;cursor:pointer;transition:border-color .2s,color .2s,background .2s}
+.knopf:hover{border-color:var(--bs-primary);color:var(--bs-primary)}
+.knopf.primaer{background:var(--bs-primary);border-color:var(--bs-primary);color:#fff;font-weight:700}
+[data-bs-theme=dark] .knopf.primaer{color:#0d1a1a}
+.knopf.primaer:hover{background:var(--petrol-tief);border-color:var(--petrol-tief);color:#fff}
+[data-bs-theme=dark] .knopf.primaer:hover{color:#0d1a1a}
 .knopf:disabled{opacity:.45;cursor:not-allowed}
 
-/* ---------- Kalender ---------- */
-.kalender{display:grid;gap:.5rem;grid-template-columns:1fr}
-@media (min-width:760px){.kalender{grid-template-columns:repeat(5,1fr)}}
-.tag{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.6rem;min-height:6rem}
-.tag h3{margin:0 0 .5rem;font-size:.95rem;display:flex;justify-content:space-between;gap:.3rem;align-items:baseline}
-.tag h3 .datum{color:var(--text-leise);font-weight:400;font-size:.82rem}
-.slotliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
-.slot{font:inherit;width:100%;text-align:left;border:1px solid var(--linie);background:var(--hintergrund);color:var(--text);border-radius:8px;padding:.4rem .55rem;cursor:pointer;font-size:.88rem}
-.slot:hover{border-color:var(--haupt);background:var(--haupt-flaeche)}
-.slot:disabled{cursor:not-allowed;opacity:.55}
-.belegt{border-radius:8px;padding:.4rem .55rem;font-size:.85rem;border:1px solid var(--linie)}
-.belegt.bestaetigt{background:var(--haupt-flaeche);border-left:5px solid var(--haupt)}
-.belegt.angefragt{background:#fef3c7;border-left:5px solid var(--akzent)}
-.belegt.abgesagt{background:transparent;border-style:dashed;color:var(--text-leise);text-decoration:line-through}
-@media (prefers-color-scheme: dark){.belegt.angefragt{background:#3f2d0d;color:#fde68a}}
-.pause{border-radius:8px;padding:.35rem .55rem;font-size:.82rem;background:repeating-linear-gradient(45deg,var(--hintergrund),var(--hintergrund) 6px,var(--linie) 6px,var(--linie) 12px);color:var(--text-leise)}
-.legende{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.82rem;color:var(--text-leise);margin:.8rem 0 0}
-.legende span::before{content:"";display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.35rem;vertical-align:-.15em;border:1px solid var(--linie)}
-.legende .l-frei::before{background:var(--hintergrund)}
-.legende .l-fest::before{background:var(--haupt-flaeche);border-left:5px solid var(--haupt)}
-.legende .l-angefragt::before{background:#fef3c7;border-left:5px solid var(--akzent)}
-.legende .l-pause::before{background:repeating-linear-gradient(45deg,var(--hintergrund),var(--hintergrund) 4px,var(--linie) 4px,var(--linie) 8px)}
+/* Wochensteuerung */
+.wochensteuerung{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.wochenanzeige{font-weight:700}
 
-/* ---------- Formulare ---------- */
+/* Kalender: 5 Tagespalten */
+.kalender{display:grid;gap:.55rem;grid-template-columns:1fr}
+@media(min-width:992px){.kalender{grid-template-columns:repeat(5,1fr)}}
+.tag{background:var(--flaeche);border:1px solid var(--bs-border-color);border-radius:.9rem;padding:.6rem;min-height:6rem}
+.tag h3{margin:0 0 .5rem;font-size:.92rem;display:flex;justify-content:space-between;gap:.3rem;align-items:baseline}
+.tag h3 .datum{color:var(--bs-secondary-color);font-weight:400;font-size:.8rem}
+.slotliste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:.3rem}
+.slot{font:inherit;width:100%;text-align:left;min-height:44px;border:1px solid var(--bs-border-color);background:var(--bs-body-bg);color:var(--bs-body-color);border-radius:.7rem;padding:.4rem .55rem;cursor:pointer;font-size:.86rem;transition:border-color .15s,background .15s}
+.slot:hover{border-color:var(--bs-primary);background:color-mix(in oklab,var(--bs-primary) 14%,var(--bs-body-bg))}
+.slot:disabled{cursor:not-allowed;opacity:.5}
+.belegt{border-radius:.7rem;padding:.4rem .55rem;font-size:.83rem;border:1px solid var(--bs-border-color)}
+.belegt.bestaetigt{background:color-mix(in oklab,var(--bs-primary) 18%,var(--flaeche));border-left:5px solid var(--bs-primary)}
+.belegt.angefragt{background:color-mix(in oklab,var(--kupfer) 22%,var(--flaeche));border-left:5px solid var(--kupfer)}
+.belegt.abgesagt{background:transparent;border-style:dashed;color:var(--bs-secondary-color);text-decoration:line-through}
+.pause{border-radius:.7rem;padding:.35rem .55rem;font-size:.8rem;background:repeating-linear-gradient(45deg,var(--bs-body-bg),var(--bs-body-bg) 6px,var(--bs-border-color) 6px,var(--bs-border-color) 12px);color:var(--bs-secondary-color)}
+.legende{display:flex;flex-wrap:wrap;gap:.8rem;font-size:.8rem;color:var(--bs-secondary-color);margin:.8rem 0 0}
+.legende span::before{content:"";display:inline-block;width:.85rem;height:.85rem;border-radius:3px;margin-right:.35rem;vertical-align:-.15em;border:1px solid var(--bs-border-color)}
+.legende .l-frei::before{background:var(--bs-body-bg)}
+.legende .l-fest::before{background:color-mix(in oklab,var(--bs-primary) 18%,var(--flaeche));border-left:5px solid var(--bs-primary)}
+.legende .l-angefragt::before{background:color-mix(in oklab,var(--kupfer) 22%,var(--flaeche));border-left:5px solid var(--kupfer)}
+.legende .l-pause::before{background:repeating-linear-gradient(45deg,var(--bs-body-bg),var(--bs-body-bg) 4px,var(--bs-border-color) 4px,var(--bs-border-color) 8px)}
+
+/* Formulare und Meldungen */
 .feld{margin-bottom:.85rem}
 .feld label{display:block;font-weight:600;font-size:.9rem;margin-bottom:.25rem}
-.feld input,.feld select,.feld textarea{width:100%;max-width:30rem;padding:.55rem .7rem;font:inherit;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+.feld input,.feld select,.feld textarea{width:100%;max-width:30rem;min-height:44px;padding:.5rem .7rem;font:inherit;border:1px solid var(--bs-border-color);border-radius:.7rem;background:var(--bs-body-bg);color:var(--bs-body-color)}
 .feld select{max-width:14rem}
-.meldung{display:none;margin:.8rem 0;padding:.65rem .85rem;border-radius:8px;font-size:.92rem}
-.meldung.fehler{display:block;background:#fee2e2;color:var(--fehler)}
-.meldung.ok{display:block;background:#d1fae5;color:var(--ok)}
-@media (prefers-color-scheme: dark){.meldung.fehler{background:#450a0a}.meldung.ok{background:#064e3b}}
-.gewaehlt{background:var(--haupt-flaeche);border:1px solid var(--haupt);border-radius:8px;padding:.6rem .8rem;margin-bottom:.9rem;font-size:.95rem}
+.meldung{display:none;margin:.8rem 0;padding:.6rem .85rem;border-radius:.7rem;font-size:.9rem}
+.meldung.fehler{display:block;background:color-mix(in oklab,#dc3545 14%,var(--flaeche));color:light-dark(#8c1d26,#ffb4ab)}
+.meldung.ok{display:block;background:color-mix(in oklab,#198754 14%,var(--flaeche));color:light-dark(#0f5132,#9adcbc)}
+.gewaehlt{background:color-mix(in oklab,var(--bs-primary) 13%,var(--flaeche));border:1px solid var(--bs-primary);border-radius:.7rem;padding:.6rem .8rem;margin-bottom:.9rem;font-size:.93rem}
 
-/* ---------- Verwaltung ---------- */
-table{width:100%;border-collapse:collapse;font-size:.9rem}
-th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--linie);vertical-align:top}
-@media (max-width:760px){
-  .tabelle-wrap table, .tabelle-wrap thead, .tabelle-wrap tbody, .tabelle-wrap th, .tabelle-wrap td, .tabelle-wrap tr{display:block}
+/* Verwaltungstabelle: ab 768px Zeilen-Karten */
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--bs-border-color);vertical-align:top}
+@media(max-width:760px){
+  .tabelle-wrap table,.tabelle-wrap thead,.tabelle-wrap tbody,.tabelle-wrap th,.tabelle-wrap td,.tabelle-wrap tr{display:block}
   .tabelle-wrap thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-  .tabelle-wrap tr{border:1px solid var(--linie);border-radius:8px;margin-bottom:.6rem;padding:.5rem}
-  .tabelle-wrap td{border:0;padding:.2rem 0}
-  .tabelle-wrap td::before{content:attr(data-label);font-weight:700;margin-right:.4rem;font-size:.8rem;color:var(--text-leise)}
+  .tabelle-wrap tr{border:1px solid var(--bs-border-color);border-radius:.8rem;margin-bottom:.6rem;padding:.5rem;background:var(--bs-body-bg)}
+  .tabelle-wrap td{border:0;padding:.25rem 0}
+  .tabelle-wrap td::before{content:attr(data-label);font-weight:700;margin-right:.4rem;font-size:.8rem;color:var(--bs-secondary-color)}
 }
-.status-badge{display:inline-block;border-radius:999px;padding:.1rem .6rem;font-size:.78rem;font-weight:700}
-.status-bestaetigt{background:var(--haupt-flaeche);color:var(--haupt-dunkel)}
-.status-angefragt{background:#fef3c7;color:var(--warn)}
-.status-abgesagt{background:var(--linie);color:var(--text-leise)}
-@media (prefers-color-scheme: dark){.status-bestaetigt{color:#99f6e4}.status-angefragt{background:#3f2d0d;color:#fde68a}}
-td .knopf{padding:.3rem .6rem;font-size:.85rem}
+.status-badge{display:inline-block;border-radius:999px;padding:.15rem .6rem;font-size:.76rem;font-weight:700}
+.status-bestaetigt{background:color-mix(in oklab,var(--bs-primary) 20%,var(--flaeche));color:var(--bs-primary)}
+[data-bs-theme=dark] .status-bestaetigt{color:#9adcbc}
+.status-angefragt{background:color-mix(in oklab,var(--kupfer) 25%,var(--flaeche));color:light-dark(#8a4a10,#ffd8a8)}
+.status-abgesagt{background:var(--bs-border-color);color:var(--bs-secondary-color)}
+td .knopf{min-height:36px;padding:.3rem .6rem;font-size:.83rem;margin:.15rem .15rem .15rem 0}
 .tabelle-wrap{overflow-x:auto}
 
-/* ---------- Dialoge und Hinweise ---------- */
-dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--text)}
-dialog::backdrop{background:rgba(12,10,9,.7)}
+/* Dialoge und Fuß */
+dialog{border:1px solid var(--bs-border-color);border-radius:.9rem;padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--bs-body-color)}
+dialog::backdrop{background:#000a}
 dialog h2{margin-top:0}
 dialog .schluss{margin-top:1rem;text-align:right}
-footer{border-top:1px solid var(--linie);color:var(--text-leise);font-size:.85rem;text-align:center;padding:1.1rem var(--abstand) 2rem}
-footer .knopf{margin:0 .3rem}
+footer{border-top:1px solid var(--bs-border-color);color:var(--bs-secondary-color);font-size:.85rem;text-align:center;padding:1.1rem 1rem 2rem}
+footer .knopf{min-height:40px;margin:0 .3rem}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
 <body>
@@ -119,8 +130,9 @@ footer .knopf{margin:0 .3rem}
       <h1>MeineApp · Terminplanung</h1>
       <p class="slogan">Beratungstermine Mo bis Fr, 9 bis 17 Uhr · Zeitzone Europe/Berlin</p>
     </div>
-    <nav aria-label="Schnellzugriff">
+    <nav aria-label="Schnellzugriff" class="d-flex gap-2">
       <button type="button" class="knopf" id="kopf-anfrage">Termin anfragen</button>
+      <button type="button" class="knopf" id="thema" aria-label="Hell oder dunkel umschalten">◐</button>
     </nav>
   </div>
   <ul class="reiter" role="list" aria-label="Bereiche">
@@ -137,7 +149,7 @@ footer .knopf{margin:0 .3rem}
   <section class="reiterflaeche" id="flaeche-kalender" aria-labelledby="titel-kalender">
     <h2 id="titel-kalender">Wochenkalender</h2>
     <div class="wochensteuerung">
-      <span>
+      <span class="d-flex flex-wrap gap-2">
         <button type="button" class="knopf" id="woche-zurueck">← Vorherige Woche</button>
         <button type="button" class="knopf" id="woche-aktuell">Aktuelle Woche</button>
         <button type="button" class="knopf" id="woche-vor">Nächste Woche →</button>
@@ -186,7 +198,7 @@ footer .knopf{margin:0 .3rem}
     <h2 id="titel-verwaltung">Verwaltungsansicht</h2>
     <div class="panel">
       <p>Alle Anfragen und Termine der Beispieldaten. „Bestätigen“ prüft erneut auf Überschneidungen inklusive Pufferzeit; eine Doppelbuchung ist damit ausgeschlossen.</p>
-      <div class="knopfzeile" style="display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.8rem">
+      <div class="knopfzeile d-flex flex-wrap gap-2 mb-3">
         <button type="button" class="knopf primaer" id="ics-export">Bestätigte Termine als .ics exportieren</button>
         <button type="button" class="knopf" id="json-export">JSON exportieren</button>
         <button type="button" class="knopf" id="json-import">JSON importieren</button>
@@ -231,20 +243,20 @@ footer .knopf{margin:0 .3rem}
             <option value="30">30 Minuten</option>
           </select>
         </div>
-        <fieldset style="border:1px solid var(--linie);border-radius:8px;margin:0 0 .9rem;padding:.8rem">
-          <legend style="font-weight:600;font-size:.9rem;padding:0 .3rem">Pausen (ohne Buchung)</legend>
-          <p style="margin:.2rem 0 .6rem">
-            <label><input type="checkbox" id="e-pause-mittag" checked> Mittagspause 12:30 bis 13:15 Uhr</label>
+        <fieldset class="border rounded-3 p-3 mb-3">
+          <legend class="fw-semibold fs-6 px-1">Pausen (ohne Buchung)</legend>
+          <p class="mb-2">
+            <label class="d-inline-flex align-items-center gap-2" style="min-height:44px"><input type="checkbox" id="e-pause-mittag" checked> Mittagspause 12:30 bis 13:15 Uhr</label>
           </p>
-          <p style="margin:.2rem 0 .6rem">
-            <label><input type="checkbox" id="e-pause-kaffee" checked> Kaffeepause 10:00 bis 10:15 Uhr</label>
+          <p class="mb-2">
+            <label class="d-inline-flex align-items-center gap-2" style="min-height:44px"><input type="checkbox" id="e-pause-kaffee" checked> Kaffeepause 10:00 bis 10:15 Uhr</label>
           </p>
         </fieldset>
         <button type="submit" class="knopf primaer">Einstellungen übernehmen</button>
         <p class="meldung" id="einstellungen-meldung" role="status"></p>
       </form>
-      <h3 style="font-size:1rem">Zeitzone und Sommerzeit</h3>
-      <p style="font-size:.92rem;color:var(--text-leise)">
+      <h3 class="fs-6 mt-3">Zeitzone und Sommerzeit</h3>
+      <p class="small text-body-secondary mb-0">
         Alle Zeiten gelten für Europe/Berlin. Für den Übergang zwischen MEZ (UTC+1) und MESZ (UTC+2)
         wertet die Vorlage die EU-Umstellungsregeln aus (letzte Sonntage im März und Oktober, 01:00 UTC).
         Die .ics-Datei liefert zusätzlich eine vollständige Zeitzonendefinition mit, damit Termine in
@@ -257,14 +269,14 @@ footer .knopf{margin:0 .3rem}
   <section class="reiterflaeche" id="flaeche-hinweise" hidden aria-labelledby="titel-hinweise">
     <h2 id="titel-hinweise">Hinweise und Recht (Platzhalter)</h2>
     <div class="panel">
-      <h3 style="font-size:1rem;margin-top:0">Demo-Charakter</h3>
-      <p style="font-size:.92rem">Diese Seite ist eine Vorlage mit erfundenen Terminen und Kontaktnamen. Es gibt keinen Server: Anfragen werden nur in diesem Browser gespeichert und nirgendwo hin gesendet.</p>
-      <h3 style="font-size:1rem">Datenschutz (Platzhalter)</h3>
-      <p style="font-size:.92rem">In einer echten Anwendung sind Namen und E-Mail-Adressen personenbezogene Daten. [PLATZHALTER] Rechtsgrundlage, Speicherdauer, Auftragsverarbeiter und Betroffenenrechte sind vor Veröffentlichung mit der zuständigen Stelle zu klären. In dieser Demo bleiben alle Eingaben lokal im Browser (localStorage) und können über „Beispieldaten zurücksetzen“ oder die Browser-Einstellungen gelöscht werden.</p>
-      <h3 style="font-size:1rem">Impressum (Platzhalter)</h3>
-      <p style="font-size:.92rem">[PLATZHALTER Firmenname], [PLATZHALTER Anschrift], [PLATZHALTER Kontakt]. Vollständige Pflichtangaben nach § 5 DDG vor Veröffentlichung ergänzen.</p>
-      <h3 style="font-size:1rem">Kleine Schrittanleitung</h3>
-      <ol style="font-size:.92rem">
+      <h3 class="fs-6 mt-0">Demo-Charakter</h3>
+      <p class="small">Diese Seite ist eine Vorlage mit erfundenen Terminen und Kontaktnamen. Es gibt keinen Server: Anfragen werden nur in diesem Browser gespeichert und nirgendwo hin gesendet.</p>
+      <h3 class="fs-6">Datenschutz (Platzhalter)</h3>
+      <p class="small">In einer echten Anwendung sind Namen und E-Mail-Adressen personenbezogene Daten. [PLATZHALTER] Rechtsgrundlage, Speicherdauer, Auftragsverarbeiter und Betroffenenrechte sind vor Veröffentlichung mit der zuständigen Stelle zu klären. In dieser Demo bleiben alle Eingaben lokal im Browser (localStorage) und können über „Beispieldaten zurücksetzen“ oder die Browser-Einstellungen gelöscht werden.</p>
+      <h3 class="fs-6">Impressum (Platzhalter)</h3>
+      <p class="small">[PLATZHALTER Firmenname], [PLATZHALTER Anschrift], [PLATZHALTER Kontakt]. Vollständige Pflichtangaben nach § 5 DDG vor Veröffentlichung ergänzen.</p>
+      <h3 class="fs-6">Kleine Schrittanleitung</h3>
+      <ol class="small mb-0">
         <li>Im Kalender einen freien Slot anklicken – das Formular wird vorbelegt.</li>
         <li>Anfrage absenden; sie erscheint in der Verwaltung als „angefragt“.</li>
         <li>In der Verwaltung auf „Bestätigen“ klicken – der Slot ist danach belegt.</li>
@@ -279,6 +291,7 @@ footer .knopf{margin:0 .3rem}
   <p><button type="button" class="knopf" id="fuss-hinweise">Hinweise &amp; Recht anzeigen</button></p>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 "use strict";
 /* =====================================================================
@@ -877,6 +890,10 @@ document.getElementById("einstellungen-formular").addEventListener("submit", fun
 ladeAlles();
 fuelleEinstellungen();
 baueKalender();
+// Hell/Dunkel-Umschalter
+const wurzel = document.documentElement;
+if (matchMedia("(prefers-color-scheme: dark)").matches) wurzel.dataset.bsTheme = "dark";
+document.getElementById("thema").addEventListener("click", () => { wurzel.dataset.bsTheme = wurzel.dataset.bsTheme === "dark" ? "light" : "dark"; });
 </script>
 </body>
 </html>

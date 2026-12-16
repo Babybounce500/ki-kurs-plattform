@@ -1,116 +1,143 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Tailwind v4 Browser-CDN + DaisyUI 5 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Browser-Script nur zum Entwickeln. -->
+<html lang="de" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp · KI-Assistent Chat (Demo)</title>
 <meta name="description" content="Vorlage: Chat-Oberfläche für einen KI-Assistenten mit Seitenleiste, Markdown-Antworten, Codeblöcken zum Kopieren und Herunterladen, Bildvorschau und Sprachausgabe. Läuft ohne Server; Antworten sind feste Beispiele.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet" type="text/css">
 <style>
-/* ---------- Dunkles Grunddesign, eigene Hauptfarbe: Violett ---------- */
-:root{
-  --haupt:#7c3aed; --haupt-dunkel:#6d28d9; --haupt-float:rgba(139,92,246,.16);
-  --bg:#0a0e1a; --flaeche:#121829; --flaeche-2:#1a2238; --linie:#2b3552;
-  --text:#e6e9f5; --text-leise:#a8b2d0; --ok:#34d399; --fehler:#f87171;
-  --radius:12px; --abstand:1rem;
-  /* Schrift Orbitron als gewünschte Standardschrift: Ist sie lokal
-     installiert, wird sie benutzt, sonst greifen die Ersatzschriften.
-     Aus Gründen der Offline-Fähigkeit wird keine Webschrift geladen. */
-  --schrift:"Orbitron","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
-  --code:"Consolas","JetBrains Mono",Menlo,monospace;
+/* ===== Eigene Farbwelt „Arktis & Terminal": Tiefseeblau, Eisfarben, Mint-Akzent, Mono-Details ===== */
+[data-theme=dark]{
+  color-scheme:dark;
+  --color-base-100:#0a1220; --color-base-200:#111c2f; --color-base-300:#1a2942;
+  --color-base-content:#e3edf7;
+  --color-primary:#3fe0c5; --color-primary-content:#04211c;
+  --color-secondary:#7ea6e8; --color-secondary-content:#0b1a30;
+  --color-accent:#f2b8c6; --color-accent-content:#2b0d15;
+  --color-neutral:#e3edf7; --color-neutral-content:#0a1220;
+  --color-error:#ff8f7d; --color-error-content:#2b0e08;
+  --radius-box:14px; --radius-field:10px;
+  --hintergrund:#0a1220; --flaeche:#101b2e; --flaeche-2:#182740; --linie:#27395a;
+  --text:#e3edf7; --text-leise:#8fa5c2;
+  --haupt:#3fe0c5; --haupt-dunkel:#2bbfa8; --haupt-float:rgba(63,224,197,.13);
+  --fokus:#f2b8c6;
 }
-@media (prefers-color-scheme: light){
-  :root{
-    --bg:#131a2e; --flaeche:#18203a; --flaeche-2:#20294a; --linie:#313d63;
-    --text:#eef0fb; --text-leise:#b2bcda;
-  }
+[data-theme=light]{
+  color-scheme:light;
+  --color-base-100:#eef4f7; --color-base-200:#e2ebf1; --color-base-300:#cfdde6;
+  --color-base-content:#122433;
+  --color-primary:#0c7a68; --color-primary-content:#eafcf8;
+  --color-secondary:#33589e; --color-secondary-content:#eef3fc;
+  --color-accent:#b04a68; --color-accent-content:#fdf1f4;
+  --color-neutral:#122433; --color-neutral-content:#eef4f7;
+  --color-error:#b3301f; --color-error-content:#fdedea;
+  --radius-box:14px; --radius-field:10px;
+  --hintergrund:#eef4f7; --flaeche:#ffffff; --flaeche-2:#e4edf3; --linie:#c2d3de;
+  --text:#122433; --text-leise:#54708a;
+  --haupt:#0c7a68; --haupt-dunkel:#095d50; --haupt-float:rgba(12,122,104,.12);
+  --fokus:#b04a68;
 }
-*{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;font-family:var(--schrift);background:var(--bg);color:var(--text);line-height:1.6;font-size:.95rem}
-:focus-visible{outline:3px solid var(--haupt);outline-offset:2px}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body{margin:0;font-family:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;font-size:.95rem;line-height:1.6;background:var(--hintergrund);color:var(--text)}
 button{font:inherit}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
-/* ---------- Gesamtrahmen ---------- */
+/* ===== Gesamtrahmen ===== */
 .app{display:flex;flex-direction:column;height:100vh;height:100dvh}
-.oberoerte{display:flex;align-items:center;gap:.6rem;padding:.6rem var(--abstand);background:var(--flaeche);border-bottom:1px solid var(--linie)}
-.oberoerte h1{font-size:1.02rem;margin:0;letter-spacing:.06em}
-.oberoerte .stempel{color:var(--text-leise);font-size:.75rem;border:1px solid var(--linie);border-radius:999px;padding:.1rem .55rem}
+.oberoerte{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;background:var(--flaeche);border-bottom:1px solid var(--linie)}
+.oberoerte h1{font-size:1.02rem;margin:0;letter-spacing:.14em;text-transform:uppercase;font-family:"Cascadia Code",Consolas,"JetBrains Mono",Menlo,monospace}
+.oberoerte .stempel{color:var(--text-leise);font-size:.72rem;border:1px solid var(--linie);border-radius:999px;padding:.14rem .6rem;letter-spacing:.05em}
 .oberoerte .zwischenraum{flex:1}
-.icon-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:8px;padding:.45rem .65rem;cursor:pointer}
-.icon-knopf:hover{border-color:var(--haupt)}
+.icon-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:9px;padding:.5rem .7rem;min-height:44px;cursor:pointer;transition:border-color .15s,color .15s}
+.icon-knopf:hover{border-color:var(--haupt);color:var(--haupt)}
 
 .unterbau{flex:1;display:flex;min-height:0;position:relative}
 
-/* ---------- Seitenleiste ---------- */
+/* ===== Seitenleiste ===== */
 .seitenleiste{width:17rem;flex:none;background:var(--flaeche);border-right:1px solid var(--linie);display:flex;flex-direction:column;min-height:0}
 .seitenleiste.versteckt{display:none}
-@media (max-width: 700px){
-  .seitenleiste{position:absolute;top:0;bottom:0;left:0;z-index:20;width:min(17rem,80vw);box-shadow:0 0 24px rgba(0,0,0,.45)}
-  .oberoerte{flex-wrap:wrap;row-gap:.35rem}
-  .oberoerte h1{font-size:.9rem;flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:700px){
+  .seitenleiste{position:absolute;top:0;bottom:0;left:0;z-index:30;width:min(17rem,80vw);box-shadow:0 0 30px #00000070}
+  .oberoerte{flex-wrap:wrap;row-gap:.4rem}
+  .oberoerte h1{font-size:.85rem;flex:1 1 9rem;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
   .oberoerte .stempel{display:none}
   .icon-knopf{padding:.4rem .5rem;white-space:nowrap;flex-shrink:0}
 }
-.neu-knopf{margin:.8rem;background:var(--haupt);color:#fff;border:0;border-radius:9px;padding:.6rem .8rem;cursor:pointer;font-weight:700}
+.neu-knopf{margin:.8rem;background:var(--haupt);color:var(--color-primary-content,var(--haupt-float));border:0;border-radius:10px;padding:.65rem .85rem;min-height:44px;cursor:pointer;font-weight:800}
+.neu-knopf{color:var(--color-primary-content)}
 .neu-knopf:hover{background:var(--haupt-dunkel)}
 .gespraechsliste{list-style:none;margin:0;padding:0 .5rem .5rem;overflow-y:auto;flex:1}
-.gespraechsliste li{margin-bottom:.3rem}
-.gespraechsliste button{width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);border-radius:9px;padding:.55rem .65rem;cursor:pointer}
-.gespraechsliste button:hover{background:var(--flaeche-2)}
+.gespraechsliste li{margin-bottom:.35rem}
+.gespraechsliste button:not(.mini-knopf){width:100%;text-align:left;background:none;border:1px solid transparent;color:var(--text);border-radius:9px;padding:.55rem .65rem;min-height:44px;cursor:pointer}
+.gespraechsliste button:not(.mini-knopf):hover{background:var(--flaeche-2)}
 .gespraechsliste button[aria-current="true"]{background:var(--haupt-float);border-color:var(--haupt)}
 .gespraechsliste .titel{display:block;font-size:.88rem;font-weight:700}
-.gespraechsliste .kuerzel{display:block;font-size:.75rem;color:var(--text-leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.leistenfuss{border-top:1px solid var(--linie);padding:.6rem .8rem;font-size:.72rem;color:var(--text-leise)}
-.leistenfuss button{background:none;border:0;color:var(--text-leise);cursor:pointer;text-decoration:underline;padding:0}
+.gespraechsliste .kuerzel{display:block;font-size:.74rem;color:var(--text-leise);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.leistenfuss{border-top:1px solid var(--linie);padding:.65rem .85rem;font-size:.72rem;color:var(--text-leise)}
+.leistenfuss p{margin:0 0 .35rem}
+.leistenfuss button{background:none;border:0;color:var(--text-leise);cursor:pointer;text-decoration:underline;padding:0;min-height:32px}
 
-/* ---------- Chatbereich ---------- */
+/* ===== Chatbereich ===== */
 .chatbereich{flex:1;display:flex;flex-direction:column;min-width:0;min-height:0}
-.gespraechskopf{display:flex;align-items:center;gap:.6rem;padding:.6rem var(--abstand);border-bottom:1px solid var(--linie);background:var(--flaeche)}
+.gespraechskopf{display:flex;align-items:center;gap:.6rem;padding:.6rem 1rem;border-bottom:1px solid var(--linie);background:var(--flaeche)}
 .gespraechskopf h2{font-size:.95rem;margin:0;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.nachrichten{flex:1;overflow-y:auto;padding:1rem var(--abstand);display:flex;flex-direction:column;gap:.8rem}
-.blase{max-width:46rem;padding:.7rem .95rem;border-radius:var(--radius);font-size:.92rem;overflow-wrap:break-word}
+.nachrichten{flex:1;overflow-y:auto;padding:1rem 1rem;display:flex;flex-direction:column;gap:.85rem}
+.blase{max-width:46rem;padding:.75rem 1rem;border-radius:14px;font-size:.92rem;overflow-wrap:break-word}
 .blase.nutzer{align-self:flex-end;background:var(--haupt-float);border:1px solid var(--haupt);border-bottom-right-radius:4px;white-space:pre-wrap}
 .blase.assistent{align-self:flex-start;background:var(--flaeche-2);border:1px solid var(--linie);border-bottom-left-radius:4px}
-.blase .rolle{display:block;font-size:.7rem;color:var(--text-leise);margin-bottom:.3rem;letter-spacing:.08em;text-transform:uppercase}
+.blase .rolle{display:block;font-size:.68rem;color:var(--text-leise);margin-bottom:.3rem;letter-spacing:.12em;text-transform:uppercase;font-family:"Cascadia Code",Consolas,monospace}
 .blase p{margin:.4rem 0}
 .blase ul,.blase ol{margin:.4rem 0;padding-left:1.3rem}
-.blase :not(pre) > code{font-family:var(--code);font-size:.85em;background:rgba(139,92,246,.2);border-radius:4px;padding:.05rem .3rem}
-.blase img{max-width:min(18rem,100%);border-radius:8px;display:block;margin-top:.4rem}
-.blase .blasen-werkzeuge{margin-top:.5rem;display:flex;flex-wrap:wrap;gap:.4rem}
-.mini-knopf{font-size:.75rem;background:var(--flaeche);border:1px solid var(--linie);color:var(--text-leise);border-radius:7px;padding:.25rem .55rem;cursor:pointer}
+.blase :not(pre)>code{font-family:"Cascadia Code",Consolas,monospace;font-size:.85em;background:var(--haupt-float);border:1px solid var(--linie);border-radius:5px;padding:.05rem .3rem}
+.blase img{max-width:min(18rem,100%);height:auto;border-radius:9px;display:block;margin-top:.4rem}
+.blase .blasen-werkzeuge{margin-top:.55rem;display:flex;flex-wrap:wrap;gap:.4rem}
+.willkommen{color:var(--text-leise);font-size:.88rem;text-align:left;padding:1.1rem 1.1rem;margin:0 auto;max-width:40rem;border:1px solid var(--linie);border-radius:14px;background:linear-gradient(100deg,var(--flaeche) 55%,color-mix(in oklab,var(--flaeche) 84%,transparent) 82%,color-mix(in oklab,var(--flaeche) 68%,transparent)),url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/robo-empfang.webp") right/cover;position:relative}
+.willkommen::first-line{color:var(--text)}
+
+/* ===== Codeblöcke (vom Script erzeugt) ===== */
+.codeblock{border:1px solid var(--linie);border-radius:10px;margin:.6rem 0;overflow:hidden}
+.codeblock .kopfzeile{display:flex;align-items:center;gap:.4rem;background:var(--flaeche);border-bottom:1px solid var(--linie);padding:.35rem .55rem}
+.codeblock .sprache{font-size:.72rem;color:var(--text-leise);flex:1;letter-spacing:.08em;text-transform:uppercase;font-family:"Cascadia Code",Consolas,monospace}
+.codeblock pre{margin:0;padding:.75rem .85rem;overflow-x:auto;background:#071120;font-family:"Cascadia Code",Consolas,monospace;font-size:.8rem;color:#c9e8ff}
+[data-theme=light] .codeblock pre{background:#0e1930;color:#d5e6ff}
+
+/* ===== Mini-Knöpfe (Script + statisch) ===== */
+.mini-knopf{font-size:.75rem;font-weight:600;background:var(--flaeche);border:1px solid var(--linie);color:var(--text-leise);border-radius:8px;padding:.3rem .6rem;min-height:32px;cursor:pointer;transition:border-color .15s,color .15s}
 .mini-knopf:hover{border-color:var(--haupt);color:var(--text)}
-.willkommen{color:var(--text-leise);font-size:.85rem;text-align:center;padding:.4rem 0}
+@media (hover:none){.mini-knopf{min-height:44px}}
 
-/* ---------- Codeblöcke ---------- */
-.codeblock{border:1px solid var(--linie);border-radius:9px;margin:.6rem 0;overflow:hidden}
-.codeblock .kopfzeile{display:flex;align-items:center;gap:.4rem;background:var(--flaeche);border-bottom:1px solid var(--linie);padding:.3rem .55rem}
-.codeblock .sprache{font-size:.72rem;color:var(--text-leise);flex:1;letter-spacing:.05em}
-.codeblock pre{margin:0;padding:.7rem .8rem;overflow-x:auto;background:#0b101f;font-family:var(--code);font-size:.8rem;color:#dbe2ff}
-@media (prefers-color-scheme: light){.codeblock pre{background:#0d1326}}
-
-/* ---------- Eingabeleiste ---------- */
-.eingabeleiste{border-top:1px solid var(--linie);background:var(--flaeche);padding:.6rem var(--abstand) .7rem}
+/* ===== Eingabeleiste ===== */
+.eingabeleiste{border-top:1px solid var(--linie);background:var(--flaeche);padding:.6rem 1rem .7rem}
 .vorschau{display:none;align-items:center;gap:.5rem;margin-bottom:.5rem}
 .vorschau.sichtbar{display:flex}
-.vorschau img{height:3.2rem;border-radius:7px;border:1px solid var(--linie)}
+.vorschau img{height:3.2rem;width:auto;border-radius:8px;border:1px solid var(--linie)}
 .eingabe-zeile{display:flex;gap:.5rem;align-items:flex-end}
-#eingabefeld{flex:1;resize:none;background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:10px;padding:.6rem .75rem;font:inherit;min-height:2.9rem;max-height:9rem}
-.sende-knopf{background:var(--haupt);color:#fff;border:0;border-radius:10px;padding:.6rem .9rem;cursor:pointer;font-weight:700}
+#eingabefeld{flex:1;resize:none;background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:10px;padding:.65rem .75rem;font:inherit;min-height:2.9rem;max-height:9rem}
+#eingabefeld:focus{border-color:var(--haupt);outline:none}
+#eingabefeld::placeholder{color:var(--text-leise)}
+.sende-knopf{background:var(--haupt);color:var(--color-primary-content);border:0;border-radius:10px;padding:.65rem .95rem;min-height:44px;cursor:pointer;font-weight:800}
 .sende-knopf:hover{background:var(--haupt-dunkel)}
 .sende-knopf:disabled{opacity:.5;cursor:wait}
-.eingabe-hinweis{margin:.35rem 0 0;font-size:.72rem;color:var(--text-leise)}
-.ladestern{align-self:flex-start;color:var(--text-leise);font-size:.85rem;display:none}
+.eingabe-hinweis{margin:.4rem 0 0;font-size:.72rem;color:var(--text-leise)}
+.ladestern{align-self:flex-start;color:var(--text-leise);font-size:.85rem;display:none;margin:.2rem 1rem}
 .ladestern.aktiv{display:block}
 
-/* ---------- Dialoge und Cookie-Hinweis ---------- */
-dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--text)}
-dialog::backdrop{background:rgba(3,6,16,.75)}
+/* ===== Dialoge und Cookie-Hinweis ===== */
+dialog{border:1px solid var(--linie);border-radius:14px;padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--text)}
+dialog::backdrop{background:#04080fb8;backdrop-filter:blur(3px)}
 dialog h2{margin-top:0}
 dialog .schluss{margin-top:1rem;text-align:right}
-dialog button.schluss-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:8px;padding:.45rem .8rem;cursor:pointer}
-.cookie-hinweis{border-top:1px solid var(--linie);padding:.5rem var(--abstand);background:var(--flaeche);font-size:.78rem;color:var(--text-leise);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
+dialog button.schluss-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:9px;padding:.5rem .85rem;min-height:44px;cursor:pointer}
+dialog button.schluss-knopf:hover{border-color:var(--haupt)}
+.cookie-hinweis{border-top:1px solid var(--linie);padding:.55rem 1rem;background:var(--flaeche);font-size:.78rem;color:var(--text-leise);display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between}
 .cookie-hinweis[hidden]{display:none}
+.thema-knopf{background:var(--flaeche-2);border:1px solid var(--linie);color:var(--text);border-radius:9px;min-width:44px;min-height:44px;font-size:1.1rem;cursor:pointer;transition:transform .2s,border-color .15s}
+.thema-knopf:hover{border-color:var(--haupt);transform:rotate(-14deg)}
 </style>
 </head>
 <body>
@@ -124,6 +151,7 @@ dialog button.schluss-knopf{background:var(--flaeche-2);border:1px solid var(--l
     <button type="button" class="icon-knopf" id="daten-export">JSON export</button>
     <button type="button" class="icon-knopf" id="daten-import">JSON import</button>
     <input type="file" id="daten-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Gesprächen auswählen">
+    <button type="button" class="thema-knopf" id="thema" aria-label="Hell oder dunkel umschalten">◐</button>
   </header>
 
   <div class="unterbau">
@@ -131,7 +159,7 @@ dialog button.schluss-knopf{background:var(--flaeche-2);border:1px solid var(--l
       <button type="button" class="neu-knopf" id="neues-gespraech">+ Neues Gespräch</button>
       <ul class="gespraechsliste" id="gespraechsliste"></ul>
       <div class="leistenfuss">
-        <p style="margin:0 0 .3rem">Vorlage mit Beispieldaten · Alle Gespräche und Antworten sind erfunden und dienen der Demonstration.</p>
+        <p>Vorlage mit Beispieldaten · Alle Gespräche und Antworten sind erfunden und dienen der Demonstration.</p>
         <button type="button" id="oeffne-impressum">Impressum</button> ·
         <button type="button" id="oeffne-datenschutz">Datenschutz</button>
       </div>
@@ -810,6 +838,30 @@ ladeGespraeche();
 baueGespraechsliste();
 rendereVerlauf();
 feld.focus();
+</script>
+<script>
+/* Ergaenzung (nicht Teil des Original-Scripts): Hell/Dunkel-Umschalter mit Speicherung */
+(function(){
+  var wurzel = document.documentElement;
+  var schluessel = "chat-thema";
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(schluessel); } catch (e) {}
+  if (gespeichert !== "dark" && gespeichert !== "light") {
+    gespeichert = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  wurzel.dataset.theme = gespeichert;
+  var knopf = document.getElementById("thema");
+  function setzeKnopf(){
+    knopf.textContent = wurzel.dataset.theme === "dark" ? "☀" : "☾";
+    knopf.setAttribute("aria-label", wurzel.dataset.theme === "dark" ? "Helles Design einschalten" : "Dunkles Design einschalten");
+  }
+  knopf.addEventListener("click", function(){
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(schluessel, wurzel.dataset.theme); } catch (e) {}
+    setzeKnopf();
+  });
+  setzeKnopf();
+})();
 </script>
 </body>
 </html>

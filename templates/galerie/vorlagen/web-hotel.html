@@ -1,343 +1,234 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Bootstrap 5.3 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-bs-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Muster GmbH — Hotel und Ferienwohnung in Düsseldorf</title>
 <meta name="description" content="Vorlage: Hotelseite mit Zimmerübersicht, Anreise- und Abreise-Datumsprüfung und Verfügbarkeitsanfrage als Demo. Alle Inhalte sind Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css">
 <style>
-/* Eigene Gestaltung: Hauptfarbe Naturnah-Grün #4d7c0f, helle Flächen, Karten mit Bildleiste oben */
-:root{
-  --farbe:#4d7c0f; --farbe-tief:#3f6212; --farbe-flaeche:#ecfccb;
-  --text:#1a2e05; --text-2:#5b6b47;
-  --hintergrund:#fbfaf4; --karte:#ffffff; --linie:#e2e4d4;
-  --holz:#a16207;
-  --radius:16px; --abstand:1rem;
-  --schrift:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+/* Eigene Farbwelt „Lehm & Terrakotta“: warme Erdtöne, kein Framework-Blau */
+:root,[data-bs-theme]{
+  --marke:oklch(64% .14 45);        /* Terrakotta */
+  --marke-tief:oklch(50% .12 44);
+  --blatt:oklch(74% .08 135);       /* Salbei als Zweitfarbe */
+  --nacht:oklch(20% .018 50);
+  --bs-body-font-family:"Segoe UI Variable Text",system-ui,sans-serif;
+  --bs-border-radius-xl:1.4rem;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --farbe:#a3e635; --farbe-tief:#84cc16; --farbe-flaeche:#1a2e05;
-    --text:#eef3e2; --text-2:#a9b596;
-    --hintergrund:#12180c; --karte:#1d2413; --linie:#33402a;
-  }
+[data-bs-theme=light]{
+  --bs-body-bg:#f7f1e7;--bs-body-color:#251a10;--flaeche:#fffcf5;
+  --bs-primary:#a84a18;--bs-border-color:#e7dcc6;color-scheme:light;
 }
-*{ box-sizing:border-box; }
-body{
-  margin:0; background:var(--hintergrund); color:var(--text);
-  font-family:var(--schrift); line-height:1.6;
+[data-bs-theme=dark]{
+  --bs-body-bg:#161110;--bs-body-color:#f3ebdf;--flaeche:#211913;
+  --bs-primary:#e08c4e;--bs-border-color:#3c3128;color-scheme:dark;
 }
-:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px; }
-@media (prefers-color-scheme: dark){
-  :focus-visible{ outline-color:var(--farbe); }
-}
+html{scroll-padding-top:5.5rem}
+h1,h2,h3,.marke-schrift{letter-spacing:-.03em;text-wrap:balance;font-weight:800}
+:focus-visible{outline:3px solid var(--marke);outline-offset:3px}
 
-/* Kopfzeile */
-.oben{
-  display:flex; flex-wrap:wrap; gap:.4rem 1.1rem; align-items:center;
-  padding:.8rem var(--abstand); background:var(--karte);
-  border-bottom:1px solid var(--linie); position:sticky; top:0; z-index:5;
+/* Schwebende Navigation */
+.navbar{background:color-mix(in oklab,var(--nacht) 74%,transparent);backdrop-filter:blur(16px);border:1px solid #ffffff24}
+.navbar .nav-link{padding:.6rem 1rem}
+.btn-marke{
+  --bs-btn-bg:var(--marke);--bs-btn-color:#2b1505;--bs-btn-border-color:var(--marke);
+  --bs-btn-hover-bg:var(--marke-tief);--bs-btn-hover-color:#fff4e6;--bs-btn-hover-border-color:var(--marke-tief);
+  --bs-btn-active-bg:var(--marke-tief);--bs-btn-active-color:#fff4e6;--bs-btn-active-border-color:var(--marke-tief);
+  --bs-btn-focus-shadow-rgb:164,74,24;
+  font-weight:700;border-radius:999px;padding:.7rem 1.5rem;transition:transform .25s,box-shadow .25s;
 }
-.oben .marke{
-  font-weight:700; font-size:1.1rem; margin-right:auto; display:flex; align-items:center; gap:.5rem;
+.btn-marke:hover{transform:translateY(-3px);box-shadow:0 14px 34px -12px var(--marke)}
+.btn-glasklar{
+  --bs-btn-color:#fff;--bs-btn-border-color:#ffffff59;--bs-btn-hover-color:#fff;--bs-btn-hover-border-color:#fff;
+  --bs-btn-active-color:#fff;--bs-btn-active-border-color:#fff;
+  border-radius:999px;padding:.6rem 1.3rem;font-weight:600;backdrop-filter:blur(6px);
 }
-.oben .marke svg{ width:1.5rem; height:1.5rem; }
-.oben a{ color:var(--text); text-decoration:none; font-size:.95rem; padding:.25rem 0; }
-.oben a:hover{ color:var(--farbe-tief); text-decoration:underline; }
-@media (prefers-color-scheme: dark){
-  .oben a:hover{ color:var(--farbe); }
-}
+.kicker{font-size:.75rem;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--marke)}
+.titel{font-size:clamp(2rem,4.6vw,3.4rem);line-height:1.05}
+.glanz{background:linear-gradient(95deg,#ffdfae,var(--marke) 60%,oklch(72% .12 60));-webkit-background-clip:text;background-clip:text;color:transparent}
 
-/* Kopfbereich mit Anfrage */
-.hero{
-  padding:2.6rem var(--abstand) 3rem;
-  background:linear-gradient(180deg, var(--farbe-flaeche) 0%, var(--hintergrund) 100%);
+/* Kopfbereich füllt den ersten Bildschirm */
+.held{
+  min-height:100svh;display:flex;align-items:center;color:#fff;
+  background:linear-gradient(115deg,oklch(23% .02 50 / .92) 0%,oklch(23% .02 50 / .72) 45%,oklch(23% .02 50 / .25) 100%),
+             url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/nebel.webp") center/cover,var(--nacht);
 }
-.hero-inhalt{ max-width:1060px; margin:0 auto; display:grid; gap:1.6rem; }
-@media (min-width:900px){ .hero-inhalt{ grid-template-columns:1.1fr 1fr; align-items:start; } }
-.hero h1{ font-size:1.9rem; margin:.2rem 0 .8rem; line-height:1.25; }
-.hero .vorspann{
-  text-transform:uppercase; letter-spacing:.16em; font-size:.78rem; font-weight:700;
-  color:var(--farbe-tief);
+.held h1{font-size:clamp(2.5rem,6.2vw,4.9rem);line-height:1}
+.glas{background:#ffffff14;border:1px solid #ffffff2e;backdrop-filter:blur(14px);border-radius:1.4rem}
+.glas .form-label{color:#fff}
+.glas .form-control,.glas .form-select{
+  background:#fffdf8;color:#241a10;border-color:#ffffff40;border-radius:.85rem;padding:.7rem .9rem;min-height:44px;
 }
-@media (prefers-color-scheme: dark){
-  .hero .vorspann{ color:var(--farbe); }
-}
-.hero p{ margin:.4rem 0; max-width:44rem; }
+.glas .fehler{color:#ffd2c4;font-size:.85rem;margin:.3rem 0 0;min-height:1.2rem}
+.feld .fehler{display:none;color:var(--bs-danger-text-emphasis,#b02a37);font-size:.85rem;margin:.3rem 0 0;min-height:1.2rem}
+.feld.ungueltig .form-control,.feld.ungueltig .form-select{border-color:#c2331f;border-width:2px}
+[data-bs-theme=dark] .feld.ungueltig .form-control,[data-bs-theme=dark] .feld.ungueltig .form-select{border-color:#ff9b86}
+.dauer{background:color-mix(in oklab,var(--marke) 26%,transparent);border:1px solid #ffffff33;border-radius:.85rem;padding:.6rem .8rem;font-size:.92rem;min-height:2.6rem}
+.bestätigung{display:none;grid-column:1 / -1;background:#e9f7e4;color:#1d3a10;border:1px solid #7fb56a;border-radius:.85rem;padding:.9rem 1rem;font-size:.92rem}
+.bestätigung.zeigen{display:block}
+.bestätigung strong{color:#275412}
 
-/* Anfrage-Karte */
-.anfrage{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  padding:1.2rem; box-shadow:0 10px 30px rgba(26,46,5,.08);
+/* Kacheln (Bento) */
+.kachel{background:var(--flaeche);border:1px solid var(--bs-border-color-translucent);border-radius:1.4rem;transition:transform .35s,box-shadow .35s,border-color .35s}
+.kachel:hover{transform:translateY(-5px);border-color:var(--marke);box-shadow:0 28px 55px -30px #0007}
+.bento{display:grid;gap:1rem;grid-template-columns:1fr}
+@media(min-width:768px){.bento{grid-template-columns:repeat(3,1fr)}
+  .bento .raum:nth-child(1){grid-column:span 2;grid-row:span 2}
+  .bento .raum:nth-child(4){grid-column:span 3}
 }
-.anfrage h2{ margin:0 0 .2rem; font-size:1.15rem; }
-.anfrage > p{ font-size:.87rem; color:var(--text-2); margin:0 0 1rem; }
-.anfrage .gitter{ display:grid; gap:.8rem; grid-template-columns:1fr 1fr; }
-.anfrage .ganz{ grid-column:1 / -1; }
-.anfrage label{ display:block; font-weight:700; font-size:.88rem; margin-bottom:.25rem; }
-.anfrage input, .anfrage select{
-  width:100%; font:inherit; padding:.55rem .65rem; border:1px solid var(--linie);
-  border-radius:10px; background:var(--hintergrund); color:var(--text);
-}
-.anfrage .fehler{
-  color:#b91c1c; font-size:.82rem; margin:.3rem 0 0; display:none;
-}
-@media (prefers-color-scheme: dark){
-  .anfrage .fehler{ color:#fca5a5; }
-}
-.anfrage .feld.ungueltig .fehler{ display:block; }
-.anfrage .feld.ungueltig input, .anfrage .feld.ungueltig select{
-  border-color:#b91c1c; border-width:2px;
-}
-@media (prefers-color-scheme: dark){
-  .anfrage .feld.ungueltig input, .anfrage .feld.ungueltig select{ border-color:#fca5a5; }
-}
-.anfrage .dauer{
-  margin-top:.8rem; font-size:.9rem; background:var(--farbe-flaeche);
-  border-radius:10px; padding:.55rem .75rem; min-height:2.4rem;
-}
-@media (prefers-color-scheme: dark){
-  .anfrage .dauer{ background:var(--farbe-flaeche); }
-}
-.anfrage .knopf-reihe{ grid-column:1 / -1; display:flex; gap:.6rem; flex-wrap:wrap; }
-.knopf{
-  font:inherit; cursor:pointer; border-radius:999px; padding:.6rem 1.3rem;
-  font-weight:700; border:1px solid var(--farbe-tief); text-decoration:none; display:inline-block;
-}
-.knopf.voll{ background:var(--farbe); color:#fff; }
-@media (prefers-color-scheme: dark){
-  .knopf.voll{ color:#12180c; }
-}
-.knopf.voll:hover{ background:var(--farbe-tief); }
-.knopf.leise{ background:var(--karte); color:var(--text); border:1px solid var(--linie); font-weight:400; padding:.5rem 1rem; }
-.knopf.leise:hover{ border-color:var(--farbe); color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .knopf.leise:hover{ color:var(--farbe); }
-}
+.raum .bild{height:11rem;border-radius:1.4rem 1.4rem 0 0;position:relative;display:flex;align-items:flex-end;padding:.7rem;color:#fff;background-size:cover;background-position:center;flex-shrink:0}
+.bento .raum:nth-child(1) .bild{flex:1 1 auto;min-height:15rem}
+.raum-quer{display:flex;flex-direction:column}
+@media(min-width:768px){.raum-quer{flex-direction:row}.raum-quer .bild{width:16rem;height:auto;min-height:12rem;border-radius:1.4rem 0 0 1.4rem}.raum-quer .raum-inhalt{flex:1 1 auto;display:flex;flex-direction:column}}
+.raum .bild .chip{font-size:.75rem;background:#ffffffe0;color:#241a10;border-radius:999px;padding:.2rem .7rem;font-weight:600}
+.raum h3{margin:.9rem 1.2rem .2rem;font-size:1.2rem}
+.raum .daten{margin:0 1.2rem;font-size:.85rem;color:var(--bs-secondary-color)}
+.raum .beschreibung{margin:.6rem 1.2rem;font-size:.94rem}
+.raum .preise-zeile{margin:auto 1.2rem 1.1rem;padding-top:.65rem;border-top:1px dashed var(--bs-border-color);display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.raum .preis{font-weight:800;font-size:1.05rem;color:var(--bs-primary)}
+.raum .preis small{font-weight:400;font-size:.78rem;color:var(--bs-secondary-color)}
+.raum .btn-anfragen{border-radius:999px;padding:.45rem 1.1rem;font-weight:600;--bs-btn-color:var(--bs-body-color);--bs-btn-border-color:var(--bs-border-color);--bs-btn-hover-color:#2b1505;--bs-btn-hover-bg:var(--marke);--bs-btn-hover-border-color:var(--marke)}
+.muster-wiese{background:linear-gradient(160deg,#e4efc4,var(--blatt))}
+.muster-wald{background:linear-gradient(160deg,#d8e8d2,#5d7a4e)}
+.muster-holz{background:linear-gradient(160deg,#f0dfc0,var(--marke-tief))}
 
-main{ max-width:1060px; margin:0 auto; padding:1.5rem var(--abstand) 2rem; }
-section{ margin-bottom:3rem; }
-h2.abschnitt{ font-size:1.5rem; margin:0 0 .25rem; }
-h2.abschnitt .linien{ color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  h2.abschnitt .linien{ color:var(--farbe); }
-}
-p.einleitung{ color:var(--text-2); margin:0 0 1.4rem; max-width:48rem; }
-
-/* Zimmerkarten */
-.zimmer{ display:grid; gap:1.2rem; grid-template-columns:1fr; }
-@media (min-width:680px){ .zimmer{ grid-template-columns:1fr 1fr; } }
-.zimmer > article{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius);
-  overflow:hidden; display:flex; flex-direction:column;
-}
-.zimmer .bild{
-  height:9rem; position:relative; display:flex; align-items:flex-end; padding:.6rem;
-}
-.zimmer .bild .wetter{
-  position:absolute; right:.6rem; top:.6rem; font-size:.75rem; background:rgba(255,255,255,.85);
-  color:#1a2e05; border-radius:999px; padding:.15rem .6rem;
-}
-.zimmer h3{ margin:.9rem 1.1rem .2rem; font-size:1.15rem; }
-.zimmer .daten{ margin:0 1.1rem; font-size:.85rem; color:var(--text-2); }
-.zimmer p.beschreibung{ margin:.6rem 1.1rem; font-size:.93rem; }
-.zimmer .preise-zeile{
-  margin:auto 1.1rem 1rem; padding-top:.6rem; border-top:1px dashed var(--linie);
-  display:flex; justify-content:space-between; align-items:baseline; gap:.6rem; flex-wrap:wrap;
-}
-.zimmer .preis{ font-weight:800; font-size:1.05rem; color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .zimmer .preis{ color:var(--farbe); }
-}
-.zimmer .preis small{ font-weight:400; font-size:.78rem; color:var(--text-2); }
-
-/* Bildverläufe als Platzhalter */
-.muster-wiese{ background:linear-gradient(160deg,#d9f99d,#65a30d); }
-.muster-wald{ background:linear-gradient(160deg,#bbf7d0,#15803d); }
-.muster-see{ background:linear-gradient(160deg,#bae6fd,#0369a1); }
-.muster-holz{ background:linear-gradient(160deg,#fde68a,#a16207); }
-@media (prefers-color-scheme: dark){
-  .muster-wiese{ background:linear-gradient(160deg,#365314,#84cc16); }
-  .muster-wald{ background:linear-gradient(160deg,#14532d,#22c55e); }
-  .muster-see{ background:linear-gradient(160deg,#0c4a6e,#38bdf8); }
-  .muster-holz{ background:linear-gradient(160deg,#713f12,#fbbf24); }
-}
-
-/* Ausstattung und Umgebung */
-.listen{ display:grid; gap:1rem; grid-template-columns:1fr; }
-@media (min-width:720px){ .listen{ grid-template-columns:1fr 1fr; } }
-.listen .kasten{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem 1.3rem;
-}
-.listen h3{ margin:0 0 .6rem; font-size:1.05rem; }
-.listen ul{ margin:0; padding:0 0 0 1.2rem; }
-.listen li{ margin:.3rem 0; font-size:.93rem; }
+/* Listen und Umgebung */
+.liste-kasten{background:var(--flaeche);border:1px solid var(--bs-border-color-translucent);border-radius:1.4rem;padding:1.2rem 1.4rem}
+.liste-kasten h3{font-size:1.05rem}
+.liste-kasten ul{margin:0;padding-left:1.15rem}
+.liste-kasten li{margin:.35rem 0;font-size:.94rem}
 
 /* Galerie */
-.galerie{ display:grid; gap:.8rem; grid-template-columns:repeat(2,1fr); }
-@media (min-width:720px){ .galerie{ grid-template-columns:repeat(4,1fr); } }
-.galerie .raster{
-  border-radius:12px; height:7rem; border:1px solid var(--linie);
-  display:flex; align-items:center; justify-content:center;
-}
-.galerie .raster span{
-  font-size:.78rem; background:rgba(255,255,255,.85); color:#1a2e05;
-  border-radius:999px; padding:.2rem .7rem;
-}
+.galerie{display:grid;gap:.8rem;grid-template-columns:repeat(2,1fr)}
+@media(min-width:768px){.galerie{grid-template-columns:repeat(4,1fr)}}
+.galerie .raster{border-radius:1rem;min-height:7.5rem;border:1px solid var(--bs-border-color);display:flex;align-items:flex-end;justify-content:flex-start;padding:.6rem;background-size:cover;background-position:center;transition:transform .35s}
+.galerie .raster:hover{transform:scale(1.03)}
+.galerie .raster span{font-size:.78rem;background:#ffffffe0;color:#241a10;border-radius:999px;padding:.2rem .7rem}
 
 /* Preistabelle */
-.preise .huelle{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden; }
-table.preise{ width:100%; border-collapse:collapse; font-size:.93rem; }
-table.preise th, table.preise td{ padding:.7rem .8rem; border-bottom:1px solid var(--linie); text-align:left; }
-table.preise thead th{ background:var(--farbe-flaeche); color:var(--farbe-tief); font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; }
-@media (prefers-color-scheme: dark){
-  table.preise thead th{ color:var(--farbe); }
-}
-table.preise td.preis{ font-weight:700; white-space:nowrap; }
-.preise .fussnote{ font-size:.85rem; color:var(--text-2); padding:.9rem 1rem; margin:0; }
+.preise .huelle{background:var(--flaeche);border:1px solid var(--bs-border-color-translucent);border-radius:1.4rem;overflow:hidden}
+.table{--bs-table-bg:transparent;margin-bottom:0}
+.table thead th{background:color-mix(in oklab,var(--marke) 20%,var(--flaeche));color:var(--bs-body-color);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em}
+.table td.preis{font-weight:700;white-space:nowrap;color:var(--bs-primary)}
+.fussnote{font-size:.87rem;color:var(--bs-secondary-color);padding:.95rem 1.1rem;margin:0;border-top:1px solid var(--bs-border-color)}
 
-/* Anreise und Kontakt */
-.reise-kontakt{ display:grid; gap:1rem; grid-template-columns:1fr; }
-@media (min-width:720px){ .reise-kontakt{ grid-template-columns:1fr 1fr; } }
-.reise-kontakt .kasten{
-  background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem 1.3rem;
-}
-.reise-kontakt h3{ margin:0 0 .6rem; font-size:1.05rem; }
-.reise-kontakt p{ margin:.35rem 0; font-size:.93rem; }
+footer{border-top:1px solid var(--bs-border-color);padding:1.5rem 1rem 2.4rem;text-align:center;color:var(--bs-secondary-color);font-size:.9rem}
+footer button{background:none;border:0;color:var(--bs-primary);text-decoration:underline;padding:.3rem;font:inherit;cursor:pointer}
 
-footer{
-  border-top:1px solid var(--linie); padding:1.5rem var(--abstand) 2.2rem; text-align:center;
-  color:var(--text-2); font-size:.87rem;
-}
-footer p{ margin:.3rem 0; }
-footer button{
-  font:inherit; background:none; border:0; color:var(--farbe-tief); cursor:pointer;
-  text-decoration:underline; padding:.2rem;
-}
-@media (prefers-color-scheme: dark){
-  footer button{ color:var(--farbe); }
-}
+dialog{border:0;border-radius:1.4rem;max-width:34rem;width:92vw;background:var(--flaeche);color:var(--bs-body-color);padding:1.4rem}
+dialog::backdrop{background:#000b;backdrop-filter:blur(4px)}
+dialog h2{color:var(--bs-primary)}
+dialog .schluss{text-align:right;margin-top:1rem}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-dialog{
-  border:1px solid var(--linie); border-radius:var(--radius); padding:1.3rem;
-  max-width:560px; width:calc(100% - 2rem); background:var(--karte); color:var(--text);
-}
-dialog::backdrop{ background:rgba(26,46,5,.55); }
-dialog h2{ margin-top:0; font-size:1.2rem; color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  dialog h2{ color:var(--farbe); }
-}
-dialog .schluss{ text-align:right; margin-top:1rem; }
-
-.bestätigung{
-  display:none; grid-column:1 / -1; background:var(--farbe-flaeche);
-  border:1px solid var(--farbe-tief); border-radius:12px; padding:1rem 1.1rem; font-size:.92rem;
-}
-.bestätigung.zeigen{ display:block; }
-.bestätigung strong{ color:var(--farbe-tief); }
-@media (prefers-color-scheme: dark){
-  .bestätigung strong{ color:var(--farbe); }
-}
-.sr-only{
-  position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden;
-  clip:rect(0 0 0 0); white-space:nowrap; border:0;
-}
+@media(max-width:991px){body{padding-bottom:0}.navbar .navbar-collapse{padding:.75rem 0}}
+@media(prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 45%}}}
+@keyframes auf{from{opacity:0;transform:translateY(2.4rem)}}
 </style>
 </head>
 <body>
 
-<nav class="oben" aria-label="Hauptnavigation">
-  <span class="marke">
-    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-      <path d="M12 2 C8 8 4 10 4 15 a8 8 0 0 0 16 0 C20 10 16 8 12 2 Z" fill="none" stroke="var(--farbe)" stroke-width="2"/>
-      <line x1="12" y1="9" x2="12" y2="21" stroke="var(--farbe)" stroke-width="2"/>
-    </svg>
-    Muster GmbH · Hotel &amp; Wohnung
-  </span>
-  <a href="#zimmer">Zimmer</a>
-  <a href="#ausstattung">Ausstattung</a>
-  <a href="#umgebung">Umgebung</a>
-  <a href="#galerie">Galerie</a>
-  <a href="#preise">Preise</a>
-  <a href="#anreise">Anreise</a>
-  <a href="#kontakt">Kontakt</a>
+<nav class="navbar navbar-expand-lg fixed-top mx-2 mt-2 rounded-4 px-3" data-bs-theme="dark" aria-label="Hauptnavigation">
+  <a class="navbar-brand fw-bold" href="#top">Muster<span style="color:var(--marke)">GmbH</span> · Hotel</a>
+  <button id="thema" class="btn btn-sm text-white ms-auto order-lg-3 fs-5" type="button" aria-label="Hell oder dunkel umschalten">◐</button>
+  <button class="navbar-toggler ms-2" type="button" data-bs-toggle="collapse" data-bs-target="#menue" aria-controls="menue" aria-expanded="false" aria-label="Menü"><span class="navbar-toggler-icon"></span></button>
+  <div class="collapse navbar-collapse" id="menue">
+    <ul class="navbar-nav ms-auto me-lg-2">
+      <li class="nav-item"><a class="nav-link" href="#zimmer">Zimmer</a></li>
+      <li class="nav-item"><a class="nav-link" href="#ausstattung">Ausstattung</a></li>
+      <li class="nav-item"><a class="nav-link" href="#umgebung">Umgebung</a></li>
+      <li class="nav-item"><a class="nav-link" href="#galerie">Galerie</a></li>
+      <li class="nav-item"><a class="nav-link" href="#preise">Preise</a></li>
+      <li class="nav-item"><a class="nav-link" href="#anreise-zeiten">Anreise</a></li>
+      <li class="nav-item"><a class="nav-link" href="#kontakt">Kontakt</a></li>
+    </ul>
+  </div>
 </nav>
 
-<header class="hero">
-  <div class="hero-inhalt">
-    <div>
-      <p class="vorspann">Düsseldorf · ruhig gelegen</p>
-      <h1>Übernachten Sie in Ruhe — Zimmer und Ferienwohnung in der Stadt.</h1>
-      <p>Kleine, gepflegte Unterkünfte für Urlauber und Geschäftsreisende: helle Zimmer,
-         eine Wohnung mit Kochecke und Frühstück auf Wunsch. Alle Angaben auf dieser Seite
-         sind Beispieldaten einer Vorlage.</p>
-      <p>Verfügbarkeit können Sie hier nur <strong>anfragen</strong> — es findet keine echte
-         Buchung statt und es werden keine verbindlichen Preise genannt.</p>
-    </div>
-
-    <!-- Verfügbarkeitsanfrage (Demo) -->
-    <form class="anfrage" id="anfrage-formular" novalidate>
-      <h2 id="anfrage-titel">Verfügbarkeit anfragen</h2>
-      <p>Demo: Die Anfrage wird nur lokal geprüft und nicht gesendet.</p>
-      <div class="gitter">
-        <div class="feld" id="feld-anreise">
-          <label for="anreise">Anreise</label>
-          <input type="date" id="anreise" name="anreise" required aria-describedby="fehler-anreise">
-          <p class="fehler" id="fehler-anreise" role="alert">Bitte ein gültiges Anreisedatum ab heute wählen.</p>
-        </div>
-        <div class="feld" id="feld-abreise">
-          <label for="abreise">Abreise</label>
-          <input type="date" id="abreise" name="abreise" required aria-describedby="fehler-abreise">
-          <p class="fehler" id="fehler-abreise" role="alert">Die Abreise muss nach der Anreise liegen (mindestens 1 Nacht).</p>
-        </div>
-        <div class="feld">
-          <label for="personen">Personen</label>
-          <select id="personen" name="personen">
-            <option value="1">1 Person</option>
-            <option value="2" selected>2 Personen</option>
-            <option value="3">3 Personen</option>
-            <option value="4">4 Personen</option>
-          </select>
-        </div>
-        <div class="feld">
-          <label for="unterkunft">Wunsch-Unterkunft</label>
-          <select id="unterkunft" name="unterkunft">
-            <option value="egal">Egal / Empfehlung</option>
-            <option>Einzelzimmer</option>
-            <option>Doppelzimmer</option>
-            <option>Familienzimmer</option>
-            <option>Ferienwohnung</option>
-          </select>
-        </div>
-        <div class="ganz dauer" id="dauer-anzeige" aria-live="polite">
-          Wählen Sie An- und Abreise — hier erscheint die Anzahl der Nächte.
-        </div>
-        <div class="ganz bestätigung" id="anfrage-bestätigung" role="status">
-          <strong>Demo: nichts wurde gesendet.</strong><br>
-          <span id="anfrage-bestätigung-text"></span>
-          Später würde die Anfrage hier an ein Buchungssystem oder per E-Mail übergeben —
-          im Quelltext ist die Stelle als Kommentar markiert.
-        </div>
-        <div class="knopf-reihe">
-          <button type="submit" class="knopf voll">Anfrage prüfen und absenden</button>
+<header class="held" id="top">
+  <div class="container-xxl px-4 py-5">
+    <div class="row g-4 g-lg-5 align-items-center">
+      <div class="col-lg-6">
+        <p class="kicker">Düsseldorf · ruhig gelegen</p>
+        <h1 class="my-3">Übernachten Sie in <span class="glanz">Ruhe</span> — Zimmer und Ferienwohnung in der Stadt.</h1>
+        <p class="fs-5 opacity-75">Kleine, gepflegte Unterkünfte für Urlauber und Geschäftsreisende: helle Zimmer,
+           eine Wohnung mit Kochecke und Frühstück auf Wunsch. Alle Angaben auf dieser Seite
+           sind Beispieldaten einer Vorlage.</p>
+        <p class="opacity-75">Verfügbarkeit können Sie hier nur <strong>anfragen</strong> — es findet keine echte
+           Buchung statt und es werden keine verbindlichen Preise genannt.</p>
+        <div class="d-flex flex-wrap gap-3 mt-4">
+          <a class="btn btn-marke btn-lg" href="#zimmer">Zimmer ansehen</a>
+          <a class="btn btn-glasklar btn-lg" href="#preise">Beispielpreise</a>
         </div>
       </div>
-    </form>
+      <div class="col-lg-6">
+        <!-- Verfügbarkeitsanfrage (Demo) -->
+        <form class="glas p-3 p-md-4" id="anfrage-formular" novalidate>
+          <h2 class="h4 mb-1" id="anfrage-titel">Verfügbarkeit anfragen</h2>
+          <p class="small opacity-75 mb-3">Demo: Die Anfrage wird nur lokal geprüft und nicht gesendet.</p>
+          <div class="row g-3">
+            <div class="col-sm-6 feld" id="feld-anreise">
+              <label class="form-label" for="anreise">Anreise</label>
+              <input class="form-control" type="date" id="anreise" name="anreise" required aria-describedby="fehler-anreise">
+              <p class="fehler" id="fehler-anreise" role="alert">Bitte ein gültiges Anreisedatum ab heute wählen.</p>
+            </div>
+            <div class="col-sm-6 feld" id="feld-abreise">
+              <label class="form-label" for="abreise">Abreise</label>
+              <input class="form-control" type="date" id="abreise" name="abreise" required aria-describedby="fehler-abreise">
+              <p class="fehler" id="fehler-abreise" role="alert">Die Abreise muss nach der Anreise liegen (mindestens 1 Nacht).</p>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="personen">Personen</label>
+              <select class="form-select" id="personen" name="personen">
+                <option value="1">1 Person</option>
+                <option value="2" selected>2 Personen</option>
+                <option value="3">3 Personen</option>
+                <option value="4">4 Personen</option>
+              </select>
+            </div>
+            <div class="col-sm-6">
+              <label class="form-label" for="unterkunft">Wunsch-Unterkunft</label>
+              <select class="form-select" id="unterkunft" name="unterkunft">
+                <option value="egal">Egal / Empfehlung</option>
+                <option>Einzelzimmer</option>
+                <option>Doppelzimmer</option>
+                <option>Familienzimmer</option>
+                <option>Ferienwohnung</option>
+              </select>
+            </div>
+            <div class="col-12 dauer" id="dauer-anzeige" aria-live="polite">
+              Wählen Sie An- und Abreise — hier erscheint die Anzahl der Nächte.
+            </div>
+            <div class="col-12 bestätigung" id="anfrage-bestätigung" role="status">
+              <strong>Demo: nichts wurde gesendet.</strong><br>
+              <span id="anfrage-bestätigung-text"></span>
+              Später würde die Anfrage hier an ein Buchungssystem oder per E-Mail übergeben —
+              im Quelltext ist die Stelle als Kommentar markiert.
+            </div>
+            <div class="col-12">
+              <button type="submit" class="btn btn-marke w-100">Anfrage prüfen und absenden</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
   </div>
 </header>
 
-<main>
+<main class="container-xxl px-4">
 
-  <!-- Zimmer -->
-  <section id="zimmer" aria-labelledby="zimmer-titel">
-    <h2 class="abschnitt" id="zimmer-titel">Zimmer <span class="linien">&amp;</span> Ferienwohnung</h2>
-    <p class="einleitung">Vier Beispieleinheiten. Die „ab“-Beträge sind ausdrücklich als Beispielwerte
+  <!-- Zimmer als Bento-Raster -->
+  <section id="zimmer" class="py-5" aria-labelledby="zimmer-titel">
+    <p class="kicker zeigt">Zimmer &amp; Ferienwohnung</p>
+    <h2 class="titel mb-2 zeigt" id="zimmer-titel">Vier Wege, hier zu schlafen.</h2>
+    <p class="text-body-secondary mb-4 zeigt" style="max-width:46rem">Vier Beispieleinheiten. Die „ab“-Beträge sind ausdrücklich als Beispielwerte
        gekennzeichnet — es sind keine Festpreise und keine verbindlichen Konditionen.</p>
-
-    <div class="zimmer">
-      <article>
-        <div class="bild muster-wiese" role="img" aria-label="Platzhalterbild in Wiesengrün: Einzelzimmer">
-          <span class="wetter">Platzhalterbild</span>
+    <div class="bento">
+      <article class="raum kachel overflow-hidden d-flex flex-column zeigt">
+        <div class="bild" role="img" aria-label="Platzhalterbild: Einzelzimmer" style="background-image:linear-gradient(115deg,#241a10b8,#241a1030),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/tiefblau.webp')">
+          <span class="chip">Platzhalterbild</span>
         </div>
         <h3>Einzelzimmer</h3>
         <p class="daten">ca. 14 m² · Einzelbett · Waschbecken · [PLATZHALTER] Badezimmer anteilig</p>
@@ -345,13 +236,12 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
            Kurzaufenthalte von Geschäftsreisenden geeignet.</p>
         <div class="preise-zeile">
           <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
-          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Einzelzimmer">Anfragen</a>
+          <a class="btn btn-anfragen" href="#anreise-formular-sprung" data-zimmer="Einzelzimmer">Anfragen</a>
         </div>
       </article>
-
-      <article>
+      <article class="raum kachel overflow-hidden d-flex flex-column zeigt">
         <div class="bild muster-wald" role="img" aria-label="Platzhalterbild in Waldgrün: Doppelzimmer">
-          <span class="wetter">Platzhalterbild</span>
+          <span class="chip">Platzhalterbild</span>
         </div>
         <h3>Doppelzimmer</h3>
         <p class="daten">ca. 20 m² · Doppelbett · eigenes Badezimmer · Schreibtisch</p>
@@ -359,13 +249,12 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
            Frühstück auf Wunsch zubuchbar.</p>
         <div class="preise-zeile">
           <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
-          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Doppelzimmer">Anfragen</a>
+          <a class="btn btn-anfragen" href="#anreise-formular-sprung" data-zimmer="Doppelzimmer">Anfragen</a>
         </div>
       </article>
-
-      <article>
-        <div class="bild muster-see" role="img" aria-label="Platzhalterbild in Seegrün: Familienzimmer">
-          <span class="wetter">Platzhalterbild</span>
+      <article class="raum kachel overflow-hidden d-flex flex-column zeigt">
+        <div class="bild muster-wiese" role="img" aria-label="Platzhalterbild in Wiesengrün: Familienzimmer">
+          <span class="chip">Platzhalterbild</span>
         </div>
         <h3>Familienzimmer</h3>
         <p class="daten">ca. 28 m² · Doppelbett + Einzelbetten · eigenes Badezimmer</p>
@@ -373,32 +262,34 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
            Ein Kinderreisebett stellen wir auf Anfrage bereit.</p>
         <div class="preise-zeile">
           <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
-          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Familienzimmer">Anfragen</a>
+          <a class="btn btn-anfragen" href="#anreise-formular-sprung" data-zimmer="Familienzimmer">Anfragen</a>
         </div>
       </article>
-
-      <article>
+      <article class="raum raum-quer kachel overflow-hidden zeigt">
         <div class="bild muster-holz" role="img" aria-label="Platzhalterbild in Holztönen: Ferienwohnung">
-          <span class="wetter">Platzhalterbild</span>
+          <span class="chip">Platzhalterbild</span>
         </div>
-        <h3>Ferienwohnung</h3>
-        <p class="daten">ca. 45 m² · separater Eingang · Kochecke · Wohn-/Schlafraum</p>
-        <p class="beschreibung">Wohnung mit eigener Kochecke für längere Aufenthalte.
-           Mindestaufenthalt: [PLATZHALTER] Nächte.</p>
-        <div class="preise-zeile">
-          <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
-          <a class="knopf leise" href="#anreise-formular-sprung" data-zimmer="Ferienwohnung">Anfragen</a>
+        <div class="raum-inhalt">
+          <h3>Ferienwohnung</h3>
+          <p class="daten">ca. 45 m² · separater Eingang · Kochecke · Wohn-/Schlafraum</p>
+          <p class="beschreibung">Wohnung mit eigener Kochecke für längere Aufenthalte.
+             Mindestaufenthalt: [PLATZHALTER] Nächte.</p>
+          <div class="preise-zeile">
+            <span class="preis">ab [PLATZHALTER] €<small> / Nacht (Beispielwert)</small></span>
+            <a class="btn btn-anfragen" href="#anreise-formular-sprung" data-zimmer="Ferienwohnung">Anfragen</a>
+          </div>
         </div>
       </article>
     </div>
   </section>
 
   <!-- Ausstattung -->
-  <section id="ausstattung" aria-labelledby="ausstattung-titel">
-    <h2 class="abschnitt" id="ausstattung-titel">Ausstattung <span class="linien">&amp;</span> Service</h2>
-    <p class="einleitung">Beispielliste — bitte an die echte Unterkunft anpassen.</p>
-    <div class="listen">
-      <div class="kasten">
+  <section id="ausstattung" class="py-5" aria-labelledby="ausstattung-titel">
+    <p class="kicker zeigt">Ausstattung &amp; Service</p>
+    <h2 class="titel mb-4 zeigt" id="ausstattung-titel">Was die Unterkunft bietet.</h2>
+    <p class="text-body-secondary mb-4">Beispielliste — bitte an die echte Unterkunft anpassen.</p>
+    <div class="row g-3">
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>In den Zimmern</h3>
         <ul>
           <li>WLAN (Beispielangabe, Verfügbarkeit vor Ort prüfen)</li>
@@ -407,8 +298,8 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
           <li>Tageslicht und Verdunkelung</li>
           <li>[PLATZHALTER] weitere Zimmerausstattung</li>
         </ul>
-      </div>
-      <div class="kasten">
+      </div></div>
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>Im Haus</h3>
         <ul>
           <li>Frühstück auf Wunsch (Beispielangabe, zubuchbar)</li>
@@ -417,59 +308,68 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
           <li>Nichtraucherhaus</li>
           <li>[PLATZHALTER] weitere Angebote</li>
         </ul>
-      </div>
+      </div></div>
     </div>
   </section>
 
   <!-- Umgebung -->
-  <section id="umgebung" aria-labelledby="umgebung-titel">
-    <h2 class="abschnitt" id="umgebung-titel">Umgebung <span class="linien">&amp;</span> Erreichbarkeit</h2>
-    <p class="einleitung">Beispielangaben ohne Entfernungsversprechen — vor Veröffentlichung mit echten Werten füllen.</p>
-    <div class="listen">
-      <div class="kasten">
-        <h3>Nahes Umfeld</h3>
-        <ul>
-          <li>[PLATZHALTER] Parkanlage in Gehnähe</li>
-          <li>[PLATZHALTER] Einkaufsmöglichkeiten</li>
-          <li>[PLATZHALTER] Restaurants und Cafés</li>
-        </ul>
+  <section id="umgebung" class="py-5" aria-labelledby="umgebung-titel">
+    <div class="kachel p-4 p-md-5 row g-4 m-0 zeigt align-items-center">
+      <div class="col-lg-5">
+        <p class="kicker">Umgebung &amp; Erreichbarkeit</p>
+        <h2 class="mb-0" id="umgebung-titel">Ruhig gelegen, gut zu erreichen.</h2>
       </div>
-      <div class="kasten">
-        <h3>Verkehrsanbindung</h3>
-        <ul>
-          <li>[PLATZHALTER] Haltestelle, Linie, Fahrzeit</li>
-          <li>[PLATZHALTER] Bahnhof, Anfahrt</li>
-          <li>[PLATZHALTER] Flughafenanbindung</li>
-          <li>Parkplatz am Haus: [PLATZHALTER] (ja/nein/gutachten)</li>
-        </ul>
+      <div class="col-lg-7">
+        <p class="text-body-secondary mb-3">Beispielangaben ohne Entfernungsversprechen — vor Veröffentlichung mit echten Werten füllen.</p>
+        <div class="row g-3">
+          <div class="col-sm-6 liste-kasten" style="border-radius:1rem">
+            <h3>Nahes Umfeld</h3>
+            <ul>
+              <li>[PLATZHALTER] Parkanlage in Gehnähe</li>
+              <li>[PLATZHALTER] Einkaufsmöglichkeiten</li>
+              <li>[PLATZHALTER] Restaurants und Cafés</li>
+            </ul>
+          </div>
+          <div class="col-sm-6 liste-kasten" style="border-radius:1rem">
+            <h3>Verkehrsanbindung</h3>
+            <ul>
+              <li>[PLATZHALTER] Haltestelle, Linie, Fahrzeit</li>
+              <li>[PLATZHALTER] Bahnhof, Anfahrt</li>
+              <li>[PLATZHALTER] Flughafenanbindung</li>
+              <li>Parkplatz am Haus: [PLATZHALTER] (ja/nein/gutachten)</li>
+            </ul>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
   <!-- Galerie -->
-  <section id="galerie" aria-labelledby="galerie-titel">
-    <h2 class="abschnitt" id="galerie-titel">Galerie <span class="linien">(Platzhalter)</span></h2>
-    <p class="einleitung">Die Kacheln sind farbige Platzhalter. Vor Veröffentlichung echte Fotos
-       mit sinnvollen Alternativtexten einsetzen.</p>
+  <section id="galerie" class="py-5" aria-labelledby="galerie-titel">
+    <p class="kicker zeigt">Galerie</p>
+    <h2 class="titel mb-2 zeigt" id="galerie-titel">Eindrücke</h2>
+    <p class="text-body-secondary mb-4 zeigt">Beispielbilder aus der Vorlage. Vor Veröffentlichung eigene Fotos
+       mit sinnvollen Alternativtexten einsetzen. Die Bad-Kachel bleibt bewusst Platzhalter.</p>
     <div class="galerie">
-      <div class="raster muster-wiese"><span>[PLATZHALTER] Foto: Zimmer 1</span></div>
-      <div class="raster muster-wald"><span>[PLATZHALTER] Foto: Zimmer 2</span></div>
-      <div class="raster muster-see"><span>[PLATZHALTER] Foto: Bad</span></div>
-      <div class="raster muster-holz"><span>[PLATZHALTER] Foto: Frühstück</span></div>
-      <div class="raster muster-holz"><span>[PLATZHALTER] Foto: Wohnraum</span></div>
-      <div class="raster muster-wiese"><span>[PLATZHALTER] Foto: Garten</span></div>
-      <div class="raster muster-see"><span>[PLATZHALTER] Foto: Umgebung</span></div>
-      <div class="raster muster-wald"><span>[PLATZHALTER] Foto: Eingang</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-zimmer1.webp')" role="img" aria-label="Beispielbild: Zimmer 1, blau eingerichtetes Schlafzimmer"><span>Zimmer 1</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-zimmer2.webp')" role="img" aria-label="Beispielbild: Zimmer 2, kleines Zimmer mit Schreibtisch"><span>Zimmer 2</span></div>
+      <div class="raster muster-wald"><span>[PLATZHALTER] Foto: Bad</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-fruehstueck.webp')" role="img" aria-label="Beispielbild: heller Frühstücksraum mit Tisch und Stühlen"><span>Frühstück</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-wohnraum.webp')" role="img" aria-label="Beispielbild: Wohnraum in Grautönen"><span>Wohnraum</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-garten.webp')" role="img" aria-label="Beispielbild: Gartenanlage mit Gartenweg"><span>Garten</span></div>
+      <div class="raster" style="background-image:linear-gradient(160deg,#241a10a0,#241a1040),url('https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/hotel-umgebung.webp')" role="img" aria-label="Beispielbild: Umgebung, geparkter Weg in der Natur"><span>Umgebung</span></div>
+      <div class="raster muster-holz"><span>[PLATZHALTER] Foto: Eingang</span></div>
     </div>
   </section>
 
   <!-- Preise -->
-  <section id="preise" class="preise" aria-labelledby="preise-titel">
-    <h2 class="abschnitt" id="preise-titel">Preise <span class="linien">(Platzhalter)</span></h2>
-    <p class="einleitung">Alle Beträge sind Beispielwerte als Platzhalter — keine Festpreise,
+  <section id="preise" class="py-5 preise" aria-labelledby="preise-titel">
+    <p class="kicker zeigt">Preise</p>
+    <h2 class="titel mb-2 zeigt" id="preise-titel">Beispielwerte, ehrlich gekennzeichnet.</h2>
+    <p class="text-body-secondary mb-4 zeigt">Alle Beträge sind Beispielwerte als Platzhalter — keine Festpreise,
        keine verbindlichen Konditionen.</p>
-    <div class="huelle">
-      <table class="preise">
+    <div class="huelle zeigt">
+      <table class="table table-hover align-middle">
         <caption class="sr-only">Beispielpreisliste mit Platzhalter-Beträgen</caption>
         <thead>
           <tr>
@@ -479,31 +379,11 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
           </tr>
         </thead>
         <tbody>
-          <tr>
-            <td>Einzelzimmer</td>
-            <td>pro Nacht, inkl. [PLATZHALTER]</td>
-            <td class="preis">ab [PLATZHALTER] €</td>
-          </tr>
-          <tr>
-            <td>Doppelzimmer</td>
-            <td>pro Nacht, inkl. [PLATZHALTER]</td>
-            <td class="preis">ab [PLATZHALTER] €</td>
-          </tr>
-          <tr>
-            <td>Familienzimmer</td>
-            <td>pro Nacht, bis 4 Personen</td>
-            <td class="preis">ab [PLATZHALTER] €</td>
-          </tr>
-          <tr>
-            <td>Ferienwohnung</td>
-            <td>pro Nacht, Mindestaufenthalt [PLATZHALTER]</td>
-            <td class="preis">ab [PLATZHALTER] €</td>
-          </tr>
-          <tr>
-            <td>Frühstück (optional)</td>
-            <td>pro Person und Tag</td>
-            <td class="preis">[PLATZHALTER] €</td>
-          </tr>
+          <tr><td>Einzelzimmer</td><td>pro Nacht, inkl. [PLATZHALTER]</td><td class="preis">ab [PLATZHALTER] €</td></tr>
+          <tr><td>Doppelzimmer</td><td>pro Nacht, inkl. [PLATZHALTER]</td><td class="preis">ab [PLATZHALTER] €</td></tr>
+          <tr><td>Familienzimmer</td><td>pro Nacht, bis 4 Personen</td><td class="preis">ab [PLATZHALTER] €</td></tr>
+          <tr><td>Ferienwohnung</td><td>pro Nacht, Mindestaufenthalt [PLATZHALTER]</td><td class="preis">ab [PLATZHALTER] €</td></tr>
+          <tr><td>Frühstück (optional)</td><td>pro Person und Tag</td><td class="preis">[PLATZHALTER] €</td></tr>
         </tbody>
       </table>
       <p class="fussnote">Hinweis: Es handelt sich ausschließlich um gekennzeichnete Beispielwerte.
@@ -513,50 +393,52 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
   </section>
 
   <!-- Anreise -->
-  <section id="anreise" aria-labelledby="anreise-titel">
-    <h2 class="abschnitt" id="anreise-titel">Anreise <span class="linien">&amp;</span> Zeiten</h2>
-    <p class="einleitung">Alle Zeiten und Regeln sind Beispielangaben.</p>
-    <div class="reise-kontakt">
-      <div class="kasten">
+  <section id="anreise-zeiten" class="py-5" aria-labelledby="anreise-titel">
+    <p class="kicker zeigt">Anreise &amp; Zeiten</p>
+    <h2 class="titel mb-4 zeigt" id="anreise-titel">So kommen Sie hin.</h2>
+    <p class="text-body-secondary mb-4">Alle Zeiten und Regeln sind Beispielangaben.</p>
+    <div class="row g-3">
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>Check-in und Check-out (Beispielwerte)</h3>
         <p>Check-in: ab [PLATZHALTER] Uhr</p>
         <p>Check-out: bis [PLATZHALTER] Uhr</p>
         <p>Spätere Anreise: bitte vorher absprechen — [PLATZHALTER]</p>
-      </div>
-      <div class="kasten">
+      </div></div>
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>Anfahrt (Beispielangaben)</h3>
         <p>Adresse: [PLATZHALTER] Muster GmbH, Düsseldorf</p>
         <p>ÖPNV: [PLATZHALTER] Haltestelle und Linien</p>
         <p>Auto: [PLATZHALTER] Anfahrtsweg und Parken</p>
-      </div>
+      </div></div>
     </div>
   </section>
 
   <!-- Kontakt -->
-  <section id="kontakt" aria-labelledby="kontakt-titel">
-    <h2 class="abschnitt" id="kontakt-titel">Kontakt</h2>
-    <div class="reise-kontakt">
-      <div class="kasten">
+  <section id="kontakt" class="pb-5" aria-labelledby="kontakt-titel">
+    <p class="kicker zeigt">Kontakt</p>
+    <h2 class="titel mb-4 zeigt" id="kontakt-titel">Direkter Draht.</h2>
+    <div class="row g-3">
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>Direkter Draht</h3>
         <p>Telefon: <strong>[Telefonnummer]</strong></p>
         <p>E-Mail: <strong>[E-Mail-Adresse]</strong></p>
         <p>Erreichbarkeit: [PLATZHALTER] Uhrzeit/Wochentage</p>
-      </div>
-      <div class="kasten">
+      </div></div>
+      <div class="col-md-6 zeigt"><div class="liste-kasten h-100">
         <h3>Anfragen</h3>
         <p>Am schnellsten über das <a href="#anreise-formular-sprung">Anfrageformular</a> oben auf
            der Seite. Bitte geben Sie An- und Abreise sowie die Personenzahl an.</p>
         <p>Wir melden uns dann mit einer persönlichen Antwort zur Verfügbarkeit —
            automatisch gebucht wird dabei nichts.</p>
-      </div>
+      </div></div>
     </div>
   </section>
 
 </main>
 
 <footer>
-  <p>Muster GmbH — Vorlage mit Beispieldaten · Alle Zimmer, Zeiten und Preise sind erfunden.</p>
-  <p>
+  <p class="mb-1">Muster GmbH — Vorlage mit Beispieldaten · Alle Zimmer, Zeiten und Preise sind erfunden.</p>
+  <p class="mb-0">
     <button type="button" data-dialog="dialog-impressum">Impressum</button> ·
     <button type="button" data-dialog="dialog-datenschutz">Datenschutz</button> ·
     <button type="button" data-dialog="dialog-cookies">Cookie-Hinweis</button>
@@ -564,29 +446,30 @@ dialog .schluss{ text-align:right; margin-top:1rem; }
 </footer>
 
 <dialog id="dialog-impressum" aria-labelledby="hotel-impressum-titel">
-  <h2 id="hotel-impressum-titel">Impressum (Platzhalter)</h2>
+  <h2 class="h4" id="hotel-impressum-titel">Impressum (Platzhalter)</h2>
   <p>[PLATZHALTER] Firmenname, Rechtsform, Anschrift, Vertretungsberechtigte Person, Kontakt,
      Registereintrag, Umsatzsteuer-ID sowie ggf. zuständige Behörden. Vor Veröffentlichung
      durch echte Angaben ersetzen.</p>
   <p>Diese Seite ist eine Vorlage mit Beispieldaten; Unterkünfte, Zeiten und Preise sind erfunden.</p>
-  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+  <div class="schluss"><button type="button" class="btn btn-glasklar" style="color:var(--bs-body-color);border-color:var(--bs-border-color)" data-schliessen>Schließen</button></div>
 </dialog>
 
 <dialog id="dialog-datenschutz" aria-labelledby="hotel-datenschutz-titel">
-  <h2 id="hotel-datenschutz-titel">Datenschutz (Platzhalter)</h2>
+  <h2 class="h4" id="hotel-datenschutz-titel">Datenschutz (Platzhalter)</h2>
   <p>[PLATZHALTER] Verantwortliche Stelle, verarbeitete Daten, Zwecke, Rechtsgrundlagen,
      Speicherdauer und Betroffenenrechte. Vor Veröffentlichung durch einen echten Text ersetzen.</p>
   <p>Diese Demo sendet nichts, speichert nichts, setzt keine Cookies und enthält keine Tracker.</p>
-  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+  <div class="schluss"><button type="button" class="btn btn-glasklar" style="color:var(--bs-body-color);border-color:var(--bs-border-color)" data-schliessen>Schließen</button></div>
 </dialog>
 
 <dialog id="dialog-cookies" aria-labelledby="hotel-cookie-titel">
-  <h2 id="hotel-cookie-titel">Cookie-Hinweis (Platzhalter)</h2>
+  <h2 class="h4" id="hotel-cookie-titel">Cookie-Hinweis (Platzhalter)</h2>
   <p>[PLATZHALTER] In einer echten Seite steht hier, welche Cookies oder lokalen Speicher gesetzt
      werden und warum. Diese Vorlage setzt keine Cookies und lädt keine externen Dienste.</p>
-  <div class="schluss"><button type="button" class="knopf leise" data-schliessen>Schließen</button></div>
+  <div class="schluss"><button type="button" class="btn btn-glasklar" style="color:var(--bs-body-color);border-color:var(--bs-border-color)" data-schliessen>Schließen</button></div>
 </dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
 "use strict";
 
@@ -734,6 +617,11 @@ document.getElementById("anfrage-formular").prepend(sprung);
 
 /* ---------- Start: Nächte-Anzeige initial zeichnen ---------- */
 pruefeDatumsfelder(false);
+// Hell/Dunkel und Menü nach Auswahl schließen
+const wurzel = document.documentElement;
+if (matchMedia("(prefers-color-scheme: dark)").matches) wurzel.dataset.bsTheme = "dark";
+document.getElementById("thema").addEventListener("click", () => { wurzel.dataset.bsTheme = wurzel.dataset.bsTheme === "dark" ? "light" : "dark"; });
+document.querySelectorAll("#menue a").forEach((a) => a.addEventListener("click", () => bootstrap.Collapse.getInstance(document.getElementById("menue"))?.hide()));
 </script>
 </body>
 </html>

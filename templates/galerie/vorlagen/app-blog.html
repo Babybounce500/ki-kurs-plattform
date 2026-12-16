@@ -1,122 +1,225 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Pico CSS 2 + Open Props 1 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp · Blog für KI im Mittelstand</title>
 <meta name="description" content="Vorlage: Blog mit Beiträgen zu KI im Mittelstand, Suche, Schlagwörtern, Inhaltsverzeichnis, Newsletter-Anmeldung mit Einwilligung und RSS-Ausgabe. Alle Beiträge sind erfundene Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/open-props@1/open-props.min.css">
 <style>
-/* ---------- Grundvariablen ---------- */
+/* ============================================================
+   Eigene Redaktions-Optik: warmes Papier, Tusche-Text,
+   Terrakotta-Akzent, Serifen-Titel. Design-Token aus Open Props,
+   Basis Pico 2 (data-theme hell/dunkel).
+   ============================================================ */
+
+/* --- Eigene Token je Theme --- */
 :root{
-  --haupt:#2563eb; --haupt-dunkel:#1d4ed8; --haupt-flaeche:#dbeafe;
-  --text:#1f2937; --text-leise:#4b5563; --hintergrund:#f8fafc; --karte:#ffffff;
-  --linie:#d7dde6; --ok:#047857; --fehler:#b91c1c;
-  --radius:14px; --abstand:1rem;
-  --schrift:"Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",sans-serif;
-  --schriftdick:700;
+  --papier:#f6f1e7; --papier-tief:#efe7d8; --karte:#fffdf8;
+  --tinte:#292420; --tinte-leise:#5d554a; --linie:#ddd2bf;
+  --akzent:#a8431f; --akzent-stark:#8a3517; --akzent-flaeche:#f3ddd2;
+  --ok:#2f6b46; --ok-flaeche:#ddefe2; --fehler:#9d2f2f; --fehler-flaeche:#f6dbdb;
+  --code-bg:#2b2622; --code-text:#f0e9df; --inline-code:#8a3517;
+  --radius:14px;
+  --schrift-text:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --schrift-titel:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  --schrift-mono:Consolas,Menlo,"Courier New",monospace;
+  --schatten:0 1px 2px rgb(41 36 32 / .06),0 10px 30px -18px rgb(41 36 32 / .35);
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --text:#e5e7eb; --text-leise:#9ca3af; --hintergrund:#0f172a; --karte:#1e293b;
-    --linie:#334155; --haupt-flaeche:#1e3a5f; --ok:#34d399; --fehler:#f87171;
-  }
+[data-theme=dark]{
+  --papier:#191512; --papier-tief:#211c18; --karte:#231e19;
+  --tinte:#f0e9df; --tinte-leise:#b3a898; --linie:#3b332b;
+  --akzent:#e59067; --akzent-stark:#f0a67e; --akzent-flaeche:#3a2a21;
+  --ok:#7fc9a0; --ok-flaeche:#1f3328; --fehler:#f09b9b; --fehler-flaeche:#3c1f1f;
+  --code-bg:#0f0c0a; --code-text:#e8e1d6; --inline-code:#f0a67e;
+  --schatten:0 1px 2px rgb(0 0 0 / .4),0 10px 30px -18px rgb(0 0 0 / .8);
+  color-scheme:dark;
 }
+[data-theme=light]{ color-scheme:light; }
+
+/* --- Pico auf die eigene Farbwelt setzen --- */
+:root:not([data-theme=dark]),[data-theme=light]{
+  --pico-background-color:var(--papier);
+  --pico-color:var(--tinte);
+  --pico-muted-color:var(--tinte-leise);
+  --pico-muted-border-color:var(--linie);
+  --pico-h1-color:var(--tinte);
+  --pico-h2-color:var(--tinte);
+  --pico-h3-color:var(--tinte);
+  --pico-primary:var(--akzent);
+  --pico-primary-background:var(--akzent);
+  --pico-primary-border:var(--akzent-stark);
+  --pico-primary-hover:var(--akzent-stark);
+  --pico-primary-hover-background:var(--akzent-stark);
+  --pico-primary-focus:rgb(168 67 31 / .35);
+  --pico-primary-inverse:#fff8f2;
+  --pico-border-radius:10px;
+  --pico-form-element-background-color:var(--karte);
+  --pico-form-element-border-color:var(--linie);
+  --pico-form-element-active-border-color:var(--akzent);
+  --pico-form-element-focus-color:rgb(168 67 31 / .25);
+  --pico-form-element-disabled-background-color:var(--papier-tief);
+  --pico-form-element-placeholder-color:var(--tinte-leise);
+  --pico-background-color:var(--papier);
+}
+[data-theme=dark]{
+  --pico-background-color:var(--papier);
+  --pico-color:var(--tinte);
+  --pico-muted-color:var(--tinte-leise);
+  --pico-muted-border-color:var(--linie);
+  --pico-h1-color:var(--tinte);
+  --pico-h2-color:var(--tinte);
+  --pico-h3-color:var(--tinte);
+  --pico-primary:var(--akzent);
+  --pico-primary-background:var(--akzent);
+  --pico-primary-border:var(--akzent-stark);
+  --pico-primary-hover:var(--akzent-stark);
+  --pico-primary-hover-background:var(--akzent-stark);
+  --pico-primary-focus:rgb(229 144 103 / .4);
+  --pico-primary-inverse:#2a1710;
+  --pico-border-radius:10px;
+  --pico-form-element-background-color:var(--papier-tief);
+  --pico-form-element-border-color:var(--linie);
+  --pico-form-element-active-border-color:var(--akzent);
+  --pico-form-element-focus-color:rgb(229 144 103 / .3);
+  --pico-form-element-placeholder-color:var(--tinte-leise);
+}
+
+/* --- Grund --- */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.6;font-size:1rem}
-:focus-visible{outline:3px solid var(--haupt);outline-offset:2px}
-a{color:var(--haupt)}
-.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+body{font-family:var(--schrift-text);background:var(--papier);color:var(--tinte);line-height:1.65}
+h1,h2,h3,h4{font-family:var(--schrift-titel);letter-spacing:-.015em;text-wrap:balance}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px;border-radius:4px}
+a{color:var(--akzent)}
+.sr-only{position:absolute!important;width:1px!important;height:1px!important;padding:0;margin:-1px;overflow:hidden!important;clip:rect(0 0 0 0);white-space:nowrap;border:0}
 
-/* ---------- Kopf ---------- */
-.kopf{background:linear-gradient(160deg,var(--haupt) 0%,var(--haupt-dunkel) 100%);color:#fff;padding:2rem var(--abstand) 1.4rem}
-.kopf-inhalt{max-width:880px;margin:0 auto}
-.kopf h1{font-size:1.9rem;margin:0 0 .3rem;font-weight:var(--schriftdick);letter-spacing:-.02em}
-.kopf .unterzeile{margin:0 0 1rem;color:#dbeafe;max-width:44rem}
-.kopf nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:0;padding:0}
-.kopf nav a{color:#fff;text-decoration:none;padding:.4rem .8rem;border:1px solid rgba(255,255,255,.45);border-radius:999px;font-size:.9rem}
-.kopf nav a:hover{background:rgba(255,255,255,.18)}
+/* --- Kopfleiste (App-Leiste, dicht) --- */
+.kopf{position:sticky;top:0;z-index:30;background:color-mix(in oklab,var(--papier) 88%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--linie)}
+.kopf-inhalt{max-width:1080px;margin:0 auto;padding:.55rem 1rem;display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .9rem}
+.kopf h1{font-size:1.12rem;margin:0;font-weight:700;letter-spacing:-.02em}
+.kopf h1 .punkt{color:var(--akzent)}
+.kopf nav{margin-left:auto}
+.kopf nav ul{list-style:none;display:flex;flex-wrap:wrap;gap:.15rem;margin:0;padding:0}
+.kopf nav a{display:inline-block;color:var(--tinte-leise);text-decoration:none;padding:.5rem .75rem;border-radius:8px;font-size:.88rem;font-weight:600}
+.kopf nav a:hover{background:var(--akzent-flaeche);color:var(--akzent-stark)}
+.thema-knopf{width:44px;height:44px;padding:0;display:grid;place-items:center;font-size:1.1rem;line-height:1;border-radius:10px;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);cursor:pointer;transition:border-color var(--op-ease-3,150ms),transform 150ms}
+.thema-knopf:hover{border-color:var(--akzent);transform:rotate(-14deg)}
+@media (max-width:759px){
+  .kopf h1{margin-right:auto}
+  .kopf nav{margin-left:0;flex:1 1 100%}
+  .kopf nav a{padding:.45rem .6rem;font-size:.84rem}
+}
 
-main{max-width:880px;margin:0 auto;padding:1.4rem var(--abstand) 3rem}
-section{margin-bottom:2.2rem}
-h2{font-size:1.35rem;margin:0 0 .8rem}
+/* --- Masthead: Intro-Band mit Bild --- */
+.mast{max-width:1080px;margin:0 auto;padding:1.4rem 1rem 1.6rem;display:grid;gap:1.2rem;align-items:center}
+@media (min-width:760px){.mast{grid-template-columns:minmax(0,7fr) minmax(0,5fr)}}
+.mast h1{font-size:clamp(1.7rem,4vw,2.5rem);margin:0 0 .4rem}
+.mast .unterzeile{margin:0;color:var(--tinte-leise);max-width:44rem;font-size:1.02rem}
+.mast-bild{width:100%;height:auto;border-radius:var(--radius);border:1px solid var(--linie);box-shadow:var(--schatten);aspect-ratio:16/9;object-fit:cover}
+
+main{max-width:1080px;margin:0 auto;padding:.4rem 1rem 3rem}
+section{margin-bottom:2.4rem;scroll-margin-top:4.5rem}
+.artikel h1,.artikel h2,.artikel h3{scroll-margin-top:4.5rem}
+h2{font-size:1.4rem;margin:0 0 .8rem}
 h3{font-size:1.05rem}
 
-/* ---------- Werkzeugleiste der Beitragsliste ---------- */
-.werkzeuge{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
-.werkzeuge input[type="search"]{flex:1 1 12rem;padding:.6rem .8rem;font:inherit;border:1px solid var(--linie);border-radius:10px;background:var(--karte);color:var(--text)}
-.schlagwoerter{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:1rem}
-.chip{font:inherit;font-size:.85rem;border:1px solid var(--linie);background:var(--karte);color:var(--text-leise);border-radius:999px;padding:.3rem .8rem;cursor:pointer}
-.chip[aria-pressed="true"]{background:var(--haupt-flaeche);border-color:var(--haupt);color:var(--haupt);font-weight:700}
+/* --- Einblenden beim Scrollen (ohne reduced-motion) --- */
+@media (prefers-reduced-motion:no-preference){
+  .versteckt-start{opacity:0;transform:translateY(1.2rem);transition:opacity .6s var(--op-ease-3,ease),transform .6s var(--op-ease-3,ease)}
+  .sichtbar{opacity:1;transform:none}
+  .karte{transition:transform .25s var(--op-ease-3,ease),box-shadow .25s var(--op-ease-3,ease),border-color .25s}
+  .karte:hover{transform:translateY(-3px);box-shadow:var(--schatten);border-color:var(--akzent)}
+}
 
-/* ---------- Beitragskarten ---------- */
+/* --- Werkzeugleiste der Beitragsliste --- */
+.werkzeuge{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-bottom:1rem}
+.werkzeuge label{font-size:.9rem;font-weight:600;color:var(--tinte-leise)}
+.werkzeuge input[type="search"]{flex:1 1 14rem;min-height:44px;margin-bottom:0}
+.schlagwoerter{display:flex;flex-wrap:wrap;gap:.4rem;margin-bottom:.8rem}
+.chip{font:inherit;font-size:.85rem;font-weight:600;border:1px solid var(--linie);background:var(--karte);color:var(--tinte-leise);border-radius:999px;padding:.5rem 1rem;cursor:pointer;min-height:36px}
+.chip:hover{border-color:var(--akzent);color:var(--akzent-stark)}
+.chip[aria-pressed="true"]{background:var(--akzent-flaeche);border-color:var(--akzent);color:var(--akzent-stark);font-weight:700}
+.hinweis-klein{font-size:.85rem;color:var(--tinte-leise)}
+
+/* --- Beitragskarten (vom Script erzeugt) --- */
 .beitraege{display:grid;gap:1rem}
 @media (min-width:700px){.beitraege{grid-template-columns:1fr 1fr}}
-.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.1rem;display:flex;flex-direction:column;gap:.5rem}
+.karte{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.15rem;display:flex;flex-direction:column;gap:.5rem;margin-bottom:0}
 .karte h3{margin:0;font-size:1.15rem}
-.karte .meta{font-size:.82rem;color:var(--text-leise);display:flex;flex-wrap:wrap;gap:.6rem}
+.karte .meta{font-size:.82rem;color:var(--tinte-leise);display:flex;flex-wrap:wrap;gap:.6rem;margin:0}
 .karte .auszug{margin:0;font-size:.93rem}
-.karte .fuss{margin-top:auto;display:flex;justify-content:space-between;align-items:center;gap:.5rem}
-button.aktion{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:9px;padding:.5rem .85rem;cursor:pointer}
-button.aktion:hover{border-color:var(--haupt);color:var(--haupt)}
-button.primaer{font:inherit;border:0;background:var(--haupt);color:#fff;border-radius:9px;padding:.55rem 1rem;cursor:pointer;font-weight:700}
-button.primaer:hover{background:var(--haupt-dunkel)}
-.leer{padding:1.4rem;border:1px dashed var(--linie);border-radius:var(--radius);text-align:center;color:var(--text-leise)}
+.karte .fuss{margin-top:auto;display:flex;justify-content:flex-end;align-items:center;gap:.5rem;padding-top:.4rem}
+.leer{padding:1.6rem 1.2rem;border:1px dashed var(--linie);border-radius:var(--radius);text-align:center;color:var(--tinte-leise);margin:0}
 
-/* ---------- Beitragsansicht ---------- */
+/* --- Knöpfe --- */
+button.primaer{font:inherit;border:0;background:var(--akzent);color:#fff8f2;border-radius:10px;padding:.65rem 1.2rem;cursor:pointer;font-weight:700;min-height:44px}
+[data-theme=dark] button.primaer{color:#2a1710}
+button.primaer:hover{background:var(--akzent-stark)}
+[data-theme=dark] button.primaer:hover{background:var(--akzent-stark);color:#2a1710}
+button.aktion{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);border-radius:10px;padding:.6rem 1rem;cursor:pointer;min-height:44px;font-weight:600}
+button.aktion:hover{border-color:var(--akzent);color:var(--akzent-stark)}
+
+/* --- Beitragsansicht --- */
 #beitragsansicht[hidden]{display:none}
 .zurueck{margin-bottom:1rem}
-.artikel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem}
-.artikel h1{font-size:1.6rem;margin:.2rem 0 .4rem}
-.artikel .meta{color:var(--text-leise);font-size:.88rem;margin-bottom:1.2rem}
-.inhaltsverzeichnis{background:var(--haupt-flaeche);border-radius:10px;padding:.8rem 1rem;margin-bottom:1.2rem;font-size:.92rem}
-.inhaltsverzeichnis p{margin:0 0 .4rem;font-weight:700}
-.inhaltsverzeichnis ol{margin:0;padding-left:1.2rem}
-.artikel-inhalt h2{font-size:1.25rem;margin:1.6rem 0 .5rem;border-top:1px solid var(--linie);padding-top:1.2rem}
-.artikel-inhalt h3{font-size:1.05rem;margin:1.2rem 0 .4rem}
-.artikel-inhalt pre{background:#0f172a;color:#e2e8f0;padding:1rem;border-radius:10px;overflow-x:auto;font-size:.88rem}
-@media (prefers-color-scheme: dark){.artikel-inhalt pre{background:#020617}}
-.artikel-inhalt code{font-family:Consolas,Menlo,monospace}
-.artikel-inhalt :not(pre) > code{background:var(--haupt-flaeche);color:var(--haupt-dunkel);padding:.1rem .35rem;border-radius:5px}
-@media (prefers-color-scheme: dark){.artikel-inhalt :not(pre) > code{color:#93c5fd}}
-.artikel-inhalt blockquote{border-left:4px solid var(--haupt);margin:1rem 0;padding:.4rem 1rem;color:var(--text-leise);background:var(--haupt-flaeche);border-radius:0 8px 8px 0}
-.artikel-inhalt img{max-width:100%;border-radius:10px}
+.artikel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--schatten)}
+.artikel h1{font-size:1.7rem;margin:.2rem 0 .4rem}
+.artikel .meta{color:var(--tinte-leise);font-size:.88rem;margin-bottom:1.2rem}
+.inhaltsverzeichnis{background:var(--papier-tief);border:1px solid var(--linie);border-radius:10px;padding:.9rem 1.1rem;margin-bottom:1.4rem;font-size:.92rem}
+.inhaltsverzeichnis p{margin:0 0 .4rem;font-weight:700;font-family:var(--schrift-titel)}
+.inhaltsverzeichnis ol{margin:0;padding-left:1.3rem}
+.artikel-inhalt h2{font-size:1.3rem;margin:1.7rem 0 .5rem;border-top:1px solid var(--linie);padding-top:1.3rem}
+.artikel-inhalt h3{font-size:1.08rem;margin:1.2rem 0 .4rem}
+.artikel-inhalt pre{background:var(--code-bg);color:var(--code-text);padding:1rem 1.1rem;border-radius:10px;overflow-x:auto;font-size:.86rem;border:1px solid var(--linie)}
+.artikel-inhalt code{font-family:var(--schrift-mono)}
+.artikel-inhalt :not(pre) > code{background:var(--akzent-flaeche);color:var(--inline-code);padding:.1rem .35rem;border-radius:5px;font-size:.9em}
+.artikel-inhalt blockquote{border-left:4px solid var(--akzent);margin:1rem 0;padding:.5rem 1.1rem;color:var(--tinte-leise);background:var(--papier-tief);border-radius:0 10px 10px 0}
+.artikel-inhalt img{max-width:100%;height:auto;border-radius:10px}
 
-/* ---------- Formulare ---------- */
-.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.2rem}
-.feld{margin-bottom:.9rem}
-.feld label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.25rem}
-.feld input[type="text"],.feld input[type="email"],.feld textarea{width:100%;padding:.6rem .75rem;font:inherit;border:1px solid var(--linie);border-radius:9px;background:var(--hintergrund);color:var(--text)}
-.einwilligung{display:flex;gap:.6rem;align-items:flex-start;font-size:.9rem}
-.einwilligung input{width:1.15rem;height:1.15rem;margin-top:.2rem;flex:none}
-.hinweis-klein{font-size:.82rem;color:var(--text-leise)}
-.meldung{display:none;margin-top:.8rem;padding:.7rem .9rem;border-radius:9px;font-size:.92rem}
-.meldung.fehler{display:block;background:#fee2e2;color:var(--fehler)}
-.meldung.ok{display:block;background:#d1fae5;color:var(--ok)}
-@media (prefers-color-scheme: dark){.meldung.fehler{background:#450a0a}.meldung.ok{background:#064e3b}}
+/* --- Panels und Formulare --- */
+.panel{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;box-shadow:var(--schatten)}
+.panel > p:first-child{margin-top:0}
+.feld{margin-bottom:1rem}
+.feld label{display:block;font-weight:600;font-size:.92rem;margin-bottom:.3rem}
+.feld input[type="text"],.feld input[type="email"]{margin-bottom:0}
+.einwilligung{display:flex;gap:.65rem;align-items:flex-start;font-size:.9rem}
+.einwilligung input{width:1.2rem;height:1.2rem;margin-top:.2rem;flex:none}
+.meldung{display:none;margin:.8rem 0 0;padding:.75rem .95rem;border-radius:10px;font-size:.92rem}
+.meldung.fehler{display:block;background:var(--fehler-flaeche);color:var(--fehler);border:1px solid color-mix(in oklab,var(--fehler) 40%,transparent)}
+.meldung.ok{display:block;background:var(--ok-flaeche);color:var(--ok);border:1px solid color-mix(in oklab,var(--ok) 40%,transparent)}
 
-/* ---------- RSS ---------- */
-#rss-text{width:100%;min-height:12rem;font-family:Consolas,Menlo,monospace;font-size:.82rem;padding:.8rem;border:1px solid var(--linie);border-radius:9px;background:var(--hintergrund);color:var(--text);resize:vertical}
-.knopfzeile{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.6rem}
+/* --- RSS --- */
+#rss-text{width:100%;min-height:12rem;font-family:var(--schrift-mono);font-size:.82rem;resize:vertical}
+.knopfzeile{display:flex;flex-wrap:wrap;gap:.55rem;margin-top:.7rem}
+.knopfzeile button{margin-bottom:0}
 
-/* ---------- Dialoge und Banner ---------- */
-dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--text)}
-dialog::backdrop{background:rgba(2,6,23,.65)}
+/* --- Dialoge --- */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--tinte);box-shadow:var(--schatten)}
+dialog::backdrop{background:rgb(20 14 8 / .62);backdrop-filter:blur(3px)}
 dialog h2{margin-top:0}
-dialog .schluss{margin-top:1rem;text-align:right}
-.cookie-banner{position:fixed;left:var(--abstand);right:var(--abstand);bottom:var(--abstand);z-index:20;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.9rem 1rem;box-shadow:0 8px 24px rgba(2,6,23,.25);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;font-size:.9rem}
-.cookie-banner[hidden]{display:none}
+dialog .schluss{margin-top:1.1rem;text-align:right}
+dialog .schluss button{margin-bottom:0}
 
-footer{border-top:1px solid var(--linie);color:var(--text-leise);font-size:.85rem;text-align:center;padding:1.2rem var(--abstand) 2rem}
+/* --- Cookie-Banner --- */
+.cookie-banner{position:fixed;left:1rem;right:1rem;bottom:1rem;z-index:40;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:.9rem 1.1rem;box-shadow:var(--schatten);display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;justify-content:space-between;font-size:.9rem}
+.cookie-banner[hidden]{display:none}
+.cookie-banner .knopfzeile{margin-top:0}
+
+/* --- Fußzeile --- */
+footer{border-top:1px solid var(--linie);color:var(--tinte-leise);font-size:.86rem;text-align:center;padding:1.3rem 1rem 2rem}
 footer .knopfzeile{justify-content:center}
+footer button{margin-bottom:0}
 </style>
 </head>
 <body>
 
 <header class="kopf">
   <div class="kopf-inhalt">
-    <h1>MeineApp · KI-Blog</h1>
-    <p class="unterzeile">Ein Blog-Versuchsprojekt über Künstliche Intelligenz im Mittelstand: verständlich, praxisnah und ohne Technik-Mystik. Alle Beiträge auf dieser Seite sind erfundene Beispieldaten.</p>
+    <h1>MeineApp<span class="punkt"> · </span>KI-Blog</h1>
+    <button type="button" class="thema-knopf" id="thema" aria-label="Zwischen hellem und dunklem Aussehen wechseln" title="Hell/Dunkel umschalten">◐</button>
     <nav aria-label="Hauptnavigation">
       <ul>
         <li><a href="#beitraege">Beiträge</a></li>
@@ -128,6 +231,15 @@ footer .knopfzeile{justify-content:center}
     </nav>
   </div>
 </header>
+
+<div class="mast">
+  <div>
+    <p class="hinweis-klein" style="text-transform:uppercase;letter-spacing:.18em;font-weight:700;color:var(--akzent);margin:0 0 .3rem">Versuchsprojekt</p>
+    <h1>KI-Blog für den Mittelstand</h1>
+    <p class="unterzeile">Ein Blog-Versuchsprojekt über Künstliche Intelligenz im Mittelstand: verständlich, praxisnah und ohne Technik-Mystik. Alle Beiträge auf dieser Seite sind erfundene Beispieldaten.</p>
+  </div>
+  <img class="mast-bild" src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/wissen.webp" width="1280" height="720" alt="Illustration: ein offenes Buch als Sinnbild für Wissen">
+</div>
 
 <main>
   <!-- ================= Beitragsliste ================= -->
@@ -824,6 +936,71 @@ document.getElementById("cookie-ok").addEventListener("click", function () {
 fuelleRss();
 baueSchlagwortLeiste();
 baueBeitragsliste();
+</script>
+<script>
+/* Ergänzung (Original-Script unangetastet): Hell/Dunkel-Umschalter (id thema)
+   mit Merken im localStorage und sanftem Einblenden der Abschnitte beim Scrollen. */
+(function () {
+  "use strict";
+  var wurzel = document.documentElement;
+  var SCHLUESSEL = "meineapp-blog-theme-v1";
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(SCHLUESSEL); } catch (e) { /* ohne Speicher weiter */ }
+  if (gespeichert === "dark" || gespeichert === "light") {
+    wurzel.dataset.theme = gespeichert;
+  } else if (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches) {
+    wurzel.dataset.theme = "dark";
+  }
+  document.getElementById("thema").addEventListener("click", function () {
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(SCHLUESSEL, wurzel.dataset.theme); } catch (e) { /* ohne Speicher weiter */ }
+  });
+
+  /* Einblenden beim Scrollen: Abschnitte marksieren und beobachten.
+     Ohne Animation-Fähigkeit (prefers-reduced-motion) bleibt alles sofort sichtbar. */
+  var abschnitte = document.querySelectorAll("main > section");
+  var reduziert = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (!("IntersectionObserver" in window) || reduziert) { return; }
+  abschnitte.forEach(function (abschnitt) { abschnitt.classList.add("versteckt-start"); });
+  var beobachter = new IntersectionObserver(function (eintraege) {
+    eintraege.forEach(function (eintrag) {
+      if (eintrag.isIntersecting) {
+        eintrag.target.classList.add("sichtbar");
+        beobachter.unobserve(eintrag.target);
+      }
+    });
+  }, { threshold: 0.08 });
+  abschnitte.forEach(function (abschnitt) { beobachter.observe(abschnitt); });
+})();
+
+/* Ergänzung 2 (Original-Script unangetastet): Das Original füllt das
+   Inhaltsverzeichnis nur aus h2-Überschriften, die Beispieldaten erzeugen
+   aber h3 (## im Markdown). Diese Ergänzung füllt das Verzeichnis nach dem
+   Öffnen eines Beitrags aus h2 UND h3 nach — delegiert auf #beitragsliste,
+   damit sie auch nach neu aufgebauten Karten (Filter/Suche) wirkt. */
+(function () {
+  "use strict";
+  document.getElementById("beitragsliste").addEventListener("click", function (ereignis) {
+    if (!ereignis.target.closest(".karte .fuss .primaer")) { return; }
+    window.setTimeout(function () {
+      var inhalt = document.getElementById("artikel-inhalt");
+      var toc = document.getElementById("toc-liste");
+      if (!inhalt || !toc) { return; }
+      toc.textContent = "";
+      var nummer = 0;
+      inhalt.querySelectorAll("h2, h3").forEach(function (ueberschrift) {
+        nummer += 1;
+        if (!ueberschrift.id) { ueberschrift.id = "abschnitt-" + nummer; }
+        var punkt = document.createElement("li");
+        var link = document.createElement("a");
+        link.href = "#" + ueberschrift.id;
+        link.textContent = ueberschrift.textContent;
+        punkt.appendChild(link);
+        toc.appendChild(punkt);
+      });
+    }, 0);
+  });
+})();
 </script>
 </body>
 </html>

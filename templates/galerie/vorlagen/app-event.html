@@ -1,134 +1,200 @@
 <!DOCTYPE html>
+<!-- Framework: UIkit 3 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
 <html lang="de">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp — Webinar-Anmeldeseite mit Countdown und Kalender-Datei</title>
 <meta name="description" content="Vorlage: Anmeldeseite für ein Webinar mit Countdown, Zeitplan, Referenten-Platzhaltern, Demo-Anmeldeformular, .ics-Download und FAQ. Alle Daten sind Beispieldaten.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3/dist/css/uikit.min.css">
 <style>
-/* ===== Grundgeruest: eigene Hauptfarbe Blau #2563eb ===== */
+/* ===== App-Farbwelt: Aubergine/Violett mit Limette — dicht, werkzeughaft, kein Framework-Blau. ===== */
 :root{
-  --farbe:#2563eb; --farbe-dunkel:#1e40af; --farbe-hell:#dbeafe;
-  --akzent:#f59e0b;
-  --ok:#047857; --fehler:#b91c1c;
-  --text:#0f172a; --text-2:#475569; --hintergrund:#f8fafc; --karte:#ffffff;
-  --linie:#cbd5e1; --radius:16px;
+  --farbe:#6d3b8e; --farbe-dunkel:#4a2564; --farbe-hell:#eee3f6; --akzent:#6f9a00;
+  --akzent-auf-dunkel:#b8d96e;
+  --text:#241a2b; --text-2:#655a6e; --hintergrund:#f5f1f8; --karte:#ffffff;
+  --linie:#ddd2e6; --ok:#2e6b34; --fehler:#a3271e; --knopf-text:#fff;
+  --radius:14px;
   --schrift:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --kopf:"Trebuchet MS","Segoe UI",Verdana,sans-serif;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --farbe:#60a5fa; --farbe-dunkel:#93c5fd; --farbe-hell:#1e3a8a;
-    --text:#e2e8f0; --text-2:#94a3b8; --hintergrund:#0b1220; --karte:#151e31;
-    --linie:#334155; --ok:#34d399; --fehler:#f87171;
-  }
+[data-theme="dark"]{
+  --farbe:#c79ade; --farbe-dunkel:#e0c9ee; --farbe-hell:#33223f; --akzent:#b8d96e;
+  --akzent-auf-dunkel:#b8d96e;
+  --text:#f1eaf6; --text-2:#b1a4bb; --hintergrund:#171220; --karte:#221a2d;
+  --linie:#3c3149; --ok:#93c98a; --fehler:#ef8f80; --knopf-text:#241a2b;
 }
+/* UIkit-Basis zurückdrängen */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.6}
-:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.6;font-size:15.5px;color-scheme:light}
+[data-theme="dark"] body{color-scheme:dark}
+h1,h2,h3{font-family:var(--kopf);color:var(--text)}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px;border-radius:4px}
+img,svg{max-width:100%}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:-999px;top:0;background:var(--farbe);color:#fff;padding:.6rem 1rem;z-index:10}
+.skip{position:absolute;left:-999px;top:0;background:var(--farbe-dunkel);color:var(--knopf-text);padding:.6rem 1rem;z-index:50;border-radius:0 0 8px 0}
 .skip:focus{left:.5rem;top:.5rem}
-/* ===== Kopfbereich / Hero ===== */
-.hero{
-  background:linear-gradient(160deg,var(--farbe) 0%,var(--farbe-dunkel) 100%);
-  color:#fff;padding:2.5rem 1rem 3.5rem;text-align:center;
-}
-@media (prefers-color-scheme: dark){
-  .hero{background:linear-gradient(160deg,#1e3a8a 0%,#0f1f4d 100%)}
-}
-.hero h1{font-size:clamp(1.6rem,4.5vw,2.6rem);margin:0 0 .4rem;letter-spacing:-.02em}
-.hero .unterzeile{max-width:38rem;margin:0 auto 1.2rem;color:#e0eaff;font-size:1.05rem}
-.hero .meta{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-bottom:1.6rem}
-.hero .meta span{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:.3rem .9rem;font-size:.9rem}
-.countdown{display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-bottom:1.8rem}
-.countdown div{background:#fff;color:var(--farbe-dunkel);border-radius:var(--radius);min-width:4.6rem;padding:.7rem .4rem;box-shadow:0 6px 18px rgba(2,8,40,.25)}
-.countdown .zahl{font-size:1.9rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
-.countdown .einheit{font-size:.75rem;text-transform:uppercase;letter-spacing:.08em}
-@media (max-width: 480px){
-  .countdown{max-width:20rem;margin-left:auto;margin-right:auto}
-  .countdown div{flex:1 1 42%}
-}
-.countdown-hinweis{font-size:.85rem;color:#e0eaff;max-width:36rem;margin:0 auto}
-.hero .knopfreihe{display:flex;gap:.7rem;justify-content:center;flex-wrap:wrap}
+
+/* ===== Schwebende App-Leiste ===== */
+.app-leiste{position:sticky;top:.6rem;z-index:20;display:flex;align-items:center;gap:.6rem;
+  max-width:64rem;margin:.6rem auto 0;padding:.45rem .6rem .45rem 1rem;border-radius:14px;
+  background:color-mix(in srgb,var(--karte) 88%,transparent);border:1px solid var(--linie);
+  backdrop-filter:blur(12px);box-shadow:0 10px 26px -14px rgba(50,20,70,.5)}
+.app-marke{display:flex;align-items:center;gap:.55rem;font-family:var(--kopf);font-weight:800;font-size:1.02rem;letter-spacing:.01em}
+.app-marke .logo{width:2rem;height:2rem;flex:none;border-radius:8px;display:grid;place-items:center;background:linear-gradient(140deg,var(--farbe),var(--farbe-dunkel));color:#fff;font-size:.95rem}
+[data-theme="dark"] .app-marke .logo{color:var(--knopf-text)}
+.app-marke .beta{font-size:.62rem;font-weight:800;text-transform:uppercase;letter-spacing:.12em;color:var(--akzent);border:1px solid var(--akzent);border-radius:6px;padding:.1rem .35rem}
+.leisten-knuepfe{margin-left:auto;display:flex;gap:.4rem}
+.thema-knopf{font:inherit;font-size:1.05rem;min-width:44px;min-height:44px;border-radius:10px;border:1px solid var(--linie);background:transparent;color:var(--text);cursor:pointer;padding:0 .6rem}
+.thema-knopf:hover{border-color:var(--farbe);color:var(--farbe-dunkel)}
+[data-theme="dark"] .thema-knopf:hover{color:var(--farbe-dunkel)}
+@media (max-width:410px){ .leisten-knuepfe .knopf{display:none} }
+
 /* ===== Knöpfe ===== */
 button{font:inherit;cursor:pointer}
-.knopf{border:0;border-radius:999px;padding:.75rem 1.6rem;font-weight:700;transition:transform .08s}
+.knopf{border:0;border-radius:11px;padding:.65rem 1.3rem;font-weight:700;min-height:44px;display:inline-flex;align-items:center;gap:.4rem;transition:transform .08s;text-decoration:none}
 .knopf:active{transform:scale(.97)}
-.knopf.primaer{background:var(--akzent);color:#1f1300}
-.knopf.sekundaer{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.4)}
-.knopf.umschlag{background:var(--karte);color:var(--farbe-dunkel);border:1px solid var(--linie);padding:.6rem 1.2rem;border-radius:10px;font-weight:600}
+.knopf.primaer{background:var(--farbe-dunkel);color:#fff}
+[data-theme="dark"] .knopf.primaer{background:var(--farbe);color:var(--knopf-text)}
+.knopf.primaer:hover{background:var(--farbe)}
+[data-theme="dark"] .knopf.primaer:hover{background:var(--farbe-dunkel);color:var(--knopf-text)}
+.knopf.sekundaer{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45)}
+.knopf.sekundaer:hover{background:rgba(255,255,255,.24)}
+.knopf.umschlag{background:var(--karte);color:var(--farbe-dunkel);border:1px solid var(--linie);font-weight:600}
+[data-theme="dark"] .knopf.umschlag{color:var(--farbe)}
 .knopf.umschlag:hover{border-color:var(--farbe)}
-/* ===== Layout ===== */
-main{max-width:60rem;margin:0 auto;padding:1rem 1rem 2rem}
-.abschnitt{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;margin:1.2rem 0;scroll-margin-top:1rem}
-.abschnitt h2{margin:.1rem 0 .2rem;font-size:1.35rem;letter-spacing:-.01em}
-.abschnitt h2 + p{margin:.2rem 0 1rem;color:var(--text-2)}
-.kapitel-nummer{display:inline-block;background:var(--farbe-hell);color:var(--farbe-dunkel);border-radius:8px;font-size:.8rem;font-weight:700;padding:.15rem .6rem;margin-bottom:.5rem}
-@media (prefers-color-scheme: dark){ .kapitel-nummer{color:#bfdbfe} }
-/* ===== Programm (Zeitplan) ===== */
-.programm{list-style:none;margin:0;padding:0}
-.programm li{display:grid;grid-template-columns:5.5rem 1fr;gap:.8rem;padding:.8rem 0;border-bottom:1px dashed var(--linie)}
+
+/* ===== Veranstaltungskopf (App-Panel statt Marketing-Hero) ===== */
+.kopf{max-width:64rem;margin:1rem auto 0;padding:1.6rem 1.2rem 1.8rem;border-radius:var(--radius);
+  background:linear-gradient(150deg,var(--farbe-dunkel) 0%,var(--farbe) 62%,#8a55ab 100%);
+  color:#fff;position:relative;overflow:hidden}
+[data-theme="dark"] .kopf{background:linear-gradient(150deg,#2c1a3d 0%,#47285f 70%,#5c3a78 100%)}
+.kopf::after{content:"";position:absolute;right:-6rem;top:-6rem;width:18rem;height:18rem;border-radius:50%;
+  background:radial-gradient(circle,color-mix(in srgb,var(--akzent) 38%,transparent),transparent 70%);pointer-events:none}
+.kopf .art{display:inline-block;font-family:var(--kopf);font-size:.72rem;font-weight:800;text-transform:uppercase;letter-spacing:.16em;color:var(--akzent-auf-dunkel);margin:0 0 .4rem}
+.kopf h1{font-size:clamp(1.55rem,4vw,2.5rem);margin:0 0 .4rem;letter-spacing:-.015em;color:#fff}
+.kopf .unterzeile{max-width:38rem;margin:0 0 1rem;color:#e9dcf3;font-size:1.02rem}
+.kopf .meta{display:flex;flex-wrap:wrap;gap:.45rem;margin-bottom:1.3rem;padding:0;list-style:none}
+.kopf .meta li{display:flex;gap:.4rem;align-items:center;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.28);border-radius:999px;padding:.32rem .85rem;font-size:.87rem}
+.kopf .meta svg{width:1rem;height:1rem;flex:none}
+.countdown{display:flex;gap:.55rem;flex-wrap:wrap;margin-bottom:1rem}
+.countdown div{background:#fff;color:var(--farbe-dunkel);border-radius:12px;min-width:4.6rem;padding:.55rem .4rem;box-shadow:0 6px 18px rgba(20,5,35,.35);text-align:center}
+[data-theme="dark"] .countdown div{background:var(--farbe-hell);color:var(--farbe-dunkel)}
+.countdown .zahl{font-family:var(--kopf);font-size:1.85rem;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.countdown .einheit{font-size:.72rem;text-transform:uppercase;letter-spacing:.08em;color:var(--text-2)}
+@media (max-width:480px){ .countdown{max-width:21rem} .countdown div{flex:1 1 42%} }
+.countdown-hinweis{font-size:.85rem;color:#e9dcf3;max-width:36rem;margin:0 0 1.1rem}
+.kopfreihe{display:flex;gap:.6rem;flex-wrap:wrap}
+
+/* ===== Inhaltsflächen: dichte Panels ===== */
+main{max-width:64rem;margin:0 auto;padding:.6rem 1rem 2rem}
+.abschnitt{background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1.15rem 1.25rem;margin:.9rem 0;scroll-margin-top:4.5rem}
+.abschnitt h2{margin:.15rem 0 .25rem;font-size:1.28rem;letter-spacing:-.01em}
+.abschnitt h2 + p{margin:.2rem 0 1rem;color:var(--text-2);font-size:.95rem}
+.kapitel-nummer{display:inline-block;background:var(--farbe-hell);color:var(--farbe-dunkel);border-radius:8px;font-family:var(--kopf);font-size:.74rem;font-weight:800;text-transform:uppercase;letter-spacing:.1em;padding:.22rem .6rem;margin-bottom:.5rem}
+
+/* ===== Programm ===== */
+.programm{list-style:none;margin:0;padding:0;counter-reset:slot}
+.programm li{display:grid;grid-template-columns:5.2rem 1fr;gap:.7rem;padding:.6rem 0;border-bottom:1px dashed var(--linie);align-items:baseline}
 .programm li:last-child{border-bottom:0}
-.programm time{font-weight:800;color:var(--farbe-dunkel);font-variant-numeric:tabular-nums}
-.programm .titel{font-weight:700}
-.programm .beschreibung{color:var(--text-2);font-size:.93rem;margin:.15rem 0 0}
-@media (max-width:480px){ .programm li{grid-template-columns:1fr} .programm time{font-size:.9rem} }
-/* ===== Referenten ===== */
-.referenten{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr))}
-.referent{border:1px solid var(--linie);border-radius:12px;padding:1rem;text-align:center}
-.referent .portrait{width:5.5rem;height:5.5rem;border-radius:50%;margin:0 auto .6rem;background:linear-gradient(135deg,var(--farbe),var(--farbe-dunkel));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1.4rem}
-.referent h3{margin:.2rem 0;font-size:1.05rem}
-.referent .rolle{color:var(--text-2);font-size:.9rem;margin:.1rem 0 .5rem}
+.programm time{font-family:var(--kopf);font-weight:800;color:var(--farbe-dunkel);font-variant-numeric:tabular-nums}
+[data-theme="dark"] .programm time{color:var(--farbe)}
+.programm .titel{font-weight:700;margin:0}
+.programm .beschreibung{color:var(--text-2);font-size:.92rem;margin:.1rem 0 0}
+@media (max-width:480px){ .programm li{grid-template-columns:1fr} }
+
+/* ===== Referenten (vom Script erzeugt: .referent, .portrait, .rolle) ===== */
+.referenten{display:grid;gap:.85rem;grid-template-columns:repeat(auto-fit,minmax(13.5rem,1fr))}
+.referent{border:1px solid var(--linie);border-radius:12px;padding:.95rem;text-align:center;background:var(--hintergrund)}
+.referent:hover{border-color:var(--farbe)}
+.referent .portrait{width:5.2rem;height:5.2rem;border-radius:50%;margin:0 auto .55rem;background:linear-gradient(135deg,var(--farbe),var(--farbe-dunkel));display:grid;place-items:center;color:#fff;font-family:var(--kopf);font-weight:800;font-size:1.5rem}
+[data-theme="dark"] .referent .portrait{color:var(--knopf-text)}
+.referent h3{margin:.2rem 0;font-size:1rem}
+.referent .rolle{color:var(--text-2);font-size:.88rem;margin:.1rem 0 0}
+
 /* ===== Formular ===== */
-.feld{margin-bottom:1rem}
-.feld label{display:block;font-weight:600;margin-bottom:.3rem}
+.feld{margin-bottom:.9rem}
+.feld label{display:block;font-weight:600;margin-bottom:.28rem;font-size:.95rem}
 .feld input[type="text"],.feld input[type="email"],.feld select,.feld textarea{
-  width:100%;padding:.65rem .8rem;border:1px solid var(--linie);border-radius:10px;font:inherit;background:var(--hintergrund);color:var(--text)}
-.feld .hinweis{font-size:.85rem;color:var(--text-2);margin:.25rem 0 0}
-.fehler-text{color:var(--fehler);font-weight:600;font-size:.9rem;margin:.3rem 0 0;display:none}
+  width:100%;padding:.6rem .75rem;min-height:44px;border:1px solid var(--linie);border-radius:10px;font:inherit;background:var(--hintergrund);color:var(--text)}
+.feld input:focus,.feld select:focus,.feld textarea:focus{border-color:var(--farbe);outline:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--farbe) 20%,transparent)}
+.feld .hinweis{font-size:.84rem;color:var(--text-2);margin:.25rem 0 0}
+.fehler-text{color:var(--fehler);font-weight:600;font-size:.88rem;margin:.3rem 0 0;display:none}
 .feld.ungueltig input{border-color:var(--fehler);border-width:2px}
 .feld.ungueltig .fehler-text{display:block}
 .einwilligung{display:flex;gap:.6rem;align-items:flex-start}
-.einwilligung input{margin-top:.35rem;width:1.15rem;height:1.15rem;flex:none}
-.formular-meldung{margin-top:1rem;padding:.8rem 1rem;border-radius:10px;font-weight:600;display:none}
+.einwilligung input{margin-top:.35rem;width:1.15rem;height:1.15rem;flex:none;accent-color:var(--farbe-dunkel)}
+.einwilligung label{font-weight:400;font-size:.92rem;margin:0}
+.formular-meldung{margin-top:.9rem;padding:.75rem 1rem;border-radius:10px;font-weight:600;display:none}
 .formular-meldung.ok{background:var(--farbe-hell);color:var(--farbe-dunkel);display:block}
-@media (prefers-color-scheme: dark){ .formular-meldung.ok{color:#dbeafe} }
+[data-theme="dark"] .formular-meldung.ok{color:var(--farbe-dunkel)}
 .formular-meldung.fehler{background:var(--fehler);color:#fff;display:block}
+
 /* ===== FAQ ===== */
-.faq summary{font-weight:700;padding:.7rem 0;cursor:pointer}
-.faq summary:hover{color:var(--farbe)}
-.faq p{margin:0 0 .4rem;color:var(--text-2)}
-/* ===== Dialoge (Impressum/Datenschutz) ===== */
-dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;max-width:34rem;background:var(--karte);color:var(--text)}
-dialog::backdrop{background:rgba(10,15,30,.6)}
-dialog h2{margin-top:0}
-dialog .schliessen{float:right}
+details{border:1px solid var(--linie);border-radius:10px;padding:.1rem .85rem;margin:.5rem 0;background:var(--karte)}
+details summary{font-weight:700;padding:.6rem 2rem .6rem 0;cursor:pointer;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";position:absolute;right:.2rem;top:.45rem;font-family:var(--kopf);font-size:1.2rem;color:var(--akzent)}
+details[open] summary::after{content:"–"}
+details[open] summary{color:var(--farbe-dunkel)}
+[data-theme="dark"] details[open] summary{color:var(--farbe)}
+details p{margin:0 0 .5rem;color:var(--text-2);font-size:.95rem}
+
+/* ===== Werkzeuge / Anmeldeliste ===== */
+.werkzeuge{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:.8rem}
+.anmeldeliste{margin:.4rem 0 0;padding-left:1.2rem;font-size:.93rem}
+.anmeldeliste li{margin:.2rem 0}
+
+/* ===== Dialoge ===== */
+dialog{border:1px solid var(--linie);border-radius:var(--radius);padding:1.3rem;max-width:34rem;width:calc(100% - 2rem);background:var(--karte);color:var(--text)}
+dialog::backdrop{background:rgba(25,10,40,.62);backdrop-filter:blur(3px)}
+dialog h2{margin:.2rem 0 .6rem;font-size:1.25rem}
+dialog .schliessen{float:right;margin:0 0 .5rem .8rem}
+
 /* ===== Cookie-Hinweis ===== */
-.cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:36rem;margin:0 auto;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem;box-shadow:0 10px 30px rgba(2,8,40,.2);z-index:5;display:none}
+.cookie{position:fixed;left:1rem;right:1rem;bottom:1rem;max-width:36rem;margin:0 auto;background:var(--karte);border:1px solid var(--linie);border-radius:var(--radius);padding:1rem;box-shadow:0 12px 32px rgba(30,10,50,.3);z-index:15;display:none}
 .cookie.sichtbar{display:block}
 .cookie p{margin:.2rem 0 .8rem;font-size:.9rem}
-/* ===== Export/Import Werkzeuge ===== */
-.werkzeuge{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1rem}
-/* ===== Fuss ===== */
-footer{border-top:1px solid var(--linie);margin-top:2rem;padding:1.4rem 1rem 2.5rem;text-align:center;color:var(--text-2);font-size:.9rem}
+
+/* ===== Fuß ===== */
+footer{border-top:1px solid var(--linie);margin-top:1.4rem;padding:1.3rem 1rem 2.4rem;text-align:center;color:var(--text-2);font-size:.9rem}
 footer .beispieldaten{display:block;font-weight:700;color:var(--text)}
 footer nav{margin-top:.5rem;display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
-footer nav button{background:none;border:0;color:var(--text-2);text-decoration:underline;padding:0}
+footer nav button{background:none;border:0;color:var(--text-2);text-decoration:underline;padding:.5rem;min-height:44px}
+footer nav button:hover{color:var(--farbe-dunkel)}
+
+/* ===== Einblenden beim Scrollen (ohne JS, aus bei reduced motion) ===== */
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@keyframes auf{from{opacity:0;transform:translateY(1.4rem)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#anmeldung">Direkt zur Anmeldung</a>
 
-<!-- ===== Hero mit Countdown ===== -->
-<header class="hero">
+<!-- ===== Schwebende App-Leiste ===== -->
+<nav class="app-leiste" aria-label="App-Kopfzeile">
+  <span class="app-marke"><span class="logo" aria-hidden="true">W</span>MeineApp <span class="beta">Demo</span></span>
+  <div class="leisten-knuepfe">
+    <a class="knopf umschlag" href="#anmeldung" style="text-decoration:none">Anmelden</a>
+    <button type="button" class="thema-knopf" id="theme-umschalter" aria-label="Hell oder dunkel umschalten">◐</button>
+  </div>
+</nav>
+
+<!-- ===== Veranstaltungskopf mit Countdown ===== -->
+<header class="kopf">
+  <p class="art">Online-Seminar · Einsteigerfreundlich</p>
   <h1>Webinar: Klug werben mit kleinen Budgets</h1>
   <p class="unterzeile">Ein 90-minütiges Online-Seminar für Einsteigerinnen und Einsteiger — verständlich, praxisnah, ohne Fachchinesisch.</p>
-  <p class="meta">
-    <span id="meta-datum">Termin: 18.02.2027, 18:00 Uhr (Beispieldatum)</span>
-    <span>Dauer: ca. 90 Minuten</span>
-    <span>Ort: online</span>
-  </p>
+  <ul class="meta">
+    <li id="meta-datum"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/></svg>Termin: 18.02.2027, 18:00 Uhr (Beispieldatum)</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg>Dauer: ca. 90 Minuten</li>
+    <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M12 21s-7-5.5-7-11a7 7 0 1 1 14 0c0 5.5-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>Ort: online</li>
+  </ul>
   <div class="countdown" role="timer" aria-label="Countdown bis zum Webinar" id="countdown" aria-live="off">
     <div><div class="zahl" id="cd-tage">–</div><div class="einheit">Tage</div></div>
     <div><div class="zahl" id="cd-stunden">–</div><div class="einheit">Std.</div></div>
@@ -136,7 +202,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
     <div><div class="zahl" id="cd-sekunden">–</div><div class="einheit">Sek.</div></div>
   </div>
   <p class="countdown-hinweis" id="countdown-hinweis"></p>
-  <div class="knopfreihe">
+  <div class="kopfreihe">
     <a class="knopf primaer" href="#anmeldung" style="text-decoration:none">Jetzt anmelden</a>
     <button type="button" class="knopf sekundaer" id="ics-knopf">Termin als .ics speichern</button>
   </div>
@@ -144,7 +210,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
 
 <main>
   <!-- ===== Programm ===== -->
-  <section class="abschnitt" aria-labelledby="prog-titel">
+  <section class="abschnitt zeigt" aria-labelledby="prog-titel">
     <span class="kapitel-nummer">Programm</span>
     <h2 id="prog-titel">Ablauf des Webinars</h2>
     <p>Der Zeitplan als Beispieldaten — im JavaScript oben im Skript leicht austauschbar.</p>
@@ -152,7 +218,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
   </section>
 
   <!-- ===== Referenten ===== -->
-  <section class="abschnitt" aria-labelledby="ref-titel">
+  <section class="abschnitt zeigt" aria-labelledby="ref-titel">
     <span class="kapitel-nummer">Referenten</span>
     <h2 id="ref-titel">Wer vorträgt</h2>
     <p>Die Namen sind Platzhalter — bitte vor Veröffentlichung durch echte Angaben ersetzen.</p>
@@ -160,7 +226,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
   </section>
 
   <!-- ===== Anmeldung ===== -->
-  <section class="abschnitt" aria-labelledby="anm-titel" id="anmeldung">
+  <section class="abschnitt zeigt" aria-labelledby="anm-titel" id="anmeldung">
     <span class="kapitel-nummer">Anmeldung</span>
     <h2 id="anm-titel">Kostenlos anmelden</h2>
     <p>Du erhältst nach der Anmeldung eine Bestätigung mit dem Zugangslink. Diese Vorlage sendet nichts — es ist eine Demo.</p>
@@ -196,7 +262,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
     </form>
     <details class="faq" style="margin-top:1rem">
       <summary>Angemeldete Personen dieser Demo anzeigen</summary>
-      <ul id="anmeldeliste" aria-live="polite"></ul>
+      <ul id="anmeldeliste" aria-live="polite" class="anmeldeliste"></ul>
       <div class="werkzeuge">
         <button type="button" class="knopf umschlag" id="export-knopf">Anmeldungen als JSON exportieren</button>
         <button type="button" class="knopf umschlag" id="import-knopf">JSON importieren</button>
@@ -206,7 +272,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
   </section>
 
   <!-- ===== FAQ ===== -->
-  <section class="abschnitt" aria-labelledby="faq-titel">
+  <section class="abschnitt zeigt" aria-labelledby="faq-titel">
     <span class="kapitel-nummer">Fragen und Antworten</span>
     <h2 id="faq-titel">Häufige Fragen</h2>
     <div class="faq">
@@ -266,6 +332,7 @@ footer nav button{background:none;border:0;color:var(--text-2);text-decoration:u
   </nav>
 </footer>
 
+<script src="https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit.min.js"></script>
 <script>
 "use strict";
 /* =========================================================
@@ -572,6 +639,14 @@ rendereProgramm();
 rendereReferenten();
 rendereAnmeldeliste();
 starteCountdown();
+// Ergänzung (nicht Teil des Original-Scripts): Hell/Dunkel-Umschalter.
+// Abweichung vom Brief: der Knopf heißt hier "theme-umschalter", weil im Original-Script
+// die id "thema" bereits vom Formular-Select belegt ist.
+const wurzel = document.documentElement;
+wurzel.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+document.getElementById("theme-umschalter").addEventListener("click", () => {
+  wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+});
 </script>
 </body>
 </html>

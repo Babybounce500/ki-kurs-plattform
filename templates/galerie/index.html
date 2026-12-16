@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vorlagen-Galerie — Webseiten und Apps</title>
-<meta name="description" content="Galerie mit 19 Beispielvorlagen: 9 Webseiten und 10 Apps. Jede Vorlage ansehen, im neuen Tab öffnen, als HTML-Datei speichern oder den zugehörigen Erstell-Prompt kopieren.">
+<title>Vorlagen-Galerie — Webseiten und Apps mit Frameworks</title>
+<meta name="description" content="Neue Galerie mit 19 Beispielvorlagen auf Framework-Basis: 9 Webseiten und 10 Apps, je mit Framework-Etikett, Filter und Erstell-Prompt.">
 <style>
 :root{--bg:#202633;--karte:#2a3145;--linie:#3b4358;--blau:#6aa9f4;--hell:#8fbdf7;--text:#d5d9e2;--leise:#9aa3b8;--dunkel:#141927}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -18,28 +18,34 @@ main{max-width:1180px;margin:0 auto;padding:1rem 1.2rem 3rem}
 section{margin-top:2.2rem}
 h2{font:400 1.4rem Georgia,serif;color:var(--blau)}
 .zaehler{font-size:.85rem;color:var(--leise);vertical-align:middle;border:1px solid var(--linie);border-radius:999px;padding:.05rem .55rem;margin-left:.3rem}
+.filter{display:flex;flex-wrap:wrap;gap:.4rem;margin:1rem 0 .4rem}
+.filter .knopf.aktiv{background:var(--blau);border-color:var(--blau);color:#10151f;font-weight:700}
 .gruppen-hinweis{color:var(--leise);margin:.3rem 0 1rem}
 .raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));gap:1.1rem}
 .kachel{background:var(--karte);border:1px solid var(--linie);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
 .kachel:hover{border-color:var(--blau)}
+.kachel.versteckt{display:none}
 .bild-knopf{display:block;border:0;padding:0;background:var(--dunkel);cursor:pointer}
 .bild-knopf img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;display:block}
+.etikett{display:inline-block;align-self:flex-start;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--hell);border:1px solid var(--linie);border-radius:999px;padding:.1rem .55rem;background:var(--dunkel)}
 .kachel-body{padding:.8rem .9rem 1rem;display:flex;flex-direction:column;gap:.45rem;flex:1}
 .kachel-body h3{font:400 1.08rem Georgia,serif;color:var(--text)}
-.kachel-body>p{color:var(--leise);font-size:.92rem;flex:1}
+.kachel-body>p:not(.etikett){color:var(--leise);font-size:.92rem;flex:1}
 .aktionen{display:flex;flex-wrap:wrap;gap:.4rem}
 .knopf{font:inherit;font-size:.85rem;padding:.42rem .7rem;border-radius:8px;border:1px solid var(--linie);background:var(--dunkel);color:var(--text);text-decoration:none;cursor:pointer;text-align:center}
 .knopf:hover{border-color:var(--blau);color:var(--hell)}
 .knopf.haupt{background:var(--blau);border-color:var(--blau);color:#10151f;font-weight:700}
 .knopf.haupt:hover{background:var(--hell);color:#10151f}
-.knopf:focus-visible,.bild-knopf:focus-visible{outline:2px solid var(--hell);outline-offset:2px}
+.knopf:focus-visible,.bild-knopf:focus-visible,.filter .knopf:focus-visible{outline:2px solid var(--hell);outline-offset:2px}
 .meld{min-height:1.1em;font-size:.8rem;color:var(--hell)}
 dialog{border:1px solid var(--linie);border-radius:12px;background:var(--karte);color:var(--text);padding:.7rem;width:min(1100px,96vw)}
 dialog::backdrop{background:rgba(10,14,24,.75)}
 .dialog-kopf{display:flex;align-items:center;gap:.6rem;margin-bottom:.6rem}
 .dialog-kopf h3{font:400 1.05rem Georgia,serif;flex:1}
+.dialog-hinweis{color:var(--leise);font-size:.85rem;margin-bottom:.5rem}
 iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-radius:8px;background:#fff}
 .fuss{color:var(--leise);font-size:.85rem;text-align:center;padding:1.5rem;border-top:1px solid var(--linie);margin-top:2rem}
+.leer{color:var(--leise);padding:1rem 0}
 @media(max-width:560px){
   .kopf h1{font-size:1.4rem}
   .raster{grid-template-columns:1fr}
@@ -59,106 +65,56 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
 .pk #pk-t:focus-visible~label.pk-b{outline:2px solid #6aa9f4;outline-offset:2px}
 @media(max-width:860px){.pk{padding:10px 14px;gap:10px}.pk label.pk-b{display:block}.pk nav{display:none;flex-direction:column;width:100%;gap:2px}.pk #pk-t:checked~nav{display:flex}.pk nav a{padding:12px 14px;font-size:16px}}
 @media(max-width:480px){.pk a.pk-logo{font-size:19px}}
-</style></head>
+</style>
+</head>
 <body>
 <div class="pk"><a class="pk-logo" href="../../index.html">KI-Kurs</a><input type="checkbox" id="pk-t" aria-hidden="true" tabindex="-1"><label class="pk-b" for="pk-t" aria-label="Menü öffnen oder schließen">&#9776;</label><nav aria-label="Hauptmenü"><a href="../../index.html">Kurs</a><a href="../../landing/index.html">Angebot</a><a href="../../ebook/index.html">Gratis E-Book</a><a href="../../arbeitsheft/index.html">Übungen</a><a href="../../index.html#hb">Handbücher</a><a href="../../prompts/index.html">Prompts</a><a href="../../templates/index.html" aria-current="page">Templates</a><a href="../../ebooks/index.html">E-Books</a><a href="../../ads/index.html">Ads</a><a href="../../tools/index.html">Tools</a><a href="../../amazon/index.html">Amazon</a><a href="../../lex/index.html">LEX-VEKTOR</a></nav></div>
 <p style="max-width:1180px;margin:14px auto 0;padding:0 20px"><a style="color:#8fbdf7" href="../index.html">← Zu den ausfüllbaren Templates</a></p>
 <header class="kopf">
   <h1>Vorlagen-Galerie</h1>
-  <p>19 Beispielvorlagen für Webseiten und Apps — jede startklar ansehbar, speicherbar und mit dem Prompt, mit dem sie entstanden ist.</p>
+  <p>19 Beispielvorlagen auf Framework-Basis — 9 Webseiten und 10 Apps, jede mit Framework-Etikett und dem Prompt, mit dem sie entstanden ist.</p>
 </header>
-<p class="hinweis-box">Beispielvorlagen mit erfundenen Inhalten (Muster-Restaurant, Beispiel-Kurse und ähnliche Platzhalter). Es werden keine echten Personen- oder Unternehmensdaten verwendet; Formulare senden nichts ab, Apps speichern nur lokal in Ihrem Browser.</p>
+<p class="hinweis-box">Beispielvorlagen mit erfundenen Inhalten (Muster-Restaurant, Beispiel-Kurse und ähnliche Platzhalter). Es werden keine echten Personen- oder Unternehmensdaten verwendet; Formulare senden nichts ab, Apps speichern nur lokal in Ihrem Browser.<br>
+<strong>Vorschau braucht Internet:</strong> Die Vorlagen laden ihr Framework (Tailwind, Bootstrap, Bulma, UIkit, Pico) über ein CDN — ohne Internetverbindung bleiben sie ungestylt. Für den Live-Betrieb sollten die CDN-Dateien selbst gehostet werden (DSGVO).</p>
 <main>
 
+  <nav class="filter" aria-label="Nach Framework filtern">
+    <button class="knopf aktiv" data-fw-filter="alle" aria-pressed="true">Alle Frameworks</button>
+    <button class="knopf" data-fw-filter="tailwind" aria-pressed="false">Tailwind v4</button>
+    <button class="knopf" data-fw-filter="daisyui" aria-pressed="false">Tailwind + DaisyUI 5</button>
+    <button class="knopf" data-fw-filter="bootstrap" aria-pressed="false">Bootstrap 5.3</button>
+    <button class="knopf" data-fw-filter="bulma" aria-pressed="false">Bulma 1</button>
+    <button class="knopf" data-fw-filter="uikit" aria-pressed="false">UIkit 3</button>
+    <button class="knopf" data-fw-filter="pico" aria-pressed="false">Pico 2 + Open Props</button>
+  </nav>
+
   <section aria-labelledby="gr-web">
-    <h2 id="gr-web">Webseiten <span class="zaehler">9</span></h2>
+    <h2 id="gr-web">Webseiten <span class="zaehler" data-zaehler="web">9</span></h2>
     <p class="gruppen-hinweis">Fertige Website-Vorlagen: ansehen, Texte und Farben anpassen, hochladen.</p>
     <div class="raster">
-      <article class="kachel" data-id="web-steuer">
-        <button class="bild-knopf" data-vorschau="web-steuer" aria-label="Vorschau von Steuerberater und Kanzlei öffnen">
-          <img src="vorschau/web-steuer.jpg" alt="Bildschirmfoto der Vorlage Steuerberater und Kanzlei" width="1280" height="800" loading="lazy">
+      <article class="kachel" data-id="web-bildung" data-fw="bulma">
+        <button class="bild-knopf" data-vorschau="web-bildung" aria-label="Vorschau von Kursanbieter und Bildung öffnen">
+          <img src="vorschau/web-bildung.jpg" alt="Bildschirmfoto der Vorlage Kursanbieter und Bildung" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
-          <h3>Steuerberater und Kanzlei</h3>
-          <p>Vertrauen aufbauen und Erstgespräche gewinnen.</p>
+          <p class="etikett">Bulma 1</p>
+          <h3>Kursanbieter und Bildung</h3>
+          <p>Kurse zeigen und Anmeldungen sammeln.</p>
           <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-steuer">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-steuer.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-steuer.html" download="web-steuer.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-steuer">Prompt kopieren</button>
+            <button class="knopf haupt" data-vorschau="web-bildung">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-bildung.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-bildung.html" download="web-bildung.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-bildung">Prompt kopieren</button>
           </div>
-          <p class="meld" data-meld="web-steuer" role="status"></p>
+          <p class="meld" data-meld="web-bildung" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="web-handwerk">
-        <button class="bild-knopf" data-vorschau="web-handwerk" aria-label="Vorschau von Handwerksbetrieb öffnen">
-          <img src="vorschau/web-handwerk.jpg" alt="Bildschirmfoto der Vorlage Handwerksbetrieb" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Handwerksbetrieb</h3>
-          <p>Anfragen für Angebote und Termine bekommen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-handwerk">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-handwerk.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-handwerk.html" download="web-handwerk.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-handwerk">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="web-handwerk" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="web-praxis">
-        <button class="bild-knopf" data-vorschau="web-praxis" aria-label="Vorschau von Arztpraxis und Therapie öffnen">
-          <img src="vorschau/web-praxis.jpg" alt="Bildschirmfoto der Vorlage Arztpraxis und Therapie" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Arztpraxis und Therapie</h3>
-          <p>Patienten informieren und Terminanfragen erleichtern.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-praxis">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-praxis.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-praxis.html" download="web-praxis.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-praxis">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="web-praxis" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="web-gastro">
-        <button class="bild-knopf" data-vorschau="web-gastro" aria-label="Vorschau von Restaurant und Café öffnen">
-          <img src="vorschau/web-gastro.jpg" alt="Bildschirmfoto der Vorlage Restaurant und Café" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Restaurant und Café</h3>
-          <p>Gäste anlocken und Reservierungen bekommen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-gastro">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-gastro.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-gastro.html" download="web-gastro.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-gastro">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="web-gastro" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="web-immo">
-        <button class="bild-knopf" data-vorschau="web-immo" aria-label="Vorschau von Immobilienmakler öffnen">
-          <img src="vorschau/web-immo.jpg" alt="Bildschirmfoto der Vorlage Immobilienmakler" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Immobilienmakler</h3>
-          <p>Eigentümer und Interessenten ansprechen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-immo">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-immo.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-immo.html" download="web-immo.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-immo">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="web-immo" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="web-fitness">
+      <article class="kachel" data-id="web-fitness" data-fw="tailwind">
         <button class="bild-knopf" data-vorschau="web-fitness" aria-label="Vorschau von Fitnessstudio und Personal Trainer öffnen">
           <img src="vorschau/web-fitness.jpg" alt="Bildschirmfoto der Vorlage Fitnessstudio und Personal Trainer" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
+          <p class="etikett">Tailwind v4</p>
           <h3>Fitnessstudio und Personal Trainer</h3>
           <p>Probetrainings buchen lassen.</p>
           <div class="aktionen">
@@ -170,27 +126,46 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
           <p class="meld" data-meld="web-fitness" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="web-shop">
-        <button class="bild-knopf" data-vorschau="web-shop" aria-label="Vorschau von Online-Shop für eine Nische öffnen">
-          <img src="vorschau/web-shop.jpg" alt="Bildschirmfoto der Vorlage Online-Shop für eine Nische" width="1280" height="800" loading="lazy">
+      <article class="kachel" data-id="web-gastro" data-fw="tailwind">
+        <button class="bild-knopf" data-vorschau="web-gastro" aria-label="Vorschau von Restaurant und Café öffnen">
+          <img src="vorschau/web-gastro.jpg" alt="Bildschirmfoto der Vorlage Restaurant und Café" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
-          <h3>Online-Shop für eine Nische</h3>
-          <p>Ein kleines Sortiment verkaufen.</p>
+          <p class="etikett">Tailwind v4</p>
+          <h3>Restaurant und Café</h3>
+          <p>Gäste anlocken und Reservierungen bekommen.</p>
           <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-shop">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-shop.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-shop.html" download="web-shop.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-shop">Prompt kopieren</button>
+            <button class="knopf haupt" data-vorschau="web-gastro">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-gastro.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-gastro.html" download="web-gastro.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-gastro">Prompt kopieren</button>
           </div>
-          <p class="meld" data-meld="web-shop" role="status"></p>
+          <p class="meld" data-meld="web-gastro" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="web-hotel">
+      <article class="kachel" data-id="web-handwerk" data-fw="bootstrap">
+        <button class="bild-knopf" data-vorschau="web-handwerk" aria-label="Vorschau von Handwerksbetrieb öffnen">
+          <img src="vorschau/web-handwerk.jpg" alt="Bildschirmfoto der Vorlage Handwerksbetrieb" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Bootstrap 5.3</p>
+          <h3>Handwerksbetrieb</h3>
+          <p>Anfragen für Angebote und Termine bekommen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="web-handwerk">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-handwerk.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-handwerk.html" download="web-handwerk.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-handwerk">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="web-handwerk" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="web-hotel" data-fw="bootstrap">
         <button class="bild-knopf" data-vorschau="web-hotel" aria-label="Vorschau von Hotel und Ferienwohnung öffnen">
           <img src="vorschau/web-hotel.jpg" alt="Bildschirmfoto der Vorlage Hotel und Ferienwohnung" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
+          <p class="etikett">Bootstrap 5.3</p>
           <h3>Hotel und Ferienwohnung</h3>
           <p>Direktbuchungen erhöhen.</p>
           <div class="aktionen">
@@ -202,145 +177,88 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
           <p class="meld" data-meld="web-hotel" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="web-bildung">
-        <button class="bild-knopf" data-vorschau="web-bildung" aria-label="Vorschau von Kursanbieter und Bildung öffnen">
-          <img src="vorschau/web-bildung.jpg" alt="Bildschirmfoto der Vorlage Kursanbieter und Bildung" width="1280" height="800" loading="lazy">
+      <article class="kachel" data-id="web-immo" data-fw="tailwind">
+        <button class="bild-knopf" data-vorschau="web-immo" aria-label="Vorschau von Immobilienmakler öffnen">
+          <img src="vorschau/web-immo.jpg" alt="Bildschirmfoto der Vorlage Immobilienmakler" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
-          <h3>Kursanbieter und Bildung</h3>
-          <p>Kurse zeigen und Anmeldungen sammeln.</p>
+          <p class="etikett">Tailwind v4</p>
+          <h3>Immobilienmakler</h3>
+          <p>Eigentümer und Interessenten ansprechen.</p>
           <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="web-bildung">Vorschau</button>
-            <a class="knopf" href="vorlagen/web-bildung.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/web-bildung.html" download="web-bildung.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="web-bildung">Prompt kopieren</button>
+            <button class="knopf haupt" data-vorschau="web-immo">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-immo.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-immo.html" download="web-immo.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-immo">Prompt kopieren</button>
           </div>
-          <p class="meld" data-meld="web-bildung" role="status"></p>
+          <p class="meld" data-meld="web-immo" role="status"></p>
         </div>
-      </article></div>
+      </article>
+      <article class="kachel" data-id="web-praxis" data-fw="bulma">
+        <button class="bild-knopf" data-vorschau="web-praxis" aria-label="Vorschau von Arztpraxis und Therapie öffnen">
+          <img src="vorschau/web-praxis.jpg" alt="Bildschirmfoto der Vorlage Arztpraxis und Therapie" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Bulma 1</p>
+          <h3>Arztpraxis und Therapie</h3>
+          <p>Patienten informieren und Terminanfragen erleichtern.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="web-praxis">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-praxis.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-praxis.html" download="web-praxis.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-praxis">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="web-praxis" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="web-shop" data-fw="uikit">
+        <button class="bild-knopf" data-vorschau="web-shop" aria-label="Vorschau von Online-Shop für eine Nische öffnen">
+          <img src="vorschau/web-shop.jpg" alt="Bildschirmfoto der Vorlage Online-Shop für eine Nische" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">UIkit 3</p>
+          <h3>Online-Shop für eine Nische</h3>
+          <p>Ein kleines Sortiment verkaufen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="web-shop">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-shop.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-shop.html" download="web-shop.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-shop">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="web-shop" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="web-steuer" data-fw="uikit">
+        <button class="bild-knopf" data-vorschau="web-steuer" aria-label="Vorschau von Steuerberater und Kanzlei öffnen">
+          <img src="vorschau/web-steuer.jpg" alt="Bildschirmfoto der Vorlage Steuerberater und Kanzlei" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">UIkit 3</p>
+          <h3>Steuerberater und Kanzlei</h3>
+          <p>Vertrauen aufbauen und Erstgespräche gewinnen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="web-steuer">Vorschau</button>
+            <a class="knopf" href="vorlagen/web-steuer.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/web-steuer.html" download="web-steuer.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="web-steuer">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="web-steuer" role="status"></p>
+        </div>
+      </article>
+    </div>
+    <p class="leer" data-leer="web" hidden>Keine Webseite-Vorlage mit diesem Framework.</p>
   </section>
 
   <section aria-labelledby="gr-app">
-    <h2 id="gr-app">Apps und Tools <span class="zaehler">10</span></h2>
-    <p class="gruppen-hinweis">Arbeitswerkzeuge zum Ausprobieren: Daten bleiben in Ihrem Browser (lokal gespeichert).</p>
+    <h2 id="gr-app">Apps <span class="zaehler" data-zaehler="app">10</span></h2>
+    <p class="gruppen-hinweis">Arbeits-Oberflächen für den Browser: Termine, Kunden, Aufgaben, Lernen.</p>
     <div class="raster">
-      <article class="kachel" data-id="app-dashboard">
-        <button class="bild-knopf" data-vorschau="app-dashboard" aria-label="Vorschau von Dashboard mit Kennzahlen öffnen">
-          <img src="vorschau/app-dashboard.jpg" alt="Bildschirmfoto der Vorlage Dashboard mit Kennzahlen" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Dashboard mit Kennzahlen</h3>
-          <p>Zahlen auf einen Blick, aus eigenen Daten.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-dashboard">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-dashboard.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-dashboard.html" download="app-dashboard.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-dashboard">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-dashboard" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-crm">
-        <button class="bild-knopf" data-vorschau="app-crm" aria-label="Vorschau von Kontakt- und Kundenverwaltung (CRM light) öffnen">
-          <img src="vorschau/app-crm.jpg" alt="Bildschirmfoto der Vorlage Kontakt- und Kundenverwaltung (CRM light)" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Kontakt- und Kundenverwaltung (CRM light)</h3>
-          <p>Kontakte, Status und Notizen pflegen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-crm">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-crm.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-crm.html" download="app-crm.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-crm">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-crm" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-buchung">
-        <button class="bild-knopf" data-vorschau="app-buchung" aria-label="Vorschau von Buchungs- und Terminsystem öffnen">
-          <img src="vorschau/app-buchung.jpg" alt="Bildschirmfoto der Vorlage Buchungs- und Terminsystem" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Buchungs- und Terminsystem</h3>
-          <p>Termine anfragen und verwalten.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-buchung">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-buchung.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-buchung.html" download="app-buchung.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-buchung">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-buchung" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-chat">
-        <button class="bild-knopf" data-vorschau="app-chat" aria-label="Vorschau von Chat-Oberfläche für eine KI öffnen">
-          <img src="vorschau/app-chat.jpg" alt="Bildschirmfoto der Vorlage Chat-Oberfläche für eine KI" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Chat-Oberfläche für eine KI</h3>
-          <p>Eine saubere Chat-App als Grundlage für eigene KI-Anbindungen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-chat">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-chat.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-chat.html" download="app-chat.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-chat">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-chat" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-kanban">
-        <button class="bild-knopf" data-vorschau="app-kanban" aria-label="Vorschau von Aufgaben-Board (Kanban) öffnen">
-          <img src="vorschau/app-kanban.jpg" alt="Bildschirmfoto der Vorlage Aufgaben-Board (Kanban)" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Aufgaben-Board (Kanban)</h3>
-          <p>Aufgaben planen und abarbeiten.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-kanban">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-kanban.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-kanban.html" download="app-kanban.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-kanban">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-kanban" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-quiz">
-        <button class="bild-knopf" data-vorschau="app-quiz" aria-label="Vorschau von Quiz und Lernkarten öffnen">
-          <img src="vorschau/app-quiz.jpg" alt="Bildschirmfoto der Vorlage Quiz und Lernkarten" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Quiz und Lernkarten</h3>
-          <p>Wissen abfragen und Fortschritt zeigen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-quiz">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-quiz.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-quiz.html" download="app-quiz.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-quiz">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-quiz" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-rechner">
-        <button class="bild-knopf" data-vorschau="app-rechner" aria-label="Vorschau von Rechner und Konfigurator öffnen">
-          <img src="vorschau/app-rechner.jpg" alt="Bildschirmfoto der Vorlage Rechner und Konfigurator" width="1280" height="800" loading="lazy">
-        </button>
-        <div class="kachel-body">
-          <h3>Rechner und Konfigurator</h3>
-          <p>Einen Preis oder ein Ergebnis live berechnen.</p>
-          <div class="aktionen">
-            <button class="knopf haupt" data-vorschau="app-rechner">Vorschau</button>
-            <a class="knopf" href="vorlagen/app-rechner.html" target="_blank" rel="noopener">Neuer Tab</a>
-            <a class="knopf" href="vorlagen/app-rechner.html" download="app-rechner.html">HTML speichern</a>
-            <button class="knopf" data-kopieren="app-rechner">Prompt kopieren</button>
-          </div>
-          <p class="meld" data-meld="app-rechner" role="status"></p>
-        </div>
-      </article>
-      <article class="kachel" data-id="app-blog">
+      <article class="kachel" data-id="app-blog" data-fw="pico">
         <button class="bild-knopf" data-vorschau="app-blog" aria-label="Vorschau von Blog und Newsletter-Seite öffnen">
           <img src="vorschau/app-blog.jpg" alt="Bildschirmfoto der Vorlage Blog und Newsletter-Seite" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
+          <p class="etikett">Pico 2 + Open Props</p>
           <h3>Blog und Newsletter-Seite</h3>
           <p>Beiträge veröffentlichen und Abonnenten sammeln.</p>
           <div class="aktionen">
@@ -352,11 +270,80 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
           <p class="meld" data-meld="app-blog" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="app-event">
+      <article class="kachel" data-id="app-buchung" data-fw="bootstrap">
+        <button class="bild-knopf" data-vorschau="app-buchung" aria-label="Vorschau von Buchungs- und Terminsystem öffnen">
+          <img src="vorschau/app-buchung.jpg" alt="Bildschirmfoto der Vorlage Buchungs- und Terminsystem" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Bootstrap 5.3</p>
+          <h3>Buchungs- und Terminsystem</h3>
+          <p>Termine anfragen und verwalten.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-buchung">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-buchung.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-buchung.html" download="app-buchung.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-buchung">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-buchung" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-chat" data-fw="daisyui">
+        <button class="bild-knopf" data-vorschau="app-chat" aria-label="Vorschau von Chat-Oberfläche für eine KI öffnen">
+          <img src="vorschau/app-chat.jpg" alt="Bildschirmfoto der Vorlage Chat-Oberfläche für eine KI" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Tailwind v4 + DaisyUI 5</p>
+          <h3>Chat-Oberfläche für eine KI</h3>
+          <p>Eine saubere Chat-App als Grundlage für eigene KI-Anbindungen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-chat">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-chat.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-chat.html" download="app-chat.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-chat">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-chat" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-crm" data-fw="daisyui">
+        <button class="bild-knopf" data-vorschau="app-crm" aria-label="Vorschau von Kontakt- und Kundenverwaltung (CRM light) öffnen">
+          <img src="vorschau/app-crm.jpg" alt="Bildschirmfoto der Vorlage Kontakt- und Kundenverwaltung (CRM light)" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Tailwind v4 + DaisyUI 5</p>
+          <h3>Kontakt- und Kundenverwaltung (CRM light)</h3>
+          <p>Kontakte, Status und Notizen pflegen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-crm">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-crm.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-crm.html" download="app-crm.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-crm">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-crm" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-dashboard" data-fw="tailwind">
+        <button class="bild-knopf" data-vorschau="app-dashboard" aria-label="Vorschau von Dashboard mit Kennzahlen öffnen">
+          <img src="vorschau/app-dashboard.jpg" alt="Bildschirmfoto der Vorlage Dashboard mit Kennzahlen" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Tailwind v4</p>
+          <h3>Dashboard mit Kennzahlen</h3>
+          <p>Zahlen auf einen Blick, aus eigenen Daten.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-dashboard">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-dashboard.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-dashboard.html" download="app-dashboard.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-dashboard">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-dashboard" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-event" data-fw="uikit">
         <button class="bild-knopf" data-vorschau="app-event" aria-label="Vorschau von Event-Landingpage öffnen">
           <img src="vorschau/app-event.jpg" alt="Bildschirmfoto der Vorlage Event-Landingpage" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
+          <p class="etikett">UIkit 3</p>
           <h3>Event-Landingpage</h3>
           <p>Anmeldungen für einen Termin oder ein Webinar sammeln.</p>
           <div class="aktionen">
@@ -368,11 +355,29 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
           <p class="meld" data-meld="app-event" role="status"></p>
         </div>
       </article>
-      <article class="kachel" data-id="app-mitglieder">
+      <article class="kachel" data-id="app-kanban" data-fw="daisyui">
+        <button class="bild-knopf" data-vorschau="app-kanban" aria-label="Vorschau von Aufgaben-Board (Kanban) öffnen">
+          <img src="vorschau/app-kanban.jpg" alt="Bildschirmfoto der Vorlage Aufgaben-Board (Kanban)" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Tailwind v4 + DaisyUI 5</p>
+          <h3>Aufgaben-Board (Kanban)</h3>
+          <p>Aufgaben planen und abarbeiten.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-kanban">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-kanban.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-kanban.html" download="app-kanban.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-kanban">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-kanban" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-mitglieder" data-fw="bootstrap">
         <button class="bild-knopf" data-vorschau="app-mitglieder" aria-label="Vorschau von Kurs- und Mitgliederbereich öffnen">
           <img src="vorschau/app-mitglieder.jpg" alt="Bildschirmfoto der Vorlage Kurs- und Mitgliederbereich" width="1280" height="800" loading="lazy">
         </button>
         <div class="kachel-body">
+          <p class="etikett">Bootstrap 5.3</p>
           <h3>Kurs- und Mitgliederbereich</h3>
           <p>Lernmaterial mit Fortschritt anbieten.</p>
           <div class="aktionen">
@@ -383,7 +388,43 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
           </div>
           <p class="meld" data-meld="app-mitglieder" role="status"></p>
         </div>
-      </article></div>
+      </article>
+      <article class="kachel" data-id="app-quiz" data-fw="bulma">
+        <button class="bild-knopf" data-vorschau="app-quiz" aria-label="Vorschau von Quiz und Lernkarten öffnen">
+          <img src="vorschau/app-quiz.jpg" alt="Bildschirmfoto der Vorlage Quiz und Lernkarten" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Bulma 1</p>
+          <h3>Quiz und Lernkarten</h3>
+          <p>Wissen abfragen und Fortschritt zeigen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-quiz">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-quiz.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-quiz.html" download="app-quiz.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-quiz">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-quiz" role="status"></p>
+        </div>
+      </article>
+      <article class="kachel" data-id="app-rechner" data-fw="pico">
+        <button class="bild-knopf" data-vorschau="app-rechner" aria-label="Vorschau von Rechner und Konfigurator öffnen">
+          <img src="vorschau/app-rechner.jpg" alt="Bildschirmfoto der Vorlage Rechner und Konfigurator" width="1280" height="800" loading="lazy">
+        </button>
+        <div class="kachel-body">
+          <p class="etikett">Pico 2 + Open Props</p>
+          <h3>Rechner und Konfigurator</h3>
+          <p>Einen Preis oder ein Ergebnis live berechnen.</p>
+          <div class="aktionen">
+            <button class="knopf haupt" data-vorschau="app-rechner">Vorschau</button>
+            <a class="knopf" href="vorlagen/app-rechner.html" target="_blank" rel="noopener">Neuer Tab</a>
+            <a class="knopf" href="vorlagen/app-rechner.html" download="app-rechner.html">HTML speichern</a>
+            <button class="knopf" data-kopieren="app-rechner">Prompt kopieren</button>
+          </div>
+          <p class="meld" data-meld="app-rechner" role="status"></p>
+        </div>
+      </article>
+    </div>
+    <p class="leer" data-leer="app" hidden>Keine App-Vorlage mit diesem Framework.</p>
   </section>
 </main>
 <p class="fuss">Nur zur Ansicht — vor Veröffentlichung müssen Texte, Preise und Bilder durch echte Inhalte ersetzt werden.</p>
@@ -394,10 +435,11 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
     <a class="knopf" id="dlg-tab" href="#" target="_blank" rel="noopener">Neuer Tab</a>
     <button class="knopf" id="dlg-schliessen">Schließen</button>
   </div>
+  <p class="dialog-hinweis">Die Vorschau lädt das Framework über das CDN und braucht dafür Internet.</p>
   <iframe id="dlg-rahmen" title="Vorschau der Vorlage"></iframe>
 </dialog>
 
-<script type="application/json" id="prompt-daten">{"web-steuer":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, eine Steuerberatungskanzlei in Düsseldorf.\r\nZielgruppe: Selbstständige und kleine Unternehmen. Hauptziel der Seite: Erstgespräche vereinbaren.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Nutzenversprechen, Leistungen (Buchhaltung, Jahresabschluss, Lohn, Gründung), Ablauf in 3 Schritten, Team mit Platzhaltern, Fragen und Antworten, Kontaktformular mit Terminwunsch.\r\nBesonderheiten: keine Steuerversprechen oder Ersparnis-Zahlen; Hinweis, dass die Website keine individuelle Beratung ersetzt; sichere Dokumentenübergabe nur als Hinweis, nicht als Funktion.\r\nStil: modern, ruhig, vertrauenswürdig, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-handwerk":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, einen Handwerksbetrieb in Düsseldorf.\r\nZielgruppe: Hausbesitzer und Vermieter in der Region. Hauptziel der Seite: Anfragen für Angebote.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Telefonknopf, Leistungen als Karten, Einsatzgebiet, Ablauf (Anfrage, Besichtigung, Angebot, Ausführung), Referenzen als Platzhalter-Galerie, Notdienst-Hinweis, Anfrageformular mit Foto-Upload-Feld.\r\nBesonderheiten: große Bedienelemente für das Handy, Telefon und WhatsApp als schnelle Wege, Öffnungs- und Einsatzzeiten gut sichtbar.\r\nStil: modern, ruhig, vertrauenswürdig, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-praxis":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, eine Praxis für [FACHRICHTUNG] in Düsseldorf.\r\nZielgruppe: Patientinnen und Patienten aus dem Stadtteil. Hauptziel der Seite: Terminanfragen.\r\nAbschnitte in dieser Reihenfolge: Willkommen, Leistungen, Team (Platzhalter), Sprechzeiten mit Tabelle, Anfahrt und Barrierefreiheit, häufige Fragen, Terminanfrage.\r\nBesonderheiten: keine Heilversprechen oder Vorher-Nachher-Aussagen (Heilmittelwerbegesetz beachten); Notfallhinweis gut sichtbar; Datenschutzhinweis am Formular; keine Gesundheitsdaten im Formular abfragen.\r\nStil: ruhig, freundlich, sehr gut lesbar, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-gastro":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, ein Restaurant oder Café in Düsseldorf.\r\nZielgruppe: Gäste aus der Umgebung und Touristen. Hauptziel der Seite: Reservierungen und Besuche.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Stimmung und Öffnungszeiten, Speisekarte (filterbar nach Kategorie, mit Allergenkennzeichnung als Platzhalter), Reservierungsformular, Galerie als Platzhalter, Anfahrt, Veranstaltungen.\r\nBesonderheiten: Speisekarte als JavaScript-Objekt, damit Preise leicht zu ändern sind; Reservierung nur als Anfrage, keine Bestätigung vortäuschen.\r\nStil: warm, einladend, appetitlich, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-immo":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, ein Maklerbüro in Düsseldorf.\r\nZielgruppe: Eigentümer und Kaufinteressenten. Hauptziel der Seite: Bewertungsanfragen von Eigentümern.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Suche, ausgewählte Objekte (Karten mit Platzhalterdaten), Verkaufsablauf, Bewertungsanfrage als Formular, Team, Kontakt.\r\nBesonderheiten: Objekte aus einem JSON-Objekt rendern, Filter nach Ort, Preis und Zimmerzahl; Pflichtangaben wie Energieausweis-Felder als Platzhalter; keine erfundenen Preise oder Verkaufszahlen.\r\nStil: modern, ruhig, vertrauenswürdig, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-fitness":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, ein Fitnessstudio oder eine Personal-Training-Praxis in Düsseldorf.\r\nZielgruppe: Menschen, die regelmäßig trainieren möchten. Hauptziel der Seite: Probetrainings.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Probetraining-Angebot, Angebote und Kurse, Wochenplan als Tabelle, Trainerteam (Platzhalter), Preise als Platzhalter-Tabelle, Fragen und Antworten, Anmeldung zum Probetraining.\r\nBesonderheiten: Kursplan als JavaScript-Objekt und nach Wochentag filterbar; keine Körper- oder Erfolgsversprechen.\r\nStil: energiegeladen, motivierend, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-shop":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, einen kleinen Online-Shop für [PRODUKTART] in Düsseldorf.\r\nZielgruppe: Käufer aus [LAND]. Hauptziel der Seite: Bestellungen.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich, Produktraster mit Filter und Suche, Produktdetail als Dialog, Warenkorb (nur im Browser, localStorage), Kasse als Platzhalter für einen Zahlungsanbieter, Versand und Rückgabe, Kontakt.\r\nBesonderheiten: Produkte aus einem JSON-Objekt; Preisangaben inklusive Mehrwertsteuer und Versandhinweis; Zahlung nur über einen Anbieter wie Stripe Checkout einbinden, nie Kartendaten selbst verarbeiten; Widerrufsbelehrung als Platzhalter.\r\nStil: modern, ruhig, vertrauenswürdig, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-hotel":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, ein Hotel oder eine Ferienwohnung in Düsseldorf.\r\nZielgruppe: Urlauber und Geschäftsreisende. Hauptziel der Seite: Direktanfragen.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Verfügbarkeitsanfrage, Zimmer oder Wohnung (Karten), Ausstattung, Umgebung, Galerie (Platzhalter), Preise als Platzhalter, Anreise, Kontakt.\r\nBesonderheiten: Verfügbarkeit nur als Anfrage, keine echte Buchung vortäuschen; Datumsfelder mit Prüfung (Abreise nach Anreise).\r\nStil: gastfreundlich, hell, naturnah, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","web-bildung":"Rolle: Senior-Webdesigner und Frontend-Entwickler.\r\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, keine Frameworks, kein Build-Schritt) für Muster GmbH, einen Anbieter für [KURSTHEMA] in Düsseldorf.\r\nZielgruppe: Berufstätige, die sich weiterbilden wollen. Hauptziel der Seite: Anmeldungen.\r\nAbschnitte in dieser Reihenfolge: Kopfbereich, Kursübersicht mit Filter nach Thema und Niveau, Ablauf, Lehrende (Platzhalter), Fragen und Antworten, Anmeldung.\r\nBesonderheiten: Kurse aus einem JSON-Objekt; keine Erfolgs- oder Jobversprechen; Hinweis zu Fördermöglichkeiten nur als Platzhalter, ohne Zusagen.\r\nStil: modern, ruhig, vertrauenswürdig, Hauptfarbe #2563eb.\r\nKontakt: [Telefonnummer], [E-Mail-Adresse].\r\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-dashboard":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, ein Dashboard für Umsatz und Kunden, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Kennzahlen-Kacheln mit Veränderung zum Vormonat\r\n- Liniendiagramm und Balkendiagramm in reinem SVG, ohne Bibliothek\r\n- Tabelle mit Sortierung, Suche und Seitenwechsel\r\n- Zeitraum-Auswahl (Monat, Quartal, Jahr)\r\n- CSV-Datei laden und die Tabelle damit füllen\r\nBeispieldaten: 24 Monate Zahlen für Umsatz und Kunden (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Diagramme mit Tabellenansicht als Alternative für Screenreader.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-crm":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, eine einfache Kontaktverwaltung für kleine Unternehmen, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Kontakte anlegen, bearbeiten, löschen\r\n- Status je Kontakt (neu, im Gespräch, Angebot, gewonnen, verloren) als Spalten per Drag-and-drop\r\n- Notizen mit Datum je Kontakt\r\n- Suche und Filter nach Status und Schlagwort\r\n- Wiedervorlage mit Erinnerungsliste für heute\r\n- CSV-Export\r\nBeispieldaten: 15 erfundene Kontakte mit Firma, Status und Notizen (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Personenbezogene Daten bleiben im Browser; Hinweis zur DSGVO im Fuß der Seite.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-buchung":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, ein Terminsystem für Beratungstermine, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Wochenkalender mit freien und belegten Zeiten\r\n- Termin anfragen mit Name, E-Mail und Wunsch\r\n- Verwaltungsansicht mit Bestätigen und Absagen\r\n- Pufferzeiten und Pausen einstellbar\r\n- Export als .ics-Datei\r\nBeispieldaten: Öffnungszeiten Mo bis Fr 9 bis 17 Uhr und 12 erfundene Termine (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Zeitzone Europe/Berlin, Sommerzeit korrekt behandeln; keine Doppelbuchung möglich.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-chat":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, eine Chat-Oberfläche für einen KI-Assistenten, vorerst mit einer Platzhalterfunktion statt echter KI-Antwort, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Seitenleiste mit Gesprächen (ein-/ausklappbar, per Menüknopf)\r\n- Nachrichtenblasen mit Markdown (Fett, Listen, Codeblöcke mit Kopieren-Knopf)\r\n- Eingabefeld unten fest, Enter sendet, Umschalt+Enter neue Zeile\r\n- Bildvorschau beim Hochladen und Datei-Download für Codeblöcke\r\n- Sprachausgabe der Antwort mit speechSynthesis\r\n- Willkommensnachricht und automatisches Scrollen\r\n- Eine einzige Funktion sendeAnKI(text), in der später der echte Aufruf einer KI-Schnittstelle steht\r\nBeispieldaten: 3 erfundene Gespräche (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Dunkles Design mit Schrift Orbitron als Standard, Schnittstellenschlüssel niemals im Frontend ablegen, sondern über einen eigenen Server aufrufen.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-kanban":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, ein Aufgaben-Board für mein Team, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Spalten (Offen, In Arbeit, Erledigt) mit Drag-and-drop und Tastatur-Alternative\r\n- Karten mit Titel, Beschreibung, Frist, Etikett\r\n- Filter nach Etikett und Frist\r\n- Fortschrittsanzeige je Spalte\r\n- Rückgängig-Funktion für die letzte Aktion\r\nBeispieldaten: 12 erfundene Aufgaben (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Ordnung der Karten bleibt nach dem Neuladen erhalten.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-quiz":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, ein Quiz zu KI im Alltag, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Fragen mit Einfach- und Mehrfachauswahl\r\n- Sofortige Rückmeldung mit kurzer Erklärung\r\n- Fortschrittsbalken und Auswertung am Ende\r\n- Falsch beantwortete Fragen wiederholen\r\n- Lernkarten-Modus mit Umdrehen und Selbstbewertung (Leitner-System)\r\nBeispieldaten: 12 erfundene Fragen zum Thema KI im Alltag (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Ergebnisse und Lernstand in localStorage.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-rechner":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, einen Rechner für Angebotspreis nach Leistungsumfang, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Eingaben mit Schiebereglern und Auswahl\r\n- Ergebnis live, mit Aufschlüsselung als Tabelle\r\n- Verlauf der letzten Berechnungen\r\n- Ergebnis als Text kopieren und als PDF drucken (Druckansicht)\r\n- Alle Formeln sichtbar in einem Abschnitt „So wird gerechnet“\r\nBeispieldaten: Preise und Faktoren als Objekt (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Rechnen mit ganzen Cent-Beträgen, um Rundungsfehler zu vermeiden; Hinweis, dass das Ergebnis unverbindlich ist.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-blog":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, ein Blog mit Newsletter-Anmeldung zu KI für den Mittelstand, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Beitragsliste mit Suche und Schlagwörtern\r\n- Beitragsseite mit Inhaltsverzeichnis und Lesezeit\r\n- Beiträge als Markdown-Texte im Skript, werden in HTML umgewandelt\r\n- Newsletter-Formular mit Einwilligungs-Checkbox (Double-Opt-in als Hinweis)\r\n- RSS-Datei als Textausgabe zum Kopieren\r\nBeispieldaten: 4 erfundene Beiträge (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Saubere Überschriften-Hierarchie, Beschreibungstexte für Suchmaschinen.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-event":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, eine Landingpage für ein Webinar am [Datum], als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Kopfbereich mit Countdown\r\n- Programm als Zeitplan\r\n- Referenten (Platzhalter)\r\n- Anmeldeformular mit Einwilligung\r\n- Kalender-Datei (.ics) zum Herunterladen\r\n- Fragen und Antworten\r\nBeispieldaten: Programm mit 5 erfundenen Punkten (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Keine Verknappungs-Tricks, die nicht stimmen (kein falscher Zähler „nur noch 3 Plätze“).\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.","app-mitglieder":"Rolle: Senior-Frontend-Entwickler.\r\nAufgabe: Baue „MeineApp“, einen Kursbereich für Mein Kurs, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\r\nFunktionen:\r\n- Modulübersicht mit Fortschrittsbalken\r\n- Lektionsseite mit Video-Platzhalter, Text und Übung\r\n- Als erledigt markieren, Notizen je Lektion\r\n- Suche über alle Lektionen\r\n- Fortschritt und Notizen in localStorage, Export als Datei\r\nBeispieldaten: 3 Module mit je 3 erfundenen Lektionen (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\r\nBesonderheiten: Hinweis: Zugangsschutz gibt es erst mit einem Server; diese Fassung ist ein Prototyp.\r\nStil: modern, aufgeräumt, Hauptfarbe #2563eb.\r\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\r\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann."}</script>
+<script type="application/json" id="prompt-daten">{"app-blog": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, ein Blog mit Newsletter-Anmeldung zu KI für den Mittelstand, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Beitragsliste mit Suche und Schlagwörtern\n- Beitragsseite mit Inhaltsverzeichnis und Lesezeit\n- Beiträge als Markdown-Texte im Skript, werden in HTML umgewandelt\n- Newsletter-Formular mit Einwilligungs-Checkbox (Double-Opt-in als Hinweis)\n- RSS-Datei als Textausgabe zum Kopieren\nBeispieldaten: 4 erfundene Beiträge (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Saubere Überschriften-Hierarchie, Beschreibungstexte für Suchmaschinen.\nFramework: Pico 2 + Open Props. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css\n- https://cdn.jsdelivr.net/npm/open-props@1/open-props.min.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Terrakotta auf warmem Papier (#a8431f, #f6f1e7, #292420).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-buchung": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, ein Terminsystem für Beratungstermine, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Wochenkalender mit freien und belegten Zeiten\n- Termin anfragen mit Name, E-Mail und Wunsch\n- Verwaltungsansicht mit Bestätigen und Absagen\n- Pufferzeiten und Pausen einstellbar\n- Export als .ics-Datei\nBeispieldaten: Öffnungszeiten Mo bis Fr 9 bis 17 Uhr und 12 erfundene Termine (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Zeitzone Europe/Berlin, Sommerzeit korrekt behandeln; keine Doppelbuchung möglich.\nFramework: Bootstrap 5.3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Petrol und Kupfer (#146c74, #f2f4f3, #1c2422).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-chat": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, eine Chat-Oberfläche für einen KI-Assistenten, vorerst mit einer Platzhalterfunktion statt echter KI-Antwort, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Seitenleiste mit Gesprächen (ein-/ausklappbar, per Menüknopf)\n- Nachrichtenblasen mit Markdown (Fett, Listen, Codeblöcke mit Kopieren-Knopf)\n- Eingabefeld unten fest, Enter sendet, Umschalt+Enter neue Zeile\n- Bildvorschau beim Hochladen und Datei-Download für Codeblöcke\n- Sprachausgabe der Antwort mit speechSynthesis\n- Willkommensnachricht und automatisches Scrollen\n- Eine einzige Funktion sendeAnKI(text), in der später der echte Aufruf einer KI-Schnittstelle steht\nBeispieldaten: 3 erfundene Gespräche (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Dunkles Design mit Schrift Orbitron als Standard, Schnittstellenschlüssel niemals im Frontend ablegen, sondern über einen eigenen Server aufrufen.\nFramework: Tailwind v4 + DaisyUI 5. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\n- https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Arktis und Terminal (#0c7a68, #eef4f7, #122433).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-crm": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, eine einfache Kontaktverwaltung für kleine Unternehmen, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Kontakte anlegen, bearbeiten, löschen\n- Status je Kontakt (neu, im Gespräch, Angebot, gewonnen, verloren) als Spalten per Drag-and-drop\n- Notizen mit Datum je Kontakt\n- Suche und Filter nach Status und Schlagwort\n- Wiedervorlage mit Erinnerungsliste für heute\n- CSV-Export\nBeispieldaten: 15 erfundene Kontakte mit Firma, Status und Notizen (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Personenbezogene Daten bleiben im Browser; Hinweis zur DSGVO im Fuß der Seite.\nFramework: Tailwind v4 + DaisyUI 5. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\n- https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Salbei und Tanne (#2f6b4f, #1d2a22).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-dashboard": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, ein Dashboard für Umsatz und Kunden, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Kennzahlen-Kacheln mit Veränderung zum Vormonat\n- Liniendiagramm und Balkendiagramm in reinem SVG, ohne Bibliothek\n- Tabelle mit Sortierung, Suche und Seitenwechsel\n- Zeitraum-Auswahl (Monat, Quartal, Jahr)\n- CSV-Datei laden und die Tabelle damit füllen\nBeispieldaten: 24 Monate Zahlen für Umsatz und Kunden (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Diagramme mit Tabellenansicht als Alternative für Screenreader.\nFramework: Tailwind v4 (Browser-CDN). Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Kühles Dunkelblau auf Hell (#147684, #eef2f5, #141b24).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-event": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, eine Landingpage für ein Webinar am [Datum], als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Kopfbereich mit Countdown\n- Programm als Zeitplan\n- Referenten (Platzhalter)\n- Anmeldeformular mit Einwilligung\n- Kalender-Datei (.ics) zum Herunterladen\n- Fragen und Antworten\nBeispieldaten: Programm mit 5 erfundenen Punkten (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Keine Verknappungs-Tricks, die nicht stimmen (kein falscher Zähler „nur noch 3 Plätze“).\nFramework: UIkit 3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/css/uikit.min.css\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Aubergine und Limette (#4a2564, #f5f1f8, #241a2b).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-kanban": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, ein Aufgaben-Board für mein Team, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Spalten (Offen, In Arbeit, Erledigt) mit Drag-and-drop und Tastatur-Alternative\n- Karten mit Titel, Beschreibung, Frist, Etikett\n- Filter nach Etikett und Frist\n- Fortschrittsanzeige je Spalte\n- Rückgängig-Funktion für die letzte Aktion\nBeispieldaten: 12 erfundene Aufgaben (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Ordnung der Karten bleibt nach dem Neuladen erhalten.\nFramework: Tailwind v4 + DaisyUI 5. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\n- https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Papier und Zinnober (#cf4a1d, #2b241a).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-mitglieder": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, einen Kursbereich für Mein Kurs, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Modulübersicht mit Fortschrittsbalken\n- Lektionsseite mit Video-Platzhalter, Text und Übung\n- Als erledigt markieren, Notizen je Lektion\n- Suche über alle Lektionen\n- Fortschritt und Notizen in localStorage, Export als Datei\nBeispieldaten: 3 Module mit je 3 erfundenen Lektionen (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Hinweis: Zugangsschutz gibt es erst mit einem Server; diese Fassung ist ein Prototyp.\nFramework: Bootstrap 5.3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Aubergine und Limette (#6d28d9, #6fda75, #f6f4fa).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-quiz": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, ein Quiz zu KI im Alltag, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Fragen mit Einfach- und Mehrfachauswahl\n- Sofortige Rückmeldung mit kurzer Erklärung\n- Fortschrittsbalken und Auswertung am Ende\n- Falsch beantwortete Fragen wiederholen\n- Lernkarten-Modus mit Umdrehen und Selbstbewertung (Leitner-System)\nBeispieldaten: 12 erfundene Fragen zum Thema KI im Alltag (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Ergebnisse und Lernstand in localStorage.\nFramework: Bulma 1. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Fuchsia und Flieder (#9b1589, #f8f1f7, #271a26).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "app-rechner": "Rolle: Senior-Frontend-Entwickler.\nAufgabe: Baue „MeineApp“, einen Rechner für Angebotspreis nach Leistungsumfang, als eine einzige index.html (HTML, CSS und JavaScript inline, ohne Build-Schritt). Daten bleiben im Browser (localStorage), es gibt keinen Server.\nFunktionen:\n- Eingaben mit Schiebereglern und Auswahl\n- Ergebnis live, mit Aufschlüsselung als Tabelle\n- Verlauf der letzten Berechnungen\n- Ergebnis als Text kopieren und als PDF drucken (Druckansicht)\n- Alle Formeln sichtbar in einem Abschnitt „So wird gerechnet“\nBeispieldaten: Preise und Faktoren als Objekt (erfunden, als JavaScript-Objekt am Anfang des Skripts, leicht austauschbar).\nBesonderheiten: Rechnen mit ganzen Cent-Beträgen, um Rundungsfehler zu vermeiden; Hinweis, dass das Ergebnis unverbindlich ist.\nFramework: Pico 2 + Open Props. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css\n- https://cdn.jsdelivr.net/npm/open-props@1/open-props.min.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, dichte klare Oberflaeche statt Marketing-Seite, gute Leerzustaende, am Handy bedienbar, Hell/Dunkel-Umschalter, Kontrast 4,5:1, Touch-Ziele ab 44 px, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, aufgeräumt, Farbwelt Petrol auf hellem Grau-Grün (#0b7a63, #edf2f0, #152b26).\nQualität: semantisches HTML5, WCAG 2.1 AA, Tastaturbedienung, mobile-first, Eingaben validieren, Fehler verständlich anzeigen, Daten als JSON exportieren und importieren können, Texte auf Deutsch.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-bildung": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, einen Anbieter für [KURSTHEMA] in Düsseldorf.\nZielgruppe: Berufstätige, die sich weiterbilden wollen. Hauptziel der Seite: Anmeldungen.\nAbschnitte in dieser Reihenfolge: Kopfbereich, Kursübersicht mit Filter nach Thema und Niveau, Ablauf, Lehrende (Platzhalter), Fragen und Antworten, Anmeldung.\nBesonderheiten: Kurse aus einem JSON-Objekt; keine Erfolgs- oder Jobversprechen; Hinweis zu Fördermöglichkeiten nur als Platzhalter, ohne Zusagen.\nFramework: Bulma 1. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, ruhig, vertrauenswürdig, Farbwelt Tinten-Violett und Markierer-Gelb (#342a58, #f9f7f0, #211e33).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-fitness": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, ein Fitnessstudio oder eine Personal-Training-Praxis in Düsseldorf.\nZielgruppe: Menschen, die regelmäßig trainieren möchten. Hauptziel der Seite: Probetrainings.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Probetraining-Angebot, Angebote und Kurse, Wochenplan als Tabelle, Trainerteam (Platzhalter), Preise als Platzhalter-Tabelle, Fragen und Antworten, Anmeldung zum Probetraining.\nBesonderheiten: Kursplan als JavaScript-Objekt und nach Wochentag filterbar; keine Körper- oder Erfolgsversprechen.\nFramework: Tailwind v4 (Browser-CDN). Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: energiegeladen, motivierend, Farbwelt Anthrazit und Lime (#448502, #f5f6ed, #151a10).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-gastro": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, ein Restaurant oder Café in Düsseldorf.\nZielgruppe: Gäste aus der Umgebung und Touristen. Hauptziel der Seite: Reservierungen und Besuche.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Stimmung und Öffnungszeiten, Speisekarte (filterbar nach Kategorie, mit Allergenkennzeichnung als Platzhalter), Reservierungsformular, Galerie als Platzhalter, Anfahrt, Veranstaltungen.\nBesonderheiten: Speisekarte als JavaScript-Objekt, damit Preise leicht zu ändern sind; Reservierung nur als Anfrage, keine Bestätigung vortäuschen.\nFramework: Tailwind v4 (Browser-CDN). Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: warm, einladend, appetitlich, Farbwelt Warmes Terrakotta auf Creme (#b53900, #fcf6ee, #291812).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-handwerk": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, einen Handwerksbetrieb in Düsseldorf.\nZielgruppe: Hausbesitzer und Vermieter in der Region. Hauptziel der Seite: Anfragen für Angebote.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Telefonknopf, Leistungen als Karten, Einsatzgebiet, Ablauf (Anfrage, Besichtigung, Angebot, Ausführung), Referenzen als Platzhalter-Galerie, Notdienst-Hinweis, Anfrageformular mit Foto-Upload-Feld.\nBesonderheiten: große Bedienelemente für das Handy, Telefon und WhatsApp als schnelle Wege, Öffnungs- und Einsatzzeiten gut sichtbar.\nFramework: Bootstrap 5.3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, ruhig, vertrauenswürdig, Farbwelt Warmes Lehm-Beige mit Honig-Akzent (#f2a618, #f7f4ee, #201a12).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-hotel": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, ein Hotel oder eine Ferienwohnung in Düsseldorf.\nZielgruppe: Urlauber und Geschäftsreisende. Hauptziel der Seite: Direktanfragen.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Verfügbarkeitsanfrage, Zimmer oder Wohnung (Karten), Ausstattung, Umgebung, Galerie (Platzhalter), Preise als Platzhalter, Anreise, Kontakt.\nBesonderheiten: Verfügbarkeit nur als Anfrage, keine echte Buchung vortäuschen; Datumsfelder mit Prüfung (Abreise nach Anreise).\nFramework: Bootstrap 5.3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/css/bootstrap.min.css\n- https://cdn.jsdelivr.net/npm/bootstrap@5.3/dist/js/bootstrap.bundle.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: gastfreundlich, hell, naturnah, Farbwelt Lehm und Terrakotta (#d06d3d, #f7f1e7, #251a10).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-immo": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, ein Maklerbüro in Düsseldorf.\nZielgruppe: Eigentümer und Kaufinteressenten. Hauptziel der Seite: Bewertungsanfragen von Eigentümern.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Suche, ausgewählte Objekte (Karten mit Platzhalterdaten), Verkaufsablauf, Bewertungsanfrage als Formular, Team, Kontakt.\nBesonderheiten: Objekte aus einem JSON-Objekt rendern, Filter nach Ort, Preis und Zimmerzahl; Pflichtangaben wie Energieausweis-Felder als Platzhalter; keine erfundenen Preise oder Verkaufszahlen.\nFramework: Tailwind v4 (Browser-CDN). Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, ruhig, vertrauenswürdig, Farbwelt Tannengrün und Messing (#065539, #f5f4ea, #0a221a).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-praxis": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, eine Praxis für [FACHRICHTUNG] in Düsseldorf.\nZielgruppe: Patientinnen und Patienten aus dem Stadtteil. Hauptziel der Seite: Terminanfragen.\nAbschnitte in dieser Reihenfolge: Willkommen, Leistungen, Team (Platzhalter), Sprechzeiten mit Tabelle, Anfahrt und Barrierefreiheit, häufige Fragen, Terminanfrage.\nBesonderheiten: keine Heilversprechen oder Vorher-Nachher-Aussagen (Heilmittelwerbegesetz beachten); Notfallhinweis gut sichtbar; Datenschutzhinweis am Formular; keine Gesundheitsdaten im Formular abfragen.\nFramework: Bulma 1. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: ruhig, freundlich, sehr gut lesbar, Farbwelt Beere und Sand (#8d325a, #f9f6f1, #31212b).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-shop": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, einen kleinen Online-Shop für [PRODUKTART] in Düsseldorf.\nZielgruppe: Käufer aus [LAND]. Hauptziel der Seite: Bestellungen.\nAbschnitte in dieser Reihenfolge: Kopfbereich, Produktraster mit Filter und Suche, Produktdetail als Dialog, Warenkorb (nur im Browser, localStorage), Kasse als Platzhalter für einen Zahlungsanbieter, Versand und Rückgabe, Kontakt.\nBesonderheiten: Produkte aus einem JSON-Objekt; Preisangaben inklusive Mehrwertsteuer und Versandhinweis; Zahlung nur über einen Anbieter wie Stripe Checkout einbinden, nie Kartendaten selbst verarbeiten; Widerrufsbelehrung als Platzhalter.\nFramework: UIkit 3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/css/uikit.min.css\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, ruhig, vertrauenswürdig, Farbwelt Kupfer und Creme (#a04b21, #f6f0e6, #2b211a).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n", "web-steuer": "Rolle: Senior-Webdesigner und Frontend-Entwickler.\nAufgabe: Baue eine einseitige, responsive Website als eine einzige index.html (CSS und JavaScript inline, kein Build-Schritt) für Muster GmbH, eine Steuerberatungskanzlei in Düsseldorf.\nZielgruppe: Selbstständige und kleine Unternehmen. Hauptziel der Seite: Erstgespräche vereinbaren.\nAbschnitte in dieser Reihenfolge: Kopfbereich mit Nutzenversprechen, Leistungen (Buchhaltung, Jahresabschluss, Lohn, Gründung), Ablauf in 3 Schritten, Team mit Platzhaltern, Fragen und Antworten, Kontaktformular mit Terminwunsch.\nBesonderheiten: keine Steuerversprechen oder Ersparnis-Zahlen; Hinweis, dass die Website keine individuelle Beratung ersetzt; sichere Dokumentenübergabe nur als Hinweis, nicht als Funktion.\nFramework: UIkit 3. Binde es per CDN ein:\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/css/uikit.min.css\n- https://cdn.jsdelivr.net/npm/uikit@3/dist/js/uikit.min.js\nFuer Live-Betrieb CDN-Dateien selbst hosten (DSGVO).\nMesslatte: eigene Farbwelt, Kopfbereich fuellt den ersten Bildschirm, Schrift mit clamp(), Bento- oder asymmetrisches Raster, schwebende Navigation, Einblenden beim Scrollen (alles aus bei prefers-reduced-motion), Hell/Dunkel-Umschalter, Kontrast 4,5:1, 390 bis 1440 px ohne seitliches Scrollen, keine erfundenen Zahlen, Bewertungen oder Kundenstimmen.\nStil: modern, ruhig, vertrauenswürdig, Farbwelt Bordeaux und Messing (#7c2136, #f6f1e9, #2a201f).\nKontakt: [Telefonnummer], [E-Mail-Adresse].\nPflicht: semantisches HTML5, WCAG 2.1 AA (Kontrast mindestens 4,5:1, sichtbarer Fokus, Tastaturbedienung, aria-Labels, Alt-Texte), mobile-first und responsiv, Texte auf Deutsch, Farben und Abstände als CSS-Variablen in :root, Hell- und Dunkelmodus über prefers-color-scheme. Keine erfundenen Zahlen, Bewertungen oder Kundenstimmen; Platzhalter klar mit [PLATZHALTER] markieren. Impressum, Datenschutz und Cookie-Hinweis als Platzhalterseiten verlinken, keine Tracker.\nAusgabe: 1) Plan in 3 Zeilen, 2) der komplette Code in einem Block, dateiweise getrennt und mit Kommentaren an den Abschnittsgrenzen, 3) „So geht’s weiter“: 5 konkrete Erweiterungen, die ich mit einem Folge-Prompt anfordern kann.\n"}</script>
 <script>
 (function(){
   var prompts = JSON.parse(document.getElementById('prompt-daten').textContent);
@@ -420,12 +462,39 @@ iframe{width:100%;height:min(72vh,760px);border:1px solid var(--linie);border-ra
     var v = e.target.closest('[data-vorschau]');
     if (v) { oeffne(v.getAttribute('data-vorschau')); return; }
     var k = e.target.closest('[data-kopieren]');
-    if (k) { kopiere(k.getAttribute('data-kopieren'), k); }
+    if (k) { kopiere(k.getAttribute('data-kopieren'), k); return; }
+    var f = e.target.closest('[data-fw-filter]');
+    if (f) { filtere(f.getAttribute('data-fw-filter'), f); }
   });
+
+  function filtere(key, knopf){
+    var alle = document.querySelectorAll('[data-fw-filter]');
+    for (var i = 0; i < alle.length; i++) {
+      var aktiv = alle[i] === knopf;
+      alle[i].classList.toggle('aktiv', aktiv);
+      alle[i].setAttribute('aria-pressed', aktiv ? 'true' : 'false');
+    }
+    var zaehler = { web: 0, app: 0 };
+    var kacheln = document.querySelectorAll('.kachel');
+    for (var j = 0; j < kacheln.length; j++) {
+      var pass = key === 'alle' || kacheln[j].getAttribute('data-fw') === key;
+      kacheln[j].classList.toggle('versteckt', !pass);
+      if (pass) {
+        var gruppe = kacheln[j].getAttribute('data-id').indexOf('web-') === 0 ? 'web' : 'app';
+        zaehler[gruppe]++;
+      }
+    }
+    document.querySelector('[data-zaehler="web"]').textContent = zaehler.web;
+    document.querySelector('[data-zaehler="app"]').textContent = zaehler.app;
+    document.querySelector('[data-leer="web"]').hidden = zaehler.web > 0;
+    document.querySelector('[data-leer="app"]').hidden = zaehler.app > 0;
+  }
 
   function meld(id, text){
     var feld = document.querySelector('[data-meld="' + id + '"]');
-    if (feld) { feld.textContent = text; setTimeout(function(){ feld.textContent = ''; }, 4000); }
+    if (feld) { feld.textContent = text; setTimeout(function(){
+      feld.textContent = '';
+    }, 4000); }
   }
 
   function kopiere(id, knopf){

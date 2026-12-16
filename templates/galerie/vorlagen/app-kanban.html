@@ -1,134 +1,176 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Tailwind v4 Browser-CDN + DaisyUI 5 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). Browser-Script nur zum Entwickeln. -->
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>MeineApp — Team-Board mit Drag-and-drop, Filtern und Rückgängig</title>
 <meta name="description" content="Vorlage: Kanban-Board mit drei Spalten, 12 Beispielaufgaben, Tastatur-Steuerung, Filtern nach Etikett und Frist, Fortschrittsanzeige und Rückgängig-Funktion.">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5/daisyui.css" rel="stylesheet" type="text/css">
 <style>
-/* ===== Grundgeruest: eigene Hauptfarbe Petrol #0f766e ===== */
-:root{
-  --farbe:#0f766e; --farbe-dunkel:#134e4a; --farbe-hell:#ccfbf1;
-  --spalte:#f1f5f9;
-  --ok:#15803d; --warn:#b45309; --gefahren:#b91c1c;
-  --text:#0f172a; --text-2:#52637a; --hintergrund:#e7edf3; --karte:#ffffff;
-  --linie:#b6c4d4; --radius:10px;
-  --schrift:"Trebuchet MS",Verdana,system-ui,sans-serif;
+/* ===== Eigene Farbwelt „Papier & Zinnober": warmes Papier, Tintenbraun, Zinnoberrot ===== */
+[data-theme=light]{
+  color-scheme:light;
+  --color-base-100:#f7f2e9; --color-base-200:#efe7d8; --color-base-300:#e0d4bf;
+  --color-base-content:#2b241a;
+  --color-primary:#cf4a1d; --color-primary-content:#fff6ef;
+  --color-secondary:#3e6259; --color-secondary-content:#f2fbf8;
+  --color-accent:#b98a2f; --color-accent-content:#241a04;
+  --color-neutral:#2b241a; --color-neutral-content:#f7f2e9;
+  --color-error:#b3261e; --color-error-content:#fff2f0;
+  --radius-box:14px; --radius-field:10px;
+  --tinte:#2b241a; --leise:#6f6350; --linie:#d8ccB4; --karte:#fffdf8;
+  --fokus:#b98a2f;
 }
-@media (prefers-color-scheme: dark){
-  :root{
-    --farbe:#2dd4bf; --farbe-dunkel:#5eead4; --farbe-hell:#134e4a;
-    --spalte:#1a2532;
-    --ok:#4ade80; --warn:#fbbf24; --gefahren:#f87171;
-    --text:#e5edf5; --text-2:#93a5b8; --hintergrund:#0d141d; --karte:#182230;
-    --linie:#2c3b4d;
-  }
+[data-theme=dark]{
+  color-scheme:dark;
+  --color-base-100:#191611; --color-base-200:#211d16; --color-base-300:#2c271e;
+  --color-base-content:#f1e9da;
+  --color-primary:#f0764a; --color-primary-content:#2a1006;
+  --color-secondary:#7fb3a4; --color-secondary-content:#0d1f1a;
+  --color-accent:#d9ac52; --color-accent-content:#241a04;
+  --color-neutral:#efe7d8; --color-neutral-content:#191611;
+  --color-error:#f08878; --color-error-content:#2a0b08;
+  --radius-box:14px; --radius-field:10px;
+  --tinte:#f1e9da; --leise:#a99e8a; --linie:#3b3426; --karte:#262118;
+  --fokus:#d9ac52;
 }
-*{box-sizing:border-box}
-body{margin:0;font-family:var(--schrift);background:var(--hintergrund);color:var(--text);line-height:1.5}
-:focus-visible{outline:3px solid var(--warn);outline-offset:2px}
+html{scrollbar-gutter:stable}
+body{font-family:"Avenir Next","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;line-height:1.5}
+h1,h2,h3{letter-spacing:-.015em}
+:focus-visible{outline:3px solid var(--fokus);outline-offset:2px}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.skip{position:absolute;left:-999px;top:0;background:var(--farbe);color:#fff;padding:.6rem 1rem;z-index:20}
+.skip{position:absolute;left:-999px;top:0;z-index:60;background:var(--color-primary);color:var(--color-primary-content);padding:.7rem 1.1rem;border-radius:0 0 10px 0;font-weight:700}
 .skip:focus{left:.5rem;top:.5rem}
-/* ===== Kopfleiste ===== */
-.kopf{background:var(--farbe);color:#fff;padding:.7rem 1rem;display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;justify-content:space-between}
-.kopf h1{margin:0;font-size:1.2rem;letter-spacing:.02em}
-.kopf .info{font-size:.85rem;color:#d2f5ef}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* ===== Kopfbereich mit Bildstreifen ===== */
+.app-kopf{position:relative;color:#fff;background:
+  linear-gradient(100deg,#221a10f0 20%,#221a1099 60%,#221a1066),
+  url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/farbwolke.webp") center/cover,#221a10}
+.app-kopf-innen{max-width:80rem;margin:0 auto;padding:1.1rem 1rem;display:flex;flex-wrap:wrap;gap:.75rem 1rem;align-items:center;justify-content:space-between}
+.app-kopf h1{margin:0;font-size:clamp(1.15rem,2.5vw,1.6rem);font-weight:800;letter-spacing:.01em}
+.app-kopf .info{margin:.15rem 0 0;font-size:.85rem;color:#f5e9d8}
+.thema-knopf{min-width:44px;min-height:44px;font-size:1.15rem;border:1px solid #ffffff40;border-radius:12px;background:#ffffff14;color:#fff;cursor:pointer;transition:background .2s,transform .2s}
+.thema-knopf:hover{background:#ffffff28;transform:rotate(-14deg)}
+
 /* ===== Werkzeugleiste ===== */
-.werkzeuge{background:var(--karte);border-bottom:1px solid var(--linie);padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
-.werkzeuge label{font-size:.88rem;color:var(--text-2)}
-.werkzeuge select,.werkzeuge input[type="search"],.werkzeuge input[type="text"],.werkzeuge input[type="date"],.werkzeuge textarea{
-  font:inherit;padding:.45rem .6rem;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
-.knopf{font:inherit;border:1px solid var(--linie);background:var(--karte);color:var(--text);border-radius:8px;padding:.45rem .9rem;cursor:pointer;font-weight:600}
-.knopf:hover{border-color:var(--farbe);color:var(--farbe)}
-.knopf[disabled]{opacity:.45;cursor:not-allowed}
-.knopf.primaer{background:var(--farbe);border-color:var(--farbe);color:#fff}
-@media (prefers-color-scheme: dark){ .knopf.primaer{color:#04201d} .knopf.primaer:hover{color:#04201d} }
-.knopf.primaer:hover{filter:brightness(1.08)}
-/* ===== Board ===== */
-.board{display:grid;grid-template-columns:1fr;gap:1rem;padding:1rem;max-width:78rem;margin:0 auto}
-@media (min-width:820px){ .board{grid-template-columns:repeat(3,1fr)} }
-.spalte{background:var(--spalte);border:1px solid var(--linie);border-radius:12px;display:flex;flex-direction:column;min-height:12rem;transition:box-shadow .12s}
-.spalte.tropf-ziel{box-shadow:0 0 0 3px var(--farbe)}
-.spalte header{padding:.8rem .9rem .5rem}
-.spalte h2{margin:0;font-size:1.05rem;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
-.spalte h2 .zahl{font-size:.85rem;color:var(--text-2);font-variant-numeric:tabular-nums}
-.fortschritt{margin-top:.4rem}
-.fortschritt .balken{height:.55rem;background:var(--karte);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
-.fortschritt .fuellung{height:100%;background:var(--farbe);width:0;transition:width .25s}
-.fortschritt .text{font-size:.78rem;color:var(--text-2);margin-top:.2rem}
-.spalte ul{list-style:none;margin:0;padding:.4rem .6rem .6rem;display:flex;flex-direction:column;gap:.5rem;flex:1}
-.spalte[aria-label$="leer"]{min-height:12rem}
-/* ===== Karten ===== */
-.karte{background:var(--karte);border:1px solid var(--linie);border-left:5px solid var(--farbe);border-radius:10px;padding:.6rem .7rem;cursor:grab}
-.karte[draggable="true"]:active{cursor:grabbing}
-.karte.gewaehlt{box-shadow:0 0 0 3px var(--warn)}
-.karte h3{margin:0 0 .15rem;font-size:.98rem}
-.karte .beschreibung{margin:0 0 .4rem;font-size:.86rem;color:var(--text-2)}
-.karte .meta{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.78rem;align-items:center}
-.etikett{background:var(--farbe-hell);color:var(--farbe-dunkel);border-radius:999px;padding:.1rem .55rem;font-weight:700}
-@media (prefers-color-scheme: dark){ .etikett{color:#a7f3d5} }
-.frist{border:1px solid var(--linie);border-radius:999px;padding:.1rem .55rem}
-.frist.ueberfaellig{color:var(--gefahren);border-color:var(--gefahren);font-weight:700}
-.frist.bald{color:var(--warn);border-color:var(--warn);font-weight:700}
-.karten-knoepfe{display:flex;gap:.3rem;margin-top:.45rem;flex-wrap:wrap}
-.karten-knoepfe button{font:inherit;font-size:.8rem;padding:.25rem .55rem;border:1px solid var(--linie);border-radius:7px;background:var(--karte);color:var(--text);cursor:pointer}
-.karten-knoepfe button:hover{border-color:var(--farbe);color:var(--farbe)}
-/* ===== Meldungen / Dialog ===== */
-.meldung{margin:.4rem 1rem;padding:.6rem .9rem;border-radius:8px;font-weight:600;display:none}
+.werkzeuge{background:var(--karte);border-bottom:1px solid var(--linie);position:sticky;top:0;z-index:40;box-shadow:0 8px 24px -18px #0008}
+.werkzeuge-innen{max-width:80rem;margin:0 auto;padding:.6rem 1rem;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.werkzeuge label{font-size:.82rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--leise)}
+.werkzeuge select,.werkzeuge input[type=search],.werkzeuge input[type=text],.werkzeuge input[type=date],.werkzeuge textarea{
+  font:inherit;min-height:44px;padding:.45rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--color-base-100);color:var(--tinte)}
+.werkzeuge select:hover,.werkzeuge input:hover{border-color:var(--color-primary)}
+.knopf{font:inherit;font-weight:700;min-height:44px;padding:.5rem 1rem;border:1px solid var(--linie);background:var(--karte);color:var(--tinte);border-radius:10px;cursor:pointer;transition:border-color .15s,color .15s,transform .15s}
+.knopf:hover{border-color:var(--color-primary);color:var(--color-primary)}
+.knopf:active{transform:scale(.97)}
+.knopf[disabled]{opacity:.45;cursor:not-allowed;transform:none}
+.knopf.primaer{background:var(--color-primary);border-color:var(--color-primary);color:var(--color-primary-content)}
+.knopf.primaer:hover{filter:brightness(1.07);color:var(--color-primary-content)}
+
+/* ===== Meldung ===== */
+.meldung{display:none;max-width:80rem;margin:.7rem auto 0;padding:.65rem 1rem;border-radius:10px;font-weight:700}
 .meldung.sichtbar{display:block}
-.meldung.ok{background:var(--farbe-hell);color:var(--farbe-dunkel)}
-@media (prefers-color-scheme: dark){ .meldung.ok{color:#ccfbf1} }
-.meldung.fehler{background:var(--gefahren);color:#fff}
-dialog{border:1px solid var(--linie);border-radius:12px;padding:1.2rem;max-width:30rem;width:92vw;background:var(--karte);color:var(--text)}
-dialog::backdrop{background:rgba(8,20,24,.55)}
-dialog h2{margin:.2rem 0 .8rem;font-size:1.15rem}
-.feld{margin-bottom:.8rem}
-.feld label{display:block;font-weight:700;margin-bottom:.25rem}
-.feld input,.feld textarea,.feld select{width:100%;font:inherit;padding:.5rem .65rem;border:1px solid var(--linie);border-radius:8px;background:var(--hintergrund);color:var(--text)}
+.meldung.ok{background:var(--color-secondary);color:var(--color-secondary-content)}
+.meldung.fehler{background:var(--color-error);color:var(--color-error-content)}
+
+/* ===== Board ===== */
+.board{display:grid;grid-template-columns:1fr;gap:1rem;padding:1rem;max-width:80rem;margin:0 auto}
+@media (min-width:820px){.board{grid-template-columns:repeat(3,1fr)}}
+.spalte{background:var(--color-base-200);border:1px solid var(--linie);border-radius:var(--radius-box);display:flex;flex-direction:column;min-height:13rem;transition:box-shadow .15s,border-color .15s}
+.spalte.tropf-ziel{box-shadow:0 0 0 3px var(--color-primary);border-color:var(--color-primary)}
+.spalte>header{padding:.85rem .95rem .4rem}
+.spalte h2{margin:0;font-size:1.02rem;font-weight:800;display:flex;justify-content:space-between;align-items:baseline;gap:.5rem}
+.spalte .zahl{font-size:.8rem;font-weight:600;color:var(--leise);font-variant-numeric:tabular-nums}
+.fortschritt{margin-top:.45rem}
+.fortschritt .balken{height:.55rem;background:var(--karte);border:1px solid var(--linie);border-radius:999px;overflow:hidden}
+.fortschritt .fuellung{height:100%;background:linear-gradient(90deg,var(--color-secondary),var(--color-primary));width:0;transition:width .3s}
+.fortschritt .text{font-size:.76rem;color:var(--leise);margin:.25rem 0 0}
+.spalte ul{list-style:none;margin:0;padding:.45rem .65rem .7rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+/* Leerzustand ohne Extra-Script: leere Listen sprechen selbst */
+.spalte ul:empty::after{content:"Nichts hier — Aufgaben erscheinen in dieser Spalte.";display:block;padding:.9rem .8rem;border:1px dashed var(--linie);border-radius:10px;color:var(--leise);font-size:.85rem;text-align:center}
+
+/* ===== Karten (vom Script erzeugt — eigene Stile nötig) ===== */
+.karte{background:var(--karte);border:1px solid var(--linie);border-left:5px solid var(--color-primary);border-radius:10px;padding:.65rem .75rem;cursor:grab;transition:box-shadow .15s,transform .15s}
+.karte:hover{box-shadow:0 10px 22px -14px #0006;transform:translateY(-2px)}
+.karte:active{cursor:grabbing}
+.karte.gewaehlt{box-shadow:0 0 0 3px var(--fokus)}
+.karte h3{margin:0 0 .15rem;font-size:.97rem;font-weight:800}
+.karte .beschreibung{margin:0 0 .45rem;font-size:.85rem;color:var(--leise)}
+.karte .meta{display:flex;flex-wrap:wrap;gap:.3rem;font-size:.76rem;align-items:center;margin:0}
+.etikett{background:var(--color-primary);color:var(--color-primary-content);border-radius:999px;padding:.12rem .6rem;font-weight:700}
+.frist{border:1px solid var(--linie);border-radius:999px;padding:.12rem .6rem;color:var(--leise)}
+.frist.ueberfaellig{color:var(--color-error);border-color:var(--color-error);font-weight:700}
+.frist.bald{color:var(--color-accent);border-color:var(--color-accent);font-weight:700}
+.karten-knoepfe{display:flex;gap:.3rem;margin-top:.5rem;flex-wrap:wrap}
+.karten-knoepfe button{font:inherit;font-size:.8rem;font-weight:600;padding:.3rem .6rem;min-height:32px;border:1px solid var(--linie);border-radius:8px;background:var(--color-base-100);color:var(--tinte);cursor:pointer;transition:border-color .15s,color .15s}
+.karten-knoepfe button:hover{border-color:var(--color-primary);color:var(--color-primary)}
+@media (hover:none){.karten-knoepfe button{min-height:44px}}
+
+/* ===== Dialog ===== */
+dialog{border:1px solid var(--linie);border-radius:var(--radius-box);padding:1.25rem;max-width:30rem;width:92vw;background:var(--karte);color:var(--tinte)}
+dialog::backdrop{background:#1a130bb8;backdrop-filter:blur(3px)}
+dialog h2{margin:.1rem 0 .9rem;font-size:1.2rem;font-weight:800}
+.feld{margin-bottom:.85rem}
+.feld label{display:block;font-weight:700;margin-bottom:.3rem;font-size:.9rem}
+.feld input,.feld textarea,.feld select{width:100%;font:inherit;min-height:44px;padding:.5rem .7rem;border:1px solid var(--linie);border-radius:10px;background:var(--color-base-100);color:var(--tinte)}
 .feld textarea{min-height:4.5rem;resize:vertical}
-.fehler-text{color:var(--gefahren);font-weight:700;font-size:.88rem;margin:.25rem 0 0;display:none}
-.feld.ungueltig input{border-color:var(--gefahren);border-width:2px}
+.fehler-text{color:var(--color-error);font-weight:700;font-size:.86rem;margin:.3rem 0 0;display:none}
+.feld.ungueltig input{border-color:var(--color-error);border-width:2px}
 .feld.ungueltig .fehler-text{display:block}
-dialog .zeile{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.6rem}
+#form-fehler{color:var(--color-error);font-weight:700;font-size:.88rem;margin:.25rem 0 0;display:none}
+#form-fehler[role=alert]:not(:empty){display:block}
+dialog .zeile{display:flex;gap:.5rem;justify-content:flex-end;margin-top:.7rem}
+
 /* ===== Fuss ===== */
-footer{padding:1rem 1rem 2rem;text-align:center;color:var(--text-2);font-size:.88rem}
-footer .beispieldaten{display:block;font-weight:700;color:var(--text);margin-bottom:.2rem}
-details.hilfe{max-width:46rem;margin:0 auto;text-align:left;border:1px solid var(--linie);border-radius:10px;padding:.7rem 1rem;background:var(--karte)}
-details.hilfe summary{font-weight:700;cursor:pointer}
-details.hilfe li{margin:.3rem 0}
+.app-fuss{padding:1.2rem 1rem 2.4rem;text-align:center;color:var(--leise);font-size:.88rem}
+.app-fuss .beispieldaten{display:block;font-weight:800;color:var(--tinte);margin-bottom:.35rem}
+details.hilfe{max-width:46rem;margin:0 auto;text-align:left;border:1px solid var(--linie);border-radius:12px;padding:.75rem 1rem;background:var(--karte)}
+details.hilfe summary{font-weight:800;cursor:pointer;min-height:44px;display:flex;align-items:center}
+details.hilfe li{margin:.35rem 0}
+details.hilfe kbd{border:1px solid var(--linie);border-bottom-width:2px;border-radius:5px;padding:0 .35rem;font-size:.8em;background:var(--color-base-100)}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){.zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 40%}}}
+@keyframes auf{from{opacity:0;transform:translateY(1.6rem)}}
 </style>
 </head>
 <body>
 <a class="skip" href="#board">Direkt zum Board</a>
 
-<header class="kopf">
-  <h1>MeineApp · Team-Board</h1>
-  <span class="info">Alle Aufgaben liegen nur in deinem Browser — nichts wird übertragen.</span>
+<header class="app-kopf">
+  <div class="app-kopf-innen">
+    <div>
+      <h1>MeineApp · Team-Board</h1>
+      <p class="info">Alle Aufgaben liegen nur in deinem Browser — nichts wird übertragen.</p>
+    </div>
+    <button type="button" id="thema" class="thema-knopf" aria-label="Hell oder dunkel umschalten">◐</button>
+  </div>
 </header>
 
 <div class="werkzeuge" role="group" aria-label="Werkzeuge für das Board">
-  <label for="filter-etikett">Etikett</label>
-  <select id="filter-etikett">
-    <option value="">Alle</option>
-  </select>
-  <label for="filter-frist">Frist</label>
-  <select id="filter-frist">
-    <option value="alle">Alle</option>
-    <option value="ueberfaellig">Überfällig</option>
-    <option value="woche">Diese Woche</option>
-    <option value="ohne">Ohne Frist</option>
-  </select>
-  <button type="button" class="knopf primaer" id="neu-knopf">+ Neue Aufgabe</button>
-  <button type="button" class="knopf" id="undo-knopf" disabled>Rückgängig</button>
-  <button type="button" class="knopf" id="export-knopf">JSON exportieren</button>
-  <button type="button" class="knopf" id="import-knopf">JSON importieren</button>
-  <input type="file" id="import-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Aufgaben auswählen">
+  <div class="werkzeuge-innen">
+    <label for="filter-etikett">Etikett</label>
+    <select id="filter-etikett">
+      <option value="">Alle</option>
+    </select>
+    <label for="filter-frist">Frist</label>
+    <select id="filter-frist">
+      <option value="alle">Alle</option>
+      <option value="ueberfaellig">Überfällig</option>
+      <option value="woche">Diese Woche</option>
+      <option value="ohne">Ohne Frist</option>
+    </select>
+    <button type="button" class="knopf primaer" id="neu-knopf">+ Neue Aufgabe</button>
+    <button type="button" class="knopf" id="undo-knopf" disabled>Rückgängig</button>
+    <button type="button" class="knopf" id="export-knopf">JSON exportieren</button>
+    <button type="button" class="knopf" id="import-knopf">JSON importieren</button>
+    <input type="file" id="import-datei" accept=".json,application/json" class="sr-only" aria-label="JSON-Datei mit Aufgaben auswählen">
+  </div>
 </div>
 
 <p class="meldung" id="meldung" role="status"></p>
 
-<main class="board" id="board" aria-label="Aufgaben-Board mit drei Spalten">
+<main class="board zeigt" id="board" aria-label="Aufgaben-Board mit drei Spalten">
   <section class="spalte" data-spalte="offen" aria-labelledby="h-offen">
     <header>
       <h2 id="h-offen">Offen <span class="zahl" data-zaehler>0</span></h2>
@@ -195,7 +237,7 @@ details.hilfe li{margin:.3rem 0}
   </form>
 </dialog>
 
-<footer>
+<footer class="app-fuss zeigt">
   <span class="beispieldaten">Vorlage mit Beispieldaten</span>
   <details class="hilfe">
     <summary>Bedienung und Hinweise</summary>
@@ -545,6 +587,30 @@ filterFrist.addEventListener("change", render);
 /* ===== Start ===== */
 aufgaben = ladeAufgaben();
 render();
+</script>
+<script>
+/* Ergaenzung (nicht Teil des Original-Scripts): Hell/Dunkel-Umschalter mit Speicherung */
+(function(){
+  var wurzel = document.documentElement;
+  var schluessel = "kanban-thema";
+  var gespeichert = null;
+  try { gespeichert = localStorage.getItem(schluessel); } catch (e) {}
+  if (gespeichert !== "dark" && gespeichert !== "light") {
+    gespeichert = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  }
+  wurzel.dataset.theme = gespeichert;
+  var knopf = document.getElementById("thema");
+  function setzeKnopf(){
+    knopf.textContent = wurzel.dataset.theme === "dark" ? "☀" : "☾";
+    knopf.setAttribute("aria-label", wurzel.dataset.theme === "dark" ? "Helles Design einschalten" : "Dunkles Design einschalten");
+  }
+  knopf.addEventListener("click", function(){
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+    try { localStorage.setItem(schluessel, wurzel.dataset.theme); } catch (e) {}
+    setzeKnopf();
+  });
+  setzeKnopf();
+})();
 </script>
 </body>
 </html>

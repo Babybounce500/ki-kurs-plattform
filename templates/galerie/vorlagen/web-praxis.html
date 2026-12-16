@@ -1,132 +1,204 @@
 <!DOCTYPE html>
-<html lang="de">
+<!-- Framework: Bulma 1 per CDN. Für den Live-Betrieb die CDN-Dateien selbst hosten (DSGVO). -->
+<html lang="de" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Praxis Muster GmbH — Praxis für [FACHRICHTUNG] in Düsseldorf</title>
 <meta name="description" content="Vorlage: Arztpraxis-Website mit Leistungen, Sprechzeiten, Anfahrt, häufigen Fragen und Terminanfrage ohne Gesundheitsdaten. Notfallhinweis immer sichtbar.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bulma@1/css/bulma.min.css">
 <style>
+/* ── Eigene Farbwelt: Beere auf warmem Sand (hell) / Pflaume auf Aubergine (dunkel) ── */
 :root{
-  --farbe:#0f766e; --farbe-dunkel:#134e4a; --farbe-hell:#ccfbf1; --akzent:#0d9488;
-  --text:#1f2937; --text-2:#52606d; --hintergrund:#f7f9f8; --karte:#ffffff; --linie:#d3dcd9;
-  --notfall:#9f1239; --notfall-hintergrund:#fff1f2; --fehler:#b91c1c; --ok:#166534;
-  --radius:16px; --abstand:1rem;
-  --schrift:Georgia,"Times New Roman",serif;
+  --beere:oklch(46% .13 356); --beere-tief:oklch(37% .11 352); --beere-zart:oklch(93% .035 350);
+  --ton:oklch(64% .15 45); --ton-tief:oklch(52% .14 45);
+  --text:oklch(27% .03 340); --text-2:oklch(44% .03 340);
+  --grund:oklch(97.5% .008 85); --flaeche:oklch(100% 0 0); --linie:oklch(88% .015 60);
+  --notfall:oklch(50% .19 15); --notfall-grund:oklch(95% .03 15);
+  --fehler:oklch(48% .19 25); --ok:oklch(45% .12 150);
+  --schatten:0 24px 60px -32px oklch(30% .08 350 / .35);
+  --radius:1.35rem;
+  --schrift-display:Georgia,"Times New Roman",serif;
+  --schrift-text:system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){
-  :root{ --farbe:#2dd4bf; --farbe-dunkel:#99f6e4; --farbe-hell:#134e4a; --akzent:#14b8a6;
-         --text:#e6ecea; --text-2:#9fb0ac; --hintergrund:#0c1514; --karte:#152221; --linie:#2c403d;
-         --notfall:#fda4af; --notfall-hintergrund:#3f0d1c; --fehler:#f87171; --ok:#86efac; }
+html[data-theme=dark]{
+  --beere:oklch(78% .11 355); --beere-tief:oklch(86% .08 355); --beere-zart:oklch(30% .05 340);
+  --ton:oklch(76% .12 55); --ton-tief:oklch(84% .09 60);
+  --text:oklch(93% .012 340); --text-2:oklch(72% .02 340);
+  --grund:oklch(19% .022 340); --flaeche:oklch(24% .025 340); --linie:oklch(34% .03 340);
+  --notfall:oklch(80% .09 15); --notfall-grund:oklch(28% .07 15);
+  --fehler:oklch(75% .12 25); --ok:oklch(78% .12 150);
+  --schatten:0 24px 60px -30px oklch(0% 0 0 / .8);
+  color-scheme:dark;
 }
-*{ box-sizing:border-box }
-body{ margin:0; font-family:var(--schrift); background:var(--hintergrund); color:var(--text); line-height:1.7; font-size:1.02rem }
-:focus-visible{ outline:3px solid var(--farbe); outline-offset:2px }
-.sr-only{ position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0 }
-h1,h2,h3{ line-height:1.3 }
-h2{ font-size:1.55rem; margin:0 0 .4rem }
-h3{ font-size:1.08rem; margin:0 0 .25rem }
-p{ margin:.4rem 0 }
-a{ color:var(--farbe-dunkel) }
-@media (prefers-color-scheme: dark){ a{ color:var(--farbe) } }
+*{box-sizing:border-box}
+html{scroll-padding-top:6.5rem}
+body{margin:0;font-family:var(--schrift-text);background:var(--grund);color:var(--text);font-size:1.02rem;line-height:1.65;min-height:100svh;display:flex;flex-direction:column}
+h1,h2,h3,.titel{font-family:var(--schrift-display);font-weight:700;letter-spacing:-.015em;line-height:1.15;text-wrap:balance;color:var(--text)}
+a{color:var(--beere-tief)}
+html[data-theme=dark] a{color:var(--beere)}
+:focus-visible{outline:3px solid var(--beere);outline-offset:3px;border-radius:4px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kicker{font-size:.74rem;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--ton-tief)}
 
-/* Notfall-Leiste: bleibt ganz oben und gut sichtbar */
-.notfall{ background:var(--notfall-hintergrund); color:var(--notfall); border-bottom:2px solid var(--notfall); padding:.5rem var(--abstand); text-align:center; font-weight:700 }
-.notfall strong{ font-size:1.05rem }
+/* ── Notfall-Leiste: immer ganz oben, kräftig ── */
+.notfall{background:var(--notfall-grund);color:var(--notfall);border-bottom:2px solid var(--notfall);padding:.55rem 1rem;text-align:center;font-weight:600;font-size:.95rem}
+.notfall strong{font-weight:800}
 
-.kopf{ background:var(--karte); border-bottom:1px solid var(--linie) }
-.kopf-innen{ max-width:1000px; margin:0 auto; padding:.75rem var(--abstand); display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; justify-content:space-between }
-.marke{ font-weight:700; font-size:1.1rem; color:var(--text); text-decoration:none; display:flex; gap:.5rem; align-items:center }
-.marke svg{ width:1.9rem; height:1.9rem }
-.navi{ display:flex; flex-wrap:wrap; gap:.15rem .3rem }
-.navi a{ text-decoration:none; color:var(--text-2); padding:.35rem .55rem; border-radius:999px; font-size:.95rem }
-.navi a:hover{ background:var(--farbe-hell); color:var(--farbe-dunkel) }
-@media (prefers-color-scheme: dark){ .navi a:hover{ color:var(--farbe) } }
+/* ── Schwebende Navigation ── */
+.navi-schwebend{position:sticky;top:.6rem;z-index:40;max-width:1140px;margin:0 auto;padding:0 1rem;width:100%}
+.navi-innen{display:flex;align-items:center;gap:.4rem 1rem;flex-wrap:wrap;background:color-mix(in oklab,var(--flaeche) 82%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--linie);border-radius:999px;padding:.45rem .75rem .45rem 1rem;box-shadow:var(--schatten)}
+.marke{display:flex;align-items:center;gap:.55rem;font-family:var(--schrift-display);font-weight:700;font-size:1.06rem;color:var(--text);text-decoration:none;margin-right:auto}
+.marke svg{width:2rem;height:2rem;flex:0 0 auto}
+.nav-links{display:flex;flex-wrap:wrap;gap:.1rem}
+@media(max-width:920px){
+  .navi-innen{border-radius:1.6rem;display:grid;grid-template-columns:1fr auto;grid-template-areas:"marke thema" "links links";align-items:center}
+  .navi-innen .marke{grid-area:marke;margin-right:0}
+  .navi-innen .thema-knopf{grid-area:thema}
+  .nav-links{grid-area:links;flex-wrap:nowrap;overflow-x:auto;width:100%;padding-bottom:.2rem;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{white-space:nowrap;flex:0 0 auto}
+}
+.nav-links a{text-decoration:none;color:var(--text-2);font-size:.93rem;font-weight:600;padding:.55rem .8rem;border-radius:999px;transition:background .2s,color .2s}
+.nav-links a:hover{background:var(--beere-zart);color:var(--beere-tief)}
+html[data-theme=dark] .nav-links a:hover{color:var(--beere)}
+.thema-knopf{font:inherit;font-size:1.15rem;line-height:1;width:2.75rem;height:2.75rem;min-width:44px;min-height:44px;display:grid;place-items:center;border:1px solid var(--linie);border-radius:50%;background:var(--flaeche);color:var(--text);cursor:pointer;transition:transform .2s,border-color .2s}
+.thema-knopf:hover{transform:rotate(20deg);border-color:var(--beere)}
 
-main{ max-width:1000px; margin:0 auto; padding:0 var(--abstand) 3rem }
-section{ padding:2rem 0 .5rem }
-.einleitung{ padding-top:2.4rem; display:grid; gap:1.2rem }
-@media (min-width:760px){ .einleitung{ grid-template-columns:1.2fr .8fr; align-items:center } }
-.einleitung h1{ font-size:1.9rem; margin:0 0 .5rem }
-.einleitung p.ansprache{ font-size:1.1rem; margin:0 0 .8rem }
-.illustration{ border-radius:var(--radius); overflow:hidden; border:1px solid var(--linie) }
-.illustration svg{ display:block; width:100%; height:auto }
+main{flex:1}
 
-.leistungen{ display:grid; gap:.9rem; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); margin-top:1rem }
-.leistung{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1rem 1.1rem; display:flex; gap:.8rem; align-items:flex-start }
-.leistung svg{ flex:0 0 auto; width:2.2rem; height:2.2rem }
-.leistung p{ color:var(--text-2); font-size:.95rem; margin:.15rem 0 0 }
-@media (prefers-color-scheme: dark){ .leistung p{ color:var(--text-2) } }
+/* ── Held: füllt den ersten Bildschirm ── */
+.held{max-width:1140px;margin:0 auto;padding:clamp(2.5rem,7vh,5rem) 1rem clamp(2rem,5vh,3.5rem);display:grid;gap:2.2rem;align-items:center;min-height:calc(88svh - 5rem)}
+@media(min-width:900px){.held{grid-template-columns:1.15fr .85fr}}
+.held h1{font-size:clamp(2.5rem,6.2vw,4.4rem);margin:.4rem 0 1rem}
+.held .ansprache{font-size:clamp(1.05rem,1.6vw,1.25rem);color:var(--text-2);max-width:36ch}
+.held p{margin:.5rem 0}
+.held-aktionen{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:1.4rem}
+.held-vis{position:relative;border-radius:calc(var(--radius) + .4rem);overflow:hidden;border:1px solid var(--linie);box-shadow:var(--schatten)}
+.held-vis::before{content:"";position:absolute;inset:0;background:url("https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/nebel.webp") center/cover;opacity:.5}
+.held-vis svg,.held-vis img{position:relative;display:block;width:100%;height:auto}
 
-.team-raster{ display:grid; gap:1rem; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); margin-top:1rem }
-.teamkarte{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem; text-align:center }
-.teamkarte svg{ width:4.6rem; height:4.6rem; border-radius:50%; display:block; margin:0 auto .5rem }
-.teamkarte .rolle{ color:var(--text-2); font-size:.92rem }
+/* ── Knöpfe ── */
+.knopf{font:inherit;font-weight:700;font-size:1rem;border:0;border-radius:999px;padding:.85rem 1.7rem;min-height:44px;background:var(--beere);color:oklch(99% 0 0);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:.5rem;transition:transform .25s,box-shadow .25s,background .2s}
+html[data-theme=dark] .knopf{color:oklch(18% .03 340)}
+.knopf:hover{background:var(--ton);transform:translateY(-3px);box-shadow:0 16px 34px -14px var(--beere)}
+.knopf-ghost{background:transparent;color:var(--text);border:1.5px solid var(--linie)}
+html[data-theme=dark] .knopf-ghost{color:var(--text)}
+.knopf-ghost:hover{background:var(--beere-zart);color:var(--beere-tief);border-color:var(--beere)}
+html[data-theme=dark] .knopf-ghost:hover{color:var(--beere)}
 
-.sprechzeiten{ margin-top:1rem }
-.sprechzeiten table{ width:100%; border-collapse:collapse; background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); overflow:hidden }
-.sprechzeiten th, .sprechzeiten td{ text-align:left; padding:.6rem .8rem; border-bottom:1px solid var(--linie) }
-.sprechzeiten thead th{ background:var(--farbe); color:#fff; font-family:system-ui,sans-serif; font-size:.85rem; text-transform:uppercase; letter-spacing:.05em }
-@media (prefers-color-scheme: dark){ .sprechzeiten thead th{ color:#0c1514 } }
-.sprechzeiten td.uhr{ font-variant-numeric:tabular-nums }
-.sprechzeiten td.geschlossen{ color:var(--text-2); font-style:italic }
-.hinweiskasten{ margin-top:.9rem; background:var(--karte); border:1px solid var(--linie); border-left:5px solid var(--farbe); border-radius:10px; padding:.8rem 1rem }
+/* ── Abschnitte ── */
+.abschnitt{max-width:1140px;margin:0 auto;padding:clamp(2.2rem,6vh,4rem) 1rem}
+.abschnitt-kopf{max-width:56ch;margin-bottom:1.6rem}
+.abschnitt-kopf h2{font-size:clamp(1.9rem,3.6vw,2.9rem);margin:.3rem 0 .6rem}
+.abschnitt-kopf p{color:var(--text-2);margin:0}
 
-.anfahrt{ display:grid; gap:1rem }
-@media (min-width:760px){ .anfahrt{ grid-template-columns:1fr 1fr } }
-.anfahrkarte{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.1rem }
-.anfahrkarte ul{ margin:.4rem 0 0; padding-left:1.2rem }
-.anfahrkarte li{ margin:.25rem 0 }
+/* Bento: Leistungen */
+.bento{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr))}
+.b-karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;display:flex;flex-direction:column;gap:.55rem;transition:transform .3s,box-shadow .3s,border-color .3s}
+.b-karte:hover{transform:translateY(-6px);border-color:var(--beere);box-shadow:var(--schatten)}
+.b-karte h3{font-size:1.25rem;margin:0}
+.b-karte p{color:var(--text-2);margin:0;font-size:.96rem}
+.b-karte .zeichen{width:3rem;height:3rem;border-radius:.9rem;display:grid;place-items:center;background:var(--beere-zart);color:var(--beere-tief);margin-bottom:.3rem}
+html[data-theme=dark] .b-karte .zeichen{color:var(--beere)}
+.b-karte.gross{grid-column:span 2;background:linear-gradient(150deg,var(--beere-tief),var(--beere) 120%);color:oklch(97% .01 350);border:0}
+html[data-theme=dark] .b-karte.gross{color:oklch(20% .04 340)}
+.b-karte.gross h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+.b-karte.gross p{color:inherit;opacity:.85}
+.b-karte.gross .zeichen{background:oklch(100% 0 0 / .2);color:inherit}
+@media(max-width:560px){.b-karte.gross{grid-column:span 1}}
 
-details.faq{ background:var(--karte); border:1px solid var(--linie); border-radius:12px; padding:.2rem .9rem; margin:.55rem 0 }
-details.faq summary{ cursor:pointer; font-weight:700; padding:.55rem 0 }
-details.faq[open] summary{ color:var(--farbe-dunkel) }
-@media (prefers-color-scheme: dark){ details.faq[open] summary{ color:var(--farbe) } }
-details.faq p{ color:var(--text-2) }
+/* Team */
+.team-raster{display:grid;gap:.9rem;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr))}
+.teamkarte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:1.5rem;text-align:center;transition:transform .3s,box-shadow .3s}
+.teamkarte:hover{transform:translateY(-6px);box-shadow:var(--schatten)}
+.teamkarte svg{width:5rem;height:5rem;border-radius:50%;display:block;margin:0 auto .7rem}
+.teamkarte h3{font-size:1.08rem;margin:.2rem 0}
+.teamkarte .rolle{color:var(--text-2);font-size:.92rem;margin:0}
 
-.formular{ background:var(--karte); border:1px solid var(--linie); border-radius:var(--radius); padding:1.2rem; max-width:42rem; margin-top:1rem }
-.formular .zeile{ display:grid; gap:.9rem; margin-bottom:.9rem }
-@media (min-width:680px){ .formular .zeile.zwei{ grid-template-columns:1fr 1fr } }
-.formular label{ display:block; font-weight:700; font-size:.95rem; margin-bottom:.2rem }
-.formular input, .formular select, .formular textarea{ width:100%; font:inherit; padding:.55rem .75rem; border:1px solid var(--linie); border-radius:8px; background:var(--hintergrund); color:var(--text) }
-.formular .pflicht{ color:var(--notfall) }
-.formular small{ color:var(--text-2); display:block; margin-top:.3rem }
-.knopf{ font:inherit; font-weight:700; border:0; border-radius:999px; padding:.65rem 1.4rem; background:var(--farbe); color:#fff; cursor:pointer }
-@media (prefers-color-scheme: dark){ .knopf{ color:#0c1514 } }
-.knopf:hover{ background:var(--akzent) }
-.hinweis-datenschutz{ border-left:4px solid var(--farbe); background:var(--farbe-hell); border-radius:8px; padding:.7rem .9rem; font-size:.95rem; margin:0 0 .9rem }
-@media (prefers-color-scheme: dark){ .hinweis-datenschutz{ background:var(--farbe-hell); color:var(--text) } }
-.meldung-fehler{ display:none; background:var(--fehler); color:#fff; border-radius:8px; padding:.6rem .8rem; margin-bottom:.8rem }
-.meldung-fehler.sichtbar{ display:block }
-.meldung-ok{ display:none; background:var(--ok); color:#fff; border-radius:8px; padding:.7rem .9rem; margin-bottom:.8rem; font-weight:700 }
-@media (prefers-color-scheme: dark){ .meldung-ok{ color:#08120a } }
-.meldung-ok.sichtbar{ display:block }
+/* Sprechzeiten */
+.tabelle-huelle{overflow-x:auto;border:1px solid var(--linie);border-radius:var(--radius);background:var(--flaeche);box-shadow:var(--schatten)}
+.tabelle{width:100%;border-collapse:collapse;font-size:.97rem}
+.tabelle th,.tabelle td{text-align:left;padding:.75rem 1rem;border-bottom:1px solid var(--linie)}
+.tabelle thead th{background:var(--beere);color:oklch(99% 0 0);font-family:var(--schrift-text);font-size:.78rem;text-transform:uppercase;letter-spacing:.09em}
+html[data-theme=dark] .tabelle thead th{color:oklch(18% .03 340)}
+.tabelle tbody tr:last-child td{border-bottom:0}
+.tabelle tr:hover td{background:var(--beere-zart)}
+.tabelle td.uhr{font-variant-numeric:tabular-nums;white-space:nowrap}
+.tabelle td.geschlossen{color:var(--text-2);font-style:italic}
+.hinweis{margin-top:1rem;background:var(--flaeche);border:1px solid var(--linie);border-left:5px solid var(--ton);border-radius:.8rem;padding:.9rem 1.1rem}
+.hinweis p{margin:.3rem 0}
 
-.fusszeile{ border-top:1px solid var(--linie); margin-top:2.5rem; padding:1.4rem var(--abstand) 2rem; text-align:center; color:var(--text-2); font-size:.92rem }
-.fusszeile .fuss-links{ display:flex; flex-wrap:wrap; gap:.3rem 1rem; justify-content:center; margin-bottom:.5rem }
-.fusszeile button{ font:inherit; font-size:.92rem; border:0; background:none; color:var(--text-2); text-decoration:underline; cursor:pointer; padding:.2rem }
-.fusszeile button:hover{ color:var(--farbe-dunkel) }
-@media (prefers-color-scheme: dark){ .fusszeile button:hover{ color:var(--farbe) } }
+/* Anfahrt */
+.zweispaltig{display:grid;gap:1rem}
+@media(min-width:760px){.zweispaltig{grid-template-columns:1fr 1fr}}
+.karte{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:1.4rem;box-shadow:var(--schatten)}
+.karte h3{font-size:1.2rem;margin:.1rem 0 .5rem}
+.karte ul{margin:.4rem 0 .8rem;padding-left:1.15rem}
+.karte li{margin:.3rem 0}
 
-dialog{ border:0; border-radius:var(--radius); padding:0; max-width:36rem; width:calc(100% - 2rem); background:var(--karte); color:var(--text) }
-dialog::backdrop{ background:rgba(12,21,20,.65) }
-.dialog-innen{ padding:1.2rem }
-.dialog-innen h2{ font-size:1.25rem }
-.dialog-fuss{ display:flex; justify-content:flex-end; margin-top:1rem }
-.schliessen-x{ float:right; font:inherit; font-size:1.5rem; line-height:1; border:0; background:none; color:var(--text-2); cursor:pointer; padding:.1rem .35rem }
-.schliessen-x:hover{ color:var(--notfall) }
+/* FAQ */
+.faq{background:var(--flaeche);border:1px solid var(--linie);border-radius:1rem;padding:.15rem 1.1rem;margin:.6rem 0;transition:border-color .2s}
+.faq[open]{border-color:var(--beere)}
+.faq summary{cursor:pointer;font-weight:700;font-family:var(--schrift-display);font-size:1.05rem;padding:.7rem 0}
+.faq summary::marker{color:var(--beere)}
+.faq p{color:var(--text-2);margin:.2rem 0 .8rem}
+
+/* Terminformular */
+.hinweis-datenschutz{border-left:5px solid var(--beere);background:var(--beere-zart);border-radius:.8rem;padding:.9rem 1.1rem;font-size:.96rem;margin:0 0 1.2rem}
+.hinweis-datenschutz p{margin:.3rem 0}
+.formular{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--radius);padding:1.6rem;max-width:44rem;box-shadow:var(--schatten)}
+.zeile{display:grid;gap:1rem;margin-bottom:1rem}
+@media(min-width:680px){.zeile.zwei{grid-template-columns:1fr 1fr}}
+.formular label,.feld-label{display:block;font-weight:700;font-size:.93rem;margin-bottom:.3rem}
+.formular input[type=text],.formular input[type=email],.formular input[type=tel],.formular input[type=date],.formular select,.formular textarea{width:100%;font:inherit;padding:.7rem .85rem;min-height:44px;border:1px solid var(--linie);border-radius:.7rem;background:var(--grund);color:var(--text)}
+.formular input:focus,.formular select:focus,.formular textarea:focus{border-color:var(--beere);outline:3px solid color-mix(in oklab,var(--beere) 40%,transparent);outline-offset:1px}
+.formular small{color:var(--text-2);display:block;margin-top:.3rem}
+.formular .pflicht{color:var(--notfall)}
+.check-zeile label{display:flex;gap:.6rem;font-weight:500;font-size:.95rem;align-items:flex-start}
+.check-zeile input[type=checkbox]{width:1.3rem;height:1.3rem;min-width:1.3rem;min-height:1.3rem;margin-top:.15rem;accent-color:var(--beere)}
+.meldung-fehler{display:none;background:var(--fehler);color:oklch(99% 0 0);border-radius:.7rem;padding:.7rem .9rem;margin-bottom:.9rem;font-size:.95rem}
+html[data-theme=dark] .meldung-fehler{color:oklch(16% .03 25)}
+.meldung-fehler.sichtbar{display:block}
+.meldung-ok{display:none;background:var(--ok);color:oklch(99% 0 0);border-radius:.7rem;padding:.8rem 1rem;margin-bottom:.9rem;font-weight:700;font-size:.97rem}
+html[data-theme=dark] .meldung-ok{color:oklch(16% .04 150)}
+.meldung-ok.sichtbar{display:block}
+
+/* Fußzeile + Dialoge */
+.fusszeile{border-top:1px solid var(--linie);margin-top:2rem;padding:1.6rem 1rem 2.4rem;text-align:center;color:var(--text-2);font-size:.92rem}
+.fuss-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem;justify-content:center;margin-bottom:.6rem}
+.fusszeile button{font:inherit;font-size:.92rem;border:0;background:none;color:var(--text-2);text-decoration:underline;cursor:pointer;padding:.5rem;min-height:44px}
+.fusszeile button:hover{color:var(--beere-tief)}
+html[data-theme=dark] .fusszeile button:hover{color:var(--beere)}
+dialog{border:0;border-radius:var(--radius);padding:0;max-width:36rem;width:calc(100% - 2rem);background:var(--flaeche);color:var(--text);box-shadow:var(--schatten)}
+dialog::backdrop{background:oklch(20% .04 340 / .6);backdrop-filter:blur(3px)}
+.dialog-innen{padding:1.5rem}
+.dialog-innen h2{font-size:1.35rem;margin:.2rem 2rem .6rem 0}
+.dialog-fuss{display:flex;justify-content:flex-end;margin-top:1.1rem}
+.schliessen-x{float:right;font:inherit;font-size:1.6rem;line-height:1;border:0;background:none;color:var(--text-2);cursor:pointer;padding:.3rem .5rem;min-width:44px;min-height:44px}
+.schliessen-x:hover{color:var(--notfall)}
+
+/* Einblenden beim Scrollen — aus bei reduzierter Bewegung */
+@media(prefers-reduced-motion:no-preference){
+  @supports(animation-timeline:view()){
+    .zeigt{animation:auf both;animation-timeline:view();animation-range:entry 0% entry 40%}
+  }
+}
+@keyframes auf{from{opacity:0;transform:translateY(2.2rem)}}
 </style>
 </head>
 <body>
 
 <p class="notfall"><strong>Im Notfall: 112</strong> — Bei akuten Beschwerden, Brustschmerzen oder Atemnot rufen Sie bitte sofort den Notruf an. Notdienst: 116 117.</p>
 
-<header class="kopf">
-  <div class="kopf-innen">
+<div class="navi-schwebend">
+  <nav class="navi-innen" aria-label="Hauptnavigation">
     <a class="marke" href="#willkommen">
-      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="15" rx="3" fill="var(--farbe)"/><path d="M11 8h2v3h3v2h-3v3h-2v-3H8v-2h3z" fill="#fff"/></svg>
-      Praxis Muster GmbH
+      <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="5" width="20" height="15" rx="4" fill="var(--beere)"/><path d="M11 8h2v3h3v2h-3v3h-2v-3H8v-2h3z" fill="#fff"/></svg>
+      Praxis Muster
     </a>
-    <nav class="navi" aria-label="Hauptnavigation">
+    <div class="nav-links">
       <a href="#willkommen">Willkommen</a>
       <a href="#leistungen">Leistungen</a>
       <a href="#team">Team</a>
@@ -134,154 +206,186 @@ dialog::backdrop{ background:rgba(12,21,20,.65) }
       <a href="#anfahrt">Anfahrt</a>
       <a href="#fragen">Fragen</a>
       <a href="#termin">Termin</a>
-    </nav>
-  </div>
-</header>
+    </div>
+    <button id="thema" class="thema-knopf" type="button" aria-label="Hell oder dunkel umschalten">◐</button>
+  </nav>
+</div>
 
 <main>
 
-  <section id="willkommen" class="einleitung" aria-labelledby="titel-willkommen">
+  <header class="held" id="willkommen" aria-labelledby="titel-willkommen">
     <div>
+      <p class="kicker">Praxis für [FACHRICHTUNG] · Düsseldorf</p>
       <h1 id="titel-willkommen">Herzlich willkommen in unserer Praxis</h1>
       <p class="ansprache">Wir sind eine Praxis für <strong>[FACHRICHTUNG]</strong> in Düsseldorf und nehmen uns Zeit für Ihre Anliegen — ruhig, gründlich und auf Augenhöhe.</p>
       <p>Bitte bringen Sie zu Terminen Ihre Versichertenkarte und, wenn vorhanden, aktuelle Befunde mit. Für akute Notfälle gilt immer: <strong>112</strong>.</p>
-      <p><a class="knopf" href="#termin" style="display:inline-block;text-decoration:none">Terminwunsch senden</a></p>
+      <div class="held-aktionen">
+        <a class="knopf" href="#termin">Terminwunsch senden</a>
+        <a class="knopf knopf-ghost" href="tel:+4900000000000">[Telefonnummer]</a>
+      </div>
     </div>
-    <div class="illustration">
-      <svg viewBox="0 0 320 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Stilisierte Illustration einer Praxis: Empfangstresen, Pflanze und Herz-Symbol">
-        <rect width="320" height="220" fill="var(--farbe-hell)"/>
-        <rect x="40" y="120" width="160" height="70" rx="8" fill="var(--farbe)"/>
-        <rect x="58" y="134" width="70" height="10" rx="5" fill="var(--farbe-hell)"/>
-        <rect x="58" y="152" width="50" height="10" rx="5" fill="var(--farbe-hell)"/>
-        <circle cx="240" cy="90" r="34" fill="var(--farbe)"/>
-        <path d="M240 104l-13-13a9 9 0 0 1 13-12 9 9 0 0 1 13 12z" fill="#fff"/>
-        <rect x="228" y="140" width="24" height="50" fill="var(--farbe)"/>
-        <path d="M240 140c-16-18-30-8-22 4M240 140c16-18 30-8 22 4" stroke="var(--farbe)" stroke-width="6" fill="none" stroke-linecap="round"/>
-      </svg>
+    <div class="held-vis">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/praxis-flatlay.webp" width="1280" height="720" decoding="async" alt="Beispielbild: Arbeitsplatz in einer Arztpraxis mit Stethoskop und Unterlagen">
+    </div>
+  </header>
+
+  <section class="abschnitt" id="leistungen" aria-labelledby="titel-leistungen">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Leistungen</p>
+      <h2 id="titel-leistungen">Schwerpunkte der Praxis</h2>
+      <p>Ein Überblick über die Schwerpunkte unserer Praxis. Welche Leistungen im Einzelfall infrage kommen, besprechen wir im Gespräch — diese Website nennt keine Behandlungsaussagen und enthält keine Heilversprechen.</p>
+    </div>
+    <div class="bento zeigt">
+      <div class="b-karte gross">
+        <div class="zeichen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c-5-4-8-7.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 3.5-3 7-8 11z" fill="currentColor"/></svg></div>
+        <h3>Beratung</h3>
+        <p>Zeit für Fragen zu Untersuchungen, Medikation und Alltag.</p>
+      </div>
+      <div class="b-karte">
+        <div class="zeichen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v10M7 12h10" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></div>
+        <h3>Diagnostik</h3>
+        <p>Gründliche Untersuchung und Besprechung der Befunde im Praxisalltag.</p>
+      </div>
+      <div class="b-karte">
+        <div class="zeichen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12l3 3 5-6" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <h3>Vorsorge</h3>
+        <p>Untersuchungen im Rahmen der gesetzlichen Vorsorge, nach Absprache.</p>
+      </div>
+      <div class="b-karte">
+        <div class="zeichen"><svg width="26" height="26" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 8h8M8 12h8M8 16h5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></div>
+        <h3>Verwaltung &amp; Formales</h3>
+        <p>Rezepte, Überweisungen und Atteste während der Sprechzeiten.</p>
+      </div>
+    </div>
+    <div class="zweispaltig zeigt" style="margin-top:1.6rem">
+      <figure class="karte" style="padding:0;overflow:hidden;margin:0">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/praxis-mrt.webp" width="1280" height="853" loading="lazy" decoding="async" alt="Beispielbild: diagnostisches Gerät in einer Praxis" style="width:100%;height:auto;display:block">
+      </figure>
+      <figure class="karte" style="padding:0;overflow:hidden;margin:0">
+        <img src="https://babybounce500.github.io/ki-kurs-plattform/templates/galerie/bilder/praxis-behandlung.webp" width="1280" height="855" loading="lazy" decoding="async" alt="Beispielbild: heller Behandlungsraum mit Liegen" style="width:100%;height:auto;display:block">
+      </figure>
     </div>
   </section>
 
-  <section id="leistungen" aria-labelledby="titel-leistungen">
-    <h2 id="titel-leistungen">Leistungen</h2>
-    <p>Ein Überblick über die Schwerpunkte unserer Praxis. Welche Leistungen im Einzelfall infrage kommen, besprechen wir im Gespräch — diese Website nennt keine Behandlungsaussagen und enthält keine Heilversprechen.</p>
-    <div class="leistungen">
-      <div class="leistung">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="10" fill="var(--farbe-hell)"/><path d="M12 6v12M7 12h10" stroke="var(--farbe)" stroke-width="2.5" stroke-linecap="round"/></svg>
-        <div><h3>Diagnostik</h3><p>Gründliche Untersuchung und Besprechung der Befunde im Praxisalltag.</p></div>
-      </div>
-      <div class="leistung">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="16" rx="3" fill="var(--farbe-hell)"/><path d="M8 12l3 3 5-6" stroke="var(--farbe)" stroke-width="2.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-        <div><h3>Vorsorge</h3><p>Untersuchungen im Rahmen der gesetzlichen Vorsorge, nach Absprache.</p></div>
-      </div>
-      <div class="leistung">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 21c-5-4-8-7.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 3.5-3 7-8 11z" fill="var(--farbe-hell)"/><path d="M12 21c-5-4-8-7.5-8-11a4.5 4.5 0 0 1 8-2.8A4.5 4.5 0 0 1 20 10c0 3.5-3 7-8 11z" stroke="var(--farbe)" stroke-width="1.6" fill="none"/></svg>
-        <div><h3>Beratung</h3><p>Zeit für Fragen zu Untersuchungen, Medikation und Alltag.</p></div>
-      </div>
-      <div class="leistung">
-        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="18" rx="3" fill="var(--farbe-hell)"/><path d="M8 8h8M8 12h8M8 16h5" stroke="var(--farbe)" stroke-width="2" stroke-linecap="round"/></svg>
-        <div><h3>Verwaltung &amp; Formales</h3><p>Rezepte, Überweisungen und Atteste während der Sprechzeiten.</p></div>
-      </div>
+  <section class="abschnitt" id="team" aria-labelledby="titel-team">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Team</p>
+      <h2 id="titel-team">Ihre Praxisgemeinschaft</h2>
+      <p>Unsere Praxisgemeinschaft — Namen und Porträts sind Platzhalter und werden später ergänzt.</p>
     </div>
-  </section>
-
-  <section id="team" aria-labelledby="titel-team">
-    <h2 id="titel-team">Team</h2>
-    <p>Unsere Praxisgemeinschaft — Namen und Porträts sind Platzhalter und werden später ergänzt.</p>
-    <div class="team-raster">
+    <div class="team-raster zeigt">
       <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 1"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="31" r="12" fill="var(--farbe)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--farbe)"/></svg>
+        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 1"><circle cx="40" cy="40" r="40" fill="var(--beere-zart)"/><circle cx="40" cy="31" r="12" fill="var(--beere)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--beere)"/></svg>
         <h3>[PLATZHALTER Arztname]</h3>
         <p class="rolle">Facharzt / Fachärztin für [FACHRICHTUNG]</p>
       </div>
       <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 2"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="31" r="12" fill="var(--akzent)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--akzent)"/></svg>
+        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 2"><circle cx="40" cy="40" r="40" fill="var(--beere-zart)"/><circle cx="40" cy="31" r="12" fill="var(--ton)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--ton)"/></svg>
         <h3>[PLATZHALTER Name MFA]</h3>
         <p class="rolle">Medizinische Fachangestellte</p>
       </div>
       <div class="teamkarte">
-        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 3"><circle cx="40" cy="40" r="40" fill="var(--farbe-hell)"/><circle cx="40" cy="31" r="12" fill="var(--farbe-dunkel)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--farbe-dunkel)"/></svg>
+        <svg viewBox="0 0 80 80" role="img" aria-label="Platzhalter-Porträt für Teamfoto 3"><circle cx="40" cy="40" r="40" fill="var(--beere-zart)"/><circle cx="40" cy="31" r="12" fill="var(--beere-tief)"/><path d="M16 72c4-14 15-20 24-20s20 6 24 20" fill="var(--beere-tief)"/></svg>
         <h3>[PLATZHALTER Name MFA 2]</h3>
         <p class="rolle">Praxismanagement</p>
       </div>
     </div>
   </section>
 
-  <section id="sprechzeiten" class="sprechzeiten" aria-labelledby="titel-sprechzeiten">
-    <h2 id="titel-sprechzeiten">Sprechzeiten</h2>
-    <p>Termine bitte telefonisch oder über das Formular unten anfragen. Die Zeiten sind Beispielwerte für diese Vorlage.</p>
-    <table>
-      <caption class="sr-only">Sprechzeiten der Praxis nach Wochentag</caption>
-      <thead>
-        <tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr>
-      </thead>
-      <tbody>
-        <tr><td>Montag</td><td class="uhr">08:00 – 12:00</td><td class="uhr">15:00 – 18:00</td></tr>
-        <tr><td>Dienstag</td><td class="uhr">08:00 – 12:00</td><td class="geschlossen">geschlossen</td></tr>
-        <tr><td>Mittwoch</td><td class="uhr">08:00 – 13:00</td><td class="geschlossen">geschlossen</td></tr>
-        <tr><td>Donnerstag</td><td class="uhr">08:00 – 12:00</td><td class="uhr">15:00 – 18:00</td></tr>
-        <tr><td>Freitag</td><td class="uhr">08:00 – 13:00</td><td class="geschlossen">geschlossen</td></tr>
-        <tr><td>Samstag und Sonntag</td><td class="geschlossen" colspan="2">geschlossen — Notdienst: 116 117, Notfall: 112</td></tr>
-      </tbody>
-    </table>
-    <div class="hinweiskasten">
+  <section class="abschnitt" id="sprechzeiten" aria-labelledby="titel-sprechzeiten">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Sprechzeiten</p>
+      <h2 id="titel-sprechzeiten">Wann wir da sind</h2>
+      <p>Termine bitte telefonisch oder über das Formular unten anfragen. Die Zeiten sind Beispielwerte für diese Vorlage.</p>
+    </div>
+    <div class="tabelle-huelle zeigt">
+      <table class="tabelle">
+        <caption class="sr-only">Sprechzeiten der Praxis nach Wochentag</caption>
+        <thead>
+          <tr><th scope="col">Tag</th><th scope="col">Vormittag</th><th scope="col">Nachmittag</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>Montag</td><td class="uhr">08:00 – 12:00</td><td class="uhr">15:00 – 18:00</td></tr>
+          <tr><td>Dienstag</td><td class="uhr">08:00 – 12:00</td><td class="geschlossen">geschlossen</td></tr>
+          <tr><td>Mittwoch</td><td class="uhr">08:00 – 13:00</td><td class="geschlossen">geschlossen</td></tr>
+          <tr><td>Donnerstag</td><td class="uhr">08:00 – 12:00</td><td class="uhr">15:00 – 18:00</td></tr>
+          <tr><td>Freitag</td><td class="uhr">08:00 – 13:00</td><td class="geschlossen">geschlossen</td></tr>
+          <tr><td>Samstag und Sonntag</td><td class="geschlossen" colspan="2">geschlossen — Notdienst: 116 117, Notfall: 112</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="hinweis zeigt">
       <h3>Hausärztlicher Bereitschaftsdienst</h3>
       <p>Außerhalb der Sprechzeiten erreicht Sie der ärztliche Bereitschaftsdienst unter <strong>116 117</strong>. Bei lebensbedrohlichen Situationen rufen Sie bitte <strong>112</strong>.</p>
     </div>
   </section>
 
-  <section id="anfahrt" class="anfahrt" aria-labelledby="titel-anfahrt">
-    <h2 id="titel-anfahrt" style="flex-basis:100%">Anfahrt und Barrierefreiheit</h2>
-    <div class="anfahrkarte">
-      <h3>So finden Sie uns</h3>
-      <p>Praxis Muster GmbH · Praxis für [FACHRICHTUNG]<br>[PLATZHALTER Straße und Hausnummer]<br>[PLATZHALTER PLZ] Düsseldorf</p>
-      <ul>
-        <li>[PLATZHALTER Haltestelle], [PLATZHALTER Linien] — [PLATZHALTER Gehminuten]</li>
-        <li>[PLATZHALTER Parkmöglichkeiten in der Nähe]</li>
-      </ul>
-      <p>Telefon: <a href="tel:+4900000000000">[Telefonnummer]</a><br>E-Mail: <a href="mailto:[E-Mail-Adresse]">[E-Mail-Adresse]</a></p>
+  <section class="abschnitt" id="anfahrt" aria-labelledby="titel-anfahrt">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Anfahrt</p>
+      <h2 id="titel-anfahrt">Anfahrt und Barrierefreiheit</h2>
     </div>
-    <div class="anfahrkarte">
-      <h3>Barrierefreiheit</h3>
-      <ul>
-        <li>[PLATZHALTER Stufenloser Zugang ja/nein]</li>
-        <li>[PLATZHALTER Aufzug vorhanden ja/nein]</li>
-        <li>[PLATZHALTER Barrierefreier WC-Zugang ja/nein]</li>
-        <li>[PLATZHALTER Rollstuhl-/Kinderwagen-Zugang zum Behandlungszimmer]</li>
-      </ul>
-      <p>Bitte teilen Sie uns bei der Terminanfrage mit, wenn Sie Unterstützung beim Zugang benötigen — das ist keine Gesundheitsangabe, sondern eine organisatorische Mitteilung.</p>
+    <div class="zweispaltig zeigt">
+      <div class="karte">
+        <h3>So finden Sie uns</h3>
+        <p>Praxis Muster GmbH · Praxis für [FACHRICHTUNG]<br>[PLATZHALTER Straße und Hausnummer]<br>[PLATZHALTER PLZ] Düsseldorf</p>
+        <ul>
+          <li>[PLATZHALTER Haltestelle], [PLATZHALTER Linien] — [PLATZHALTER Gehminuten]</li>
+          <li>[PLATZHALTER Parkmöglichkeiten in der Nähe]</li>
+        </ul>
+        <p>Telefon: <a href="tel:+4900000000000">[Telefonnummer]</a><br>E-Mail: <a href="mailto:[E-Mail-Adresse]">[E-Mail-Adresse]</a></p>
+      </div>
+      <div class="karte">
+        <h3>Barrierefreiheit</h3>
+        <ul>
+          <li>[PLATZHALTER Stufenloser Zugang ja/nein]</li>
+          <li>[PLATZHALTER Aufzug vorhanden ja/nein]</li>
+          <li>[PLATZHALTER Barrierefreier WC-Zugang ja/nein]</li>
+          <li>[PLATZHALTER Rollstuhl-/Kinderwagen-Zugang zum Behandlungszimmer]</li>
+        </ul>
+        <p>Bitte teilen Sie uns bei der Terminanfrage mit, wenn Sie Unterstützung beim Zugang benötigen — das ist keine Gesundheitsangabe, sondern eine organisatorische Mitteilung.</p>
+      </div>
     </div>
   </section>
 
-  <section id="fragen" aria-labelledby="titel-fragen">
-    <h2 id="titel-fragen">Häufige Fragen</h2>
-    <details class="faq">
-      <summary>Wie erhalte ich einen Termin?</summary>
-      <p>Am schnellsten über das Formular unten oder telefonisch während der Sprechzeiten. Sie erhalten eine Rückmeldung zur Bestätigung des Terminwunsches.</p>
-    </details>
-    <details class="faq">
-      <summary>Was soll ich zum Termin mitbringen?</summary>
-      <p>Bitte bringen Sie Ihre Versichertenkarte sowie, falls vorhanden, aktuelle Befunde oder einen Medikamentenplan mit.</p>
-    </details>
-    <details class="faq">
-      <summary>Kann ich Rezepte telefonisch anfordern?</summary>
-      <p>Wiederholungsrezepte können Sie während der Sprechzeiten telefonisch anfragen. Die Fertigstellung dauert in der Regel [PLATZHALTER Werktage].</p>
-    </details>
-    <details class="faq">
-      <summary>Gibt es Akutsprechstunden ohne Termin?</summary>
-      <p>[PLATZHALTER: Bitte hier die tatsächliche Regelung der Praxis eintragen.] Im akuten Notfall gilt immer der Notruf 112.</p>
-    </details>
-    <details class="faq">
-      <summary>Wie melde ich mich, wenn ich verhindert bin?</summary>
-      <p>Bitte sagen Sie Termine mindestens [PLATZHALTER Stunden] vorher ab, telefonisch oder per E-Mail. So können wir den Termin an andere vergeben.</p>
-    </details>
+  <section class="abschnitt" id="fragen" aria-labelledby="titel-fragen">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Fragen</p>
+      <h2 id="titel-fragen">Häufige Fragen</h2>
+    </div>
+    <div class="zeigt">
+      <details class="faq">
+        <summary>Wie erhalte ich einen Termin?</summary>
+        <p>Am schnellsten über das Formular unten oder telefonisch während der Sprechzeiten. Sie erhalten eine Rückmeldung zur Bestätigung des Terminwunsches.</p>
+      </details>
+      <details class="faq">
+        <summary>Was soll ich zum Termin mitbringen?</summary>
+        <p>Bitte bringen Sie Ihre Versichertenkarte sowie, falls vorhanden, aktuelle Befunde oder einen Medikamentenplan mit.</p>
+      </details>
+      <details class="faq">
+        <summary>Kann ich Rezepte telefonisch anfordern?</summary>
+        <p>Wiederholungsrezepte können Sie während der Sprechzeiten telefonisch anfragen. Die Fertigstellung dauert in der Regel [PLATZHALTER Werktage].</p>
+      </details>
+      <details class="faq">
+        <summary>Gibt es Akutsprechstunden ohne Termin?</summary>
+        <p>[PLATZHALTER: Bitte hier die tatsächliche Regelung der Praxis eintragen.] Im akuten Notfall gilt immer der Notruf 112.</p>
+      </details>
+      <details class="faq">
+        <summary>Wie melde ich mich, wenn ich verhindert bin?</summary>
+        <p>Bitte sagen Sie Termine mindestens [PLATZHALTER Stunden] vorher ab, telefonisch oder per E-Mail. So können wir den Termin an andere vergeben.</p>
+      </details>
+    </div>
   </section>
 
-  <section id="termin" aria-labelledby="titel-termin">
-    <h2 id="titel-termin">Terminanfrage</h2>
-    <div class="hinweis-datenschutz">
-      <strong>Datenschutzhinweis am Formular:</strong> Bitte senden Sie uns <strong>keine Gesundheitsdaten, Diagnosen oder Beschwerden</strong> über dieses Formular. Es dient nur der Terminorganisation (Kontaktdaten und Wunschtermin). Alles Medizinische besprechen wir im Termin.
+  <section class="abschnitt" id="termin" aria-labelledby="titel-termin">
+    <div class="abschnitt-kopf zeigt">
+      <p class="kicker">Termin</p>
+      <h2 id="titel-termin">Terminanfrage</h2>
     </div>
-    <form class="formular" id="termin-formular" novalidate>
+    <div class="hinweis-datenschutz zeigt">
+      <p><strong>Datenschutzhinweis am Formular:</strong> Bitte senden Sie uns <strong>keine Gesundheitsdaten, Diagnosen oder Beschwerden</strong> über dieses Formular. Es dient nur der Terminorganisation (Kontaktdaten und Wunschtermin). Alles Medizinische besprechen wir im Termin.</p>
+    </div>
+    <form class="formular zeigt" id="termin-formular" novalidate>
       <p class="meldung-ok" id="termin-ok" role="status"></p>
       <p class="meldung-fehler" id="termin-fehler" role="alert"></p>
       <div class="zeile zwei">
@@ -340,10 +444,10 @@ dialog::backdrop{ background:rgba(12,21,20,.65) }
           <small>Bitte nur organisatorische Hinweise — keine Angaben zu Beschwerden oder Erkrankungen.</small>
         </div>
       </div>
-      <div class="zeile">
+      <div class="zeile check-zeile">
         <label for="t-datenschutz">
           <input id="t-datenschutz" name="datenschutz" type="checkbox" required aria-required="true">
-          Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Kontaktdaten zur Terminorganisation einverstanden. <span class="pflicht" aria-hidden="true">*</span>
+          <span>Ich habe die Datenschutzhinweise gelesen und bin mit der Verarbeitung meiner Kontaktdaten zur Terminorganisation einverstanden. <span class="pflicht" aria-hidden="true">*</span></span>
         </label>
       </div>
       <button class="knopf" type="submit">Terminwunsch senden</button>
@@ -449,6 +553,14 @@ document.querySelectorAll("[data-schliessen]").forEach(function (knopf) {
     if (typeof dialog.close === "function") { dialog.close(); }
   });
 });
+// Ergänzung: Hell/Dunkel-Umschalter (Bulma bringt kein JS mit)
+(() => {
+  const wurzel = document.documentElement;
+  wurzel.dataset.theme = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+  document.getElementById("thema").addEventListener("click", () => {
+    wurzel.dataset.theme = wurzel.dataset.theme === "dark" ? "light" : "dark";
+  });
+})();
 </script>
 </body>
 </html>
