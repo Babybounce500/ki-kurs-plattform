@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.151
+Willkommen.
+
+2
+00:00:01.151 --> 00:00:06.680
+In diesem Modul geht es um KI, die direkt mit deinen Kunden spricht und schreibt.
+
+3
+00:00:06.680 --> 00:00:14.940
+Danach lernst du, wie du in KI-Antworten auffindbar wirst und wie du prüfst, ob deine Lösung gut genug und bezahlbar ist.
+
+4
+00:00:16.167 --> 00:00:18.505
+Ein Telefonassistent hat vier Schritte.
+
+5
+00:00:18.505 --> 00:00:28.280
+Er wandelt die Sprache in Text um, ein Modell erkennt das Anliegen, eine Schnittstelle prüft zum Beispiel den Kalender, und die Antwort wird als Stimme ausgegeben.
+
+6
+00:00:28.280 --> 00:00:30.498
+Entscheidend ist die kurze Wartezeit.
+
+7
+00:00:30.498 --> 00:00:33.617
+Schon wenige Sekunden Stille wirken wie ein Abbruch.
+
+8
+00:00:34.833 --> 00:00:38.759
+Beginne mit einem engen Auftrag, etwa Termine vereinbaren.
+
+9
+00:00:38.759 --> 00:00:47.761
+Der Assistent fragt nur das Nötige, prüft freie Zeiten direkt im Kalender, wiederholt Datum und Uhrzeit und schickt eine Bestätigung.
+
+10
+00:00:47.761 --> 00:00:55.003
+Versteht er etwas nicht oder will jemand einen Menschen, leitet er weiter oder nimmt eine Rückrufbitte auf.
+
+11
+00:00:56.233 --> 00:00:59.028
+Sage gleich zu Beginn, dass eine KI spricht.
+
+12
+00:00:59.028 --> 00:01:05.697
+Gespräche heimlich mitzuschneiden ist strafbar, hole deshalb vor jeder Aufzeichnung die Einwilligung ein.
+
+13
+00:01:05.697 --> 00:01:09.635
+Und ausgehende Werbeanrufe brauchen eine vorherige Zustimmung.
+
+14
+00:01:09.635 --> 00:01:16.113
+Mit Gesundheitsdaten oder anderen sensiblen Angaben gehst du nur nach fachlicher Prüfung an den Start.
+
+15
+00:01:17.333 --> 00:01:19.777
+Ein guter Chatbot erfindet nichts.
+
+16
+00:01:19.777 --> 00:01:25.958
+Er antwortet aus deinen eigenen, geprüften Unterlagen, so wie im Modul zu RAG gezeigt.
+
+17
+00:01:25.958 --> 00:01:30.989
+Findet er nichts, sagt er das und bietet den Weg zu einem Menschen an.
+
+18
+00:01:30.989 --> 00:01:38.823
+Preise, Fristen und Zusagen gehören aus einer gepflegten Quelle, denn für falsche Auskünfte kannst du haften.
+
+19
+00:01:40.033 --> 00:01:45.053
+Für automatische Antworten nutzt du die offizielle Business-Plattform von WhatsApp.
+
+20
+00:01:45.053 --> 00:01:47.533
+Du brauchst die Zustimmung der Empfänger.
+
+21
+00:01:47.533 --> 00:01:55.818
+Frei antworten darfst du innerhalb von vierundzwanzig Stunden nach der letzten Nachricht des Kunden, danach nur mit genehmigten Vorlagen.
+
+22
+00:01:55.818 --> 00:02:04.043
+Die Regeln schränken allgemeine KI-Assistenten ein, halte deinen Bot also auf dein Angebot begrenzt und prüfe die aktuellen Bedingungen.
+
+23
+00:02:05.267 --> 00:02:08.824
+Immer mehr Menschen fragen eine KI statt eine Suchmaschine.
+
+24
+00:02:08.824 --> 00:02:15.154
+Damit du dort vorkommen kannst, müssen deine Seiten für die Suchdienste abrufbar und klar aufgebaut sein.
+
+25
+00:02:15.154 --> 00:02:21.545
+Beantworte echte Fragen deiner Kunden in eigenen Abschnitten, mit Zahlen und Erfahrungen, die nur du hast.
+
+26
+00:02:21.545 --> 00:02:24.077
+Eine Platzierung kann niemand garantieren.
+
+27
+00:02:25.300 --> 00:02:26.219
+Miss es selbst.
+
+28
+00:02:26.219 --> 00:02:31.062
+Sammle zehn Fragen, die Kunden stellen, und stelle sie in mehreren KI-Diensten.
+
+29
+00:02:31.062 --> 00:02:36.149
+Notiere, ob du genannt wirst, welche Quellen erscheinen und ob die Angaben stimmen.
+
+30
+00:02:36.149 --> 00:02:40.624
+Schließe die Lücken auf deiner Seite und wiederhole den Test jeden Monat.
+
+31
+00:02:40.624 --> 00:02:43.750
+Die Antworten schwanken, deshalb zählt der Verlauf.
+
+32
+00:02:44.967 --> 00:02:48.365
+Ob dein Assistent gut ist, zeigt nur ein fester Test.
+
+33
+00:02:48.365 --> 00:02:55.673
+Sammle zwanzig bis fünfzig Fälle mit erwarteter Antwort, auch unhöfliche, unklare und solche außerhalb des Themas.
+
+34
+00:02:55.673 --> 00:02:58.622
+Bewerte jede Antwort nach denselben Kriterien.
+
+35
+00:02:58.622 --> 00:03:03.367
+Ändere Prompt oder Modell erst, wenn du denselben Test danach wiederholst.
+
+36
+00:03:04.567 --> 00:03:07.271
+Teste denselben Satz mit mehreren Modellen.
+
+37
+00:03:07.271 --> 00:03:10.604
+Nimm das günstigste, das deine Anforderungen erfüllt.
+
+38
+00:03:10.604 --> 00:03:18.716
+Rechne nicht nur den Preis je Token, sondern die Kosten je erfolgreich gelöstem Fall, inklusive Sprachausgabe und Telefonminuten.
+
+39
+00:03:18.716 --> 00:03:21.987
+Miss die Wartezeit und setze ein Budget mit Warnung.
+
+40
+00:03:23.200 --> 00:03:24.864
+Drei Fragen vor dem Start.
+
+41
+00:03:24.864 --> 00:03:27.935
+Weiß jede Person, dass sie mit einer KI spricht?
+
+42
+00:03:27.935 --> 00:03:30.366
+Kommt sie jederzeit zu einem Menschen?
+
+43
+00:03:30.366 --> 00:03:33.757
+Und besteht dein Assistent die schwierigen Testfälle?
+
+44
+00:03:33.757 --> 00:03:39.260
+Starte klein und prüfe regelmäßig Stichproben, mit so wenig Personendaten wie möglich.
+
+45
+00:03:40.467 --> 00:03:44.447
+Wähle einen engen Fall, zum Beispiel Öffnungszeiten und Termine.
+
+46
+00:03:44.447 --> 00:03:49.423
+Schreibe zwanzig Testfragen mit erwarteter Antwort und prüfe damit zwei Modelle.
+
+47
+00:03:49.423 --> 00:03:51.600
+Verwende nur erfundene Kundendaten.
+
+48
+00:03:51.600 --> 00:03:54.337
+Die Vorlage dafür findest du im Spickzettel.

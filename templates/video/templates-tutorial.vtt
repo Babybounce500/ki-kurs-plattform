@@ -1,0 +1,106 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.739
+Templates sind fertige Webseiten und kleine Apps.
+
+00:00:02.739 --> 00:00:08.050
+Sie sind dein Startpunkt, wenn du etwas Eigenes bauen willst — für dich oder später für Kunden.
+
+00:00:12.000 --> 00:00:15.147
+Die Galerie zeigt neunzehn Vorlagen.
+
+00:00:15.147 --> 00:00:28.170
+Oben steht, was sie sind: Webseiten für Restaurant, Handwerk, Kanzlei, Praxis, Shop und mehr — dazu Apps wie Kanban-Board, CRM, Chat und ein Rechner.
+
+00:00:30.000 --> 00:00:33.571
+Ein ehrlicher Hinweis vorab: Die Vorschau braucht Internet.
+
+00:00:33.571 --> 00:00:37.626
+Die Vorlagen laden ihr Design von einem CDN — einem Server im Netz.
+
+00:00:37.626 --> 00:00:41.379
+Für den echten Betrieb sollte man diese Dateien selbst hosten.
+
+00:00:41.379 --> 00:00:43.800
+Das steht hier nochmal schwarz auf weiß.
+
+00:00:48.000 --> 00:00:50.038
+Ich schaue mir den Onlineshop an.
+
+00:00:50.038 --> 00:00:53.620
+Die Vorschau öffnet sich in einem Fenster mit Leiste oben.
+
+00:00:58.000 --> 00:01:00.515
+Hier laufe ich einmal durch die Seite.
+
+00:01:00.515 --> 00:01:04.023
+Der Shop zeigt Beispieldaten — Becher, Schalen, Deko.
+
+00:01:04.023 --> 00:01:06.869
+Keine echten Produkte, keine echten Preise.
+
+00:01:06.869 --> 00:01:10.840
+Genau dafür sind sie da: Du ersetzt sie durch deine eigenen.
+
+00:01:12.000 --> 00:01:14.149
+Mit Esc schließt das Fenster sofort.
+
+00:01:14.149 --> 00:01:17.610
+So testest du in Ruhe jede Vorlage, die dich interessiert.
+
+00:01:20.000 --> 00:01:23.411
+Noch eine, zum Vergleich: das Handwerker-Beispiel.
+
+00:01:23.411 --> 00:01:26.550
+Andere Branche, anderer Stil, gleiche Technik.
+
+00:01:30.000 --> 00:01:33.436
+Mit den Filtern oben zeigst du nur die Vorlagen eines Frameworks.
+
+00:01:33.436 --> 00:01:35.551
+Für den Anfang kannst du das ignorieren.
+
+00:01:35.551 --> 00:01:37.930
+Später hilft dir der Filter beim Vergleichen.
+
+00:01:46.000 --> 00:01:50.918
+Jetzt das Herzstück: Zu jeder Vorlage gehört der Prompt, mit dem sie entstanden ist.
+
+00:01:50.918 --> 00:01:56.070
+Ich klicke „Prompt kopieren" — und habe den kompletten Bauauftrag in der Zwischenablage.
+
+00:02:00.000 --> 00:02:02.137
+Ich füge ihn in eine Textdatei ein.
+
+00:02:02.137 --> 00:02:11.540
+Du liest hier: welche Rolle die KI spielen soll, welche Abschnitte die Seite braucht, welche Regeln gelten — von Barrierefreiheit bis zu den Platzhaltern.
+
+00:02:16.000 --> 00:02:25.008
+Und so kommt die Vorlage zu dir: Vorlage in neuem Tab öffnen, dann Strg+S — eine einzige HTML-Datei, die alles enthält.
+
+00:02:25.008 --> 00:02:26.370
+Speichern, fertig.
+
+00:02:28.000 --> 00:02:35.697
+Anpassen heißt: Diesen Prompt in eine KI geben und sagen, was anders sein soll — deine Farben, deine Texte, dein Angebot.
+
+00:02:35.697 --> 00:02:40.150
+Die Vorlage in der Galerie ist das Muster, dein Ergebnis das Original.
+
+00:02:42.000 --> 00:02:47.348
+Veröffentlichen heißt: Diese HTML-Datei plus deine Bilder auf einen Webspace legen.
+
+00:02:47.348 --> 00:02:51.537
+Mehr braucht es nicht — kein Datenbankserver, keine Installation.
+
+00:02:51.537 --> 00:02:54.050
+Dazu gibt es im Kurs ein eigenes Modul.
+
+00:02:56.000 --> 00:03:02.597
+Deine Aufgabe: Öffne die Galerie, sieh dir drei Vorlagen in der Vorschau an — zwei Webseiten, eine App.
+
+00:03:02.597 --> 00:03:07.722
+Kopiere den Prompt deiner Lieblingsvorlage und speichere ihn in einer Textdatei.
+
+00:03:07.722 --> 00:03:12.910
+Genau diesen Prompt benutzt du später als Ausgangspunkt für dein eigenes Projekt.

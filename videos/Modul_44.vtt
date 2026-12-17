@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.076
+Willkommen.
+
+2
+00:00:01.076 --> 00:00:13.481
+Dieses Modul bringt vier Fähigkeiten, die im Alltag viel Zeit sparen können: Besprechungen auswerten, gründlich recherchieren, KI Programme bedienen lassen und Modelle auf dem eigenen Rechner betreiben.
+
+3
+00:00:13.481 --> 00:00:16.060
+Zu jedem Punkt lernst du auch die Grenzen.
+
+4
+00:00:17.267 --> 00:00:22.730
+Vor jeder Aufnahme fragst du alle Teilnehmenden und startest erst nach ihrer Zustimmung.
+
+5
+00:00:22.730 --> 00:00:26.455
+Nutze ein freigegebenes Werkzeug und keinen privaten Zugang.
+
+6
+00:00:26.455 --> 00:00:31.236
+Lege fest, wer die Mitschrift sehen darf und wann die Aufnahme gelöscht wird.
+
+7
+00:00:31.236 --> 00:00:34.527
+Bei Beschäftigten kann auch der Betriebsrat mitreden.
+
+8
+00:00:35.733 --> 00:00:39.137
+Verlange vom Modell keine bloße Zusammenfassung.
+
+9
+00:00:39.137 --> 00:00:45.092
+Bitte um drei Listen: Entscheidungen, Aufgaben mit Person und Termin, offene Fragen.
+
+10
+00:00:45.092 --> 00:00:51.119
+Was nicht gesagt wurde, soll das Modell als unbekannt markieren, statt es zu erraten.
+
+11
+00:00:51.119 --> 00:00:56.153
+Vor dem Versand prüft jemand, der dabei war, Namen, Zahlen und Termine.
+
+12
+00:00:57.367 --> 00:01:04.834
+Sage dem Modell, für wen die Übersetzung ist, welchen Ton sie haben soll und welche Begriffe fest sind.
+
+13
+00:01:04.834 --> 00:01:08.894
+Zahlen, Namen und Verneinungen kontrollierst du gezielt.
+
+14
+00:01:08.894 --> 00:01:15.057
+Verträge und andere verbindliche Texte prüft ein Mensch mit Sprach- und Fachkenntnis.
+
+15
+00:01:16.267 --> 00:01:21.796
+Deep Research sucht in mehreren Schritten und schreibt einen Bericht mit Verweisen.
+
+16
+00:01:21.796 --> 00:01:32.655
+Gute Ergebnisse brauchen einen klaren Auftrag: Welche Frage, welcher Zeitraum, welche Quellen zählen, und was soll ausdrücklich als unsicher gekennzeichnet werden.
+
+17
+00:01:32.655 --> 00:01:35.587
+Der Bericht ist ein Entwurf, kein Gutachten.
+
+18
+00:01:36.800 --> 00:01:39.394
+Ein Verweis ist noch kein Beleg.
+
+19
+00:01:39.394 --> 00:01:42.555
+Öffne die Quelle und suche die Aussage.
+
+20
+00:01:42.555 --> 00:01:49.446
+Bevorzuge das Original, also Gesetz, Behörde oder Herstellerdokumentation, vor Blogs.
+
+21
+00:01:49.446 --> 00:01:51.067
+Achte auf das Datum.
+
+22
+00:01:51.067 --> 00:01:58.930
+Alles, woran Geld, Recht oder Gesundheit hängt, belegst du mit einer zweiten unabhängigen Quelle.
+
+23
+00:02:00.133 --> 00:02:02.868
+Manche Agenten bedienen Programme wie ein Mensch.
+
+24
+00:02:02.868 --> 00:02:05.379
+Sie lesen den Bildschirm, klicken und tippen.
+
+25
+00:02:05.379 --> 00:02:12.187
+Das hilft bei wiederkehrenden Abläufen, für die es keine Schnittstelle gibt, etwa beim Übertragen von Daten in ein Portal.
+
+26
+00:02:12.187 --> 00:02:16.093
+Gibt es eine Schnittstelle, ist sie meist schneller und zuverlässiger.
+
+27
+00:02:17.300 --> 00:02:21.913
+Gib dem Agenten ein eigenes Browserprofil ohne deine privaten Zugänge.
+
+28
+00:02:21.913 --> 00:02:23.692
+Beobachte die ersten Läufe.
+
+29
+00:02:23.692 --> 00:02:27.053
+Vor dem Senden, Bezahlen und Löschen fragt er dich.
+
+30
+00:02:27.053 --> 00:02:32.061
+Webseiten können versteckte Anweisungen enthalten, die den Agenten umlenken.
+
+31
+00:02:32.061 --> 00:02:37.860
+Und beachte die Nutzungsbedingungen der Seiten, denn nicht jede erlaubt Automatisierung.
+
+32
+00:02:39.067 --> 00:02:45.702
+Mit Werkzeugen wie Ollama läuft ein offenes Modell auf deinem Rechner, die Eingaben verlassen ihn dann nicht.
+
+33
+00:02:45.702 --> 00:02:49.780
+Die Größe des Modells hängt von Arbeitsspeicher und Grafikkarte ab.
+
+34
+00:02:49.780 --> 00:02:53.006
+Kleine Modelle sind schwächer als die großen Dienste.
+
+35
+00:02:53.006 --> 00:02:58.607
+Lies die Lizenz, und achte auf Modellnamen mit Cloud-Zusatz, denn diese rechnen nicht lokal.
+
+36
+00:02:59.833 --> 00:03:02.266
+Entscheide nach Daten und Schwierigkeit.
+
+37
+00:03:02.266 --> 00:03:09.441
+Vertrauliche und einfache Aufgaben passen gut auf ein lokales Modell, anspruchsvolle eher zu einem Dienst mit Vertrag.
+
+38
+00:03:09.441 --> 00:03:11.751
+Prüfe beides mit denselben Testfällen.
+
+39
+00:03:11.751 --> 00:03:20.203
+Lokal heißt nicht automatisch sicher: Gerät, Zugriffe und Netz müssen geschützt sein, und der Modellserver gehört nicht offen ins Internet.
+
+40
+00:03:21.433 --> 00:03:23.306
+Drei Fragen für den Alltag.
+
+41
+00:03:23.306 --> 00:03:25.804
+Durften diese Daten in das Werkzeug?
+
+42
+00:03:25.804 --> 00:03:28.371
+Ist die wichtige Aussage nachgeprüft?
+
+43
+00:03:28.371 --> 00:03:32.602
+Und hat ein Mensch zugestimmt, bevor etwas das Haus verlässt?
+
+44
+00:03:32.602 --> 00:03:35.793
+Beantwortest du eine davon mit Nein, halte an.
+
+45
+00:03:39.200 --> 00:03:44.155
+Schreibe ein kurzes erfundenes Gespräch und lass daraus die drei Listen erstellen.
+
+46
+00:03:44.155 --> 00:03:47.600
+Stelle eine Recherchefrage und prüfe drei Quellen selbst.
+
+47
+00:03:47.600 --> 00:03:52.857
+Wenn dein Rechner es schafft, gib dieselbe Aufgabe einem lokalen Modell und vergleiche.
+
+48
+00:03:52.857 --> 00:03:54.670
+Halte fest, was wo besser war.
