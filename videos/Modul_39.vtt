@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.679
+Willkommen zum Modul über Schnittstellen zu Sprachmodellen.
+
+2
+00:00:03.679 --> 00:00:12.180
+Du lernst, wie ein eigenes Programm mit einem Modell spricht, warum sich die großen Anbieter dabei sehr ähnlich sind und wie du deinen Schlüssel schützt.
+
+3
+00:00:12.180 --> 00:00:15.070
+Den Code findest du im Spickzettel am Ende des PDFs.
+
+4
+00:00:16.300 --> 00:00:19.153
+Eine API ist eine Steckdose für Programme.
+
+5
+00:00:19.153 --> 00:00:25.878
+Statt in einem Chatfenster zu tippen, schickt dein Programm den Text an eine Adresse des Anbieters.
+
+6
+00:00:25.878 --> 00:00:31.176
+Zurück kommt ein strukturierter Datensatz, aus dem du die Antwort herausliest.
+
+7
+00:00:31.176 --> 00:00:36.610
+Bezahlt wird nach Tokens, das sind Textstücke, getrennt für Eingabe und Ausgabe.
+
+8
+00:00:37.833 --> 00:00:39.330
+Vier Schritte reichen.
+
+9
+00:00:39.330 --> 00:00:43.887
+Erstens ein Konto beim Anbieter, und setz sofort ein Ausgabenlimit.
+
+10
+00:00:43.887 --> 00:00:46.200
+Zweitens einen Schlüssel erzeugen.
+
+11
+00:00:46.200 --> 00:00:54.975
+Drittens den Schlüssel in einer Umgebungsvariable speichern, niemals direkt im Code und niemals in einem öffentlichen Repository.
+
+12
+00:00:54.975 --> 00:00:57.083
+Viertens ein kurzer Testaufruf.
+
+13
+00:00:58.300 --> 00:01:01.789
+Alle großen Anbieter arbeiten nach demselben Muster.
+
+14
+00:01:01.789 --> 00:01:11.519
+Du brauchst eine Adresse, einen Ausweis in der Kopfzeile, den Modellnamen mit deiner Nachricht und eine Zeile, die den Text aus der Antwort holt.
+
+15
+00:01:11.519 --> 00:01:16.350
+Wer das einmal verstanden hat, wechselt den Anbieter in wenigen Minuten.
+
+16
+00:01:17.567 --> 00:01:20.510
+OpenAI und Mistral sind sich am ähnlichsten.
+
+17
+00:01:20.510 --> 00:01:27.735
+Beide verstehen dasselbe Format für Chatnachrichten, und der Schlüssel steht in der Kopfzeile Authorization.
+
+18
+00:01:27.735 --> 00:01:32.753
+Beim Wechsel änderst du nur die Adresse, den Schlüssel und den Modellnamen.
+
+19
+00:01:32.753 --> 00:01:36.767
+OpenAI bietet daneben die neuere Schnittstelle Responses an.
+
+20
+00:01:38.000 --> 00:01:40.530
+Anthropic und Google weichen leicht ab.
+
+21
+00:01:40.530 --> 00:01:52.403
+Bei Anthropic heißt der Weg messages, der Schlüssel steht in der Kopfzeile x api key, dazu kommt eine Versionsangabe, und du musst festlegen, wie lang die Antwort höchstens sein darf.
+
+22
+00:01:52.403 --> 00:01:56.360
+Bei Google Gemini steht der Modellname direkt in der Adresse.
+
+23
+00:01:57.567 --> 00:02:01.730
+Modellnamen und Preise ändern sich oft, deshalb nennen wir hier keine.
+
+24
+00:02:01.730 --> 00:02:06.547
+Beginne mit einem kleinen Modell und wechsle nur, wenn die Qualität nicht reicht.
+
+25
+00:02:06.547 --> 00:02:08.094
+Begrenze die Antwortlänge.
+
+26
+00:02:08.094 --> 00:02:11.602
+In jeder Antwort steht, wie viele Tokens verbraucht wurden.
+
+27
+00:02:11.602 --> 00:02:14.517
+Schau dir das an, bevor du etwas veröffentlichst.
+
+28
+00:02:15.733 --> 00:02:17.285
+Jetzt der wichtigste Punkt.
+
+29
+00:02:17.285 --> 00:02:20.043
+Alles, was im Browser läuft, kann jeder ansehen.
+
+30
+00:02:20.043 --> 00:02:25.789
+Steht dein Schlüssel im Code deiner Webseite, kann ihn jeder kopieren und auf deine Kosten benutzen.
+
+31
+00:02:25.789 --> 00:02:27.915
+Das passiert auch bei kleinen Seiten.
+
+32
+00:02:27.915 --> 00:02:30.213
+Deshalb braucht es eine Zwischenstation.
+
+33
+00:02:31.433 --> 00:02:35.797
+Ein Proxy ist ein kleiner Server zwischen deiner Seite und dem Anbieter.
+
+34
+00:02:35.797 --> 00:02:37.857
+Der Browser schickt nur die Frage.
+
+35
+00:02:37.857 --> 00:02:43.251
+Der Proxy kennt den Schlüssel, ruft den Anbieter auf und gibt nur den Antworttext zurück.
+
+36
+00:02:43.251 --> 00:02:45.553
+Der Schlüssel verlässt den Server nie.
+
+37
+00:02:46.767 --> 00:02:51.525
+Für den Proxy genügt eine Serverfunktion, zum Beispiel ein Cloudflare Worker.
+
+38
+00:02:51.525 --> 00:02:54.492
+Den Schlüssel hinterlegst du dort als Geheimnis.
+
+39
+00:02:54.492 --> 00:03:01.660
+Im Code legst du fest, welche Domain anfragen darf, welches Modell benutzt wird und wie lang eine Eingabe sein darf.
+
+40
+00:03:01.660 --> 00:03:05.307
+Deine Webseite ruft danach nur noch diese eine Adresse auf.
+
+41
+00:03:06.533 --> 00:03:09.535
+Ein Proxy ohne Regeln verlagert das Problem nur.
+
+42
+00:03:09.535 --> 00:03:14.601
+Die Prüfung der Domain hält Fremde nicht sicher ab, denn sie lässt sich fälschen.
+
+43
+00:03:14.601 --> 00:03:20.417
+Für echte Nutzer brauchst du eine Anmeldung, eine Begrenzung je Person und ein Ausgabenlimit.
+
+44
+00:03:20.417 --> 00:03:26.483
+Und personenbezogene Daten gehören erst hinein, wenn Vertrag und Datenschutzhinweis geklärt sind.
+
+45
+00:03:27.700 --> 00:03:32.027
+Deine Aufgabe: Mach einen ersten Aufruf mit dem Code aus dem Spickzettel.
+
+46
+00:03:32.027 --> 00:03:35.346
+Schick dann denselben Auftrag an einen zweiten Anbieter.
+
+47
+00:03:35.346 --> 00:03:38.547
+Vergleiche Qualität, Wartezeit und verbrauchte Tokens.
+
+48
+00:03:38.547 --> 00:03:43.170
+Danach weißt du aus eigener Erfahrung, welches Modell zu deiner Aufgabe passt.
