@@ -63,10 +63,38 @@ th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:
   <div id="kopiebox" hidden><textarea id="kopie" readonly></textarea></div>
 </div>
 
-<h1>Anfrage: Kurs plus persönliche Begleitung</h1>
+<h1>Anfrage: Welches Paket passt?</h1>
 <p class="sub">Der Fragebogen ist die erste Stufe: Wir lesen Ihre Antworten vor dem Gespräch, damit das Gespräch zu Ihrer Situation passt, statt allgemein zu bleiben. Ausfüllen dauert etwa fünf Minuten.</p>
 
 <form id="fb" data-endpoint="" novalidate>
+
+<fieldset>
+  <legend>Zuerst: Was suchen Sie?</legend>
+
+  <label>Für wen? <span class="req">*</span></label>
+  <label class="check"><input type="radio" name="kunde" value="Privatperson" required><span>Für mich als Privatperson</span></label>
+  <label class="check"><input type="radio" name="kunde" value="Unternehmen"><span>Für mein Unternehmen</span></label>
+
+  <label>Wer soll umsetzen? <span class="req">*</span></label>
+  <label class="check"><input type="radio" name="weg" value="diy" required><span><strong>Ich mache es selbst</strong> (Do it yourself): Selbstlernkurs, 1.174,53 € inkl. MwSt.</span></label>
+  <label class="check b2b"><input type="radio" name="weg" value="beratung"><span><strong>Wir setzen um, Sie beraten uns:</strong> 9.870 € netto</span></label>
+  <label class="check b2b"><input type="radio" name="weg" value="mit"><span><strong>Gemeinsam entwickeln</strong> (Done with you): ab 14.870 € netto</span></label>
+  <label class="check b2b"><input type="radio" name="weg" value="fuer"><span><strong>Sie entwickeln für uns</strong> (Done for you): ab 19.870 € netto</span></label>
+  <label class="check b2b"><input type="radio" name="weg" value="workshop"><span><strong>Praxistag vor Ort,</strong> 6 Stunden: 2.870 € netto</span></label>
+
+  <div class="b2b">
+  <label for="groesse">Wie viele Personen sollen mitmachen?</label>
+  <select id="groesse" name="groesse">
+    <option value="">Bitte wählen</option><option>1 bis 5</option><option>6 bis 12</option><option>13 bis 50</option><option>mehr als 50</option>
+  </select>
+  </div>
+
+  <label for="start">Wann wollen Sie anfangen? <span class="req">*</span></label>
+  <select id="start" name="start" required>
+    <option value="">Bitte wählen</option><option>Sofort</option><option>In 1 bis 3 Monaten</option><option>Später, ich informiere mich</option>
+  </select>
+  <p class="hint">Alle Preise sind bis 17. März 2027 gültig. <a href="../preise/index.html">Zur Preisliste</a></p>
+</fieldset>
 
 <fieldset>
   <legend>1. Sie und Ihr Unternehmen</legend>
@@ -74,9 +102,9 @@ th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:
   <label for="name">Vor- und Nachname <span class="req">*</span></label>
   <input type="text" id="name" name="name" autocomplete="name" required>
 
-  <label for="firma">Ihre Rolle und Ihr Unternehmen (kurz) <span class="req">*</span></label>
+  <div class="b2b"><label for="firma">Ihre Rolle und Ihr Unternehmen (kurz) <span class="req">*</span></label>
   <input type="text" id="firma" name="firma" placeholder="z. B. Geschäftsführung, Musterbau GmbH, 40 Mitarbeitende" required>
-  <p class="hint">Damit wir prüfen können, ob unsere Begleitung zu Ihrem Feld passt. In einigen Bereichen (zum Beispiel Coaching, klassische Beratung, Agenturdienstleistungen) bieten wir sie aus vertraglichen Gründen nicht an.</p>
+  <p class="hint">Damit wir prüfen können, ob unsere Begleitung zu Ihrem Feld passt. In einigen Bereichen (zum Beispiel Coaching, klassische Beratung, Agenturdienstleistungen) bieten wir sie aus vertraglichen Gründen nicht an.</p></div>
 
   <label for="mail">E-Mail <span class="req">*</span></label>
   <input type="email" id="mail" name="mail" autocomplete="email" required>
@@ -113,7 +141,7 @@ th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:
   </select>
 </fieldset>
 
-<fieldset>
+<fieldset class="b2b">
   <legend>4. Ihre Projekte — daran setzen wir an</legend>
 
   <label for="projekt">An welchem Projekt oder Thema in Ihrem Unternehmen wollen Sie mit KI anfangen? <span class="req">*</span></label>
@@ -125,7 +153,7 @@ th,td{border-bottom:1px solid #3b4358;padding:7px 6px;text-align:right}th{color:
   <label class="check"><input type="radio" name="format" value="zusehen"><span>Vielleicht, ich möchte erst sehen, wie das abläuft.</span></label>
   <label class="check"><input type="radio" name="format" value="rueckfragen"><span>Ich habe vorher Rückfragen.</span></label>
 
-  <label>Das Paket hat einen Festpreis und einen festen, vorab beschriebenen Umfang (Übergabe inklusive Quellcode, Abnahme erst nach Ihrem Test). Passt das für Sie? <span class="req">*</span></label>
+  <label>Jedes Paket hat einen Festpreis und einen vorab schriftlich beschriebenen Umfang. Passt das für Sie? <span class="req">*</span></label>
   <label class="check"><input type="radio" name="paket" value="ja" required><span>Ja, Festpreis mit festem Umfang passt zu uns.</span></label>
   <label class="check"><input type="radio" name="paket" value="teilweise"><span>Grundsätzlich ja, ich habe Rückfragen dazu.</span></label>
   <label class="check"><input type="radio" name="paket" value="unklar"><span>Ich weiß es noch nicht genau.</span></label>
@@ -160,11 +188,32 @@ Die Seite liegt auf GitHub Pages; dabei wird Ihre IP-Adresse technisch verarbeit
 <script>
 (function(){
   var f=document.getElementById('fb'),err=document.getElementById('err'),ok=document.getElementById('ok'),oktext=document.getElementById('oktext');
+  var PAKETE={diy:'Selbstlernkurs (Do it yourself), 1.174,53 € inkl. MwSt.',beratung:'Team mit Beratung, 9.870 € netto',
+    mit:'Gemeinsame Entwicklung (Done with you), ab 14.870 € netto',fuer:'Komplette Entwicklung (Done for you), ab 19.870 € netto',
+    workshop:'KI-Praxistag vor Ort, 2.870 € netto'};
+  function wahl(n){var e=f.querySelector('input[name="'+n+'"]:checked');return e?e.value:'';}
+  function anpassen(){
+    var privat=wahl('kunde')==='Privatperson';
+    f.querySelectorAll('.b2b').forEach(function(box){
+      box.style.display=privat?'none':'';
+      box.querySelectorAll('input,select,textarea').forEach(function(x){x.disabled=privat;});
+      if(box.tagName==='FIELDSET')box.disabled=privat;
+    });
+    if(privat)f.querySelector('input[name="weg"][value="diy"]').checked=true;
+  }
+  f.addEventListener('change',anpassen);
+  var vor=new URLSearchParams(location.search).get('paket');
+  if(PAKETE[vor]){
+    f.querySelector('input[name="weg"][value="'+vor+'"]').checked=true;
+    f.querySelector('input[name="kunde"][value="'+(vor==='diy'?'Privatperson':'Unternehmen')+'"]').checked=true;
+    anpassen();
+  }
   function clearBad(){f.querySelectorAll('.bad').forEach(function(e){e.classList.remove('bad')});err.classList.remove('show');}
   function check(){
     var bad=[];clearBad();
     var req=f.querySelectorAll('[required]');
     req.forEach(function(el){
+      if(el.disabled||el.closest('fieldset[disabled]'))return;
       var val=(el.type==='checkbox')?el.checked:el.value.trim();
       if(el.type==='radio'){var group=f.querySelector('input[name="'+el.name+'"]:checked');if(!group){bad.push(el);}}
       else if(!val){bad.push(el);}
@@ -180,6 +229,8 @@ Die Seite liegt auf GitHub Pages; dabei wird Ihre IP-Adresse technisch verarbeit
     var d=new FormData(f),zeilen=[];
     d.delete('dsgvo');
     d.forEach(function(v,k){if(v)zeilen.push(k+': '+v);});
+    var paket=PAKETE[d.get('weg')];
+    zeilen.unshift('Kategorie: '+paket,'');
     var text=zeilen.join('\n');
     var endpoint=f.getAttribute('data-endpoint');
     if(endpoint){
@@ -190,7 +241,7 @@ Die Seite liegt auf GitHub Pages; dabei wird Ihre IP-Adresse technisch verarbeit
     }else{
       var an='daniel@domusaurea.tech';
       document.getElementById('kopie').value=text;document.getElementById('kopiebox').hidden=false;
-      location.href='mailto:'+an+'?subject='+encodeURIComponent('Anfrage Kurs plus Begleitung')+'&body='+encodeURIComponent(text);
+      location.href='mailto:'+an+'?subject='+encodeURIComponent('Anfrage: '+paket)+'&body='+encodeURIComponent(text);
       zeige('Ihr E-Mail-Programm sollte sich mit einer vorbereiteten Anfrage geöffnet haben. Bitte absenden. Falls nicht oder falls Text fehlt: Kopieren Sie den Text unten und senden Sie ihn an '+an+'.');
     }
   });
