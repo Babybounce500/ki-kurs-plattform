@@ -1,0 +1,405 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.311
+Ein kleines Bildungsunternehmen bekommt täglich Fragen zu Anmeldung, Rechnungen und Kurszugang.
+
+2
+00:00:06.311 --> 00:00:15.085
+Statt mit „Mach alles“ zu beginnen, wählen wir einen eng begrenzten Agenten: Er sucht freigegebene Hilfeartikel und formuliert einen Entwurf.
+
+3
+00:00:15.085 --> 00:00:16.330
+Er versendet nichts.
+
+4
+00:00:16.330 --> 00:00:20.250
+So sehen wir, wo ein Agent hilft und wo ein Mensch entscheidet.
+
+5
+00:00:21.467 --> 00:00:25.895
+Bei einer Kursbuchung soll immer zuerst die Anmeldung geprüft werden.
+
+6
+00:00:25.895 --> 00:00:28.591
+Dieser feste Teil passt in einen Workflow.
+
+7
+00:00:28.591 --> 00:00:35.780
+Ob die Frage danach in die Anleitung zu Zahlung oder Zugang gehört, kann ein Agent anhand des Texts entscheiden.
+
+8
+00:00:35.780 --> 00:00:38.604
+Die Freigabe vor einer Änderung bleibt fest.
+
+9
+00:00:38.604 --> 00:00:42.327
+So kombinierst du Flexibilität mit vorhersehbaren Grenzen.
+
+10
+00:00:43.533 --> 00:00:47.269
+Stell dir eine Kollegin vor, die Kursfragen vorsortiert.
+
+11
+00:00:47.269 --> 00:00:53.873
+Das Modell liest die Anfrage; die Anweisung sagt, dass nur freigegebene Antworten verwendet werden.
+
+12
+00:00:53.873 --> 00:00:56.874
+Ein Suchwerkzeug holt die passende Anleitung.
+
+13
+00:00:56.874 --> 00:01:00.210
+Der Zustand hält fest, was bereits gefunden wurde.
+
+14
+00:01:00.210 --> 00:01:06.813
+Eine Schleife entscheidet: weiter suchen, Entwurf erstellen oder wegen fehlender Grundlage stoppen.
+
+15
+00:01:08.033 --> 00:01:11.702
+Eine Mitarbeiterin meldet „Ich komme nicht in den Kurs“.
+
+16
+00:01:11.702 --> 00:01:18.975
+Lege vorab fest, welche Angaben nötig sind, etwa Fehlermeldung und Kursname, und welche nicht gebraucht werden.
+
+17
+00:01:18.975 --> 00:01:22.448
+Der Agent soll einen belegten Antwortentwurf liefern.
+
+18
+00:01:22.448 --> 00:01:28.803
+Fehlt die passende Anleitung oder ist der Fall persönlich, gibt er ihn an das Serviceteam weiter.
+
+19
+00:01:30.033 --> 00:01:38.963
+Für eine erste Version genügen häufig zwei Werkzeuge: eine freigegebene Anleitung suchen und einen Antwortentwurf vorbereiten.
+
+20
+00:01:38.963 --> 00:01:43.002
+Das Suchwerkzeug darf lesen, aber keine Kursdaten ändern.
+
+21
+00:01:43.002 --> 00:01:47.608
+Der Entwurf bleibt sichtbar im System, bis eine Person ihn prüft.
+
+22
+00:01:47.608 --> 00:01:54.553
+Ein klarer Werkzeugvertrag macht leichter erkennbar, welche Daten hineingehen und was zurückkommt.
+
+23
+00:01:55.767 --> 00:01:58.574
+Eine Anfrage kann mehrere Themen enthalten.
+
+24
+00:01:58.574 --> 00:02:02.360
+Der Agent prüft zuerst, ob es um Zugang oder Zahlung geht.
+
+25
+00:02:02.360 --> 00:02:07.778
+Dann sucht er gezielt im passenden Abschnitt statt das ganze Archiv zu durchsuchen.
+
+26
+00:02:07.778 --> 00:02:14.829
+Danach liest er den Treffer: Passt er zur Frage, reicht er für einen Entwurf, oder muss das Team übernehmen?
+
+27
+00:02:14.829 --> 00:02:19.007
+Jeder Schritt hinterlässt einen nachvollziehbaren Zwischenstand.
+
+28
+00:02:20.233 --> 00:02:24.460
+Die Antwort auf eine Kursfrage braucht meist kein Team aus Agenten.
+
+29
+00:02:24.460 --> 00:02:27.046
+Ein Suchschritt und eine Prüfung reichen.
+
+30
+00:02:27.046 --> 00:02:34.616
+Bei einem umfangreichen Handbuch könnte eine Rolle Kapitel entwerfen und eine andere Quellen und Vollständigkeit prüfen.
+
+31
+00:02:34.616 --> 00:02:43.573
+Planung, Werkzeugnutzung und Reflexion sind Bausteine, keine Pflichtliste: Wähle nur das Muster, das den konkreten Fehler wirklich verringert.
+
+32
+00:02:44.800 --> 00:02:50.617
+Ein Agent merkt sich innerhalb einer Anfrage, dass er bereits die Zugangsanleitung geprüft hat.
+
+33
+00:02:50.617 --> 00:02:51.841
+Das ist Laufzustand.
+
+34
+00:02:51.841 --> 00:02:58.821
+Eine dauerhaft gespeicherte Vorliebe wäre dagegen Gedächtnis und braucht einen klaren Zweck sowie eine Löschregel.
+
+35
+00:02:58.821 --> 00:03:06.720
+Für eine einfache Kursauskunft ist langfristiges Speichern oft unnötig; halte nur fest, was der nächste Schritt wirklich braucht.
+
+36
+00:03:07.933 --> 00:03:13.843
+Ein Antwortentwurf klingt höflich, nennt aber eine Frist, die in der Anleitung nicht steht.
+
+37
+00:03:13.843 --> 00:03:19.429
+Eine Prüfinstanz kontrolliert deshalb Quelle, Fragebezug und fehlende Punkte getrennt.
+
+38
+00:03:19.429 --> 00:03:23.520
+Sie darf den Entwurf zurückweisen oder als ungeklärt markieren.
+
+39
+00:03:23.520 --> 00:03:31.703
+Eine zweite Modellmeinung ist kein Beweis; belastbar wird die Prüfung erst mit konkreten Dokumentstellen und klaren Kriterien.
+
+40
+00:03:32.933 --> 00:03:38.689
+Der Agent darf eine Antwort vorbereiten, aber keine Nachricht an Kundinnen und Kunden senden.
+
+41
+00:03:38.689 --> 00:03:44.631
+Bei einem Zeitüberschreiten versucht er nicht endlos weiter, sondern zeigt den bisherigen Stand.
+
+42
+00:03:44.631 --> 00:03:48.530
+Ein Versand oder eine Änderung am Konto wartet auf eine Person.
+
+43
+00:03:48.530 --> 00:03:55.523
+Solche Grenzen reduzieren mögliche Folgen eines falschen Tool-Aufrufs, ohne den nützlichen Entwurf zu verhindern.
+
+44
+00:03:56.733 --> 00:04:05.728
+Im Claude-Code-Beispiel ergänzt ein Skill eine wiederkehrende Arbeitsweise, während MCP eine Verbindung zu einem externen Dienst bereitstellt.
+
+45
+00:04:05.728 --> 00:04:11.809
+Ein Hook reagiert auf ein Ereignis; ein Subagent bearbeitet eine Teilaufgabe in eigenem Kontext.
+
+46
+00:04:11.809 --> 00:04:14.976
+Ein Plugin kann mehrere Erweiterungsarten bündeln.
+
+47
+00:04:14.976 --> 00:04:21.183
+Andere Plattformen verwenden teils andere Namen, deshalb immer die jeweilige Dokumentation prüfen.
+
+48
+00:04:22.400 --> 00:04:26.304
+Ein Team findet einen Browser-Skill, der Formulare ausfüllen kann.
+
+49
+00:04:26.304 --> 00:04:32.810
+Vor dem Einsatz prüft es Herkunft, Dateien und Berechtigungen und testet ihn in einer ungefährlichen Umgebung.
+
+50
+00:04:32.810 --> 00:04:35.648
+Danach wird nur eine Änderung zugleich bewertet.
+
+51
+00:04:35.648 --> 00:04:41.977
+Wenn der Skill keinen messbaren Vorteil bringt oder mehr Zugriff verlangt als nötig, bleibt er deaktiviert.
+
+52
+00:04:41.977 --> 00:04:45.230
+Beliebte Repositories sind keine automatische Freigabe.
+
+53
+00:04:46.433 --> 00:04:55.410
+Ein Team testet die Frage zum Kurszugang, eine mehrdeutige Zahlungsfrage und eine Anfrage, deren Antwort nicht in den freigegebenen Unterlagen steht.
+
+54
+00:04:55.410 --> 00:05:01.555
+Im Trace sieht es, welches Werkzeug der Agent aufgerufen hat und an welcher Stelle die Antwort abwich.
+
+55
+00:05:01.555 --> 00:05:08.483
+So kann es eine schlechte Suche von einer unklaren Anweisung unterscheiden, statt am Prompt auf Verdacht zu drehen.
+
+56
+00:05:09.700 --> 00:05:12.248
+Die Suche liefert keinen passenden Artikel.
+
+57
+00:05:12.248 --> 00:05:17.938
+Der Agent soll dann nicht aus allgemeinem Wissen eine scheinbar verbindliche Kursregel erfinden.
+
+58
+00:05:17.938 --> 00:05:22.146
+Bei einem vorübergehenden Suchfehler darf er begrenzt erneut versuchen.
+
+59
+00:05:22.146 --> 00:05:24.812
+Ist die Eingabe unvollständig, fragt er nach.
+
+60
+00:05:24.812 --> 00:05:29.850
+Bleibt die Grundlage unklar, übergibt er mit dem bisherigen Stand an das Serviceteam.
+
+61
+00:05:31.067 --> 00:05:35.340
+Wir testen den Ablauf mit einer erfundenen Nachricht zur Kursanmeldung.
+
+62
+00:05:35.340 --> 00:05:41.057
+Der Agent sucht nur in freigegebenen Hilfetexten und erstellt einen Entwurf mit Quellenhinweis.
+
+63
+00:05:41.057 --> 00:05:45.811
+Eine zweite Prüfung kontrolliert, ob die Anleitung die Antwort wirklich stützt.
+
+64
+00:05:45.811 --> 00:05:50.686
+Erst die zuständige Person entscheidet, ob der Text angepasst und versendet wird.
+
+65
+00:05:50.686 --> 00:05:54.237
+Der Ablauf ändert keine Konten und versendet nichts selbst.
+
+66
+00:05:55.467 --> 00:06:00.443
+Kannst du in einem Satz sagen, was der Agent liefern soll und was er nicht darf?
+
+67
+00:06:00.443 --> 00:06:04.735
+Welche freigegebenen Quelle nutzt er, und wer prüft externe Aktionen?
+
+68
+00:06:04.735 --> 00:06:09.338
+Woran erkennt das Team eine falsche Antwort, und wie stoppt es den Ablauf?
+
+69
+00:06:09.338 --> 00:06:16.367
+Wenn eine dieser Fragen offen bleibt, ist der nächste Schritt nicht mehr Autonomie, sondern ein klarerer Prozess.
+
+70
+00:06:17.567 --> 00:06:27.814
+Für einen Agenten, der später in eine Webanwendung gehört, ist TypeScript oft der pragmatische Start: UI, API und Tool-Schemas liegen in derselben Sprache.
+
+71
+00:06:27.814 --> 00:06:32.905
+Nutzt dein Team bereits Python für Dokumente oder Datenpipelines, bleib dort.
+
+72
+00:06:32.905 --> 00:06:38.327
+Die beste Wahl ist meist der Stack, den ihr testen, betreiben und verstehen könnt.
+
+73
+00:06:39.533 --> 00:06:45.329
+Replit Agent und Claude Code sind Werkzeuge zum Entwickeln deines Projekts.
+
+74
+00:06:45.329 --> 00:06:53.598
+Ein Agenten-SDK läuft dagegen später in deiner eigenen Anwendung und steuert Modell, Tools und Laufzustand.
+
+75
+00:06:53.598 --> 00:06:59.163
+Für TypeScript passen etwa das OpenAI Agents SDK oder das Vercel AI SDK.
+
+76
+00:06:59.163 --> 00:07:04.340
+In Python kannst du OpenAI Agents SDK oder Claude Agent SDK prüfen.
+
+77
+00:07:04.340 --> 00:07:05.963
+Starte mit einem SDK.
+
+78
+00:07:07.167 --> 00:07:15.122
+Schreib nicht: „Bau mir einen autonomen Support-Agenten.“ Bitte den Coding-Assistenten zuerst um einen kurzen Plan.
+
+79
+00:07:15.122 --> 00:07:20.726
+Nenne danach Ziel, betroffene Dateien, erlaubte Werkzeuge und Abbruchbedingungen.
+
+80
+00:07:20.726 --> 00:07:28.059
+Vereinbare, wie Erfolg aussieht: etwa ein Quellenbeleg im Entwurf und eine Übergabe, wenn die Hilfe fehlt.
+
+81
+00:07:28.059 --> 00:07:31.587
+So kann jedes kleine Änderungspaket geprüft werden.
+
+82
+00:07:32.800 --> 00:07:37.292
+Beginne mit einer Anfrage und einem Ergebnis, das du beurteilen kannst.
+
+83
+00:07:37.292 --> 00:07:43.367
+Für die Kursfrage „Wie komme ich in den Kurs?“ darf ein Suchtool nur freigegebene Artikel lesen.
+
+84
+00:07:43.367 --> 00:07:47.922
+Die Anwendung prüft den Treffer und zeigt einen belegten Antwortentwurf.
+
+85
+00:07:47.922 --> 00:07:53.680
+Fehlt eine Quelle, endet der Ablauf sichtbar bei einer Person statt eine Regel zu erfinden.
+
+86
+00:07:54.900 --> 00:07:59.771
+Ein Tool ist eine normale Funktion, die ein Modell gezielt aufrufen kann.
+
+87
+00:07:59.771 --> 00:08:05.443
+Beschreibe, wann sie passt, welche Felder sie annimmt und welche Antwort sie liefert.
+
+88
+00:08:05.443 --> 00:08:11.849
+TypeScript-Projekte können Eingaben etwa mit Zod prüfen; in Python eignen sich Pydantic-Modelle.
+
+89
+00:08:11.849 --> 00:08:19.790
+Verifiziere Ergebnisse zusätzlich in deinem Programm, denn ein gültiges Schema bestätigt nicht, dass der Inhalt stimmt.
+
+90
+00:08:21.000 --> 00:08:26.533
+Ein API-Schlüssel gehört in die Secrets-Verwaltung und wird serverseitig gelesen.
+
+91
+00:08:26.533 --> 00:08:33.638
+Speichere ihn nicht in einer Datei, einem Screenshot oder einer Unterhaltung mit dem Coding-Assistenten.
+
+92
+00:08:33.638 --> 00:08:35.687
+Starte mit einem Lesewerkzeug.
+
+93
+00:08:35.687 --> 00:08:42.450
+Für Versand, Datenänderung oder Löschung muss der Agent stoppen und eine Person um Freigabe bitten.
+
+94
+00:08:43.667 --> 00:08:47.984
+Lege Tests mit festen Eingaben und erwarteten Ergebnissen an.
+
+95
+00:08:47.984 --> 00:08:56.620
+Prüfe nicht nur die einfache Zugangsfrage, sondern auch eine mehrdeutige Frage, eine fehlende Quelle und einen Suchfehler.
+
+96
+00:08:56.620 --> 00:09:03.132
+Kontrolliere, ob das Werkzeug korrekt gewählt wurde und ob der Agent im Fehlerfall übergibt.
+
+97
+00:09:03.132 --> 00:09:08.087
+Bewahre dieselben Fälle auf, damit du Änderungen erneut prüfen kannst.
+
+98
+00:09:09.300 --> 00:09:17.092
+Kannst du den geänderten Code erklären, den Test wiederholen und den Agenten bei einer riskanten Aktion stoppen?
+
+99
+00:09:17.092 --> 00:09:22.241
+Prüfe vor dem ersten echten Einsatz die Berechtigungen und die Protokolle.
+
+100
+00:09:22.241 --> 00:09:25.302
+Schalte jeweils nur eine neue Funktion frei.
+
+101
+00:09:25.302 --> 00:09:32.260
+Wenn etwas unerwartet läuft, muss das Team den Ablauf anhalten und die Änderung zurücknehmen können.
