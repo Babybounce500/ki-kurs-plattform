@@ -1,0 +1,297 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.090
+Willkommen.
+
+2
+00:00:01.090 --> 00:00:06.168
+Dieses Handbuch zeigt dir Stripe: Zahlungen annehmen, mit und ohne Programmieren.
+
+3
+00:00:06.168 --> 00:00:08.676
+Alle Übungen laufen in der Testumgebung.
+
+4
+00:00:08.676 --> 00:00:09.930
+Es fließt kein Geld.
+
+5
+00:00:13.333 --> 00:00:16.676
+Alle Übungen laufen mit Testschlüsseln und Testkarten.
+
+6
+00:00:16.676 --> 00:00:24.043
+Verwende nie echte Kartendaten zum Testen: Der Stripe-Vertrag verbietet Tests im Live-Modus mit echten Zahlungsangaben.
+
+7
+00:00:27.467 --> 00:00:29.636
+Lies nicht nur, sondern mach mit.
+
+8
+00:00:29.636 --> 00:00:33.647
+Alle Beispiele in der Sandbox, alle Prompts mit Platzhaltern.
+
+9
+00:00:34.867 --> 00:00:38.377
+Stripe ist ein Zahlungsdienstleister für Online-Geschäfte.
+
+10
+00:00:38.377 --> 00:00:42.857
+Vieles geht ohne Programmieren im Dashboard, wer mehr will, nutzt die API.
+
+11
+00:00:44.067 --> 00:00:46.717
+Fang mit dem Weg an, der am wenigsten Code braucht.
+
+12
+00:00:47.933 --> 00:00:50.143
+Diese Begriffe brauchst du für alles Weitere.
+
+13
+00:00:51.400 --> 00:00:53.850
+Zwei weitere Begriffe, die im Betrieb wichtig werden.
+
+14
+00:00:55.067 --> 00:00:57.816
+Stripe löst keine Steuer- und Rechtsfragen.
+
+15
+00:00:57.816 --> 00:00:59.927
+Die Verantwortung bleibt bei dir.
+
+16
+00:01:01.133 --> 00:01:02.893
+Sieben Gründe aus dem Handbuch.
+
+17
+00:01:04.133 --> 00:01:06.546
+Das ist der Weg durch dieses Handbuch.
+
+18
+00:01:06.546 --> 00:01:09.973
+Der Live-Gang kommt erst am Ende, nach der Checkliste.
+
+19
+00:01:11.200 --> 00:01:15.510
+Sieben Fälle zeigen Möglichkeiten, keine erzielten Ergebnisse.
+
+20
+00:01:16.733 --> 00:01:22.103
+Vor dem Live-Gang klärst du Steuer, Widerruf und Pflichtangaben mit Fachberatung.
+
+21
+00:01:23.333 --> 00:01:28.233
+Zugang nur bei aktivem Abo, Freischaltung nur nach geprüftem Webhook.
+
+22
+00:01:29.467 --> 00:01:32.846
+Bei hohen Erstattungen eine zweite Person.
+
+23
+00:01:32.846 --> 00:01:36.307
+Dem KI-Agenten nur Sandbox-Schlüssel geben.
+
+24
+00:01:37.533 --> 00:01:40.923
+Stripe stellt die Technik, die Verantwortung bleibt bei dir.
+
+25
+00:01:42.133 --> 00:01:44.573
+Erst die Testumgebung, dann alles Weitere.
+
+26
+00:01:45.800 --> 00:01:51.640
+Für neue Integrationen empfiehlt Stripe allgemeine Sandboxes statt der alten Test-Modus-Sandbox.
+
+27
+00:01:52.867 --> 00:01:56.257
+Der eingeschränkte Schlüssel ist dem geheimen vorzuziehen, wo es möglich ist.
+
+28
+00:01:57.467 --> 00:02:00.194
+Gültiges Datum in der Zukunft (z.
+
+29
+00:02:00.194 --> 00:02:05.896
+B. 12/34), beliebige dreistellige Prüfziffer, andere Felder beliebig.
+
+30
+00:02:05.896 --> 00:02:07.797
+Nur mit Testschlüsseln.
+
+31
+00:02:09.000 --> 00:02:11.200
+Teste nie mit echten Zahlungsangaben.
+
+32
+00:02:12.467 --> 00:02:13.777
+Alles in der Sandbox.
+
+33
+00:02:15.000 --> 00:02:18.363
+Zahlungslinks und Rechnungen legst du im Dashboard an.
+
+34
+00:02:18.363 --> 00:02:19.360
+Kein Code nötig.
+
+35
+00:02:20.600 --> 00:02:26.690
+Ein Link kann mehrfach und an vielen Stellen geteilt werden, etwa per E-Mail oder auf deiner Webseite.
+
+36
+00:02:27.933 --> 00:02:35.456
+Du kannst die hinterlegte Zahlungsmethode automatisch belasten oder die Rechnung per E-Mail senden, mit oder ohne Zahlungslink.
+
+37
+00:02:35.456 --> 00:02:37.943
+Richte vorher deine Unternehmensmarke ein.
+
+38
+00:02:39.200 --> 00:02:43.120
+Auch ohne Code gilt: erst testen, dann live.
+
+39
+00:02:44.333 --> 00:02:48.655
+Checkout, Webhooks, Abos und Rückerstattung per API.
+
+40
+00:02:48.655 --> 00:02:50.733
+Alle Beispiele in Python.
+
+41
+00:02:52.000 --> 00:02:57.146
+Dein Server erstellt eine Checkout-Sitzung und leitet auf die Stripe-Seite weiter.
+
+42
+00:02:57.146 --> 00:03:02.040
+Produkt und Preis legst du vorher im Dashboard an, die Preis-ID trägst du ein.
+
+43
+00:03:03.267 --> 00:03:05.258
+Jeder kann ihre Adresse aufrufen.
+
+44
+00:03:05.258 --> 00:03:08.697
+Schalte Leistungen nur nach einem geprüften Webhook frei.
+
+45
+00:03:09.933 --> 00:03:17.434
+Webhooks melden auch Ereignisse, die später passieren, etwa Bankbestätigung oder Anfechtung.
+
+46
+00:03:17.434 --> 00:03:27.543
+Jede Nachricht trägt eine Signatur im Kopf Stripe-Signature, dein Server prüft sie mit dem Geheimnis des Endpunkts (whsec_).
+
+47
+00:03:28.800 --> 00:03:37.751
+Die Route lehnt ungültige Signaturen mit 400 ab, ignoriert doppelte Ereignisse und schaltet nur bei bezahlter Sitzung frei.
+
+48
+00:03:37.751 --> 00:03:42.190
+Im Betrieb speicherst du die Ereignis-IDs in einer Datenbank.
+
+49
+00:03:43.400 --> 00:03:47.641
+stripe listen zeigt dir das Signatur-Geheimnis für den lokalen Test.
+
+50
+00:03:47.641 --> 00:03:52.380
+Für das vollständige Checkout-Ereignis bezahlst du einmal mit der Testkarte.
+
+51
+00:03:53.600 --> 00:03:58.970
+Im Betrieb gehören die Ereignis-IDs in eine Datenbank, nicht in den Arbeitsspeicher.
+
+52
+00:04:00.200 --> 00:04:09.740
+Gib die Portal-Adresse nur der angemeldeten Person, zu der die Kunden-ID gehört, und nimm die Kunden-ID aus deiner Datenbank, nie aus dem Browser.
+
+53
+00:04:11.000 --> 00:04:15.420
+Starte stripe listen in einem zweiten integrierten Terminal.
+
+54
+00:04:15.420 --> 00:04:19.250
+Dann lässt du den Code prüfen, ohne etwas zu ändern.
+
+55
+00:04:20.467 --> 00:04:21.997
+Alles in der Sandbox.
+
+56
+00:04:23.200 --> 00:04:29.110
+Zwei Beispiele zum Abschluss: ein Auftrag an den Coding-Agenten und saubere Fehlerbehandlung.
+
+57
+00:04:30.333 --> 00:04:32.745
+Der Auftrag nennt Grenzen und Prüfung.
+
+58
+00:04:32.745 --> 00:04:35.283
+Danach lässt du dir jede Datei erklären.
+
+59
+00:04:36.533 --> 00:04:44.311
+Ein Idempotenz-Schlüssel (Kopf Idempotency-Key) sorgt dafür, dass eine wiederholte Anfrage nicht doppelt ausgeführt wird.
+
+60
+00:04:44.311 --> 00:04:48.553
+Unterscheide abgelehnte Karte von einem Fehler in deinem Programm.
+
+61
+00:04:49.800 --> 00:04:55.560
+Zum Schluss: was schiefgehen kann, was es kostet und was vor dem Live-Gang zu tun ist.
+
+62
+00:04:56.800 --> 00:05:00.390
+Rohe Kartennummern selbst zu verarbeiten ist dringend abzuraten.
+
+63
+00:05:01.600 --> 00:05:04.890
+Rechtliches klärst du mit Fachberatung, nicht mit der KI.
+
+64
+00:05:06.133 --> 00:05:08.460
+Das ist die Kernliste aus dem Handbuch.
+
+65
+00:05:08.460 --> 00:05:11.203
+Die vollständige Checkliste hat sieben Punkte.
+
+66
+00:05:12.467 --> 00:05:20.004
+Die Gebührensätze stehen auf der Preisseite von Stripe (stripe.com/pricing) und sind in der Dokumentation nicht enthalten.
+
+67
+00:05:20.004 --> 00:05:24.267
+Rechne mit den dortigen Sätzen für dein Land und deine Zahlungsarten.
+
+68
+00:05:25.533 --> 00:05:30.885
+Es gibt hier absichtlich keine Beispielzahlen: Die Sätze musst du auf der Preisseite nachsehen.
+
+69
+00:05:30.885 --> 00:05:36.293
+Steuern und Rückerstattungen kommen dazu, die steuerliche Behandlung klärt deine Steuerberatung.
+
+70
+00:05:37.533 --> 00:05:39.513
+Sechs Gewohnheiten aus dem Handbuch.
+
+71
+00:05:40.733 --> 00:05:42.337
+Verbinde jetzt die Teile.
+
+72
+00:05:42.337 --> 00:05:43.683
+Alles in der Sandbox.
+
+73
+00:05:44.933 --> 00:05:47.826
+Mit diesem Prompt machst du die KI zu deinem Prüfer.
+
+74
+00:05:47.826 --> 00:05:52.943
+Sie arbeitet nur im Testmodus und verweist bei Steuer- und Rechtsfragen an die Fachberatung.

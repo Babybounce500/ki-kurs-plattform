@@ -1,0 +1,325 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.236
+Willkommen.
+
+2
+00:00:01.236 --> 00:00:10.660
+Dieses Handbuch zeigt dir, wie du Finanzdaten von EODHD abrufst: im Browser, mit Python, in Tabellen und mit KI-Assistenten.
+
+3
+00:00:10.660 --> 00:00:13.700
+Es geht um Daten, nicht um Empfehlungen.
+
+4
+00:00:14.933 --> 00:00:18.703
+Nichts hier ist eine Empfehlung zum Kauf, Verkauf oder Halten.
+
+5
+00:00:18.703 --> 00:00:21.803
+Die genannten Kürzel sind technische Testbeispiele.
+
+6
+00:00:23.067 --> 00:00:24.790
+Fang mit dem Demo-Schlüssel an.
+
+7
+00:00:24.790 --> 00:00:27.737
+Erst wenn alles läuft, kommt dein eigener Token dazu.
+
+8
+00:00:29.000 --> 00:00:31.029
+EODHD ist ein Datenanbieter.
+
+9
+00:00:31.029 --> 00:00:38.420
+Du rufst die Daten über eine API ab, über Add-ins in Excel und Google Sheets oder über KI-Assistenten.
+
+10
+00:00:39.667 --> 00:00:41.667
+Diese Begriffe brauchst du ständig.
+
+11
+00:00:42.933 --> 00:00:46.243
+Zum Schluss die Begriffe rund um Zugang und Kosten.
+
+12
+00:00:47.467 --> 00:00:50.807
+Eine Datenschnittstelle liefert Zahlen, keine Entscheidung.
+
+13
+00:00:52.067 --> 00:00:54.477
+Vier von sieben Gründen aus dem Handbuch.
+
+14
+00:00:55.733 --> 00:00:57.723
+Die restlichen drei Gründe.
+
+15
+00:00:58.933 --> 00:01:01.588
+Jede Stufe setzt die vorherige voraus.
+
+16
+00:01:01.588 --> 00:01:04.313
+Nichts davon ist eine Anlageempfehlung.
+
+17
+00:01:05.533 --> 00:01:09.581
+Sieben Fälle zeigen Möglichkeiten, keine erzielten Ergebnisse.
+
+18
+00:01:09.581 --> 00:01:12.583
+Alle sind für die private Nutzung beschrieben.
+
+19
+00:01:13.800 --> 00:01:18.870
+Beides nur für die private Nutzung, solange du keine geschäftliche Lizenz hast.
+
+20
+00:01:20.133 --> 00:01:23.601
+Ein scheinbarer Absturz kann ein Split sein.
+
+21
+00:01:23.601 --> 00:01:26.123
+Termine können sich verschieben.
+
+22
+00:01:27.333 --> 00:01:33.723
+Ein Filtertreffer ist keine Empfehlung, und eine KI-Antwort braucht einen echten Abruf.
+
+23
+00:01:34.933 --> 00:01:38.543
+Zuerst ohne Konto, dann mit eigenem Token.
+
+24
+00:01:39.800 --> 00:01:41.519
+Öffne die Adresse im Browser.
+
+25
+00:01:41.519 --> 00:01:46.320
+Der Demo-Schlüssel gilt nur für wenige Werte, die Suche funktioniert damit nicht.
+
+26
+00:01:47.533 --> 00:01:49.216
+Der Token steht in der URL.
+
+27
+00:01:49.216 --> 00:01:52.893
+Er kann deshalb in Protokollen oder Screenshots auftauchen.
+
+28
+00:01:54.133 --> 00:01:56.457
+Das gilt nur für das laufende Fenster.
+
+29
+00:01:56.457 --> 00:01:59.453
+Setze den Token nie in eine Datei, die du teilst.
+
+30
+00:02:00.667 --> 00:02:04.237
+Token erneuern oder Support kontaktieren, wenn er sichtbar wurde.
+
+31
+00:02:05.467 --> 00:02:09.477
+Endpunkte, Parameter und was jeder Abruf an Calls kostet.
+
+32
+00:02:10.733 --> 00:02:13.257
+Der Preis eines Abrufs steht in Calls.
+
+33
+00:02:13.257 --> 00:02:17.043
+Mehrere Kürzel in einer Anfrage vervielfachen die Kosten.
+
+34
+00:02:18.267 --> 00:02:20.207
+Nur api_token ist Pflicht.
+
+35
+00:02:21.467 --> 00:02:25.928
+Falsch geschriebene Werte erzeugen keinen Fehler, sondern den Standard.
+
+36
+00:02:25.928 --> 00:02:28.504
+Ein anderes Datumsformat wird umgedeutet.
+
+37
+00:02:28.504 --> 00:02:32.777
+Ein Zeitraum in der Zukunft liefert eine leere Liste mit Status 200.
+
+38
+00:02:34.000 --> 00:02:37.070
+Entscheide bewusst, welche Sicht du nutzt, und schreib sie dazu.
+
+39
+00:02:38.333 --> 00:02:39.275
+Laut Doku.
+
+40
+00:02:39.275 --> 00:02:44.453
+Die Zeiten der Intraday-Historie sind Unix-Zeitstempel.
+
+41
+00:02:45.667 --> 00:02:48.093
+Je Minute 1.000 Requests.
+
+42
+00:02:48.093 --> 00:02:52.947
+Bei Überschreitung kommt HTTP 429 mit Retry-After.
+
+43
+00:02:54.200 --> 00:02:56.707
+Auch fehlgeschlagene Suchen kosten Calls.
+
+44
+00:02:56.707 --> 00:03:02.210
+Mehrere Kürzel in einer Anfrage vervielfachen die Kosten, und filter verringert sie nicht.
+
+45
+00:03:03.467 --> 00:03:07.627
+Historie einmal vollständig holen und lokal filtern.
+
+46
+00:03:08.867 --> 00:03:13.847
+MCP-Server, Skills, VS Code, Excel und Sheets.
+
+47
+00:03:15.067 --> 00:03:18.235
+MCP verbindet KI-Assistenten mit Werkzeugen.
+
+48
+00:03:18.235 --> 00:03:23.997
+Bevorzuge v2: Eine Adresse mit Schlüssel landet leicht in Konfigurationsdateien.
+
+49
+00:03:25.200 --> 00:03:33.248
+Das ist die allgemeine Form für entfernte MCP-Server in Claude Code, nicht ein Befehl aus der EODHD-Anleitung.
+
+50
+00:03:33.248 --> 00:03:36.540
+Danach rufst du /mcp auf und meldest dich an.
+
+51
+00:03:37.800 --> 00:03:45.080
+Eine quelloffene Sammlung beschreibt Endpunkte und Parameter für Claude und Codex, damit der Assistent weniger rät.
+
+52
+00:03:46.333 --> 00:03:49.973
+Das Sheets-Add-on braucht die Berechtigung je Dokument.
+
+53
+00:03:51.200 --> 00:03:56.080
+Eine KI-Antwort ohne sichtbaren Werkzeugaufruf ist nicht belegt.
+
+54
+00:03:57.333 --> 00:03:59.451
+Drei Skripte und zwei Prompts.
+
+55
+00:03:59.451 --> 00:04:04.673
+Alle lesen den Token aus der Umgebung und nehmen sonst den Demo-Schlüssel.
+
+56
+00:04:05.933 --> 00:04:09.850
+Die URL wird nicht ausgegeben, weil sie den Token enthält.
+
+57
+00:04:09.850 --> 00:04:13.023
+Falsches Datum und leere Antwort melden Fehler.
+
+58
+00:04:14.267 --> 00:04:20.192
+Erst prüft das Skript jede Zeile: Liegen open und close zwischen low und high?
+
+59
+00:04:20.192 --> 00:04:22.167
+Dann speichert es als CSV.
+
+60
+00:04:23.400 --> 00:04:26.408
+Der Endpunkt /user kostet keinen Call.
+
+61
+00:04:26.408 --> 00:04:29.100
+Prüfe deinen Verbrauch regelmäßig.
+
+62
+00:04:30.333 --> 00:04:36.713
+Bei 429 wartest du die Zeit aus Retry-After, bei 402 brichst du ab.
+
+63
+00:04:37.933 --> 00:04:40.934
+Der Assistent soll nachfragen, bevor er abruft.
+
+64
+00:04:40.934 --> 00:04:43.743
+Ersetze die Platzhalter in eckigen Klammern.
+
+65
+00:04:45.000 --> 00:04:49.320
+Der Prompt legt Schlüsselschutz, Fehlercodes und Kostenanzeige fest.
+
+66
+00:04:50.533 --> 00:04:55.723
+Zum Schluss: was schiefgehen kann, was es kostet und welche Gewohnheiten helfen.
+
+67
+00:04:56.933 --> 00:05:01.983
+Der Anbieter übernimmt laut Bedingungen keine Gewähr für Richtigkeit oder Echtzeit.
+
+68
+00:05:03.200 --> 00:05:07.380
+Der Token steht in der URL: nie in Chats oder Screenshots zeigen.
+
+69
+00:05:08.600 --> 00:05:09.955
+Verluste sind möglich.
+
+70
+00:05:09.955 --> 00:05:11.740
+Zahlen sind keine Empfehlung.
+
+71
+00:05:13.000 --> 00:05:14.214
+Alle Angaben laut Doku.
+
+72
+00:05:14.214 --> 00:05:19.070
+Welche Daten enthalten sind, hängt vom Tarif ab: vergleiche vor dem Kauf auf der Preisseite.
+
+73
+00:05:20.333 --> 00:05:25.443
+Die Abos laufen monatlich und sind jederzeit kündbar, die Mindestlaufzeit ist ein Monat.
+
+74
+00:05:26.667 --> 00:05:37.507
+Im kostenlosen Tarif mit 20 Calls je Tag ohne Bonus reicht das Kontingent für höchstens 20 einzelne Tagesdaten-Abrufe oder zwei Fundamentaldaten-Abrufe.
+
+75
+00:05:38.733 --> 00:05:40.763
+Sieben Gewohnheiten aus dem Handbuch.
+
+76
+00:05:42.000 --> 00:05:42.808
+Sechs Übungen.
+
+77
+00:05:42.808 --> 00:05:44.770
+Alle gehen mit dem Demo-Schlüssel.
+
+78
+00:05:48.200 --> 00:05:49.890
+Mit dem Demo-Schlüssel möglich.
+
+79
+00:05:51.133 --> 00:05:54.563
+Die Lizenzfrage schriftlich zu beantworten gehört zur Abnahme.
+
+80
+00:05:55.800 --> 00:05:58.606
+Mit diesem Prompt machst du die KI zu deinem Prüfer.
+
+81
+00:05:58.606 --> 00:06:00.440
+Sie gibt keine Anlageempfehlungen.
