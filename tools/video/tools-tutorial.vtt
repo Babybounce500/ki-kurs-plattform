@@ -1,0 +1,109 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:00.657
+Willkommen.
+
+00:00:00.657 --> 00:00:03.462
+In diesem kurzen Video zeige ich dir die Tools.
+
+00:00:03.462 --> 00:00:05.730
+Du findest sie in der Navigation oben.
+
+00:00:10.000 --> 00:00:17.315
+Bevor ich etwas öffne, lese ich dir diesen Kasten vor: Werkzeuge mit „KI" senden deine Eingaben an KI-Anbieter.
+
+00:00:17.315 --> 00:00:22.917
+Gib dort keine personenbezogenen Daten, Passwörter oder vertraulichen Unterlagen ein.
+
+00:00:22.917 --> 00:00:25.092
+Und prüfe Antworten immer selbst.
+
+00:00:25.092 --> 00:00:27.530
+Diese Regel gilt für den ganzen Kurs.
+
+00:00:30.000 --> 00:00:32.194
+Die Tools sind nach Gruppen sortiert.
+
+00:00:32.194 --> 00:00:45.360
+Unter „Bauen und Automatisieren" liegen die Programmier-Werkzeuge: eine Python-IDE mit KI-Unterstützung, ein Editor, der dein eigenes Projektwissen nutzen kann, und ein Werkzeug, das viele Aufträge gleichzeitig abarbeitet.
+
+00:00:48.000 --> 00:00:52.587
+Unter „Webseiten" baust du Seiten mit Live-Vorschau oder per Formular.
+
+00:00:52.587 --> 00:00:54.553
+Dazu kommen zwei Coding-Chats.
+
+00:00:54.553 --> 00:01:00.320
+Alles hier öffnet sich als Fenster innerhalb der Plattform — du verlässt den Kurs nicht.
+
+00:01:04.000 --> 00:01:07.975
+Der Universal Editor öffnet Word, PDF und CSV direkt im Browser.
+
+00:01:07.975 --> 00:01:13.813
+Und in der Folien-Bibliothek findest du weitere Foliensätze als PDF, überwiegend auf Englisch.
+
+00:01:13.813 --> 00:01:20.210
+Unten siehst du übrigens eine Leiste mit allen offenen Fenstern — wie bei einem richtigen Schreibtisch.
+
+00:01:21.000 --> 00:01:25.757
+Wer mag, arbeitet im KI-Desktop: alles als Fenster auf einer Oberfläche.
+
+00:01:25.757 --> 00:01:29.390
+Ich zeige es kurz und gehe zurück zur normalen Ansicht.
+
+00:01:33.000 --> 00:01:34.237
+Jetzt das Beispiel.
+
+00:01:34.237 --> 00:01:36.775
+Ich öffne die Python-IDE im Vibe-Modus.
+
+00:01:36.775 --> 00:01:40.810
+Beim ersten Start lädt sie ein paar Sekunden — normal ist das.
+
+00:01:47.000 --> 00:01:49.980
+Hier oben hast du dein Projekt mit mehreren Dateien.
+
+00:01:49.980 --> 00:01:52.560
+Die Kästchen darunter sind fertige Beispiele.
+
+00:01:52.560 --> 00:01:57.890
+Ich könnte einen anklicken — aber ich tippe lieber selbst, damit du siehst, wie frei das ist.
+
+00:02:01.000 --> 00:02:06.174
+Ich tippe: Zeige mir die Quadratzahlen von 1 bis 10.
+
+00:02:06.174 --> 00:02:06.870
+Senden.
+
+00:02:11.000 --> 00:02:12.840
+Die KI bestätigt den Auftrag.
+
+00:02:17.000 --> 00:02:24.137
+Und hier läuft das Ergebnis: Das Quadrat von 1 ist 1, von 2 ist 4 — bis hin zu 100.
+
+00:02:24.137 --> 00:02:26.630
+Fertig nach wenigen Sekunden.
+
+00:02:29.000 --> 00:02:32.514
+Willst du wissen, wie das Programm aussieht: „Code ansehen".
+
+00:02:32.514 --> 00:02:38.370
+Für den Anfang reicht das Ergebnis — aber es ist beruhigend, dass du jederzeit hineinschauen kannst.
+
+00:02:39.167 --> 00:02:40.502
+Ich schließe das Fenster.
+
+00:02:40.502 --> 00:02:44.617
+Unten ist der Eintrag verschwunden — genau so, wie du es von Fenstern kennst.
+
+00:02:47.167 --> 00:02:58.937
+Deine Aufgabe: Öffne die Python-IDE im Vibe-Modus und tippe einen eigenen kleinen Auftrag — zum Beispiel: Berechne den Endpreis von 80 Euro nach 15 Prozent Rabatt.
+
+00:02:58.937 --> 00:03:03.053
+Und ein zweites Mal etwas anderes, das dich interessiert.
+
+00:03:03.053 --> 00:03:07.169
+Wenn ein Ergebnis komisch wirkt: einfach neu formulieren.
+
+00:03:07.169 --> 00:03:09.047
+Genau das ist Vibe Coding.
