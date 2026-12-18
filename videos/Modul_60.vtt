@@ -1,0 +1,361 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.653
+Willkommen zum Zusatzmodul Robotik.
+
+2
+00:00:02.653 --> 00:00:09.089
+Jahrelang waren Roboter exotic: teure Arme in abgeschotteten Fabrikhallen, für alles andere zu dumm.
+
+3
+00:00:09.089 --> 00:00:13.209
+Das hat sich grundlegend geändert, und zwar aus einem Grund: KI.
+
+4
+00:00:13.209 --> 00:00:35.736
+Moderne Roboter verstehen natürliche Sprache, sehen mit Kameras statt mit Laserlinien, und sie lernen Aufgaben durch Beobachtung, statt sie Zeile für Zeile einzuprogrammieren. 2025 war das Jahr, in dem humanoide Roboter erstmals in echter Serie gebaut wurden — Tesla liefert Optimus in über tausend eigenen Fabriken aus, Figure steht bei BMW im Werk.
+
+5
+00:00:35.736 --> 00:00:47.965
+In dieser Lektion gehen wir den ganzen Weg: vom Stand der Technik über die großen Hersteller und die echten Kosten bis zu Service-Robotern in Klinik und Lager und zu den Robotern im Weltall.
+
+6
+00:00:47.965 --> 00:00:54.080
+Und am Ende die entscheidende Frage: Was davon lohnt sich in deinem Betrieb — und was ist Hype?
+
+7
+00:00:55.300 --> 00:01:02.716
+Machen wir den Realitätscheck, denn humanoid klingt nach Science-Fiction, ist aber 2025 Lieferprogramm geworden.
+
+8
+00:01:02.716 --> 00:01:19.004
+Tesla baut die dritte Generation von Optimus und hat die Produktion selbst in die Hand genommen — die Roboter arbeiten bereits in über tausend Tesla-Fabrikhallen, erst mal im eigenen Haus, weil Tesla dort die Fehler direkt sehen und beheben kann.
+
+9
+00:01:19.004 --> 00:01:39.994
+Figure ist der amerikanische Herausforderer: Rund 40 Einheiten der dritten Generation stehen im BMW-Werk Spartanburg in South Carolina, wo sie Logistikaufgaben und Materialhandling übernehmen — und das Unternehmen nennt als Zielkosten etwa 25 Dollar pro Roboter-Stunde, was unter einem gesetzlichen Mindestlohn liegt.
+
+10
+00:01:39.994 --> 00:01:55.223
+Und aus China kommt Unitree: Rund 5.500 humanoide Roboter hat das Unternehmen 2025 ausgeliefert, mehr als jeder andere Hersteller, und der kleine G1 ist für Privatleute und Labore ab einer fünfstelligen Summe tatsächlich käuflich.
+
+11
+00:01:55.223 --> 00:01:59.990
+Die Ära hat begonnen — die Frage ist nur noch, wie schnell sie skaliert.
+
+12
+00:02:01.200 --> 00:02:05.551
+Wer sind die Spieler, die liefern — und wer verkauft nur Videos?
+
+13
+00:02:05.551 --> 00:02:20.645
+Die Seriositätsprobe ist die eigene Fabrik: Tesla lässt Optimus nicht in Demos, sondern in den eigenen Werken arbeiten, weil dort die Roboter rund um die Uhr unter realen Bedingungen laufen — der beste Beweis, den es gibt.
+
+14
+00:02:20.645 --> 00:02:33.291
+Figure ist das US-Start-up mit dem klarsten Plan: Das Helix-Modell steuert die Roboter per natürlicher Sprache, und die eigene Fertigung BotQ soll einen Roboter in rund 90 Minuten bauen.
+
+15
+00:02:33.291 --> 00:02:46.005
+Boston Dynamics, der Veteran mit den legendären Parkour-Videos, hat den hydraulischen Atlas eingemottet und bringt eine elektrische Neuauflage in die Werke von Hyundai, seinem Eigentümer.
+
+16
+00:02:46.005 --> 00:02:58.175
+Und dann China: Unitree hat 2025 rund 5.500 humanoide Roboter ausgeliefert, aber dahinter stehen UBTech, AgiBot und Dutzende weitere Hersteller, finanziert und gedrängt vom Staat.
+
+17
+00:02:58.175 --> 00:03:04.430
+Wenn du heute einen humanoiden Roboter kaufen willst, kommt der realistische Weg über China.
+
+18
+00:03:05.633 --> 00:03:10.038
+Jetzt die Frage, die dein Chef stellt: Was kostet so ein Ding wirklich?
+
+19
+00:03:10.038 --> 00:03:23.188
+Die ehrlichste Zahl kommt von Figure aus dem BMW-Werk: rund 25 Dollar pro Roboter-Stunde — und das ist nicht der Stromverbrauch, sondern die Vollkostenrechnung mit Abschreibung, Wartung, Ersatzteilen und Energie.
+
+20
+00:03:23.188 --> 00:03:32.120
+Der Kaufpreis liegt je nach Modell zwischen etwa 30.000 und 150.000 Dollar, und der verteilt sich auf eine Lebensdauer von fünf bis acht Jahren.
+
+21
+00:03:32.120 --> 00:03:39.688
+Der Clou ist die Auslastung: Ein Roboter arbeitet nicht acht, sondern zwanzig Stunden am Tag — er muss nur geladen werden.
+
+22
+00:03:39.688 --> 00:03:50.730
+Deshalb kippt die Rechnung auch bei hohen Anschaffungskosten: 25 Dollar pro Stunde bei rund 7.000 Einsatzstunden im Jahr sind effektive 3 bis 4 Dollar pro Stunde Arbeitsleistung.
+
+23
+00:03:50.730 --> 00:03:59.786
+Und die Lohnlücke wächst jedes Jahr: In Deutschland kostet ein Logistikmitarbeiter deutlich über 20 Euro pro Stunde, während Roboterpreise fallen.
+
+24
+00:03:59.786 --> 00:04:06.113
+Der Kipppunkt ist in vielen Bereichen schon überschritten — die Frage ist nicht mehr ob, sondern wann.
+
+25
+00:04:07.333 --> 00:04:15.515
+Alle reden über humanoide Roboter, aber der eigentliche Massenmarkt ist unspektakulärer: professionelle Service-Roboter.
+
+26
+00:04:15.515 --> 00:04:27.447
+Der Weltverband IFR meldet für 2025 ein Wachstum von rund 24 Prozent auf fast 250.000 verkaufte Einheiten — das ist eine Explosion für eine Branche, die lange als spröde galt.
+
+27
+00:04:27.447 --> 00:04:28.538
+Wo arbeiten sie?
+
+28
+00:04:28.538 --> 00:04:39.788
+Fast die Hälfte, 49 Prozent, in der Logistik: fahrerlose Transportsysteme, die Paletten durch Lager karren, Kommissionierroboter, die Artikel zu den Packern bringen.
+
+29
+00:04:39.788 --> 00:04:47.493
+Diese Roboter sind keine Menschenkopien, sondern spezialisierte Maschinen — und genau das ist ihr Erfolgskonzept.
+
+30
+00:04:47.493 --> 00:04:57.857
+Auf Platz zwei folgt mit rund 20 Prozent das Gesundheitswesen: Transportroboter in Krankenhäusern, Desinfektionsroboter, Assistenzsysteme in der Pflege.
+
+31
+00:04:57.857 --> 00:05:05.493
+Und mit 13 Prozent die Reinigung: autonom fahrende Scheibenputz- und Bodenroboter in Supermärkten und Flughäfen.
+
+32
+00:05:05.493 --> 00:05:11.425
+Das Muster dahinter: Der Markt wächst genau dort, wo der Personalmangel am größten ist.
+
+33
+00:05:11.425 --> 00:05:16.743
+Robotik ist inzwischen eine Antwort auf den Fachkräftemangel, keine Spielerei.
+
+34
+00:05:17.967 --> 00:05:35.967
+Bei den klassischen Industrierobotern — den Schweiß- und Montagearmen — ist die Weltlage noch deutlicher. 2024 wurden weltweit rund 540.000 neue Industrieroboter installiert, und China allein steuerte fast 295.000 davon bei: mehr als die Hälfte des gesamten Weltmarkts.
+
+35
+00:05:35.967 --> 00:05:40.049
+Zum Vergleich: Europa kam auf weniger als ein Sechstel davon.
+
+36
+00:05:40.049 --> 00:05:48.280
+Interessant ist die Kennzahl Roboterdichte — wie viele Roboter pro 10.000 Beschäftigten im produzierenden Gewerbe arbeiten.
+
+37
+00:05:48.280 --> 00:05:55.707
+Hier führt Südkorea mit weit über 1.000, gefolgt von Singapur; Deutschland liegt mit rund 470 im vorderen Feld.
+
+38
+00:05:55.707 --> 00:06:12.236
+Aber die Dynamik gehört China: Das Land hat die Roboterdichte in einem Jahrzehnt mehr als verdoppelt und baut inzwischen auch die Roboter selbst — fast alle chinesischen Fabriken kaufen heute einheimische Marken statt japanischer und europäischer.
+
+39
+00:06:12.236 --> 00:06:18.727
+Für Deutschland heißt das: Die Automatisierungskompetenz ist da, aber der Markt dreht nach Osten.
+
+40
+00:06:18.727 --> 00:06:25.017
+Wer in Robotik investieren will, schaut heute auf andere Lieferanten als noch vor fünf Jahren.
+
+41
+00:06:26.233 --> 00:06:32.553
+Der wichtigste Unterschied in der ganzen Robotik steckt in einem Wort: Wie wird der Roboter gesteuert?
+
+42
+00:06:32.553 --> 00:06:35.093
+Die klassische Antwort heißt hardcodiert.
+
+43
+00:06:35.093 --> 00:06:43.890
+Ein Industrieroboter folgt exakt einprogrammierten Bahnen — er schweißt dieselbe Naht zehntausend Mal, millimetergenau, in Millisekunden-Takt.
+
+44
+00:06:43.890 --> 00:06:52.812
+Das ist extrem zuverlässig und extrem steif: Ändert sich das Bauteil um einen Zentimeter, sitzt ein Ingenieur tagelang an der Neuprogrammierung.
+
+45
+00:06:52.812 --> 00:06:58.263
+Die neue Antwort heißt KI-gesteuert, technisch Vision-Language-Action-Modelle, kurz VLA.
+
+46
+00:06:58.263 --> 00:07:10.902
+Figure Helix ist das bekannteste Beispiel: Ein neuronales Netz bekommt Kamerabilder und Sprachbefehle und steuert daraus direkt die Roboterbewegungen — Bring die Box zum oberen Regal reicht als Anweisung.
+
+47
+00:07:10.902 --> 00:07:15.239
+Der Roboter erkennt die Box, plant den Griff, weicht Hindernissen aus.
+
+48
+00:07:15.239 --> 00:07:25.585
+Die Praxis liegt dazwischen: Die präzisen Grundbewegungen kommen weiterhin aus der Programmierung, die KI übernimmt Flexibilität, Objekterkennung und Fehlerbehandlung.
+
+49
+00:07:25.585 --> 00:07:30.603
+So entsteht das Beste aus beiden Welten — Genauigkeit trifft Anpassungsfähigkeit.
+
+50
+00:07:31.833 --> 00:07:34.364
+Wie lernt ein Roboter eine neue Aufgabe?
+
+51
+00:07:34.364 --> 00:07:37.401
+Über drei Wege, und alle drei laufen über Daten.
+
+52
+00:07:37.401 --> 00:07:49.611
+Der erste ist die Teleoperation: Ein Mensch steuert den Roboter mit einer Fernbedienung oder einem Anzug am eigenen Körper — jede Handbewegung wird als Video mit Roboterperspektive gespeichert.
+
+53
+00:07:49.611 --> 00:07:55.748
+Aus tausenden solcher Teleop-Sitzungen lernt das Modell, wie Greifen, Heben und Ablegen aussehen.
+
+54
+00:07:55.748 --> 00:08:07.642
+Der zweite Weg ist die Simulation: Bevor der Roboter ins echte Werk geht, trainiert er in einer virtuellen Kopie — Millionen von Wiederholungen, abgestürzt wird virtual, was nichts kostet.
+
+55
+00:08:07.642 --> 00:08:11.375
+Erst das geprüfte Verhalten wandert auf den echten Roboter.
+
+56
+00:08:11.375 --> 00:08:16.246
+Der dritte Weg ist der spannendste: Few-Shot-Learning direkt am Arbeitsplatz.
+
+57
+00:08:16.246 --> 00:08:30.038
+Figure demonstriert, dass sein Helix-Modell eine neue Aufgabe mit wenigen Beispielen direkt im BMW-Werk lernt — kein Ingenieur, kein Code, ein Mensch zeigt es vor, der Roboter übt, und danach arbeitet er selbstständig.
+
+58
+00:08:30.038 --> 00:08:37.503
+Genau das macht humanoide Roboter wirtschaftlich: Die Umprogrammierung entfällt, und das war bisher der teuerste Teil.
+
+59
+00:08:38.733 --> 00:08:43.428
+Wo stehen die Roboter konkret im Einsatz — und wo kommen sie als Nächstes?
+
+60
+00:08:43.428 --> 00:08:46.029
+Heute arbeiten sie am weitesten im Lager.
+
+61
+00:08:46.029 --> 00:08:56.434
+Fahrerlose Transportsysteme, Palettenroboter und Kommissionierroboter sind Serientechnik: Rund die Hälfte aller verkauften Service-Roboter arbeitet in der Logistik.
+
+62
+00:08:56.434 --> 00:09:02.208
+Sie bewegen schwere Lasten, arbeiten im Dreischichtbetrieb und machen keine Rückenprobleme.
+
+63
+00:09:02.208 --> 00:09:17.181
+In der Pflege ist Robotik näher als viele denken: Assistenzroboter heben bettlägerige Patienten, damit Pflegekräfte den Rücken schonen, sie bringen Medikamente aufs Zimmer, erinnern an Termine und melden, wenn jemand nicht gegessen hat.
+
+64
+00:09:17.181 --> 00:09:27.522
+Der Fachkräftemangel macht aus dem netten Gadget eine Notwendigkeit — in Japan und China sind solche Roboter bereits Alltag, in Deutschland beginnt die Pilotphase.
+
+65
+00:09:27.522 --> 00:09:43.193
+Im Haushalt ist es ehrlicherweise noch am Anfang: Staubsauger- und Rasenroboter dominieren den Markt, und die ersten humanoiden Haushaltshilfen — Wäsche falten, Geschirr ausräumen, einkaufen gehen — sind ab 2026 in ersten Pilotprogrammen erwartet.
+
+66
+00:09:43.193 --> 00:09:47.253
+Die Richtung ist klar: vom Lager über die Klinik ins Wohnzimmer.
+
+67
+00:09:48.467 --> 00:09:52.123
+Und jetzt ehrlich: Was bedeutet Robotik für Arbeitsplätze?
+
+68
+00:09:52.123 --> 00:10:06.116
+Die Daten der letzten Jahre zeigen kein Massen-Aus, sondern ein Verschieben: Roboter übernehmen vor allem schwere, monotone und gefährliche Tätigkeiten — das Heben von Paletten, das Schweißen, die Nachtschicht im Reinraum.
+
+69
+00:10:06.116 --> 00:10:14.562
+Gleichzeitig entstehen neue Rollen: Roboter-Koordinatoren, Wartungstechniker, Menschen, die Trainingsdaten per Teleoperation erzeugen.
+
+70
+00:10:14.562 --> 00:10:18.407
+Wer umschult, bleibt im Spiel; wer blockt, verliert trotzdem.
+
+71
+00:10:18.407 --> 00:10:33.661
+Wichtiger ist die Sicherheit: Kollaborative Roboter, sogenannte Cobots, erkennen Menschen in ihrer Nähe und bremsen automatisch ab — die Industrie-Normen wie ISO 10218 regeln verbindlich, wie Mensch und Roboter in einer Halle arbeiten dürfen.
+
+72
+00:10:33.661 --> 00:10:42.548
+Und die Verantwortung bleibt in jedem Fall menschlich: Wer einen Roboter einsetzt, haftet für seine Fehler wie für jeden Werkzeugfehler auch.
+
+73
+00:10:42.548 --> 00:10:48.032
+Deshalb gehören Versicherung, Wartungsvertrag und klar geregelte Abläufe zum Kauf dazu.
+
+74
+00:10:48.032 --> 00:10:55.407
+Robotik ist ein Werkzeug wie der Gabelstapler — der Unterschied entsteht durch den Einsatz, nicht durch die Maschine.
+
+75
+00:10:56.633 --> 00:11:01.004
+Und dann der Ort, an dem Roboter längst unverzichtbar sind: das Weltall.
+
+76
+00:11:01.004 --> 00:11:14.177
+Der NASA-Rover Perseverance rollt seit 2021 über den Mars und hat bereits 33 von 43 Probenröhren mit Gestein und Staub gefüllt — die Vorbereitung für eine spätere Mission, die diese Proben zur Erde zurückbringen soll.
+
+77
+00:11:14.177 --> 00:11:25.771
+Noch spektakulärer war Ingenuity: Der kleine Hubschrauber wiegt nur 1,8 Kilogramm, hat aber 72 Flüge auf dem Mars absolviert — in einer Atmosphäre, die hundertmal dünner ist als auf der Erde.
+
+78
+00:11:25.771 --> 00:11:32.995
+Damit ist bewiesen: Drohnen fliegen auf anderen Planeten, und die nächste Mars-Mission wird größere Modelle mitbringen.
+
+79
+00:11:32.995 --> 00:11:43.193
+Auf der Internationalen Raumstation arbeiten seit Jahren die Astrobee-Drohnen — würfelförmige, freischwebende Roboter, die Inspektionen übernehmen und Inventory führen.
+
+80
+00:11:43.193 --> 00:11:52.238
+Und Robonaut 2, der erste humanoide Roboter im All, zeigte schon vor Jahren, dass Mensch-Maschine-Teamarbeiten in der Schwerelosigkeit funktionieren.
+
+81
+00:11:52.238 --> 00:11:57.094
+Kanadas Canadarm-Nachfolger wird bald die Raumstation Orbitalservice übernehmen.
+
+82
+00:11:57.094 --> 00:12:03.043
+Robotik im All ist keine Zukunftsmusik — sie ist der Beweis, wie weit die Technik heute schon ist.
+
+83
+00:12:04.267 --> 00:12:09.192
+Jetzt du — und zwar mit einer ehrlichen Bestandsaufnahme statt Sci-Fi-Träumereien.
+
+84
+00:12:09.192 --> 00:12:15.200
+Schritt eins: Notiere drei Tätigkeiten in deinem Betrieb, die schwer, eintönig oder gefährlich sind.
+
+85
+00:12:15.200 --> 00:12:23.189
+Kandidaten sind alles, was Menschen körperlich belastet oder stundenlang Motivation frisst — das Heben, das Tragen, die Wiederholung.
+
+86
+00:12:23.189 --> 00:12:28.655
+Schritt zwei: Recherchiere für jede dieser Tätigkeiten, welche Robotik heute verfügbar ist.
+
+87
+00:12:28.655 --> 00:12:38.507
+Es muss nicht der humanoide Roboter sein — oft reicht ein Cobot-Arm für 20.000 Euro, ein Transportroboter fürs Lager oder eine Sprachsteuerung für den Schreibtisch.
+
+88
+00:12:38.507 --> 00:12:40.309
+Notiere Preis und Stundensatz.
+
+89
+00:12:40.309 --> 00:12:58.751
+Schritt drei: Rechne die Wirtschaftlichkeit — Roboterkosten pro Stunde gegen Personalkosten pro Stunde, aber fair auf beiden Seiten: beim Roboter die Abschreibung über die Lebensdauer, die Auslastung rund um die Uhr und die Wartung; beim Menschen der Bruttostundenlohn plus Sozialabgaben plus Ausfallzeiten.
+
+90
+00:12:58.751 --> 00:13:03.617
+Dann weißt du, wo Robotik bei dir wirklich lohnt — und wo sie noch warten sollte.
