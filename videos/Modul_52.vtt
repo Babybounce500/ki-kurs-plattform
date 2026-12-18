@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.559
+Willkommen zum Spezialmodul Python für Vibe Coder.
+
+2
+00:00:03.559 --> 00:00:11.771
+Python ist die Sprache mit der größten Code-Masse im Training der großen Modelle, deshalb schreiben LLMs es besonders zuverlässig.
+
+3
+00:00:11.771 --> 00:00:19.857
+In diesem Modul lernst du die Grundlagen in Minuten, die Werkzeuge für saubere Projekte, und wie du typische KI-Fehler erkennst.
+
+4
+00:00:19.857 --> 00:00:24.090
+Am Ende läuft dein erstes echtes Skript, bereit für den Büroalltag.
+
+5
+00:00:25.300 --> 00:00:26.826
+Python in zehn Minuten.
+
+6
+00:00:26.826 --> 00:00:32.530
+Variablen legst du direkt an, ohne Schlüsselwort, der Inhalt entscheidet über den Typ.
+
+7
+00:00:32.530 --> 00:00:41.817
+Die zwei Arbeitspferde sind Listen in eckigen Klammern und Dictionaries mit Schlüssel-Wert-Paaren, damit modellierst du fast jeden Bürofall.
+
+8
+00:00:41.817 --> 00:00:47.455
+Funktionen beginnst du mit def, und statt geschweifter Klammern zählt die Einrückung.
+
+9
+00:00:47.455 --> 00:00:51.170
+Wer sauber einrückt, schreibt automatisch sauberen Code.
+
+10
+00:00:52.400 --> 00:00:55.086
+Zwei Befehle trennen dich vom Chaos.
+
+11
+00:00:55.086 --> 00:01:07.697
+Mit python -m venv .venv legst du eine isolierte Umgebung an, jedes Projekt bekommt seine eigene. pip installiert Pakete nur in diese Umgebung, das System bleibt sauber.
+
+12
+00:01:07.697 --> 00:01:16.353
+Mit pip freeze schreibst du alle exakten Versionen in die requirements.txt, jeder kann dein Projekt damit nachbauen.
+
+13
+00:01:16.353 --> 00:01:20.980
+Und gewöhne dir an, die Umgebung vor der Arbeit zu aktivieren.
+
+14
+00:01:22.200 --> 00:01:26.362
+Eines der wichtigsten Muster überhaupt: die .env-Datei.
+
+15
+00:01:26.362 --> 00:01:36.123
+Alle Geheimnisse, API-Schlüssel und Passwörter, gehören in eine Datei namens .env, und diese Datei steht sofort in der gitignore.
+
+16
+00:01:36.123 --> 00:01:39.755
+Der Code liest sie über das Paket python-dotenv.
+
+17
+00:01:39.755 --> 00:01:47.246
+So kann der Schlüssel nie in den Code, nie in den Screenshot und nie in das Git-Repository geraten.
+
+18
+00:01:47.246 --> 00:01:52.240
+Die KI kennt dieses Muster, sie schreibt es auf Wunsch direkt mit.
+
+19
+00:01:53.467 --> 00:01:56.784
+Der Alltag im Büro: Daten von einer API holen.
+
+20
+00:01:56.784 --> 00:02:11.709
+Mit dem Paket requests geht das in fünf Zeilen. requests.get ruft die Adresse auf, der Statuscode sagt, ob es geklappt hat, und response.json macht aus der Antwort ein Dictionary, in dem du direkt arbeitest.
+
+21
+00:02:11.709 --> 00:02:16.757
+Der wichtigste Parameter, den Anfänger vergessen: timeout gleich zehn.
+
+22
+00:02:16.757 --> 00:02:20.867
+Ohne ihn wartet dein Skript bei einer hängenden API ewig.
+
+23
+00:02:22.067 --> 00:02:36.217
+Für den Büroalltag ist Python mit pandas ein Kraftpaket. pd.read_excel lädt deine Tabelle als Objekt, filtern ist ein einziger Ausdruck, und to_excel schreibt das Ergebnis als neue Datei.
+
+24
+00:02:36.217 --> 00:02:43.481
+Wenn es feiner werden soll, einzelne Zellen, Formate, mehrere Blätter, kommt openpyxl ins Spiel.
+
+25
+00:02:43.481 --> 00:02:50.897
+Die KI kennt beide Bibliotheken in- und auswendig, beschreibe einfach, was rein und was raus soll.
+
+26
+00:02:52.100 --> 00:02:56.313
+Python-Fehler sind eine Gute-Nachricht: Der Traceback sagt dir alles.
+
+27
+00:02:56.313 --> 00:02:58.084
+Lies ihn von unten nach oben.
+
+28
+00:02:58.084 --> 00:03:02.175
+Die letzte Zeile nennt Fehlertyp und Meldung, das ist die Diagnose.
+
+29
+00:03:02.175 --> 00:03:08.037
+Die Zeilen darüber zeigen den Weg durch deine Dateien, die unterste eigene Zeile ist der Tatort.
+
+30
+00:03:08.037 --> 00:03:15.670
+Wenn du nicht weiterkommst: Traceback und Code zusammen in den Chat, die KI findet die Stelle fast immer im ersten Durchgang.
+
+31
+00:03:16.900 --> 00:03:20.724
+Ein Blick auf pytest, dem Standard-Testwerkzeug für Python.
+
+32
+00:03:20.724 --> 00:03:33.879
+Ein Test hat drei Teile: Daten aufbauen, die Funktion aufrufen, mit assert das Ergebnis gegen die Erwartung prüfen. pytest im Projektordner startet alle Tests auf einmal und listet jede Datei mit Status.
+
+33
+00:03:33.879 --> 00:03:41.980
+Der Clou bei der Arbeit mit KI: Du lässt den Test zuerst schreiben, liest nur die Erwartung, und erst dann entsteht der Code.
+
+34
+00:03:41.980 --> 00:03:47.100
+Wenn der Test grün ist, weißt du, dass die Funktion genau das versprochene tut.
+
+35
+00:03:48.333 --> 00:03:56.777
+Ein Skript wird zum Werkzeug, wenn es drei Dinge bekommt. argparse macht daraus ein Tool mit Parametern, statt Positionen zu raten.
+
+36
+00:03:56.777 --> 00:04:01.289
+Eine main-Funktion mit kleinen Helfern darunter macht den Code lesbar.
+
+37
+00:04:01.289 --> 00:04:10.828
+Und logging ersetzt irgendwann print: mit Zeitstempel und optional in eine Datei, damit du nachvollziehen kannst, was das Tool im Betrieb getan hat.
+
+38
+00:04:10.828 --> 00:04:14.953
+Die ehrliche Grenze: Ab etwa zweihundert Zeilen lohnt der Umbau.
+
+39
+00:04:16.167 --> 00:04:19.712
+Ein Ausblick, denn Python ist auch eine Backend-Sprache.
+
+40
+00:04:19.712 --> 00:04:33.072
+FastAPI baut in sieben Zeilen einen echten Server-Endpunkt, prüft eingehende Daten über Typen mit Pydantic und liefert unter slash docs eine fertige Schnittstellen-Doku im Browser, zum Testen ganz ohne Frontend.
+
+41
+00:04:33.072 --> 00:04:40.037
+Wenn du später eigene APIs betreiben willst, ist das die Brücke zu Modul 50, wo wir Server bauen und deployen.
+
+42
+00:04:41.267 --> 00:04:43.892
+Die drei häufigsten KI-Fehler in Python.
+
+43
+00:04:43.892 --> 00:04:51.770
+Erstens erfundene Pakete: pip meckert sofort, wenn es ein Paket nicht gibt, dann im Chat nachfragen statt es zu erraten.
+
+44
+00:04:51.770 --> 00:05:00.500
+Zweitens alte Syntax: Die KI mischt gern Schreibweisen aus verschiedenen Python-Versionen, die Ausgabe also mit der Doku vergleichen.
+
+45
+00:05:00.500 --> 00:05:09.297
+Drittens Pfad-Chaos: Absolute Pfade mit Backslashes funktionieren nur auf deinem Rechner. pathlib mit relativen Pfaden ist die Lösung.
+
+46
+00:05:10.500 --> 00:05:11.118
+Jetzt du.
+
+47
+00:05:11.118 --> 00:05:17.777
+Wähle ein Problem aus deinem Alltag: Dateien umbenennen, eine Excel auswerten, eine API abfragen.
+
+48
+00:05:17.777 --> 00:05:19.700
+Baue erst das nackte Skript.
+
+49
+00:05:19.700 --> 00:05:24.849
+Dann rüste auf: virtuelle Umgebung, requirements.txt, .env für Geheimnisse.
+
+50
+00:05:24.849 --> 00:05:31.715
+Zuletzt machst du mit argparse ein Tool daraus und schreibst einen pytest-Test für die Kernfunktion.
+
+51
+00:05:31.715 --> 00:05:35.010
+Zeitbox: neunzig Minuten für alle drei Schritte.
+
+52
+00:05:38.433 --> 00:05:41.329
+Vier Fehler kosten in diesem Modul am meisten.
+
+53
+00:05:41.329 --> 00:05:46.806
+Ohne virtuelle Umgebung läuft es erst mal, bis das nächste Projekt die Pakete zerstört.
+
+54
+00:05:46.806 --> 00:05:50.961
+Ohne Timeout hängt das Skript bei der ersten Netzwerkstörung ewig.
+
+55
+00:05:50.961 --> 00:05:54.549
+Secrets im Code landen früher oder später im Git-Verlauf.
+
+56
+00:05:54.549 --> 00:06:00.403
+Und ohne requirements.txt kannst du dein eigenes Projekt in drei Wochen nicht mehr nachbauen.
+
+57
+00:06:01.633 --> 00:06:03.664
+Drei Schritte für diese Woche.
+
+58
+00:06:03.664 --> 00:06:10.434
+Erste: Python installieren und die erste virtuelle Umgebung anlegen, das ist die Zwei-Minuten-Übung.
+
+59
+00:06:10.434 --> 00:06:18.422
+Zweite: Ein wiederkehrendes Büro-Skript bauen, zum Beispiel eine Excel einlesen, auswerten und das Ergebnis schreiben.
+
+60
+00:06:18.422 --> 00:06:23.499
+Dritte: requirements.txt und .env ergänzen und den Stand in Git einchecken.
+
+61
+00:06:23.499 --> 00:06:26.613
+Nächstes Spezialmodul: Node.js für Vibe Coder.

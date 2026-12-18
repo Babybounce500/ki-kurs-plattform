@@ -1,0 +1,401 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.565
+Python, TypeScript, Java, Go, Rust: Nicht jede Sprache ist für Coding mit LLMs gleich gut.
+
+2
+00:00:06.565 --> 00:00:21.020
+In diesem Modul lernst du, welche Sprachen die KI am besten beherrscht, warum Tests vor der Produktion Pflicht sind und wie du mit Git, Linting und klarer Struktur aus einem Experiment ein echtes Produkt machst.
+
+3
+00:00:22.233 --> 00:00:26.460
+Die KI hat gelernt, was in Millionen Code-Repositories steht.
+
+4
+00:00:26.460 --> 00:00:35.538
+Sprachen mit riesiger Codebasis, vielen Beispielen und aktiver Community kann sie fast fehlerfrei; bei exotischen Sprachen rät sie.
+
+5
+00:00:35.538 --> 00:00:43.992
+Dazu kommt: Bekannte Bibliotheken kennt das Modell mit Signaturen und typischen Fehlern, unbekannte erfindet es teilweise.
+
+6
+00:00:43.992 --> 00:00:47.803
+Die Sprache wählt also mit, wie gut dein Ergebnis wird.
+
+7
+00:00:49.033 --> 00:00:55.188
+Das Feld in einem Blick: Python ist bei KI, Daten und Automatisierung kaum zu schlagen.
+
+8
+00:00:55.188 --> 00:01:01.059
+TypeScript dominiert das Web und fängt mit Typen viele Fehler, bevor sie entstehen.
+
+9
+00:01:01.059 --> 00:01:06.789
+Java und C# spielen ihre Stärke im Enterprise-Umfeld, wenn Vorgaben es verlangen.
+
+10
+00:01:06.789 --> 00:01:11.458
+Go und Rust stehen für kompakte Server, Werkzeuge und Performance.
+
+11
+00:01:11.458 --> 00:01:15.773
+Hinter diesen fünf Gruppen liegt fast alles, was du brauchst.
+
+12
+00:01:17.000 --> 00:01:20.286
+Python ist die erste Wahl für Coding mit LLMs.
+
+13
+00:01:20.286 --> 00:01:31.932
+Die Beispielelage ist riesig, der Stil ist einheitlich, und Standardbibliotheken wie Requests, Pandas oder FastAPI kann das Modell mit korrekten Signaturen nutzen.
+
+14
+00:01:31.932 --> 00:01:44.220
+Ob Excel-Automatisierung, API-Aufrufe oder ein kleiner Web-Dienst: In Python bekommst du meist beim ersten Versuch lauffähigen Code, den du mit pytest direkt testen kannst.
+
+15
+00:01:45.433 --> 00:01:47.986
+TypeScript ist im Web kaum zu schlagen.
+
+16
+00:01:47.986 --> 00:02:00.489
+Das Typsystem stoppt falsche Nutzung schon beim Compiler, bevor der Code überhaupt läuft, und gerade KI-generierter Code profitiert davon: Tippfehler und falsche Parameter fliegen sofort auf.
+
+17
+00:02:00.489 --> 00:02:08.213
+Mit React im Frontend und Node mit Express im Backend deckst du alles mit einer Sprache ab, die das Modell tief kennt.
+
+18
+00:02:09.433 --> 00:02:18.885
+Java und C# wählen dich oft, nicht umgekehrt: Der Betrieb hat eine Java-Anwendung oder eine .NET-Landschaft, dann gehört der neue Code dazu.
+
+19
+00:02:18.885 --> 00:02:25.231
+Beide Sprachen sind in den Trainingsdaten stark vertreten, die Werkzeugketten sind ausgereift.
+
+20
+00:02:25.231 --> 00:02:29.417
+Der Preis ist Boilerplate: Klassen, Interfaces, Konfiguration.
+
+21
+00:02:29.417 --> 00:02:35.763
+Zum Ergebnis brauchst du länger als in Python, dafür passt der Code hinterher in die Umgebung.
+
+22
+00:02:36.967 --> 00:02:44.575
+Go wurde bewusst klein gehalten: wenige Konzepte, ein einheitlicher Stil, ein Webserver und Nebenläufigkeit eingebaut.
+
+23
+00:02:44.575 --> 00:02:52.956
+Genau das passt zu KI-Coding: Das Modell schreibt kompakte, klare Programme, und du lieferst am Ende eine einzelne Binärdatei aus.
+
+24
+00:02:52.956 --> 00:03:00.887
+Für kleine Proxys, Kommandozeilen-Werkzeuge und Hilfsdienste ist Go oft der kürzeste Weg von der Idee zum laufenden Dienst.
+
+25
+00:03:02.100 --> 00:03:09.390
+Rust ist die schnellste und sicherste Option im Feld: Speicherfehler werden beim Übersetzen verhindert, ohne Garbage Collector.
+
+26
+00:03:09.390 --> 00:03:16.736
+Die Beispielelage in den Trainingsdaten ist gut, aber komplexe Programme mit Verschachtelung schafft die KI seltener auf Anhieb.
+
+27
+00:03:16.736 --> 00:03:18.975
+Für Einsteiger ist die Lernkurve steil.
+
+28
+00:03:18.975 --> 00:03:24.600
+Nimm Rust, wenn Geschwindigkeit oder Sicherheit das Ziel diktiert, sonst bleib bei Python oder Go.
+
+29
+00:03:25.833 --> 00:03:28.589
+In der Praxis wählst du die Sprache selten frei.
+
+30
+00:03:28.589 --> 00:03:40.988
+Bestehender Code diktiert die Sprache des neuen Features, das Team-Wissen entscheidet, wer den Code später wartet, und manche Gebiete haben ihren Standard: Android ist Java oder Kotlin, Windows-Werkzeuge sind oft C#.
+
+31
+00:03:40.988 --> 00:03:43.628
+Der Hype über neue Sprachen ist kein Argument.
+
+32
+00:03:43.628 --> 00:03:46.613
+Die Aufgabe und die Umgebung geben die Richtung vor.
+
+33
+00:03:47.833 --> 00:03:51.871
+Die Regel in einem Satz: Die Aufgabe wählt die Sprache.
+
+34
+00:03:51.871 --> 00:04:03.617
+Für Büro-Automatisierung und Daten ist es Python, für Web-Oberflächen TypeScript, für kleine Dienste und Werkzeuge Go, und im vorgegebenen Betrieb Java oder C#.
+
+35
+00:04:03.617 --> 00:04:05.892
+Rust nur mit Performance-Grund.
+
+36
+00:04:05.892 --> 00:04:16.243
+Wer diese Zuordnung kennt, diskutiert nicht über Sprachen, sondern liefert Ergebnis, und die KI liefert in jeder dieser Sprachen zuverlässig.
+
+37
+00:04:17.467 --> 00:04:21.158
+Code, der nie getestet wurde, ist ein Risiko, kein Ergebnis.
+
+38
+00:04:21.158 --> 00:04:25.280
+Es lief einmal bei dir, das ist kein Beweis für den nächsten Monat.
+
+39
+00:04:25.280 --> 00:04:34.632
+Rechenfehler und Grenzfälle fallen ohne Prüfung erst auf, wenn ein Kunde sie sieht, und ein Fehler in Produktion kostet ein Vielfaches der Verhinderung.
+
+40
+00:04:34.632 --> 00:04:40.477
+Tests sind zugleich das Mittel, KI-Code überhaupt zu vertrauen: Der Test beweist das Verhalten.
+
+41
+00:04:41.700 --> 00:04:46.462
+In Python heißt das Werkzeug pytest, und die Arbeitsweise heißt: Test zuerst.
+
+42
+00:04:46.462 --> 00:04:56.294
+Du lässt den LLM den Test schreiben, bevor es die Funktion gibt: Was soll bei einer normalen Eingabe herauskommen, was bei einem Sonderfall, was im Fehlerfall.
+
+43
+00:04:56.294 --> 00:05:01.426
+Dann liest du den Test selbst, denn ein falsch verstandener Test prüft das Falsche.
+
+44
+00:05:01.426 --> 00:05:03.900
+Läuft er grün, gilt der Code als fertig.
+
+45
+00:05:05.133 --> 00:05:09.722
+Im JavaScript- und TypeScript-Land heißen die Werkzeuge Vitest und Jest.
+
+46
+00:05:09.722 --> 00:05:16.096
+Vitest ist der moderne Standard rund um Vite, Jest ist weit verbreitet und hat die meisten Vorlagen.
+
+47
+00:05:16.096 --> 00:05:21.769
+Die Idee ist dieselbe wie bei pytest: Erwartung hinschreiben, Code dagegen laufen lassen.
+
+48
+00:05:21.769 --> 00:05:29.863
+Zum Start reicht ein Test pro Funktion, und der Fehlfall, also die Frage, was bei ungültiger Eingabe passiert, darf nie fehlen.
+
+49
+00:05:31.067 --> 00:05:33.668
+Ein guter Test hat drei Bestandteile.
+
+50
+00:05:33.668 --> 00:05:40.488
+Erste: eine klare Eingabe mit klarem erwarteten Ergebnis, zum Beispiel Funktion Rechne ergibt 42.
+
+51
+00:05:40.488 --> 00:05:46.675
+Zweite: Grenzfälle, also leere Listen, Null-Werte, Sonderzeichen oder unplausible Werte.
+
+52
+00:05:46.675 --> 00:05:51.877
+Dritte: der Fehlerfall, was soll geschehen, wenn die Eingabe ungültig ist.
+
+53
+00:05:51.877 --> 00:05:58.627
+Wenn diese drei Fälle grün sind, weißt du mehr über deinen Code als nach einer Stunde Probieren.
+
+54
+00:05:59.833 --> 00:06:02.582
+Testabdeckung ist ein Werkzeug, kein Ziel.
+
+55
+00:06:02.582 --> 00:06:08.212
+Hundert Prozent sind Unsinn: Die Zahl sagt nichts über Qualität, sie zählt nur Zeilen.
+
+56
+00:06:08.212 --> 00:06:15.608
+Teste die kritischen zwanzig Prozent des Codes, also alles, was rechnet, Regeln anwendet oder auf Daten zugreift.
+
+57
+00:06:15.608 --> 00:06:19.142
+Die Oberfläche, Buttons und Layout, prüfst du manuell.
+
+58
+00:06:19.142 --> 00:06:24.313
+Der Merksatz lautet: Teste, was Geld, Daten und Kunden berührt, den Rest nicht.
+
+59
+00:06:25.533 --> 00:06:34.789
+Der Weg von läuft bei mir zu läuft für Kunden ist ein Pfad mit festen Stationen: Erst Tests grün, dann Linting sauber, dann ausrollen.
+
+60
+00:06:34.789 --> 00:06:40.453
+Trenne Umgebung: Testdaten und Spielwiese bleiben getrennt von echten Kundendaten.
+
+61
+00:06:40.453 --> 00:06:46.531
+Und rolle klein aus: Erst benutzt du es selbst, dann ein paar Kollegen, dann die Kunden.
+
+62
+00:06:46.531 --> 00:06:50.813
+Wer diese Stationen überspringt, zahlt später mit Überstunden.
+
+63
+00:06:52.033 --> 00:07:01.039
+Linting ist der Maschinen-Chef für Stil: Ruff prüft Python auf Stilfehler und typische Fehler, ESLint und Prettier tun es für TypeScript und JavaScript.
+
+64
+00:07:01.039 --> 00:07:11.170
+Der Nutzen ist doppelt: Flüchtigkeitsfehler werden abgefangen, bevor der erste Lauf passiert, und der Code sieht überall gleich aus, egal wer oder was ihn geschrieben hat.
+
+65
+00:07:11.170 --> 00:07:15.613
+Einmal eingerichtet, läuft die Prüfung bei jedem Speichern automatisch mit.
+
+66
+00:07:16.833 --> 00:07:21.578
+Code-Review mit KI heißt: Der Diff, also die Änderungen, sind das Dokument.
+
+67
+00:07:21.578 --> 00:07:26.069
+Du schenkst kein Vertrauen, du liest nur die Änderungen gegen den Rest.
+
+68
+00:07:26.069 --> 00:07:33.344
+Claude Code eignet sich als Gegenleser: Risiken, unbehandelte Grenzfälle und vergessene Prüfungen markieren lassen.
+
+69
+00:07:33.344 --> 00:07:38.151
+Stelle Nachfragen: Was passiert bei leeren, großen oder bösartigen Eingaben?
+
+70
+00:07:38.151 --> 00:07:42.073
+Die Entscheidung, ob der Code rein geht, bleibt trotzdem dein.
+
+71
+00:07:43.300 --> 00:07:46.674
+Vier Fehlerarten siehst du bei KI-Code immer wieder.
+
+72
+00:07:46.674 --> 00:07:51.671
+Erfundene Bibliotheken: Der Modell schlägt Paketnamen vor, die es nicht gibt.
+
+73
+00:07:51.671 --> 00:07:54.980
+Alte API-Versionen: Parameter heißen längst anders.
+
+74
+00:07:54.980 --> 00:07:59.263
+Toter Code: Unbenutzte Funktionen und leere Zweige bleiben liegen.
+
+75
+00:07:59.263 --> 00:08:04.649
+Und halb volle Implementierungen: Der Sonderfall fehlt, weil er im Beispiel fehlte.
+
+76
+00:08:04.649 --> 00:08:09.710
+Gegen alle vier hilft dieselbe Mischung: Tests, Linting und ein echter Review.
+
+77
+00:08:10.933 --> 00:08:13.923
+Git ist das Sicherheitsnetz unter dem ganzen Modul.
+
+78
+00:08:13.923 --> 00:08:22.482
+Mache einen Commit nach jedem Schritt, der läuft: Kleine Schritte, kleine Änderungen, klare Nachrichten, die erklären, warum etwas geändert wurde.
+
+79
+00:08:22.482 --> 00:08:26.703
+Experimente gehören in einen Branch, damit der Hauptzweig sauber bleibt.
+
+80
+00:08:26.703 --> 00:08:31.803
+Und wenn etwas schiefläuft, bringst du mit einem Befehl die letzte gute Version zurück.
+
+81
+00:08:31.803 --> 00:08:35.613
+Ohne Git ist Vibe-Coding Achterbahn, mit Git ist es kontrolliert.
+
+82
+00:08:36.833 --> 00:08:41.387
+Aus einem Experiment wird ein Produkt durch drei Entscheidungen.
+
+83
+00:08:41.387 --> 00:08:46.581
+Erste: eine klare Ordnerstruktur, Code, Tests und Konfiguration getrennt.
+
+84
+00:08:46.581 --> 00:08:56.400
+Zweite: Abhängigkeiten in einer Datei pflegen, requirements.txt für Python, package.json für TypeScript, damit es auf jedem Rechner läuft.
+
+85
+00:08:56.400 --> 00:09:02.163
+Dritte: Geheimnisse wie API-Schlüssel gehören in die .env-Datei, nie in den Code.
+
+86
+00:09:02.163 --> 00:09:06.503
+Damit ist der Code bereit für das nächste Modul: das Backend.
+
+87
+00:09:07.733 --> 00:09:16.949
+Jetzt du: Wähle eine echte kleine Aufgabe aus deinem Alltag, zum Beispiel Dateien umbenennen, eine Tabelle aufräumen oder eine API abfragen.
+
+88
+00:09:16.949 --> 00:09:21.294
+Wähle die Sprache nach der Regel von eben: Python oder TypeScript.
+
+89
+00:09:21.294 --> 00:09:27.021
+Und schreibe zuerst die zwei Tests: einen für den Normalfall, einen für den Fehlerfall.
+
+90
+00:09:27.021 --> 00:09:33.143
+Nimm dir eine Zeitbox von 45 Minuten, und lass den LLM den Code erst nach dem Test schreiben.
+
+91
+00:09:36.567 --> 00:09:39.065
+Vier Fehler kosten hier am meisten.
+
+92
+00:09:39.065 --> 00:09:44.274
+Der übersprungene Test: Läuft halt bedeutet, keiner weiß, wann es bricht.
+
+93
+00:09:44.274 --> 00:09:51.340
+Secrets im Code: Ein API-Schlüssel im Git-Verlauf ist öffentlich und muss sofort gewechselt werden.
+
+94
+00:09:51.340 --> 00:09:55.908
+Kein Git: Ein einziger Fehler kann die Arbeit von Tagen löschen.
+
+95
+00:09:55.908 --> 00:10:03.687
+Und der ausgelassene Review: Der Diff ungelesen übernommen heißt, du trägst Code, den niemand je gelesen hat.
+
+96
+00:10:04.900 --> 00:10:06.771
+Drei Schritte für diese Woche.
+
+97
+00:10:06.771 --> 00:10:13.134
+Erste: Notiere, welche zwei Sprachen für deine zwei häufigsten Aufgaben die richtigen sind, und warum.
+
+98
+00:10:13.134 --> 00:10:18.061
+Zweite: Baue ein echtes Werkzeug, und fang mit dem Test an, nicht mit dem Code.
+
+99
+00:10:18.061 --> 00:10:24.548
+Dritte: Richte Git und Linting für das Projekt ein und halte die Einrichtung in einer kurzen Notiz fest.
+
+100
+00:10:24.548 --> 00:10:28.790
+Nächstes Modul: Dieses Werkzeug bekommt ein Backend und geht online.

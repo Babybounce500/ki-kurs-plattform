@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.681
+Willkommen zum Spezialmodul JavaScript und TypeScript.
+
+2
+00:00:03.681 --> 00:00:08.056
+JavaScript ist die Sprache deines Frontends, sie läuft in jedem Browser.
+
+3
+00:00:08.056 --> 00:00:13.768
+TypeScript ist dieselbe Sprache, erweitert um Typen, die Fehler finden, bevor die Seite läuft.
+
+4
+00:00:13.768 --> 00:00:24.280
+In diesem Modul lernst du beide Seiten kennen: JavaScript solide verstehen, TypeScript gezielt einsetzen, und die KI als Schreibhilfe, nicht als Ersatz für dein Verständnis.
+
+5
+00:00:25.500 --> 00:00:27.391
+JavaScript in zehn Minuten.
+
+6
+00:00:27.391 --> 00:00:33.763
+Variablen legst du mit let und const an, const immer dann, wenn sich der Wert nicht ändert.
+
+7
+00:00:33.763 --> 00:00:40.415
+Funktionen schreibst du klassisch mit function oder als Pfeilfunktion, beides ist gleichwertig.
+
+8
+00:00:40.415 --> 00:00:50.639
+Bei Daten arbeitest du mit Arrays und Objekten: map wandelt eine Liste um, filter siebt sie aus, und punktnotation holt ein Feld aus einem Objekt.
+
+9
+00:00:50.639 --> 00:00:53.440
+Mehr brauchst du für den Einstieg nicht.
+
+10
+00:00:54.667 --> 00:00:57.441
+Der Browser ist deine Laufzeitumgebung.
+
+11
+00:00:57.441 --> 00:01:04.838
+Über das DOM greifst du auf Elemente zu: querySelector findet sie, textContent und classList ändern sie.
+
+12
+00:01:04.838 --> 00:01:13.872
+Mit addEventListener reagierst du auf Klicks und Eingaben. fetch holt Daten von einer API und wartet mit await auf die Antwort.
+
+13
+00:01:13.872 --> 00:01:21.697
+Und gewöhne dir F12 an: Konsole und Netzwerk-Tab zeigen dir jeden Fehler sofort, nicht erst im Kundengespräch.
+
+14
+00:01:22.900 --> 00:01:26.527
+Vier Schreibweisen begegnen dir in jedem modernen Code.
+
+15
+00:01:26.527 --> 00:01:32.000
+Pfeilfunktionen sind die Kurzfassung für kleine Funktionen, etwa in map und filter.
+
+16
+00:01:32.000 --> 00:01:39.978
+Template-Strings ersetzen die Plus-Zeichen-Ketten: Backtick, Dollar, geschweifte Klammer, und die Variable steht im Text.
+
+17
+00:01:39.978 --> 00:01:44.264
+Destrukturierung holt mehrere Felder auf einmal aus einem Objekt.
+
+18
+00:01:44.264 --> 00:01:48.946
+Und der Spread-Operator kopiert Listen, ohne das Original zu verändern.
+
+19
+00:01:48.946 --> 00:01:53.100
+Die KI schreibt das automatisch, jetzt liest du es flüssig mit.
+
+20
+00:01:54.333 --> 00:01:59.650
+Der wichtigste Knoten im JavaScript-Kopf: async und await. fetch braucht Zeit.
+
+21
+00:01:59.650 --> 00:02:04.216
+Ohne await bekommst du nur ein Versprechen zurück, nicht die Daten.
+
+22
+00:02:04.216 --> 00:02:10.419
+Mit await wartet genau diese Zeile auf die Antwort, während der Rest der Seite weiterläuft.
+
+23
+00:02:10.419 --> 00:02:20.983
+Und denk an den Fehlerfall: Jede Netzwerkanfrage kann scheitern. try und catch fangen das ab und zeigen eine Meldung, statt dass die Funktion still stirbt.
+
+24
+00:02:22.200 --> 00:02:26.591
+TypeScript ist keine zweite Sprache, sondern JavaScript plus Typen.
+
+25
+00:02:26.591 --> 00:02:34.389
+Du beschreibst, welche Felder ein Objekt hat und welchen Typ sie haben, und der Compiler prüft jede Verwendung dagegen.
+
+26
+00:02:34.389 --> 00:02:41.467
+Ein erfundenes Feld oder eine Zahl, wo ein Text erwartet wird, fällt beim Bauen auf, nicht erst beim Kunden.
+
+27
+00:02:41.467 --> 00:02:45.137
+Als Bonus vervollständigt der Editor alle Felder selbst.
+
+28
+00:02:45.137 --> 00:02:48.610
+Am Ende wird alles zu normalem JavaScript kompiliert.
+
+29
+00:02:49.833 --> 00:02:52.781
+Der wertvollste Einsatz von Typen: API-Antworten.
+
+30
+00:02:52.781 --> 00:02:59.819
+Du definierst ein Interface, das beschreibt, was der Endpunkt liefert, welche Felder, welche Typen, was optional ist.
+
+31
+00:02:59.819 --> 00:03:05.594
+Einmal definiert, prüft der Compiler jede Verwendung, und der Editor vervollständigt die Felder.
+
+32
+00:03:05.594 --> 00:03:12.993
+Wenn du eine neue API noch nicht kennst, typisiere die Antwort erst als unknown und prüfe die Felder, bevor du sie benutzt.
+
+33
+00:03:14.200 --> 00:03:16.169
+TypeScript muss kein Umbau sein.
+
+34
+00:03:16.169 --> 00:03:27.430
+Mit JSDoc schreibst du die Typen als Kommentar: Ein Sternchen-Block über der Variable genügt, und der Editor prüft sie, ganz ohne Build-Schritt und ohne eine einzige neue Dateiendung.
+
+35
+00:03:27.430 --> 00:03:37.830
+Für kleine Projekte ist das der sanfte Einstieg: Erst die heißesten Stellen mit Typen sichern, und erst wenn das Projekt wächst, lohnt der Umstieg auf echtes TypeScript.
+
+36
+00:03:39.033 --> 00:03:48.651
+Ehrlich abgewogen: Für kleine Tools und Skripte unter ein paar hundert Zeilen reicht JavaScript völlig, da kostet TypeScript mehr Zeit, als es Fehler findet.
+
+37
+00:03:48.651 --> 00:03:57.839
+TypeScript lohnt sich, sobald mehrere Leute am Code arbeiten, sobald API-Antworten im Spiel sind, und bei allem, was länger leben soll als eine Woche.
+
+38
+00:03:57.839 --> 00:04:02.923
+Die Faustregel lautet: Je länger der Code leben soll, desto mehr lohnen sich Typen.
+
+39
+00:04:04.133 --> 00:04:07.171
+Drei Werkzeuge gehören in jedes JavaScript-Projekt.
+
+40
+00:04:07.171 --> 00:04:12.830
+Vite startet den Entwicklungsserver mit einem Befehl und lädt die Seite neu, während du tippst.
+
+41
+00:04:12.830 --> 00:04:18.072
+ESLint liest deinen Code und findet echte Fehler und Stolperfallen, bevor sie auffallen.
+
+42
+00:04:18.072 --> 00:04:22.778
+Prettier formatiert alles einheitlich, sodass niemand über Einrückung streitet.
+
+43
+00:04:22.778 --> 00:04:27.483
+Alle drei richtest du einmal ein, und jede künftige KI-Sitzung hält sich daran.
+
+44
+00:04:28.700 --> 00:04:31.906
+Die drei häufigsten KI-Fehler im JavaScript-Land.
+
+45
+00:04:31.906 --> 00:04:35.439
+Erstens: Zugriff auf Felder, die es gerade nicht gibt.
+
+46
+00:04:35.439 --> 00:04:40.477
+Optional-Chaining mit dem Fragezeichen rettet dich, wenn ein Objekt leer ist.
+
+47
+00:04:40.477 --> 00:04:42.309
+Zweitens: vergessene awaits.
+
+48
+00:04:42.309 --> 00:04:48.524
+Der Code läuft weiter, aber die Daten sind noch nicht da, und du suchst an der falschen Stelle.
+
+49
+00:04:48.524 --> 00:04:51.795
+Drittens: toter Code aus mehreren Korrekturrunden.
+
+50
+00:04:51.795 --> 00:04:55.590
+Nach jedem KI-Einzug Duplikate löschen und den Diff lesen.
+
+51
+00:04:56.800 --> 00:04:59.657
+Jetzt du: Baue ein kleines Feature zweimal.
+
+52
+00:04:59.657 --> 00:05:03.844
+Ein Formular einlesen, eine Liste filtern, das Ergebnis zeigen.
+
+53
+00:05:03.844 --> 00:05:09.292
+Erst in reinem JavaScript, dann in TypeScript mit einem Interface für deine Daten.
+
+54
+00:05:09.292 --> 00:05:11.352
+Nimm dir je 45 Minuten Zeitbox.
+
+55
+00:05:11.352 --> 00:05:17.200
+Danach vergleichst du ehrlich: Wo hat der Compiler dich aufgehalten, wo hat er geholfen?
+
+56
+00:05:17.200 --> 00:05:20.190
+Diese Erfahrung ist mehr wert als jede Folie.
+
+57
+00:05:23.600 --> 00:05:26.795
+Vier Fehler kosten in diesem Modul am meisten.
+
+58
+00:05:26.795 --> 00:05:30.824
+Variablen ohne const, die sich irgendwo unerwartet ändern.
+
+59
+00:05:30.824 --> 00:05:36.034
+Netzwerkaufrufe ohne catch, deren Fehler verschwinden, bevor du sie siehst.
+
+60
+00:05:36.034 --> 00:05:41.938
+Typen auf später verschoben, denn nachträglich einzufügen ist doppelt so viel Arbeit.
+
+61
+00:05:41.938 --> 00:05:49.370
+Und kein Git: Bevor ein Feature wächst, einen Stand festhalten, damit du immer einen Schritt zurück kannst.
+
+62
+00:05:50.600 --> 00:05:52.696
+Drei Schritte für diese Woche.
+
+63
+00:05:52.696 --> 00:05:59.193
+Erste: Nimm ein bestehendes JavaScript-Skript und rüste es mit Vite, ESLint und Prettier auf.
+
+64
+00:05:59.193 --> 00:06:07.227
+Zweite: Schreibe ein Interface für eine API-Antwort, die du regelmäßig nutzt, und lass den Compiler darüber laufen.
+
+65
+00:06:07.227 --> 00:06:12.746
+Dritte: Initialisiere Git und checke den ersten Stand ein, bevor es weitergeht.
+
+66
+00:06:12.746 --> 00:06:15.890
+Nächstes Spezialmodul: Python für Vibe Coder.

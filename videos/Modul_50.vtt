@@ -1,0 +1,797 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:05.109
+Willkommen zum Backend-Modul, dem komplexesten Teil des Vibe-Codings.
+
+2
+00:00:05.109 --> 00:00:15.413
+Frontend kann jeder zusammenklicken, aber wenn dein Tool Daten speichern, Schlüssel schützen oder rund um die Uhr laufen soll, brauchst du ein Backend.
+
+3
+00:00:15.413 --> 00:00:27.150
+Wir bauen in sechs Blöcken eine echte Beispiel-API namens Frag-den-Bestand, von zehn Zeilen Code auf deinem Rechner bis zum abgesicherten Dienst mit eigener Domain auf AWS.
+
+4
+00:00:28.367 --> 00:00:32.539
+Ein Backend macht vier Dinge, immer in derselben Reihenfolge.
+
+5
+00:00:32.539 --> 00:00:37.465
+Es nimmt eine Anfrage an, zum Beispiel: Wie viele Stühle sind auf Lager?
+
+6
+00:00:37.465 --> 00:00:41.090
+Dann führt es Logik aus: Darf der Fragende das sehen?
+
+7
+00:00:41.090 --> 00:00:45.810
+Danach liest oder schreibt es Daten, etwa den Bestand in der Tabelle.
+
+8
+00:00:45.810 --> 00:00:48.615
+Und zuletzt antwortet es, meist als JSON.
+
+9
+00:00:48.615 --> 00:00:55.387
+Jede Website, jede App und jeder Chatbot macht genau diesen Vier-Schritt-Tanz millionenfach am Tag.
+
+10
+00:00:56.600 --> 00:01:01.417
+Client und Server reden über HTTP, und dieser Dialog hat feste Regeln.
+
+11
+00:01:01.417 --> 00:01:09.468
+Der Client schickt einen Request mit einem Verb: GET zum Lesen, POST zum Anlegen, PUT zum Ändern, DELETE zum Löschen.
+
+12
+00:01:09.468 --> 00:01:14.354
+Der Server antwortet mit einem Statuscode und einem Inhalt, meist JSON.
+
+13
+00:01:14.354 --> 00:01:19.102
+Der Port ist die Türnummer: Lokal lauscht dein Server oft unter 8000.
+
+14
+00:01:19.102 --> 00:01:25.020
+Wer dieses Muster kennt, kann jede API-Doku lesen und sofort einschätzen, was sie tut.
+
+15
+00:01:26.233 --> 00:01:39.887
+Zehn Zeilen Python mit FastAPI genügen für den ersten Server: App anlegen, einen Endpunkt namens Bestand definieren, der die Stuhl-Zahl aus einer Liste zurückgibt, und den Server mit einem Befehl starten.
+
+16
+00:01:39.887 --> 00:01:48.320
+Im Browser unter localhost 8000 erscheint die Antwort als JSON, und unterSlashdocs liefert FastAPI automatisch eine Testseite.
+
+17
+00:01:48.320 --> 00:01:52.670
+In TypeScript heißt das Werkzeug Express, die Idee ist identisch.
+
+18
+00:01:52.670 --> 00:01:56.953
+Das ist schon ein echtes Backend, nur eben noch in deiner Küche.
+
+19
+00:01:58.167 --> 00:02:07.902
+Der häufigste und teuerste Anfängerfehler im Backend: Ein API-Schlüssel steht im Code, der Code wandert nach GitHub, und der Schlüssel ist öffentlich.
+
+20
+00:02:07.902 --> 00:02:15.107
+Bots durchsuchen GitHub laufend nach solchen Schlüsseln, und ein späteres Löschen löscht nicht den Git-Verlauf.
+
+21
+00:02:15.107 --> 00:02:24.907
+Die Lösung heißt .env-Datei: Schlüssel dort ablegen, die Datei in die .gitignore eintragen, und der Server liest die Werte beim Start aus der Umgebung.
+
+22
+00:02:24.907 --> 00:02:28.477
+Wenn doch etwas geleakt ist: Schlüssel sofort rotieren.
+
+23
+00:02:29.700 --> 00:02:44.503
+REST ist kein Buch, sondern ein Muster: Pfade benennen Ressourcen als Substantive, zum Beispiel Slash Artikel Slash 42 für Artikel Nummer 42, und das Verb kommt von HTTP.
+
+24
+00:02:44.503 --> 00:02:48.509
+GET 42 liest, PUT 42 ändert, DELETE 42 löscht.
+
+25
+00:02:48.509 --> 00:02:59.307
+Die Antwort beginnt mit einem Statuscode: 200 heißt alles gut, 401 nicht angemeldet, 404 gibt es nicht, 500 ist mein Fehler.
+
+26
+00:02:59.307 --> 00:03:06.360
+Wer diese Konvention respektiert, baut APIs, die andere ohne Erklärung verstehen.
+
+27
+00:03:07.567 --> 00:03:18.933
+Alles, was dein Backend von außen bekommt, ist feindliches Territorium bis zum Beweis des Gegenteils: leere Felder, Text in Zahlenfeldern, negative Mengen, ein Megabyte Müll.
+
+28
+00:03:18.933 --> 00:03:26.119
+Deshalb prüfst du jede Eingabe automatisch, in FastAPI mit den Pydantic-Modellen, in Express mit Zod oder Joi.
+
+29
+00:03:26.119 --> 00:03:33.174
+Die Prüfung erzeugt klare Fehlermeldungen mit Statuscode 400, die sagen, welches Feld fehlt oder falsch ist.
+
+30
+00:03:33.174 --> 00:03:38.727
+Ungeprüfte Eingaben sind die Quelle der meisten Ausfälle und aller Sicherheitslücken.
+
+31
+00:03:39.933 --> 00:03:44.749
+Bevor irgendetwas deployt wird, teste lokal, und zwar mit drei Werkzeugen.
+
+32
+00:03:44.749 --> 00:03:58.741
+Der Browser reicht für GET-Anfragen und öffnet mit localhost 8000 Slashdocs die eingebaute FastAPI-Testseite. curl ist der Befehlszeilen-Standard: ein Befehl, eine Antwort, ideal für POST-Tests in der Kommandozeile.
+
+33
+00:03:58.741 --> 00:04:04.012
+Thunder Client steckt in VS Code und merkt sich deine Anfragen wie eine Sammlung.
+
+34
+00:04:04.012 --> 00:04:09.413
+Diese drei decken neunzig Prozent des lokalen Testens ab, ganz ohne Zusatzsoftware.
+
+35
+00:04:10.633 --> 00:04:12.518
+Drei Stufen für die Datenbank.
+
+36
+00:04:12.518 --> 00:04:19.741
+SQLite ist eine einzige Datei, braucht keinen Server und reicht zum Lernen und für kleine interne Werkzeuge völlig.
+
+37
+00:04:19.741 --> 00:04:25.771
+Postgres ist der Standard für echte Projekte: zuverlässig, mehrbenutzerfähig, überall verfügbar.
+
+38
+00:04:25.771 --> 00:04:31.550
+Supabase ist Postgres als fertiger Dienst mit Login-System und REST-Schnittstelle obendrauf.
+
+39
+00:04:31.550 --> 00:04:40.343
+Der schöne Teil: Weil alle dieselbe Abfragesprache sprechen, kannst du mit SQLite beginnen und später umziehen, ohne den Code umzuschreiben.
+
+40
+00:04:41.567 --> 00:04:44.441
+Jetzt bekommt Frag-den-Bestand echte Daten.
+
+41
+00:04:44.441 --> 00:04:49.052
+Wir legen eine Tabelle Bestand an mit Artikel, Menge und geändert-am.
+
+42
+00:04:49.052 --> 00:04:57.608
+Zwei Endpunkte genügen: GET Bestand listet alles auf, POST Bestand bucht eine Menge dazu oder ab und schreibt den Zeitpunkt mit.
+
+43
+00:04:57.608 --> 00:05:05.227
+Anschließend frage ich den Bestand von einem kleinen Frontend aus ab, und schon stehen zwei Programme im Gespräch.
+
+44
+00:05:05.227 --> 00:05:12.847
+Ob du direktes SQL schreibst oder ein ORM wie SQLAlchemy nutzt, ist Geschmack; Hauptsache die Daten liegen sauber.
+
+45
+00:05:14.067 --> 00:05:22.428
+Supabase liefert dir in fünfzehn Minuten eine fertige Datenbank samt API: Projekt anlegen, Tabelle Bestand definieren, fertig.
+
+46
+00:05:22.428 --> 00:05:30.658
+Lesen und Schreiben funktionieren sofort über die REST-Schnittstelle oder das JavaScript-SDK, ganz ohne eigenen Server-Code.
+
+47
+00:05:30.658 --> 00:05:33.710
+Das ist ideal für Prototypen und kleine Tools.
+
+48
+00:05:33.710 --> 00:05:39.948
+Aber Achtung: Ohne Zugriffsregeln kann jeder im Internet deine Tabellen lesen und beschreiben.
+
+49
+00:05:39.948 --> 00:05:46.917
+Die Regeln heißen Row Level Security, dazu gleich mehr, und sie sind Pflicht, bevor Supabase online geht.
+
+50
+00:05:48.133 --> 00:05:51.962
+Bevor du Tabellen anlegst, denke das Modell am Blatt zu Ende.
+
+51
+00:05:51.962 --> 00:06:00.498
+Für Frag-den-Bestand heißt das: eine Tabelle Artikel mit Name und Mindestmenge, eine Tabelle Bewegungen mit Artikel-ID, Menge und Datum.
+
+52
+00:06:00.498 --> 00:06:04.766
+Jede Zeile bekommt eine ID, Verbindungen laufen über Fremdschlüssel.
+
+53
+00:06:04.766 --> 00:06:10.164
+Der Bestand ergibt sich als Summe der Bewegungen und muss nie doppelt gepflegt werden.
+
+54
+00:06:10.164 --> 00:06:17.193
+Zehn Minuten Modellierung vorab ersparen dir Wochen von Datenreparaturen, wenn die App tatsächlich genutzt wird.
+
+55
+00:06:18.400 --> 00:06:24.388
+Zwei Dinge trennen ein Spielzeug von einem Dienst für echte Kunden: Backups und Migrationen.
+
+56
+00:06:24.388 --> 00:06:31.483
+Ohne Backup sind gelöschte Daten unwiederbringlich verloren, und der Rechtsfrieden mit dem Kunden gleich mit.
+
+57
+00:06:31.483 --> 00:06:37.081
+Richte automatische tägliche Backups ein, Supabase bietet das im kostenlosen Tarif an.
+
+58
+00:06:37.081 --> 00:06:44.697
+Und ändere Tabellen nicht per Hand im Dashboard, sondern als Migrationsskript, das dokumentiert und wiederholbar ist.
+
+59
+00:06:44.697 --> 00:06:50.620
+Die eiserne Regel: Vor jeder Änderung am Datenmodell zuerst ein Backup, dann die Migration.
+
+60
+00:06:51.833 --> 00:06:58.190
+Row Level Security heißt: Die Zugriffsregeln leben in der Datenbank selbst, nicht im Anwendungscode.
+
+61
+00:06:58.190 --> 00:07:06.581
+Für jede Zeile steht dort, wer sie lesen, ändern oder löschen darf, zum Beispiel: Nutzer sehen nur Bewegungen ihrer eigenen Filiale.
+
+62
+00:07:06.581 --> 00:07:12.111
+Wichtig ist der Standard: Ohne definierte Regel gilt nichts sehen, niemals alles sehen.
+
+63
+00:07:12.111 --> 00:07:20.184
+Der große Vorteil: Selbst wenn dein Code einen Fehler hat oder ein Endpunkt vergessen wurde, schützt die Datenbankebene weiter.
+
+64
+00:07:20.184 --> 00:07:22.663
+RLS ist dein letztes Netz, und es hält.
+
+65
+00:07:23.867 --> 00:07:27.226
+Warum steht ein Proxy zwischen Frontend und KI-API?
+
+66
+00:07:27.226 --> 00:07:28.017
+Drei Gründe.
+
+67
+00:07:28.017 --> 00:07:36.186
+Erstens der Schlüssel: Dein OpenAI- oder Mistral-Schlüssel gehört auf den Server, denn alles im Browser kann jeder auslesen.
+
+68
+00:07:36.186 --> 00:07:43.894
+Zweitens CORS: Der Browser verbietet direkte Aufrufe fremder Ursprünge, und dein eigener Server ist der legale Umweg.
+
+69
+00:07:43.894 --> 00:07:50.218
+Drittens die Bündelung: Protokoll, Nutzungs-Limits und Cache haben ab jetzt eine einzige Stelle.
+
+70
+00:07:50.218 --> 00:07:57.597
+Ein kleiner Proxy ist der Unterschied zwischen einem Demo-Spielzeug und einem Dienst, den du weitergeben kannst.
+
+71
+00:07:58.800 --> 00:08:02.496
+Der einfachste Proxy ist ein Backend mit genau einem Endpunkt.
+
+72
+00:08:02.496 --> 00:08:06.789
+Das Frontend fragt deinen Server: Fasse diesen Bestandsbericht zusammen.
+
+73
+00:08:06.789 --> 00:08:13.943
+Der Server holt den Schlüssel aus der .env-Datei, ruft die LLM-API auf, reicht die Antwort durch und schreibt alles mit.
+
+74
+00:08:13.943 --> 00:08:18.533
+Der Schlüssel verlässt den Server nie, der Browser sieht nur deinen Endpunkt.
+
+75
+00:08:18.533 --> 00:08:26.760
+Für Frag-den-Bestand bauen wir genau das: Die Zusammenfassung kommt ab jetzt über deinen Proxy, und niemand kann deinen Schlüssel stehlen.
+
+76
+00:08:27.967 --> 00:08:38.501
+Wenn mehr als ein Dienst läuft, kommt nginx ins Spiel. nginx ist ein Reverse Proxy: Er nimmt alle Anfragen unter einer Adresse entgegen und verteilt sie nach Pfad.
+
+77
+00:08:38.501 --> 00:08:45.675
+Slash API geht an dein FastAPI-Backend, Slash App an die statische Oberfläche, Slash Docs an die Dokumentation.
+
+78
+00:08:45.675 --> 00:08:51.362
+Obendrauf erledigt nginx den HTTPS-Abschluss und kann Last auf mehrere Server verteilen.
+
+79
+00:08:51.362 --> 00:08:57.567
+Für dich heißt das: eine Domain, eine Tür, dahinter beliebig viele Räume, alles sauber getrennt.
+
+80
+00:08:58.800 --> 00:09:00.533
+CORS verwirrt jeden einmal.
+
+81
+00:09:00.533 --> 00:09:06.953
+Die Regel: Der Browser darf nur an denselben Ursprung rufen, also gleiche Adresse und gleicher Port.
+
+82
+00:09:06.953 --> 00:09:17.097
+Für fremde Ursprünge schickt er vorab eine Preflight-Frage, und der Server muss mit Access-Control-Headern antworten, sonst blockiert der Browser die Antwort.
+
+83
+00:09:17.097 --> 00:09:23.196
+Typische Fehler: Der Test läuft auf Port 3000, das Backend lauscht auf 8000, und alles ist rot.
+
+84
+00:09:23.196 --> 00:09:29.680
+In der Entwicklung erlaubst du localhost, im Betrieb nur deine eigene Domain, niemals alles für alle.
+
+85
+00:09:30.900 --> 00:09:34.014
+Zwei kleine Mechanismen sparen viel Geld und Ärger.
+
+86
+00:09:34.014 --> 00:09:42.257
+Rate Limiting begrenzt, wie oft ein Nutzer pro Minute fragen darf, zum Beispiel zwanzig Anfragen, danach eine Pause mit Statuscode 429.
+
+87
+00:09:42.257 --> 00:09:47.081
+Das schützt vor Missbrauch und vor der bösen Überraschung auf der API-Rechnung.
+
+88
+00:09:47.081 --> 00:09:53.554
+Der Cache speichert Antworten auf identische Fragen und liefert sie erneut aus, ohne die LLM-API zu rufen.
+
+89
+00:09:53.554 --> 00:09:59.233
+Bei Frag-den-Bestand ändert sich der Bestandsbericht selten, also cachen wir ihn für Minuten.
+
+90
+00:09:59.233 --> 00:10:03.690
+Beides zusammen sind ein Nachmittag Arbeit und dauerhaft ruhigere Nächte.
+
+91
+00:10:04.900 --> 00:10:10.766
+LLM-Antworten dauern gern zehn Sekunden komplett, und die Wartezeit fühlt sich doppelt so lang an.
+
+92
+00:10:10.766 --> 00:10:17.710
+Die Lösung heißt Streaming: Der Server schiebt die Antwort Wort für Wort an den Browser, sobald die Wörter ankommen.
+
+93
+00:10:17.710 --> 00:10:26.030
+Die Technik dafür sind Server-Sent Events, in FastAPI genügt eine StreamingResponse, im Frontend ein EventSource-Objekt mit wenigen Zeilen.
+
+94
+00:10:26.030 --> 00:10:29.861
+Genau so streamen ChatGPT und Claude ihre Antworten in den Chat.
+
+95
+00:10:29.861 --> 00:10:34.710
+Der Nutzer sieht sofort Text, und dein Dienst wirkt plötzlich doppelt so schnell.
+
+96
+00:10:35.933 --> 00:10:44.612
+Ein Webhook kehrt die Richtung um: Nicht dein Server fragt irgendwo an, sondern ein fremder Dienst ruft deinen Endpunkt, wenn etwas passiert ist.
+
+97
+00:10:44.612 --> 00:10:50.059
+Nach einer Zahlung meldet sich Stripe, nach einem neuen Formular-Eintrag das Formular-Tool.
+
+98
+00:10:50.059 --> 00:10:55.626
+Drei Pflichten dabei: Prüfe die Signatur, damit wirklich Stripe ruft und nicht ein Angreifer.
+
+99
+00:10:55.626 --> 00:10:59.217
+Antworte schnell, denn der Rufer wartet nur wenige Sekunden.
+
+100
+00:10:59.217 --> 00:11:04.963
+Und rechne mit Wiederholungen: Wenn dein Server kurz nicht antwortet, probiert es Stripe erneut.
+
+101
+00:11:06.167 --> 00:11:08.357
+Drei Architekturen, ehrlich verglichen.
+
+102
+00:11:08.357 --> 00:11:15.210
+Der Monolith ist ein einzelner Prozess, in dem alles steckt: zu Beginn die richtige Wahl, weil nichts zu koordinieren ist.
+
+103
+00:11:15.210 --> 00:11:23.917
+Serverless heißt kleine Funktionen in der Cloud ohne eigenen Server, doch Kaltstarts und Herstellerbindung machen es für lang laufende Dienste unpraktisch.
+
+104
+00:11:23.917 --> 00:11:30.657
+Container packen App und Umgebung in ein Paket, das überall identisch läuft: mehr Kontrolle, aber auch mehr Einrichtung.
+
+105
+00:11:30.657 --> 00:11:37.117
+Meine Empfehlung für Vibe-Coder: Starte monolithisch, wachse in Container, und lass Serverless für Spezialaufgaben.
+
+106
+00:11:38.333 --> 00:11:44.590
+Ein Container löst das älteste Deploy-Problem: Auf meinem Rechner läuft es, auf dem Server nicht.
+
+107
+00:11:44.590 --> 00:11:51.878
+Ein Container-Image packt Code, Laufzeitumgebung und alle Abhängigkeiten in ein einziges, unveränderliches Paket.
+
+108
+00:11:51.878 --> 00:12:00.069
+Dieses Paket läuft auf deinem Rechner, bei Render, auf Fly.io und auf AWS exakt identisch, weil überall dasselbe Image ankommt.
+
+109
+00:12:00.069 --> 00:12:02.004
+Einmal gebaut, überall gleich.
+
+110
+00:12:02.004 --> 00:12:11.033
+Für dich als Vibe-Coder heißt das: Das nervige Detail-Wissen über Betriebssysteme verschwindet in einer kleinen Textdatei namens Dockerfile.
+
+111
+00:12:12.267 --> 00:12:20.842
+Ein Dockerfile ist ein Kochrezept in vier kurzen Zeilen: Von welchem Basis-Image starten wir, zum Beispiel Python 3.12 schmal.
+
+112
+00:12:20.842 --> 00:12:25.198
+Welche Abhängigkeiten installieren wir aus der requirements.txt.
+
+113
+00:12:25.198 --> 00:12:27.648
+Welchen Code kopieren wir ins Image.
+
+114
+00:12:27.648 --> 00:12:32.412
+Und welcher Befehl startet den Server, bei FastAPI der uvicorn-Aufruf.
+
+115
+00:12:32.412 --> 00:12:41.192
+Dann einmal Docker Build, einmal Docker Run, und derselbe Dienst antwortet wie zuvor unter localhost 8000, nur eben im Container.
+
+116
+00:12:41.192 --> 00:12:46.637
+Wenn das läuft, ist dein Deploy auf jeder Container-Plattform nur noch ein Push.
+
+117
+00:12:47.867 --> 00:12:57.749
+docker compose beschreibt dein ganzes Projekt in einer YAML-Datei: das Backend aus deinem Dockerfile, eine Postgres-Datenbank, dazu nginx als Reverse Proxy.
+
+118
+00:12:57.749 --> 00:13:04.020
+Ein einziger Befehl, Docker Compose Up, startet alle drei gemeinsam, Docker Compose Down räumt auf.
+
+119
+00:13:04.020 --> 00:13:10.481
+Die Dienste erreichen sich unter ihren Namen statt über localhost, das löst die typischen Port-Rätsel.
+
+120
+00:13:10.481 --> 00:13:19.477
+Für die lokale Entwicklung und für kleine Server ist compose die komfortabelste Art, das gesamte Setup in einer Datei versionierbar zu halten.
+
+121
+00:13:20.700 --> 00:13:23.407
+Docker ist kein Muss, sondern eine Abwägung.
+
+122
+00:13:23.407 --> 00:13:33.434
+Es lohnt sich, wenn du auf Container-Plattformen deployen willst, wenn lokale und Cloud-Umgebung identisch sein müssen oder wenn mehrere Leute am Projekt arbeiten.
+
+123
+00:13:33.434 --> 00:13:38.540
+Es lohnt sich nicht, wenn du nur lokal lernst oder ein Ein-Personen-Skript pflegst.
+
+124
+00:13:38.540 --> 00:13:49.060
+Mein Rat für den Weg: Baue dein erstes Backend ohne Docker und bringe es online, und führe Container beim zweiten Projekt ein, wenn du den Unterschied selbst gespürt hast.
+
+125
+00:13:50.267 --> 00:13:52.876
+Vor dem Deploy zwei Fragen an dich selbst.
+
+126
+00:13:52.876 --> 00:13:57.225
+Erste: Ist das ein Wochenend-Projekt oder ein Dienst für einen Kunden?
+
+127
+00:13:57.225 --> 00:14:03.127
+Für das Wochenende genügt eine Plattform wie Render oder Railway, mit Push deployen und fertig.
+
+128
+00:14:03.127 --> 00:14:09.899
+Für den Kundendienst zählen Kontrolle und Planbarkeit, dann führt der Weg über AWS oder einen eigenen Server.
+
+129
+00:14:09.899 --> 00:14:15.988
+Und die Faustregel zum Schluss: Die einfachste Variante, die deine Anforderungen erfüllt, gewinnt.
+
+130
+00:14:15.988 --> 00:14:19.157
+Niemand zahlt dich für die komplexeste Architektur.
+
+131
+00:14:20.367 --> 00:14:22.819
+Bei Heroku gibt es vier Dinge zu kennen.
+
+132
+00:14:22.819 --> 00:14:29.257
+Config Vars sind die Umgebungsvariablen, also dein Schlüssel-Speicher im Dashboard, statt der .env-Datei.
+
+133
+00:14:29.257 --> 00:14:38.394
+Dynos sind die laufenden Container, und im Free-Tier schläft der Dyno nach dreißig Minuten Inaktivität, der erste Aufruf dauert dann sichtbar länger.
+
+134
+00:14:38.394 --> 00:14:43.176
+Add-ons sind Dienstleistungen zum Zubiccen, etwa Postgres oder E-Mail-Versand.
+
+135
+00:14:43.176 --> 00:14:47.530
+Und die Git-Pipeline: Ein Push auf Heroku baut und startet automatisch.
+
+136
+00:14:47.530 --> 00:14:52.987
+Kostenfallen im Blick behalten: Add-ons kosten monatlich, das prüfst du vor der Freigabe.
+
+137
+00:14:54.200 --> 00:15:05.621
+Die moderne Generation der Plattformen heißt Render und Railway, und beide folgen demselben Versprechen: Git-Push verbinden, Plattform baut und deployt automatisch, fertig.
+
+138
+00:15:05.621 --> 00:15:11.597
+Render verbindet GitHub direkt und schläft im Free-Tier nach fünfzehn Minuten Inaktivität.
+
+139
+00:15:11.597 --> 00:15:16.378
+Railway ist ähnlich unkompliziert und stark bei eingebauten Datenbanken.
+
+140
+00:15:16.378 --> 00:15:23.284
+Die Free-Tier-Realität: Für Tests und Prototypen völlig ausreichend, für einen Kundendienst zu wackelig.
+
+141
+00:15:23.284 --> 00:15:29.260
+Sobald echte Kunden zahlen, lohnt der Schritt auf den kleinen bezahlten Tarif oder zu AWS.
+
+142
+00:15:30.467 --> 00:15:37.312
+Fly.io nimmt Container ernst: Du baust dein Docker-Image, und Fly startet es als Machine in der Region, die du wählst.
+
+143
+00:15:37.312 --> 00:15:44.447
+Der Vorteil liegt in der Nähe: Ein Server in Frankfurt antwortet einem europäischen Kunden schneller als einer in Virginia.
+
+144
+00:15:44.447 --> 00:15:49.087
+Genau dafür ist Fly gebaut, kleine Dienste verteilt nahe am Nutzer zu betreiben.
+
+145
+00:15:49.087 --> 00:15:55.294
+Der Preis ist etwas Terminal-Arbeit: Fly steuert man über seine Kommandozeile statt über ein Web-Dashboard.
+
+146
+00:15:55.294 --> 00:15:58.717
+Wer bereits ein Dockerfile hat, ist hier in Minuten online.
+
+147
+00:15:59.933 --> 00:16:05.704
+AWS ist eine Werkzeugkiste mit über zweihundert Werkzeugen, und vier Denkregeln ordnen sie.
+
+148
+00:16:05.704 --> 00:16:11.284
+Regionen sind die Standorte deiner Server, für Deutschland ist Frankfurt die erste Wahl.
+
+149
+00:16:11.284 --> 00:16:20.099
+IAM verwaltet Zugriffe: Jeder Benutzer und jede Rolle bekommt nur die minimal nötigen Rechte, der Root-Account bleibt verschlossen im Safe.
+
+150
+00:16:20.099 --> 00:16:25.045
+Die Gratiskontingente sind großzügig, aber AWS rechnet nach Stunden und Bytes.
+
+151
+00:16:25.045 --> 00:16:31.069
+Deshalb richtest du am ersten Tag einen Budget-Alarm ein, der dir ab einem festen Betrag mailt.
+
+152
+00:16:31.069 --> 00:16:34.113
+Das ist die beste Versicherung im Cloud-Betrieb.
+
+153
+00:16:35.333 --> 00:16:43.946
+EC2 ist ein eigener Server in der Cloud: Eine virtuelle Maschine, auf die du per SSH zugreifst, abgerechnet nach Stunden.
+
+154
+00:16:43.946 --> 00:16:55.691
+Du installierst Python, lädst dein Projekt hoch und richtest einen systemd-Dienst ein, der dein Backend startet und nach Absturz oder Reboot automatisch neu startet.
+
+155
+00:16:55.691 --> 00:17:04.731
+Wichtig ist die Security-Group, also die eingebaute Firewall: Nur die Ports 22 für dich, 80 und 443 für die Welt bleiben offen.
+
+156
+00:17:04.731 --> 00:17:10.923
+Damit läuft Frag-den-Bestand zum ersten Mal auf einer echten Maschine, rund um die Uhr.
+
+157
+00:17:12.133 --> 00:17:14.144
+Zwei AWS-Klassiker für Dateien.
+
+158
+00:17:14.144 --> 00:17:23.225
+S3 ist ein Objekt-Speicher: Du legst Dateien in Buckets, von Bildern über PDFs bis zu Datenbank-Backups, und alles ist über HTTP erreichbar.
+
+159
+00:17:23.225 --> 00:17:32.306
+CloudFront ist das weltweite Ausliefer-Netz davor, das Dateien an Knoten nahe beim Nutzer zwischenspeichert, damit Downloads schnell werden.
+
+160
+00:17:32.306 --> 00:17:40.997
+Ein bewährtes Muster: Das fertige Frontend als statische Dateien in S3 mit CloudFront ausliefern, während die Logik im Backend bleibt.
+
+161
+00:17:40.997 --> 00:17:47.613
+So wird das Frontend schnell und billig, und die Maschinenkraft sitzt nur dort, wo sie gebraucht wird.
+
+162
+00:17:48.833 --> 00:17:57.397
+Serverless auf AWS heißt Lambda: Dein Code läuft als Funktion, startet nur bei Aufruf und wird nach Millisekunden abgerechnet.
+
+163
+00:17:57.397 --> 00:18:01.951
+Davor sitzt das API Gateway als HTTP-Tür mit Limits und Schlüsseln.
+
+164
+00:18:01.951 --> 00:18:09.156
+Das passt hervorragend für kurze, seltene Aufgaben: nächtliche Backups, Report-Erzeugung, Webhook-Empfang.
+
+165
+00:18:09.156 --> 00:18:17.312
+Es passt schlecht für das Haupt-Backend mit Dauerbetrieb, wegen Kaltstart und dem Limit von fünfzehn Minuten pro Aufruf.
+
+166
+00:18:17.312 --> 00:18:23.973
+Mein Rat: Lambda für die Nebenstellen der Automation, EC2 oder eine Plattform für den Hauptdienst.
+
+167
+00:18:25.200 --> 00:18:29.155
+Der letzte Schritt zum echten Dienst ist die eigene Adresse.
+
+168
+00:18:29.155 --> 00:18:36.340
+Du kaufst eine Domain oder nutzt eine Subdomain und setzt den DNS-Eintrag auf deine Plattform oder Server-IP.
+
+169
+00:18:36.340 --> 00:18:46.558
+Dann kommt HTTPS, und zwar ohne Kosten: Let's Encrypt stellt Zertifikate gratis aus, bei nginx erledigt certbot das automatisch und verlängert selbständig.
+
+170
+00:18:46.558 --> 00:18:51.634
+Danach erzwingst du die Umleitung, sodass jeder HTTP-Aufruf auf HTTPS landet.
+
+171
+00:18:51.634 --> 00:18:58.160
+Ein Dienst ohne HTTPS wird von Browsern zunehmend blockiert, also gehört dieser Schritt immer dazu.
+
+172
+00:18:59.367 --> 00:19:05.549
+Die schönste Automatisierung im Backend: Ein Push auf den Hauptzweig löst alles Weitere aus.
+
+173
+00:19:05.549 --> 00:19:11.193
+Die Pipeline läuft deine Tests, baut das Docker-Image und deployt auf die Plattform.
+
+174
+00:19:11.193 --> 00:19:18.988
+GitHub Actions macht genau das kostenlos für öffentliche Repositories, und Render oder Railway binden es direkt ein.
+
+175
+00:19:18.988 --> 00:19:22.616
+Die eiserne Regel dabei: Deploy nur nach grünen Tests.
+
+176
+00:19:22.616 --> 00:19:26.984
+Ist ein Test rot, blockiert er die Veröffentlichung, automatisch.
+
+177
+00:19:26.984 --> 00:19:31.957
+So kommt kein ungetesteter Code zu den Kunden, auch wenn du es eilig hast.
+
+178
+00:19:33.167 --> 00:19:38.933
+Wenn dein Dienst nachts streikt, entscheidet die Qualität der Logs über deine Ruhezeit.
+
+179
+00:19:38.933 --> 00:19:42.115
+Print-Ausgaben in der Wüste sind kein Protokoll.
+
+180
+00:19:42.115 --> 00:19:51.130
+Strukturierte Logs sind es: Jede Zeile mit Zeitstempel, Level wie Info oder Error und Kontext wie welcher Endpunkt und welche Nutzer-ID.
+
+181
+00:19:51.130 --> 00:19:57.029
+Die Plattformen zeigen dir diese Ausgaben live an, bei AWS heißt das Werkzeug CloudWatch.
+
+182
+00:19:57.029 --> 00:20:01.536
+Die Faustregel: Fünf Minuten Logs lesen ersetzen zwei Stunden Raten.
+
+183
+00:20:01.536 --> 00:20:07.237
+Jeder 500er-Fehler steht samt seiner Ursache im Protokoll, wenn du ihn rein schreibst.
+
+184
+00:20:08.467 --> 00:20:12.570
+Monitoring heißt: Du weißt vom Ausfall, bevor der Kunde schreibt.
+
+185
+00:20:12.570 --> 00:20:14.022
+Drei Bausteine genügen.
+
+186
+00:20:14.022 --> 00:20:25.763
+Ein Uptime-Dienst wie UptimeRobot ruft alle fünf Minuten eine Health-URL deiner App; dafür baust du einen schlichten Endpunkt, der 200 zurückgibt, wenn Datenbank und API erreichbar sind.
+
+187
+00:20:25.763 --> 00:20:33.780
+Fehler-Tracking mit Sentry fängt Exceptions ab und mailt dir Stack-Trace und Kontext, statt dass der Fehler stumm verschwindet.
+
+188
+00:20:33.780 --> 00:20:39.967
+Beides zusammen kostet nichts bis fast nichts und verwandelt nächtliche Überraschungen in Routine.
+
+189
+00:20:41.167 --> 00:20:44.430
+Vier Sicherheitsregeln für den laufenden Betrieb.
+
+190
+00:20:44.430 --> 00:20:53.156
+Erstens Updates: Betriebssystem und Abhängigkeiten einmal im Monat aktualisieren, alte Versionen sind die häufigste Einfallspforte.
+
+191
+00:20:53.156 --> 00:21:01.282
+Zweitens die Firewall: Nur die Ports offen, die wirklich gebraucht werden, und Admin-Panels niemals öffentlich erreichbar.
+
+192
+00:21:01.282 --> 00:21:07.143
+Drittens Zugänge: SSH nur mit Schlüssel statt Passwort, Zwei-Faktor auf jeder Plattform.
+
+193
+00:21:07.143 --> 00:21:11.272
+Viertens die .env-Datei: Von Serie gestohlen, niemals ins Git.
+
+194
+00:21:11.272 --> 00:21:17.467
+Sicherheit im Betrieb ist keine Einmal-Aufgabe, sondern eine halbstündige monatliche Routine.
+
+195
+00:21:18.667 --> 00:21:20.651
+Drei Schritte für diese Woche.
+
+196
+00:21:20.651 --> 00:21:27.396
+Erstens baue die Frag-den-Bestand-API lokal: SQLite, zwei Endpunkte, GET und POST, dazu ein curl-Test.
+
+197
+00:21:27.396 --> 00:21:35.994
+Zweitens sichere sie ab: Schlüssel in die .env-Datei, erste Tests für Normal- und Fehlerfall, und ein erstes Backup der Datenbank.
+
+198
+00:21:35.994 --> 00:21:44.459
+Drittens bringe sie online: Deploy auf Render oder Railway per GitHub-Push, und trag die Health-URL bei einem Uptime-Dienst ein.
+
+199
+00:21:44.459 --> 00:21:50.147
+Wenn diese drei Schritte stehen, hast du dein erstes echtes Backend produktiv im Netz.

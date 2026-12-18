@@ -1,0 +1,397 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:09.104
+Claude, ChatGPT, Gemini, Mistral, Perplexity, Grok: Die Auswahl wächst jede Saison, und jede Werbung verspricht das beste Modell.
+
+2
+00:00:09.104 --> 00:00:23.340
+In diesem Modul lernst du ein Verfahren, das Vergleichsaufwand klein hält: Profile kennen, Benchmarks richtig lesen und mit einer Auswahlfrage in fünf Minuten entscheiden, welches Modell zu deiner Aufgabe passt.
+
+3
+00:00:24.567 --> 00:00:29.080
+Wer immer nur ein Modell nutzt, zahlt oft drauf: mal an Zeit, mal an Geld.
+
+4
+00:00:29.080 --> 00:00:35.972
+Die Modelle sind sich ähnlicher als die Werbung glauben macht, aber die Schwerpunkte unterscheiden sich deutlich.
+
+5
+00:00:35.972 --> 00:00:43.047
+Weil deine Aufträge ohnehin klar formuliert sein sollten, kostet ein Probelauf im zweiten Modell nur wenige Minuten.
+
+6
+00:00:44.267 --> 00:00:47.338
+Die Landschaft gliedert sich in vier Gruppen.
+
+7
+00:00:47.338 --> 00:00:58.052
+OpenAI und Anthropic liefern starke Allrounder, Google setzt auf riesigen Kontext und Suche, Perplexity und Grok bedienen Nischen wie Recherche und Echtzeit.
+
+8
+00:00:58.052 --> 00:01:02.215
+Llama und Mistral sind offen, du kannst sie selbst betreiben.
+
+9
+00:01:02.215 --> 00:01:06.037
+Für die meisten Büraufgaben reichen zwei dieser Gruppen.
+
+10
+00:01:07.267 --> 00:01:10.566
+Bevor du Modelle vergleichst, klärst du drei Dinge.
+
+11
+00:01:10.566 --> 00:01:16.710
+Was soll die Aufgabe leisten, welche Inhalte dürfen überhaupt raus, und welches Budget hast du.
+
+12
+00:01:16.710 --> 00:01:23.049
+Wer mit Kundendaten arbeitet, braucht ohnehin einen Firmenvertrag oder ein lokal laufendes Modell.
+
+13
+00:01:23.049 --> 00:01:27.707
+Schreibe eine echte Testaufgabe aus deinem Alltag, nicht eine erfundene.
+
+14
+00:01:28.933 --> 00:01:31.922
+Verwechsle nicht Modell, App und Preisstufe.
+
+15
+00:01:31.922 --> 00:01:40.142
+Das Modell ist die Engine, die App ist das Auto drumherum, und die Preisstufe entscheidet, welche Motoren eingebaut sind.
+
+16
+00:01:40.142 --> 00:01:46.664
+In einer günstigen App steckt manchmal ein Top-Modell, in einem teuren Abo manchmal ein älteres.
+
+17
+00:01:46.664 --> 00:01:50.943
+Prüfe im Vergleich immer, welches Modell tatsächlich antwortet.
+
+18
+00:01:52.167 --> 00:01:54.844
+Benchmarks sind Klausuren für Modelle.
+
+19
+00:01:54.844 --> 00:02:01.607
+MMLU fragt Allgemeines Wissen, liegt aber überall über 88 Prozent und unterscheidet nichts mehr.
+
+20
+00:02:01.607 --> 00:02:10.625
+SWE-bench prüft echte Programmierfehler, GPQA wissenschaftliche Fragen, die Arena lässt Nutzer blind zwei Antworten vergleichen.
+
+21
+00:02:10.625 --> 00:02:18.587
+Für deine Zwecke zählen vor allem Coding- und Agenten-Tests, denn dort unterscheiden sich die Modelle am meisten.
+
+22
+00:02:19.800 --> 00:02:22.735
+Drei Fallen warten in jeder Vergleichstabelle.
+
+23
+00:02:22.735 --> 00:02:31.668
+Saturierte Tests trennen nicht mehr, Klausuraufgaben sind nicht dein Alltag, und jeder Hersteller zeigt zuerst den Test, bei dem er gewinnt.
+
+24
+00:02:31.668 --> 00:02:37.666
+Deshalb gilt: Nutze Tabellen als Anhaltspunkt, aber entscheide mit deinem eigenen Testauftrag.
+
+25
+00:02:37.666 --> 00:02:41.750
+Notiere Werte immer mit Datum, denn die Tabellen altern schnell.
+
+26
+00:02:42.967 --> 00:02:51.633
+OpenAI hat das größte Ökosystem: ChatGPT mit Speicher, Bild- und Sprachverarbeitung, sowie eigene Agenten, die einen Browser bedienen können.
+
+27
+00:02:51.633 --> 00:02:55.321
+Für Einsteiger gibt es die meisten Anleitungen und Vorlagen.
+
+28
+00:02:55.321 --> 00:02:59.747
+Der Haken: Die stärksten Modelle liegen oft in den teureren Preisstufen.
+
+29
+00:02:59.747 --> 00:03:03.927
+Wenn dein Team ohnehin ChatGPT nutzt, ist der Wechsel costengünstig.
+
+30
+00:03:05.133 --> 00:03:13.305
+Claude führt seit Monaten die Benchmarks für echtes Programmieren und ist stark bei langen Dokumenten: Verträge, Handbücher, Protokolle.
+
+31
+00:03:13.305 --> 00:03:18.472
+Der Stil ist sorgfältig und strukturiert, gut für Texte, die weiterverarbeitet werden.
+
+32
+00:03:18.472 --> 00:03:22.197
+Claude Code läuft im Terminal und ist bei Entwicklern beliebt.
+
+33
+00:03:22.197 --> 00:03:26.943
+Schwächer ist Claude bei Bildern und Video, dort brauchen wir andere Werkzeuge.
+
+34
+00:03:28.167 --> 00:03:33.605
+Gemini kann extrem lange Eingaben lesen und versteht Video besser als die Konkurrenz.
+
+35
+00:03:33.605 --> 00:03:38.660
+Wer im Google-Bereich arbeitet, bekommt Suche, Docs und Mail direkt integriert.
+
+36
+00:03:38.660 --> 00:03:46.402
+In Tests schwankt die Qualität je nach Aufgabentyp stärker als bei Claude und OpenAI: mal brillant, mal durchschnittlich.
+
+37
+00:03:46.402 --> 00:03:51.457
+Für Recherche mit Quellen und Video-Auswertung ist Gemini eine Überlegung wert.
+
+38
+00:03:52.667 --> 00:04:01.200
+Perplexity ist eine Suchmaschine mit Sprachmodell: Jede Antwort kommt mit Quellenangaben, ideal für Recherche mit Belegen.
+
+39
+00:04:01.200 --> 00:04:03.858
+Als Schreibassistent ist es schwächer.
+
+40
+00:04:03.858 --> 00:04:10.363
+Grok holt seine Informationen in Echtzeit aus dem Netzwerk X und kommentiert aktuelle Themen.
+
+41
+00:04:10.363 --> 00:04:18.337
+Für den Büroalltag sind beide Ergänzungen, kein Ersatz: Recherche zu Perplexity, alles andere in dein Hauptmodell.
+
+42
+00:04:19.567 --> 00:04:24.697
+Llama und Mistral haben offene Gewichte: Du darfst sie auf eigenen Servern betreiben.
+
+43
+00:04:24.697 --> 00:04:30.008
+Der Leistungsrückstand zu den großen Anbietern ist auf wenige Prozentpunkte geschrumpft.
+
+44
+00:04:30.008 --> 00:04:34.052
+Der Vorteil liegt beim Datenschutz, denn nichts verlässt dein Haus.
+
+45
+00:04:34.052 --> 00:04:38.035
+Der Preis ist Aufwand: Hardware oder Miete, Updates und Betreuung.
+
+46
+00:04:38.035 --> 00:04:41.657
+Für sensible Daten in Betrieben ist das oft der einzige Weg.
+
+47
+00:04:42.867 --> 00:04:50.036
+Halte kurz inne und plane deinen eigenen Vergleich: eine echte Aufgabe, zwei Modelle, exakt derselbe Auftragstext.
+
+48
+00:04:50.036 --> 00:04:57.205
+Bewerte dann drei Dinge: Ist das Ergebnis brauchbar, wie lange hat es gedauert, was kostet das bei deinem Volumen.
+
+49
+00:04:57.205 --> 00:05:03.997
+Wer so vergleicht, braucht keine Benchmark-Tabellen zu deuten und findet in einer halben Stunde sein Modell.
+
+50
+00:05:05.200 --> 00:05:07.827
+Ein Modell antwortet, ein Agent handelt.
+
+51
+00:05:07.827 --> 00:05:16.757
+Der Agent zerlegt deine Aufgabe in Schritte, nutzt Werkzeuge wie Dateien, Browser oder Terminal und arbeitet selbstständig länger daran.
+
+52
+00:05:16.757 --> 00:05:26.278
+Damit wachsen Nutzen und Risiko gleichzeitig: Ein Agent kann dreißig Schritte richtig machen, aber auch dreißig Schritte in die falsche Richtung.
+
+53
+00:05:26.278 --> 00:05:29.890
+Deshalb gilt bei Agenten: erst Grenzen, dann loslassen.
+
+54
+00:05:31.100 --> 00:05:34.368
+Für Programmieraufgaben gibt es vier Namen zu kennen.
+
+55
+00:05:34.368 --> 00:05:38.437
+Claude Code arbeitet direkt im Terminal und ist dort am stärksten.
+
+56
+00:05:38.437 --> 00:05:42.321
+Codex ist bei ChatGPT-Plänen inklusive und läuft auch am Handy.
+
+57
+00:05:42.321 --> 00:05:45.588
+Cursor ist der bekannteste Editor mit eingebauter KI.
+
+58
+00:05:45.588 --> 00:05:51.630
+Copilot ist die günstigste Teamlösung und kann selbstständig Änderungen als Pull-Request vorlegen.
+
+59
+00:05:52.833 --> 00:05:55.126
+Der direkte Vergleich zeigt das Muster.
+
+60
+00:05:55.126 --> 00:06:00.651
+Claude Code gewinnt Terminal-Tests und passt zu Entwicklern, die ohnehin im Terminal arbeiten.
+
+61
+00:06:00.651 --> 00:06:08.822
+Codex ist im ChatGPT-Abo enthalten und damit für Gelegenheitsnutzer fast gratis, mit den gleichen Aufträgen macht es brauchbare Ergebnisse.
+
+62
+00:06:08.822 --> 00:06:14.053
+Die Wahl hängt von deiner Umgebung ab, nicht von der Werbung: Womit arbeitest du täglich?
+
+63
+00:06:15.267 --> 00:06:18.636
+Auch ohne Programmierkenntnisse kannst du Agenten nutzen.
+
+64
+00:06:18.636 --> 00:06:24.014
+Der Replit-Agent baut aus einer Beschreibung eine kleine Web-App und hostet sie gleich mit.
+
+65
+00:06:24.014 --> 00:06:27.206
+Copilot hilft direkt in Office mit Formeln und Texten.
+
+66
+00:06:27.206 --> 00:06:30.575
+Devin nimmt komplette Aufgaben aus einem Ticketsystem an.
+
+67
+00:06:30.575 --> 00:06:36.427
+Die Regel bleibt gleich: kleine Schritte erteilen, Zwischenergebnisse prüfen, nie alles auf einmal.
+
+68
+00:06:37.633 --> 00:06:41.701
+Die neueste Stufe: Agenten, die selbst den Bildschirm bedienen.
+
+69
+00:06:41.701 --> 00:06:45.834
+Sie lesen Seiten, füllen Formulare aus und holen Daten zusammen.
+
+70
+00:06:45.834 --> 00:06:51.774
+Seriöse Anbieter arbeiten in isolierten Sitzungen und fragen vor Käufen und Löschungen nach.
+
+71
+00:06:51.774 --> 00:06:58.877
+In Tests liegt die beste Software inzwischen nahe an Menschen-Niveau, aber die Agenten sind langsam und teuer.
+
+72
+00:06:58.877 --> 00:07:02.493
+Nutze sie für wiederkehrende Routine, nicht für Eiliges.
+
+73
+00:07:03.700 --> 00:07:09.470
+Agenten arbeiten in Schleifen und verbrauchen spürbar mehr Budget als ein einfacher Chat.
+
+74
+00:07:09.470 --> 00:07:17.962
+Bevor du einen laufen lässt, legst du fest: welche Werkzeuge darf er nutzen, welche Ordner sehen, wann muss er anhalten und fragen.
+
+75
+00:07:17.962 --> 00:07:22.565
+Lasse den ersten Lauf immer in einem Testordner und lies das Protokoll.
+
+76
+00:07:22.565 --> 00:07:26.390
+Erst wenn drei Läufe sauber waren, kommt der echte Einsatz.
+
+77
+00:07:27.600 --> 00:07:29.439
+Auch Agenten haben Klausuren.
+
+78
+00:07:29.439 --> 00:07:41.359
+Terminal-Bench misst Arbeit im Terminal, SWE-bench prüft, ob ein Agent echte Fehler in echten Projekten behebt, und OSWorld lässt Agenten Bildschirm-Aufgaben von Anfang bis Ende erledigen.
+
+79
+00:07:41.359 --> 00:07:45.925
+Diese drei Werte sagen mehr über den Büroalltag als jede Marketingfolie.
+
+80
+00:07:45.925 --> 00:07:50.490
+Achte darauf, wie aktuell der Test ist, denn die Werte veralten schnell.
+
+81
+00:07:51.700 --> 00:07:54.656
+So triffst du die Entscheidung in fünf Schritten.
+
+82
+00:07:54.656 --> 00:07:57.069
+Erst schreibst du die echte Aufgabe auf.
+
+83
+00:07:57.069 --> 00:08:00.086
+Dann wählst du genau zwei Kandidaten, nicht sechs.
+
+84
+00:08:00.086 --> 00:08:06.843
+Du lässt denselben Auftragstext mit denselben Einstellungen laufen und bewertest Brauchbarkeit, Tempo und Preis.
+
+85
+00:08:06.843 --> 00:08:09.679
+Am Ende notierst du die Entscheidung mit Datum.
+
+86
+00:08:09.679 --> 00:08:13.600
+Wiederhole das Vierteljahr später, denn die Tabellen drehen sich.
+
+87
+00:08:14.800 --> 00:08:21.387
+Bleib ehrlich zu dir und deinem Team: Jedes Modell erfindet manchmal Fakten, auch der aktuelle Marktführer.
+
+88
+00:08:21.387 --> 00:08:27.481
+Benchmark-Sieger wechseln mehrmals im Jahr, und eine Tabelle von gestern ist heute schon Mittelmaß.
+
+89
+00:08:27.481 --> 00:08:32.652
+Die Verantwortung für das Ergebnis bleibt bei dir, egal welches Modell geholfen hat.
+
+90
+00:08:32.652 --> 00:08:36.900
+Wer das akzeptiert, kann beruhigt vergleichen und jederzeit wechseln.
+
+91
+00:08:38.133 --> 00:08:40.846
+Zum Abschluss deine Aufgaben für diese Woche.
+
+92
+00:08:40.846 --> 00:08:48.321
+Erst wähle eine Aufgabe, die du wirklich wiederkehrend erledigst, zum Beispiel Angebotstexte oder Meeting-Zusammenfassungen.
+
+93
+00:08:48.321 --> 00:08:53.746
+Dann teste zwei Modelle mit exakt demselben Auftrag und bewerte Ergebnis, Tempo und Preis.
+
+94
+00:08:53.746 --> 00:08:57.001
+Zum Schluss halte deine Entscheidung schriftlich fest.
+
+95
+00:08:57.001 --> 00:09:01.763
+In einem Vierteljahr wiederholst du den Test und schaust, was sich gedreht hat.
+
+96
+00:09:02.967 --> 00:09:08.147
+Kannst du in einem Satz sagen, welche Aufgabe du vergleichst und woran du Brauchbarkeit misst?
+
+97
+00:09:08.147 --> 00:09:13.273
+Hast du wirklich nur zwei Kandidaten gewählt und beiden exakt denselben Auftragstext gegeben?
+
+98
+00:09:13.273 --> 00:09:18.398
+Liegt die Entscheidung mit Datum vor, so dass du sie in einem Vierteljahr wiederholen kannst?
+
+99
+00:09:18.398 --> 00:09:22.697
+Wenn eine dieser Fragen offen bleibt, kläre sie vor dem Wechsel, nicht danach.

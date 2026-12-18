@@ -1,0 +1,417 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:02.929
+Willkommen zum Spezialmodul Trading mit KI.
+
+2
+00:00:02.929 --> 00:00:16.454
+In diesem Modul geht es um die ganze Werkzeugkiste: vom Robo Advisor, der dein Depot automatisch verwaltet, über Algo-Trading mit eigenen Handelsregeln bis zur Analyse von Kursdaten, Fundamentaldaten, Orderbuch und Time and Sales.
+
+3
+00:00:16.454 --> 00:00:21.511
+Und am Ende baust du einen eigenen Trendindikator und testest ihn ehrlich im Backtest.
+
+4
+00:00:21.511 --> 00:00:25.157
+Wichtig vorab: Dieses Modul ist Bildung, keine Anlageberatung.
+
+5
+00:00:25.157 --> 00:00:31.391
+Alles, was wir bauen, dient dem Verstehen von Werkzeugen und Märkten — nicht dem Versprechen von Gewinnen.
+
+6
+00:00:31.391 --> 00:00:35.625
+Der rote Faden ist derselbe wie im ganzen Kurs: Daten statt Bauchgefühl.
+
+7
+00:00:35.625 --> 00:00:45.210
+Du lernst, wie du Kurse, Kennzahlen und Handelsfluss per API abrufst und mit KI auswertest, und wie du eigene Trading-Ideen prüfst, bevor echtes Geld im Spiel ist.
+
+8
+00:00:46.433 --> 00:00:50.982
+Der Robo Advisor ist der Einstieg in das algorithmische Investieren.
+
+9
+00:00:50.982 --> 00:01:00.817
+Was er tut: Ein Algorithmus verwaltet das Depot nach festen Regeln, also Auswahl der Wertpapiere, Gewichtung und Umschichtung, ganz ohne Emotionen.
+
+10
+00:01:00.817 --> 00:01:07.841
+Er passt, wenn du breite Streuung mit kleinen Beträgen willst und dir Disziplin abnehmen lassen möchtest.
+
+11
+00:01:07.841 --> 00:01:13.528
+Vor der Anmeldung vergleichst du Gebühren und Strategie, denn Kosten fressen Rendite.
+
+12
+00:01:13.528 --> 00:01:19.147
+Aber kennt die Grenzen: Der Robo kennt deine Ziele nur so gut, wie du sie einträgst.
+
+13
+00:01:19.147 --> 00:01:26.774
+Und in einem Börsencrash fährt er regelkonform, aber emotionslos mit runter — er hat keine Panik und keine Nerven.
+
+14
+00:01:26.774 --> 00:01:31.457
+Verstehe die Regel dahinter, auch wenn der Robo sie für dich ausführt.
+
+15
+00:01:31.457 --> 00:01:34.333
+Genau diese Regeln bauen wir später selbst.
+
+16
+00:01:35.533 --> 00:01:43.806
+Beim Algo-Trading wird eine Handelsregel zu Code: Wann kommt ein Kauf- oder Verkaufssignal, und wie viel Risiko liegt pro Position?
+
+17
+00:01:43.806 --> 00:01:45.953
+Die KI trägt dabei drei Dinge bei.
+
+18
+00:01:45.953 --> 00:01:52.647
+Sie skizziert mit dir die Strategie in Worten, sie schreibt den Prototyp-Code, und sie sucht Fehler darin.
+
+19
+00:01:52.647 --> 00:01:57.509
+Aber die Logik prüfst du, denn ein Fehler im Trading-Code kostet echtes Geld.
+
+20
+00:01:57.509 --> 00:02:00.983
+Wichtig ist die Trennung: Erst Signal, dann Ausführung.
+
+21
+00:02:00.983 --> 00:02:06.666
+Erst wenn das Signal zuverlässig berechnet wird, denkst du über Order-Schnittstellen nach.
+
+22
+00:02:06.666 --> 00:02:13.928
+Und die Realität gehört ehrlich auf den Tisch: Nach Gebühren und Spread verlieren die meisten einfachen Strategien.
+
+23
+00:02:13.928 --> 00:02:21.885
+Entscheidend ist nicht der perfekte Indikator, sondern das Risiko-Management: kleine Positionen, klare Stopps, saubere Regeln.
+
+24
+00:02:21.885 --> 00:02:24.853
+Genau das bauen wir in den nächsten Folien auf.
+
+25
+00:02:26.067 --> 00:02:30.110
+Alle Analyse beginnt mit Daten, und die bekommst du per API.
+
+26
+00:02:30.110 --> 00:02:39.276
+Erstens Kursdaten: historische Kurse und aktuelle Preise lädst du über eine Schnittstelle, etwa von EODHD oder einem ähnlichen Anbieter.
+
+27
+00:02:39.276 --> 00:02:42.983
+Die KI schreibt dir das Abruf-Skript in wenigen Zeilen.
+
+28
+00:02:42.983 --> 00:02:52.149
+Zweitens Fundamentaldaten: Bilanzen, Kennzahlen und Dividenden kommen strukturiert aus der API, statt dass du PDFs von Hand durchsuchst.
+
+29
+00:02:52.149 --> 00:02:59.159
+Drittens News und Stimmung: Lass Schlagzeilen sammeln und mit der Kursentwicklung ins Verhältnis setzen.
+
+30
+00:02:59.159 --> 00:03:03.876
+Eine Regel gilt dabei ohne Ausnahme: Dein API-Schlüssel bleibt geheim.
+
+31
+00:03:03.876 --> 00:03:09.201
+Er gehört in die .env-Datei, niemals in den Code, den du teilst oder hochlädst.
+
+32
+00:03:09.201 --> 00:03:18.367
+Und zum Üben reicht das kostenlose Kontingent der Anbieter völlig, du brauchst kein teures Abo, um alle Übungen dieses Moduls zu machen.
+
+33
+00:03:21.767 --> 00:03:26.604
+Charts sind die Basissprache der Märkte, und du solltest sie fließend lesen.
+
+34
+00:03:26.604 --> 00:03:31.887
+Die Kerze zeigt für jede Zeiteinheit vier Werte: Eröffnung, Hoch, Tief und Schluss.
+
+35
+00:03:31.887 --> 00:03:35.642
+Das Volumen darunter zeigt, wie viel wirklich bewegt wurde.
+
+36
+00:03:35.642 --> 00:03:47.544
+Indikatoren ordnest du richtig ein: Gleitende Durchschnitte, der RSI oder Bollinger-Bänder sind Werkzeuge, keine Wahrsagerei — jeder einzelne von ihnen berechnet rückwirkend aus dem Kurs.
+
+37
+00:03:47.544 --> 00:03:50.663
+Sie glätten, sie messen, sie sagen nichts voraus.
+
+38
+00:03:50.663 --> 00:03:54.864
+Das Besondere in diesem Kurs: Du baust deine Darstellungen selbst.
+
+39
+00:03:54.864 --> 00:04:04.539
+Mit der KI erzeugst du Charts direkt aus den API-Daten, schneller, ehrlicher und flexibler als jede fertige App, weil du entscheidest, was gezeigt wird.
+
+40
+00:04:04.539 --> 00:04:09.567
+Mein Rat zum Einstieg: Erst eine Woche lang nur Kerzen lesen, dann Indikatoren.
+
+41
+00:04:09.567 --> 00:04:13.577
+Und pro Chart eine einzige Frage, sonst ertrinkst du in Linien.
+
+42
+00:04:14.800 --> 00:04:19.895
+Fundamentaldaten-Analyse heißt: Das Unternehmen hinter dem Kurs verstehen.
+
+43
+00:04:19.895 --> 00:04:22.305
+Die KI macht das deutlich leichter.
+
+44
+00:04:22.305 --> 00:04:34.217
+Erstens die Kennzahlen: Kurs-Gewinn-Verhältnis, Kurs-Buch-Verhältnis, Verschuldung, Marge — lass dir jede Zahl erklären und mit Unternehmen der gleichen Branche vergleichen.
+
+45
+00:04:34.217 --> 00:04:38.142
+Eine einzelne Zahl sagt nichts, der Vergleich sagt alles.
+
+46
+00:04:38.142 --> 00:04:48.539
+Zweitens die Quartalszahlen: Den Bericht per API oder als PDF rein, und raus kommen Zusammenfassung, Auffälligkeiten und gute Fragen an das Management.
+
+47
+00:04:48.539 --> 00:04:53.841
+Drittens die Gegenprobe, und die ist entscheidend: Die KI argumentiert schön.
+
+48
+00:04:53.841 --> 00:05:01.209
+Wenn du eine These prüfst, fordere bewusst die Gegenposition ein: Welche Fakten sprechen gegen meine These?
+
+49
+00:05:01.209 --> 00:05:06.511
+Und viertens der Vergleich über Zeit: Lege die Kennzahlen über fünf Jahre an.
+
+50
+00:05:06.511 --> 00:05:10.367
+Ist das Wachstum stabil oder nur ein Einjahresfeuerwerk?
+
+51
+00:05:10.367 --> 00:05:12.570
+So entsteht aus Zahlen ein Bild.
+
+52
+00:05:13.800 --> 00:05:17.504
+Jetzt wird es mikroskopisch: das Orderbuch und Time and Sales.
+
+53
+00:05:17.504 --> 00:05:26.466
+Das Orderbuch zeigt, wer zu welchem Preis kaufen und verkaufen will: die Bid-Seite, die Ask-Seite, den Spread dazwischen und die Ordergrößen dahinter.
+
+54
+00:05:26.466 --> 00:05:33.396
+Darauf siehst du die Liquidität: Bei dichten Preisen mit großen Mengen rutscht dir kein Trade weg, bei dünnen schon.
+
+55
+00:05:33.396 --> 00:05:39.191
+Time and Sales ist der Handelsfluss selbst: Jeder ausgeführte Trade mit Preis, Größe und Uhrzeit.
+
+56
+00:05:39.191 --> 00:05:44.030
+Hier wird Momentum sichtbar, und hier sieht man, wenn große Spieler aktiv werden.
+
+57
+00:05:44.030 --> 00:05:45.285
+Was kann die KI hier?
+
+58
+00:05:45.285 --> 00:05:53.709
+Sie wertet Snapshots aus und fasst sie zusammen, und sie schreibt dir Skripte, die Orderbuchdaten live mitschreiben und in eine Datei loggen.
+
+59
+00:05:53.709 --> 00:05:58.130
+So sammelst du eigene Daten, statt nur auf fertige Indikatoren zu starren.
+
+60
+00:05:59.333 --> 00:06:03.729
+Jetzt baust du deinen eigenen Trendindikator, und wir starten bewusst simpel.
+
+61
+00:06:03.729 --> 00:06:08.867
+Die Regel: Zwei gleitende Durchschnitte, zum Beispiel der Fünfziger und der Zweihunderter.
+
+62
+00:06:08.867 --> 00:06:14.519
+Kreuzt der schnelle den langsamen nach oben, ist das ein Kaufsignal, nach unten ein Verkaufssignal.
+
+63
+00:06:14.519 --> 00:06:18.230
+Das ist die klassische Logik hinter Golden Cross und Death Cross.
+
+64
+00:06:18.230 --> 00:06:26.965
+Mit KI geht das so: Du beschreibst die Regel in Worten, die KI schreibt das Python-Skript, und du gegenprüfst die berechneten Werte gegen eine Chart-App.
+
+65
+00:06:26.965 --> 00:06:28.906
+Stimmen die Kreuzungstage überein?
+
+66
+00:06:28.906 --> 00:06:33.701
+Bei den Parametern gilt: Periode, Filter und Stop-Loss verändern das Ergebnis stark.
+
+67
+00:06:33.701 --> 00:06:37.127
+Wenige Parameter sind ehrlicher, viele sind Kurvenanpassung.
+
+68
+00:06:37.127 --> 00:06:43.920
+Und mein Lieblingstrick: Lass dieselbe Regel ein zweites Mal unabhängig implementieren und vergleiche beide Ergebnisse.
+
+69
+00:06:43.920 --> 00:06:49.743
+Weichen sie ab, ist die Spezifikation unklar, und du hast einen Fehler gefunden, bevor er Geld kostet.
+
+70
+00:06:50.967 --> 00:06:54.921
+Das Backtesting ist der Ehrlichkeitstest für jede Trading-Idee.
+
+71
+00:06:54.921 --> 00:07:03.208
+Du lässt deine Regel über alte Daten laufen und fragst: Wie viele Trades, welche Rendite, und wie tief waren die Verluste unterwegs?
+
+72
+00:07:03.208 --> 00:07:05.593
+Aber vorher kennst du die zwei Fallen.
+
+73
+00:07:05.593 --> 00:07:12.561
+Erstens das Overfitting: Eine Regel, die perfekt auf die Vergangenheit getunt ist, ist wertlos für die Zukunft.
+
+74
+00:07:12.561 --> 00:07:20.533
+Zweitens der Survivorship-Bias: Ein Datensatz, der nur heute gelistete Unternehmen enthält, zeigt nur die Gewinner von gestern.
+
+75
+00:07:20.533 --> 00:07:29.887
+Danach die ehrlichen Metriken: Nicht nur die Rendite zählt, sondern der maximale Drawdown, die Trefferquote und das Verhältnis von Gewinn zu Verlust.
+
+76
+00:07:29.887 --> 00:07:36.478
+Und rechne die Kosten mit: Gebühren, Spread und Slippage machen aus Papier-Gewinnern oft reale Verlierer.
+
+77
+00:07:36.478 --> 00:07:43.007
+Die goldene Methode heißt Out-of-Sample: Regel an alten Daten bauen, an neuen, unbekannten Daten prüfen.
+
+78
+00:07:44.233 --> 00:07:50.893
+Von der Idee zur Umsetzung führt ein Weg in drei Stufen, und keine davon ist der sofortige Echtgeld-Trade.
+
+79
+00:07:50.893 --> 00:07:52.526
+Stufe eins: Paper Trading.
+
+80
+00:07:52.526 --> 00:08:02.013
+Du handelst ohne echtes Geld, protokollierst jedes Signal, führst virtuelle Order aus und wertest die Ergebnisse aus, monatelang, nicht über drei Tage.
+
+81
+00:08:02.013 --> 00:08:03.897
+Stufe zwei: das Risiko setzen.
+
+82
+00:08:03.897 --> 00:08:12.819
+Pro Position riskierst du maximal ein bis zwei Prozent des Kapitals, und der Stop-Loss gehört zur Idee dazu, nicht kommt er danach als Retter.
+
+83
+00:08:12.819 --> 00:08:14.326
+Stufe drei: das Journal.
+
+84
+00:08:14.326 --> 00:08:17.405
+Jeden Trade mit Begründung und Ergebnis notieren.
+
+85
+00:08:17.405 --> 00:08:24.818
+Die KI fasst dein Trading-Journal zusammen und zeigt dir Muster: Wann verlierst du, nach welchen Signalen gewinnst du?
+
+86
+00:08:24.818 --> 00:08:34.053
+Erst wenn diese drei Stufen über Monate stabil laufen, ist echtes Geld ein Thema — und dann nur mit Beträgen, deren Verlust du verschmerzen kannst.
+
+87
+00:08:35.267 --> 00:08:40.662
+Drei Fehler kosten Anfänger am meisten Geld, und alle drei vermeidest du mit Disziplin.
+
+88
+00:08:40.662 --> 00:08:46.490
+Erstens die Kurvenanpassung: Die Regel so lange tunen, bis die Vergangenheit perfekt aussieht.
+
+89
+00:08:46.490 --> 00:08:54.366
+Das ist der häufigste und teuerste Anfängerfehler, denn die Vergangenheit ist der einzige Ort, an dem diese Regel funktioniert.
+
+90
+00:08:54.366 --> 00:09:00.381
+Zweitens das blinde Vertrauen: Robo Advisor, Handelssignale und KI-Prognosen sind keine Garantie.
+
+91
+00:09:00.381 --> 00:09:04.411
+Verlustphasen gehören zu jedem Markt, auch zu den guten Systemen.
+
+92
+00:09:04.411 --> 00:09:07.822
+Wer die KI als Orakel behandelt, verliert systematisch.
+
+93
+00:09:07.822 --> 00:09:15.759
+Drittens Kosten und Steuern: Gebühren, Spreads und Steuern vor jedem Vergleich einrechnen, sonst vergleichst du Fantasie-Zahlen.
+
+94
+00:09:15.759 --> 00:09:19.914
+Und der Rahmen dieses Moduls bleibt: Bildung, keine Anlageberatung.
+
+95
+00:09:19.914 --> 00:09:26.487
+Jede Idee bekommt zuerst einen Backtest und dann das Paper-Trading, bevor sie auch nur einen Euro berührt.
+
+96
+00:09:27.700 --> 00:09:31.057
+Jetzt du, und die Übung braucht keinen Cent echtes Geld.
+
+97
+00:09:31.057 --> 00:09:37.292
+Schritt eins: Lade Gratis-Kursdaten einer Aktie per API und lass dir von der KI einen Kerzenchart bauen.
+
+98
+00:09:37.292 --> 00:09:40.769
+Lese ihn an: Wo waren die Kreuzungen, wo das Volumen hoch?
+
+99
+00:09:40.769 --> 00:09:46.764
+Schritt zwei: Definiere eine einfache SMA-Kreuzungs-Regel und backteste sie auf fünf Jahre Historie.
+
+100
+00:09:46.764 --> 00:09:50.541
+Notiere Drawdown und Trefferquote, und rechne Gebühren mit ein.
+
+101
+00:09:50.541 --> 00:09:59.053
+Schritt drei: Verfolge die Regel vier Wochen lang im Paper-Trading oder in deinem Journal und vergleiche die Live-Ergebnisse mit dem Backtest.
+
+102
+00:09:59.053 --> 00:10:03.550
+Meistens weichen sie ab, und genau diese Lücke ist die eigentliche Lektion.
+
+103
+00:10:03.550 --> 00:10:06.727
+Zeitbox: drei Stunden für die Schritte eins und zwei.
+
+104
+00:10:06.727 --> 00:10:14.760
+Für diese Woche: Richte deine .env-Datei mit dem API-Key ein und halte die Regel fest, dass der Schlüssel niemals in den Code wandert.

@@ -1,0 +1,373 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:07.008
+Nach jeder Besprechung geht Zeit verloren: Notizen sortieren, Entscheidungen suchen, Aufgaben erinnern.
+
+2
+00:00:07.008 --> 00:00:15.348
+In diesem Modul baust du eine Kette aus Aufnahme, Transkript und KI-Entwurf, die dir ein Protokoll und eine Aufgabenliste liefert.
+
+3
+00:00:15.348 --> 00:00:19.903
+Du prüfst den Entwurf, verteilst die Aufgaben und löschst die Aufnahme.
+
+4
+00:00:19.903 --> 00:00:24.330
+Am Ende steht eine Vorlage, die du bei jedem Termin wiederverwendest.
+
+5
+00:00:25.533 --> 00:00:32.111
+Ein Mitarbeiter schreibt während des Gesprächs mit und verpasst genau die Stelle, in der die Entscheidung fällt.
+
+6
+00:00:32.111 --> 00:00:36.809
+Nach dem Termin liegen drei Notizblöcke vor, jeder hat etwas anderes verstanden.
+
+7
+00:00:36.809 --> 00:00:41.448
+Zwei Wochen später fragt niemand mehr, wer sich um die Freigabe kümmern sollte.
+
+8
+00:00:41.448 --> 00:00:44.913
+Genau diese Verluste fängt eine saubere Protokoll-Kette ab.
+
+9
+00:00:46.133 --> 00:00:55.381
+Die Kette läuft immer gleich: erst die Aufnahme mit klaren Regeln, dann das Transkript, dann der KI-Entwurf nach fester Vorlage.
+
+10
+00:00:55.381 --> 00:01:01.739
+Am Ende wandern Aufgaben dorthin, wo dein Team arbeitet, und die Aufnahme wird gelöscht.
+
+11
+00:01:01.739 --> 00:01:07.663
+Jede Stufe ist einfach; der Wert entsteht, weil alle Stufen immer gleich ablaufen.
+
+12
+00:01:08.867 --> 00:01:16.472
+Bevor der Aufnahme-Knopf gedrückt wird, sagst du, dass aufgezeichnet wird, wofür und wie lange die Datei bleibt.
+
+13
+00:01:16.472 --> 00:01:19.663
+Ein Satz zu Beginn reicht, wenn er ehrlich ist.
+
+14
+00:01:19.663 --> 00:01:24.756
+Wer heimlich aufnimmt, verliert Vertrauen und riskiert rechtliche Probleme.
+
+15
+00:01:24.756 --> 00:01:28.627
+Die Löschregel gehört auf die Vorlage, nicht in den Kopf.
+
+16
+00:01:29.833 --> 00:01:36.963
+Ein internes Team-Meeting für ein Protokoll aufzuzeichnen ist etwas anderes als Gespräche heimlich zu sammeln.
+
+17
+00:01:36.963 --> 00:01:42.343
+Die Aufnahme dient dem Protokoll und nicht der Leistungs- oder Verhaltenskontrolle.
+
+18
+00:01:42.343 --> 00:01:46.686
+In Betrieben mit Betriebsrat gehört der Ablauf vorab auf den Tisch.
+
+19
+00:01:46.686 --> 00:01:49.343
+Im Zweifel fragst du, bevor du aufnimmst.
+
+20
+00:01:50.567 --> 00:01:53.550
+Die beste KI rettet keine schlechte Aufnahme.
+
+21
+00:01:53.550 --> 00:02:02.303
+Ein Handy in der Tischmitte reicht für ein Vierergespräch selten; ein Mikrofon pro Person oder ein ruhiger Raum für alle ist besser.
+
+22
+00:02:02.303 --> 00:02:07.276
+Drei Minuten Testaufnahme vor dem Termin zeigen, ob alles verständlich ist.
+
+23
+00:02:07.276 --> 00:02:12.647
+Der Dateiname enthält Datum und Anlass, damit du das Transkript später zuordnest.
+
+24
+00:02:13.867 --> 00:02:19.160
+Das Transkript schreibt wortgetreu mit, einschließlich Versprechern und Halbsätzen.
+
+25
+00:02:19.160 --> 00:02:22.093
+Zeitmarken zeigen, wo etwas im Gespräch stand.
+
+26
+00:02:22.093 --> 00:02:30.575
+Die automatische Sprecherzuordnung klingt überzeugend und ist bei ähnlichen Stimmen gern falsch; bei wichtigen Stellen hörst du nach.
+
+27
+00:02:30.575 --> 00:02:33.317
+Das Transkript ist Rohstoff, kein Ergebnis.
+
+28
+00:02:34.533 --> 00:02:39.578
+Wer das Transkript als Protokoll verschickt, überlässt die Interpretation allen.
+
+29
+00:02:39.578 --> 00:02:45.127
+Ein Protokoll sortiert: was entschieden wurde, was offen bleibt, wer was bis wann macht.
+
+30
+00:02:45.127 --> 00:02:49.730
+Wörtliche Zitate brauchen Kontext, sonst treffen sie den Sprecher falsch.
+
+31
+00:02:49.730 --> 00:02:52.883
+Deshalb fasst die KI nur vor, du prüfst und kürzt.
+
+32
+00:02:54.100 --> 00:02:58.294
+Ein Protokoll lebt davon, dass man es in zwei Minuten erfassen kann.
+
+33
+00:02:58.294 --> 00:03:04.399
+Entscheidungen stehen oben, darunter Aufgaben mit Verantwortlichen und Fristen, dann offene Punkte.
+
+34
+00:03:04.399 --> 00:03:09.025
+Ein Verweis auf die Zeitmarke im Transkript macht jede Aussage nachprüfbar.
+
+35
+00:03:09.025 --> 00:03:11.430
+Alles andere ist Beiwerk und fällt weg.
+
+36
+00:03:12.633 --> 00:03:19.031
+Gib der KI das Transkript zusammen mit deiner Vorlage: Struktur, gewünschte Länge, Regel für Zitate.
+
+37
+00:03:19.031 --> 00:03:25.940
+Bei langen Terminen arbeitest du abschnittsweise, zum Beispiel je Themenblock, und fügst die Teile zusammen.
+
+38
+00:03:25.940 --> 00:03:31.441
+Wenn eine Stelle unklar ist, lässt du sie markieren, statt dass die KI etwas erfindet.
+
+39
+00:03:31.441 --> 00:03:35.663
+Der Entwurf ist ein Vorschlag, fertig wird er durch deine Prüfung.
+
+40
+00:03:36.867 --> 00:03:41.972
+Das Struktur-Muster erzeugt ein vollständiges Protokoll nach deiner Gliederung.
+
+41
+00:03:41.972 --> 00:03:47.465
+Das Extraktions-Muster holt nur die harten Fakten heraus und passt für kurze Termine.
+
+42
+00:03:47.465 --> 00:03:54.961
+Das Prüfungsmuster nutzt die KI als Gegenleser: Es zeigt Widersprüche, fehlende Fristen und unklare Zuständigkeiten.
+
+43
+00:03:54.961 --> 00:03:59.097
+Alle drei Muster gehören auf deine Vorlage; du wählst je Termin.
+
+44
+00:04:00.300 --> 00:04:06.255
+Der häufigste Fehler sitzt im Detail: Aus Meyer wird Maier, aus vierten wird vierzehnten.
+
+45
+00:04:06.255 --> 00:04:10.738
+Fachbegriffe und interne Kürzel verstümmelt jedes Standardwerkzeug.
+
+46
+00:04:10.738 --> 00:04:17.161
+Du prüfst daher jede Aufgabe auf Name, Zahl und Frist gegen das Transkript oder den Originalton.
+
+47
+00:04:17.161 --> 00:04:20.640
+Genau diese drei Felder machen Protokolle belastbar.
+
+48
+00:04:21.867 --> 00:04:34.844
+Aus „Jemand kümmert sich um die Präsentation“ wird: „Sandra liefert den Entwurf der Kundenseiten bis Freitag, abgelegt im gemeinsamen Ordner.“ Eine Person, ein Ergebnis, ein Datum.
+
+49
+00:04:34.844 --> 00:04:37.800
+Zwei Verantwortliche bedeuten oft keinen.
+
+50
+00:04:37.800 --> 00:04:42.847
+Die Frist steht im Protokoll und im Kalender, nicht nur im Gedächtnis.
+
+51
+00:04:44.067 --> 00:04:48.770
+Eine Aufgabe heißt gut, wenn der Empfänger ohne Rückfrage anfangen kann.
+
+52
+00:04:48.770 --> 00:04:55.628
+Beschreibe das Ergebnis, nenne Vorbedingungen und halte die Aufgabe klein genug für einen Arbeitsschritt.
+
+53
+00:04:55.628 --> 00:05:02.356
+Website verbessern ist kein Auftrag; Kontaktformular auf Fehler prüfen und Meldung schreiben ist einer.
+
+54
+00:05:02.356 --> 00:05:06.667
+Die KI schlägt Formulierungen vor; du machst daraus echte Zusagen.
+
+55
+00:05:07.900 --> 00:05:12.049
+Das beste Protokoll hilft nichts, wenn niemand die Aufgaben sieht.
+
+56
+00:05:12.049 --> 00:05:20.473
+Verteile sie in das Werkzeug, das dein Team ohnehin offen hat: eine Mail mit klarer Betreffzeile, ein Ticket, eine gemeinsame Tabelle.
+
+57
+00:05:20.473 --> 00:05:25.565
+Ein zusätzliches Protokoll-Werkzeug schafft nur einen weiteren Ort zum Verlieren.
+
+58
+00:05:25.565 --> 00:05:28.520
+Der Status gehört zurück ins nächste Protokoll.
+
+59
+00:05:29.733 --> 00:05:34.373
+Ein Protokoll wird weitergegeben wie ein Dokument, nicht wie ein Gespräch.
+
+60
+00:05:34.373 --> 00:05:42.713
+Persönliche Bemerkungen, Gesundheitsthemen und Streitigkeiten gehören nicht hinein, es sei denn, sie sind für die Entscheidung nötig.
+
+61
+00:05:42.713 --> 00:05:46.350
+Vertrauliche Punkte werden markiert und getrennt verteilt.
+
+62
+00:05:46.350 --> 00:05:48.983
+Der Verteiler steht am Kopf des Dokuments.
+
+63
+00:05:50.200 --> 00:05:59.494
+Der häufigste Fehler: Der Entwurf sieht so sauber aus, dass er ungeprüft verschickt wird, und ein falscher Name macht das Dokument unglaubwürdig.
+
+64
+00:05:59.494 --> 00:06:03.339
+Der zweite: Alles wird festgehalten, niemand liest mehr mit.
+
+65
+00:06:03.339 --> 00:06:09.172
+Der dritte: Die Aufnahme bleibt im Download-Ordner, obwohl die Frist längst abgelaufen ist.
+
+66
+00:06:09.172 --> 00:06:14.940
+Alle drei Fehler verhindert dieselbe Gewohnheit: Vorlage mit Prüfschritten und Löschregel.
+
+67
+00:06:16.167 --> 00:06:18.479
+Der Wert entsteht durch Wiederholung.
+
+68
+00:06:18.479 --> 00:06:27.790
+Lege eine Vorlage an: Protokollstruktur, KI-Anweisung mit Platzhaltern, Prüfblock für Namen, Zahlen und Fristen, Löschregel für Aufnahme und Rohtext.
+
+69
+00:06:27.790 --> 00:06:31.977
+Jedes Protokoll landet am selben Ort mit Datum und Anlass im Namen.
+
+70
+00:06:31.977 --> 00:06:36.977
+Nach drei Terminen kennst du deine Schwachstellen und schärfst die Vorlage nach.
+
+71
+00:06:38.200 --> 00:06:45.927
+Bei wiederkehrenden Terminen zeigt die Kette ihre Stärke: Dieselbe Anweisung, dieselbe Struktur, nur Anlass und Datum wechseln.
+
+72
+00:06:45.927 --> 00:06:48.848
+Deine Arbeit schrumpft auf Prüfen und Verteilen.
+
+73
+00:06:48.848 --> 00:06:55.419
+Weil alle Protokolle gleich aufgebaut sind, siehst du über Wochen, welche Punkte immer wieder offen bleiben.
+
+74
+00:06:55.419 --> 00:06:57.670
+Genau das ist der eigentliche Gewinn.
+
+75
+00:06:58.900 --> 00:07:02.552
+Wer dabei war, erkennt in zwei Minuten, ob das Protokoll stimmt.
+
+76
+00:07:02.552 --> 00:07:07.744
+Deshalb liest mindestens eine Person mit Termin-Erinnerung gegen, bevor es verschickt wird.
+
+77
+00:07:07.744 --> 00:07:12.138
+Eine feste Prüfstelle gibt das Dokument frei, damit nicht jeder etwas ändert.
+
+78
+00:07:12.138 --> 00:07:17.330
+Korrekturen und Nachfragen landen im Protokoll des nächsten Termins, nicht im Chat-Verlauf.
+
+79
+00:07:18.533 --> 00:07:22.373
+Protokolle enthalten Personendaten: Namen, Aussagen, Fristen.
+
+80
+00:07:22.373 --> 00:07:31.753
+Sie dienen dem Termin und nicht der Bewertung von Mitarbeitenden; sonst greift die Mitbestimmung, und der Betriebsrat muss vorher einverstanden sein.
+
+81
+00:07:31.753 --> 00:07:38.803
+Speichere nur, was die Aufgaben brauchen, und halte die Löschfristen ein, die du in der Vorlage festgelegt hast.
+
+82
+00:07:40.033 --> 00:07:42.890
+Starte mit einem einzigen wiederkehrenden Termin.
+
+83
+00:07:42.890 --> 00:07:50.642
+Schreibe auf, welche Schritte du fährst und welche Anweisung funktioniert, so dass auch eine Vertretung das Protokoll erstellen kann.
+
+84
+00:07:50.642 --> 00:07:55.714
+Nach jedem Termin verbesserst du eine Regel: Prüfschritt, Formulierung oder Löschfrist.
+
+85
+00:07:55.714 --> 00:08:00.493
+Nach wenigen Terminen ist die Kette Routine und nichts hängt mehr an einer Person.
+
+86
+00:08:01.700 --> 00:08:07.779
+Diese Woche drei konkrete Schritte: Formuliere den Satz, mit dem du jede Aufnahme ankündigst.
+
+87
+00:08:07.779 --> 00:08:11.898
+Baue die Vorlage mit Struktur, Anweisung, Prüf- und Löschblock.
+
+88
+00:08:11.898 --> 00:08:19.089
+Dann ein Pilottermin: ein wiederkehrendes Meeting, einmal die ganze Kette von Aufnahme bis Aufgabenverteilung.
+
+89
+00:08:19.089 --> 00:08:22.880
+Danach weißt du, welche Stelle bei dir am schwächsten ist.
+
+90
+00:08:24.100 --> 00:08:29.554
+Kannst du in einem Satz sagen, warum aufgezeichnet wird und wann die Aufnahme gelöscht wird?
+
+91
+00:08:29.554 --> 00:08:34.297
+Liegt die Vorlage bereit, so dass der KI-Entwurf direkt in deine Struktur fällt?
+
+92
+00:08:34.297 --> 00:08:38.625
+Weiß das Team, wohin die Aufgaben wandern und wer das Protokoll freigibt?
+
+93
+00:08:38.625 --> 00:08:43.190
+Wenn eine dieser Fragen offen bleibt, kläre sie vor dem Termin, nicht danach.
