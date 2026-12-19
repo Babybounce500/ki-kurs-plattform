@@ -5109,8 +5109,29 @@ def _get_output():
   /* ====== Markdown (eigener Sanitizer: nur createElement + textContent) ====== */
   var SR_RE = /<{5,9} ?SEARCH\s*\n([\s\S]*?)\n={5,9}\s*\n([\s\S]*?)\n?>{5,9} ?REPLACE/g;
   function hasSR(code) { return /<{5,9} ?SEARCH/.test(code) && />{5,9} ?REPLACE/.test(code); }
+  /* SEARCH/REPLACE-Bloecke, die das Modell OHNE Code-Zaun liefert (z. B. Mistral Small), in einen Zaun einpacken */
+  function normalizeSR(text) {
+    var lines = String(text).split('\n'), out = [], i = 0, inFence = false;
+    while (i < lines.length) {
+      var ln = lines[i];
+      if (/^\s{0,3}(`{3,}|~{3,})/.test(ln)) { inFence = !inFence; out.push(ln); i++; continue; }
+      if (!inFence && /^\s*<{5,9} ?SEARCH\s*$/.test(ln)) {
+        var j = i, blk = [], found = false;
+        while (j < lines.length) { blk.push(lines[j]); if (/^\s*>{5,9} ?REPLACE/.test(lines[j])) { found = true; break; } j++; }
+        if (found) {
+          var last = blk.length - 1; blk[last] = blk[last].replace(/^\s*(>{5,9} ?REPLACE).*$/, '$1');
+          blk = blk.map(function (b) { return b.replace(/^\s*(<{5,9} ?SEARCH)\s*$/, '$1').replace(/^\s*(={5,9})\s*$/, '$1'); });
+          out.push('```diff'); Array.prototype.push.apply(out, blk); out.push('```'); i = j + 1;
+          if (i < lines.length && /^\s*(`{3,}|~{3,})\s*$/.test(lines[i])) i++; /* streuner Zaun danach */
+          continue;
+        }
+      }
+      out.push(ln); i++;
+    }
+    return out.join('\n');
+  }
   function splitFences(text) {
-    var lines = String(text).split('\n'), segs = [], buf = [], i = 0;
+    var lines = normalizeSR(text).split('\n'), segs = [], buf = [], i = 0;
     function flush() { if (buf.length) { segs.push({ type: 'text', text: buf.join('\n') }); buf = []; } }
     while (i < lines.length) {
       var m = lines[i].match(/^\s{0,3}(`{3,}|~{3,})\s*([\w+#.\-]*)[^\n]*$/);

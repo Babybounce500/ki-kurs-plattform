@@ -334,7 +334,8 @@ html.m-mob .tab-bar{touch-action:pan-x}
 :root[data-theme="light"]{--bg:#f3f5ff;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(79,70,229,.08),transparent 60%),#f3f5ff;--surface:#ffffff;--surface-2:#eceffd;--surface-hover:#e0e5fb;--border-strong:rgba(79,70,229,.35);--accent:#4f46e5;--accent-strong:#4338ca;--accent-contrast:#ffffff;--accent-glow:rgba(79,70,229,.25);}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#f3f5ff;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(79,70,229,.08),transparent 60%),#f3f5ff;--surface:#ffffff;--surface-2:#eceffd;--surface-hover:#e0e5fb;--border-strong:rgba(79,70,229,.35);--accent:#4f46e5;--accent-strong:#4338ca;--accent-contrast:#ffffff;--accent-glow:rgba(79,70,229,.25);}}</style>
 <style>/* Festplatte (fsa) im Workspace-Drawer */
-.fsa-sec{flex:0 0 auto;max-height:46%;overflow:auto;border-bottom:1px solid var(--border);background:var(--surface)}
+.fs-tree{min-height:150px}.fsa-sec .fsa-list{max-height:90px}
+.fsa-sec{flex:0 1 auto;max-height:34%;overflow:auto;border-bottom:1px solid var(--border);background:var(--surface)}
 .fsa-sec:empty{display:none}
 .n-modal-overlay .n-modal-body>p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto}
 .fsa-modal-body{white-space:normal;overflow-wrap:anywhere;max-height:60vh;overflow:auto}
