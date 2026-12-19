@@ -142,6 +142,27 @@
   .preview-none { flex: 1; display: flex; align-items: center; justify-content: center; flex-direction: column; gap: var(--space-3); color: var(--text-muted); }
 </style>
 <style>/* Mistral-Theme */
+.review-modal{width:min(960px,96vw);max-width:96vw;max-height:92vh;display:flex;flex-direction:column}
+.review-modal .n-modal-body{overflow:auto;display:flex;flex-direction:column;gap:.6rem}
+.review-stat{margin-left:.5rem;opacity:.8;font-size:.85em}
+.df-box{max-height:52vh;overflow:auto;border:1px solid var(--border);border-radius:6px;background:var(--surface-2);font:12px/1.5 ui-monospace,Consolas,monospace}
+.df-row{display:flex;white-space:pre;min-width:max-content}
+.df-n{flex:0 0 3.2em;text-align:right;padding-right:.6em;opacity:.55;user-select:none}
+.df-s{flex:0 0 1.4em;text-align:center;user-select:none}
+.df-add{background:rgba(46,160,67,.2)}
+.df-del{background:rgba(248,81,73,.2)}
+.df-hunk{padding:.15rem .6rem;background:rgba(127,127,127,.18);opacity:.85;font-size:11px}
+.review-warn{border:1px solid #e5484d;background:rgba(229,72,77,.12);border-radius:6px;padding:.5rem .7rem;font-size:.85em}
+.review-ack{display:block;margin-top:.4rem;cursor:pointer}
+.review-foot{display:flex;justify-content:flex-end;gap:.6rem}
+.hist-row{display:flex;align-items:center;gap:.8rem;padding:.3rem 0;border-bottom:1px solid var(--border)}
+.hist-t{font-variant-numeric:tabular-nums}.hist-by{opacity:.7}.hist-sz{flex:1;opacity:.7;font-size:.85em}
+.undo-row{display:flex;align-items:center;gap:.5rem;padding:.25rem .6rem;font-size:.78rem;border-top:1px solid var(--border);color:var(--text-muted,inherit)}
+.undo-row #undoInfo{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fs-note{margin:.5rem .8rem;padding:.4rem .6rem;font-size:.75rem;border:1px dashed var(--border-strong);border-radius:6px;opacity:.9}
+.flash-toast{position:fixed;left:50%;bottom:1.5rem;transform:translateX(-50%);background:var(--surface-2);border:1px solid var(--border-strong);padding:.5rem .9rem;border-radius:8px;z-index:99999;font-size:.85rem}
+.fs-node .fs-ren{font-size:.8rem}
+
 :root,:root[data-theme="dark"]{--bg:#120a05;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(255,122,26,.16),transparent 60%),#120a05;--surface:#1e120a;--surface-2:#2a1a0f;--surface-hover:#36220f;--border-strong:rgba(255,122,26,.4);--accent:#ff7a1a;--accent-strong:#ffa34d;--accent-contrast:#1a0d03;--accent-glow:rgba(255,122,26,.45);}
 :root[data-theme="light"]{--bg:#fff7ef;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(194,65,12,.08),transparent 60%),#fff7ef;--surface:#ffffff;--surface-2:#fdeedd;--surface-hover:#fbe3c9;--border-strong:rgba(194,65,12,.35);--accent:#c2410c;--accent-strong:#9a3412;--accent-contrast:#ffffff;--accent-glow:rgba(194,65,12,.25);}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fff7ef;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(194,65,12,.08),transparent 60%),#fff7ef;--surface:#ffffff;--surface-2:#fdeedd;--surface-hover:#fbe3c9;--border-strong:rgba(194,65,12,.35);--accent:#c2410c;--accent-strong:#9a3412;--accent-contrast:#ffffff;--accent-glow:rgba(194,65,12,.25);}}</style>
@@ -153,7 +174,7 @@
 <div class="neural-shell">
   <header class="neural-navbar">
     <div class="n-flex n-items-center n-gap-3">
-      <button class="fs-burger" id="fsBurger" aria-label="Workspace öffnen" title="Workspace (Dateien)">
+      <button class="fs-burger" id="fsBurger" title="Workspace (nur im Browser gespeichert)" aria-label="Workspace öffnen" title="Workspace (Dateien)">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       </button>
       <a href="#" class="neural-brand">
@@ -181,6 +202,7 @@
       <button class="n-btn n-btn-secondary n-btn-sm" id="fsUploadFolderBtn">⬆ Ordner</button>
       <button class="n-btn n-btn-primary n-btn-sm" id="fsExportZip" style="grid-column: 1 / -1;">⬇ Ganzen Projektordner als .zip exportieren</button>
     </div>
+    <div class="fs-note" id="fsNote">⚠ Der Workspace liegt nur in diesem Browser (IndexedDB), nicht auf deiner Platte. Sichere wichtige Dateien per .zip-Export.</div>
     <input type="file" id="fileInput" multiple hidden>
     <input type="file" id="folderInput" webkitdirectory multiple hidden>
     <div class="fs-tree" id="fsTree"></div>
@@ -202,9 +224,10 @@
                   <div class="n-bubble">Hey — ich bin Mistral, mit echtem Lese-/Schreibzugriff auf diesen Workspace (virtuell, nur in deinem Browser). Sag mir z.&nbsp;B. "Erstelle eine index.html mit einer Hallo-Welt-Seite" und schau im Dateibaum links zu, wie sie entsteht.</div>
                 </div>
               </div>
+              <div class="undo-row" id="undoRow"><span id="undoInfo">Noch keine KI-Änderung</span><button class="n-btn n-btn-sm n-btn-secondary" id="undoBtn" disabled>↩ Rückgängig</button><button class="n-btn n-btn-sm n-btn-secondary" id="histBtn">🕘 Verlauf</button><button class="n-btn n-btn-sm n-btn-secondary" id="clearChatBtn" title="Chat-Verlauf löschen (Workspace bleibt)">🗑 Chat leeren</button></div>
               <div class="n-chat-inputbar">
                 <textarea class="n-textarea" id="chatInput" rows="1" placeholder="Sag Mistral, was im Workspace passieren soll..."></textarea>
-                <button class="n-btn n-btn-primary" id="chatSend">Senden</button>
+                <button class="n-btn n-btn-primary" id="chatSend">Senden</button><button class="n-btn n-btn-secondary" id="chatStop" style="display:none" title="Laufende Antwort abbrechen">⏹ Stop</button>
               </div>
             </div>
           </div>
@@ -364,30 +387,19 @@
   async function executeFsTool(name, input) {
     try {
       switch (name) {
-        case 'list_files': {
-          const entries = listFiles(input.path || '');
-          return { ok: true, result: entries.length ? entries.map((e) => (e.type === 'folder' ? '📁 ' : '📄 ') + e.path).join('\n') : '(leer)' };
-        }
-        case 'read_file': {
-          const f = fsFiles.get(normalizePath(input.path));
-          if (!f) return { ok: false, error: 'Datei nicht gefunden: ' + input.path };
-          if (f.isImage) return { ok: false, error: 'Binärdatei (Bild), kann nicht als Text gelesen werden.' };
-          return { ok: true, result: f.content };
-        }
-        case 'write_file': {
-          const p = normalizePath(input.path);
-          const existing = fsFiles.get(p);
-          if (existing && !existing.isImage && existing.content && existing.content.length > 0) {
-            const ok = await confirmAction('Mistral möchte die bestehende Datei "' + p + '" überschreiben (' + existing.content.length + ' → ' + (input.content || '').length + ' Zeichen). Fortfahren?');
-            if (!ok) return { ok: false, error: 'Vom Nutzer abgelehnt: Überschreiben von ' + p };
-          }
-          writeFile(input.path, input.content ?? '');
-          return { ok: true, result: 'geschrieben: ' + p };
-        }
+        case 'list_files': return toolList(input);
+        case 'read_file': return toolRead(input);
+        case 'write_file':
+          return await guardedWrite(input.path, input.content);
+        case 'edit_file': return await toolEdit(input);
+        case 'rename_path': return await toolRename(input);
+        case 'search_files': return toolSearch(input);
+        case 'project_overview': return toolOverview();
         case 'delete_path': {
           const ok = await confirmAction('Mistral möchte "' + input.path + '" löschen. Fortfahren?');
           if (!ok) return { ok: false, error: 'Vom Nutzer abgelehnt: Löschen von ' + input.path };
           const p = normalizePath(input.path);
+          snapshotForDelete(p);
           deletePath(input.path);
           // Offene Tabs fuer die geloeschte Datei (oder alles darunter, falls Ordner) schliessen --
           // sonst zeigt der Editor weiter Inhalt einer nicht mehr existierenden Datei an.
@@ -434,7 +446,7 @@
         const row = document.createElement('div');
         row.className = 'fs-node';
         const icon = child.type === 'folder' ? '📁' : (isImageExt(extOf(child.name)) ? '🖼️' : '📄');
-        row.innerHTML = '<span>' + icon + '</span><span class="fs-name"></span><button class="fs-del" title="Löschen">✕</button>';
+        row.innerHTML = '<span>' + icon + '</span><span class="fs-name"></span><button class="fs-del" title="Löschen">✕</button><button class="fs-del fs-ren" title="Umbenennen / verschieben">✎</button>';
         row.querySelector('.fs-name').textContent = child.name;
         container.appendChild(row);
 
@@ -447,6 +459,13 @@
         } else {
           row.addEventListener('click', (e) => { if (e.target.closest('.fs-del')) return; openFileTab(child.path); closeDrawer(); });
         }
+        row.querySelector('.fs-ren').addEventListener('click', async (e) => {
+          e.stopPropagation();
+          const to = prompt('Neuer Pfad für "' + child.path + '":', child.path);
+          if (!to || normalizePath(to) === child.path) return;
+          const r = await toolRename({ from: child.path, to });
+          if (!r.ok) flash(r.error); else flash('Umbenannt');
+        });
         row.querySelector('.fs-del').addEventListener('click', (e) => {
           e.stopPropagation();
           if (!confirm('"' + child.path + '" wirklich löschen?')) return;
@@ -481,18 +500,7 @@
   function readFileAsText(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsText(file); }); }
   function readFileAsDataUrl(file) { return new Promise((res, rej) => { const r = new FileReader(); r.onload = () => res(r.result); r.onerror = rej; r.readAsDataURL(file); }); }
 
-  async function ingestFiles(fileList) {
-    for (const file of Array.from(fileList)) {
-      const relPath = normalizePath(file.webkitRelativePath || file.name);
-      const ext = extOf(relPath);
-      if (isImageExt(ext)) {
-        fsFiles.set(relPath, { content: await readFileAsDataUrl(file), isImage: true });
-      } else {
-        fsFiles.set(relPath, { content: await readFileAsText(file), isImage: false });
-      }
-    }
-    renderFsTree(); await persistFs();
-  }
+  async function ingestFiles(fileList) { await importFiles(fileList, readFileAsText, readFileAsDataUrl); }
   fileInput.addEventListener('change', () => { if (fileInput.files.length) ingestFiles(fileInput.files); fileInput.value = ''; });
   folderInput.addEventListener('change', () => { if (folderInput.files.length) ingestFiles(folderInput.files); folderInput.value = ''; });
 
@@ -584,20 +592,20 @@
 
     const pane = document.createElement('div');
     pane.className = 'tab-pane';
-    pane.id = 'pane-' + cssId(path);
+    pane.id = 'pane-' + cssId(path); pane.dataset.path = path;
     tabContent.appendChild(pane);
 
     const tabEntry = { btn, pane, cm: null };
     openTabs.set(path, tabEntry);
 
     if (file.isImage) {
-      pane.innerHTML = '<div class="editor-toolbar"><span class="path"></span><button class="n-btn n-btn-sm n-btn-secondary" data-act="download">⬇ Export</button></div><div class="preview-img"><img></div>';
+      pane.innerHTML = '<div class="editor-toolbar"><span class="path"></span><button class="n-btn n-btn-sm n-btn-secondary" data-act="undo" title="Letzte KI-Änderung dieser Datei zurücknehmen">↩ Rückgängig</button><button class="n-btn n-btn-sm n-btn-secondary" data-act="hist" title="Snapshot-Verlauf">🕘 Verlauf</button><button class="n-btn n-btn-sm n-btn-secondary" data-act="download">⬇ Export</button></div><div class="preview-img"><img></div>';
       pane.querySelector('.path').textContent = path;
       pane.querySelector('img').src = file.content;
       pane.querySelector('[data-act="download"]').addEventListener('click', () => downloadBlob(dataUrlToBlob(file.content), path.split('/').pop()));
     } else if (ext === 'html' || ext === 'htm') {
       pane.innerHTML =
-        '<div class="editor-toolbar"><span class="path"></span>' +
+        '<div class="editor-toolbar"><span class="path"></span><button class="n-btn n-btn-sm n-btn-secondary" data-act="undo" title="Letzte KI-Änderung dieser Datei zurücknehmen">↩ Rückgängig</button><button class="n-btn n-btn-sm n-btn-secondary" data-act="hist" title="Snapshot-Verlauf">🕘 Verlauf</button>' +
         '<button class="n-btn n-btn-sm n-btn-secondary" data-act="code">Code</button>' +
         '<button class="n-btn n-btn-sm n-btn-secondary" data-act="preview">Vorschau</button>' +
         '<button class="n-btn n-btn-sm n-btn-secondary" data-act="download">⬇ Export</button></div>' +
@@ -613,7 +621,7 @@
       pane.querySelector('[data-act="preview"]').addEventListener('click', () => { iframe.srcdoc = cm.getValue(); iframe.style.display = ''; cm.getWrapperElement().style.display = 'none'; });
       pane.querySelector('[data-act="download"]').addEventListener('click', () => downloadBlob(new Blob([cm.getValue()], { type: 'text/html' }), path.split('/').pop()));
     } else {
-      pane.innerHTML = '<div class="editor-toolbar"><span class="path"></span><button class="n-btn n-btn-sm n-btn-secondary" data-act="download">⬇ Export</button></div><div class="editor-body"><textarea></textarea></div>';
+      pane.innerHTML = '<div class="editor-toolbar"><span class="path"></span><button class="n-btn n-btn-sm n-btn-secondary" data-act="undo" title="Letzte KI-Änderung dieser Datei zurücknehmen">↩ Rückgängig</button><button class="n-btn n-btn-sm n-btn-secondary" data-act="hist" title="Snapshot-Verlauf">🕘 Verlauf</button><button class="n-btn n-btn-sm n-btn-secondary" data-act="download">⬇ Export</button></div><div class="editor-body"><textarea></textarea></div>';
       pane.querySelector('.path').textContent = path;
       const textarea = pane.querySelector('textarea');
       const cm = CodeMirror.fromTextArea(textarea, { mode: cmModeFor(ext), lineNumbers: true, viewportMargin: Infinity, value: file.content });
@@ -679,21 +687,25 @@
      assistant: text/tool_use-Bloecke). Der Provider-Adapter uebersetzt pro Request.
      ===================================================================== */
   const FS_TOOLS = [
-    { name: 'list_files', description: 'Listet Dateien und Ordner im virtuellen Workspace auf, optional unter einem Pfad-Präfix.', schema: { type: 'object', properties: { path: { type: 'string', description: 'Ordnerpfad, leer = Wurzel' } } } },
-    { name: 'read_file', description: 'Liest den Textinhalt einer Datei im Workspace.', schema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } },
+    { name: 'list_files', description: 'Listet rekursiv alle Dateien (mit Zeilen/Größe) und Ordner im virtuellen Workspace auf, optional unter einem Pfad-Präfix.', schema: { type: 'object', properties: { path: { type: 'string', description: 'Ordnerpfad, leer = Wurzel' } } } },
+    { name: 'read_file', description: 'Liest den Textinhalt einer Datei im Workspace, optional nur die Zeilen start_line bis end_line (1-basiert).', schema: { type: 'object', properties: { path: { type: 'string' }, start_line: { type: 'integer' }, end_line: { type: 'integer' } }, required: ['path'] } },
     { name: 'write_file', description: 'Erstellt oder überschreibt eine Textdatei im Workspace. Fehlende Ordner werden implizit angelegt.', schema: { type: 'object', properties: { path: { type: 'string' }, content: { type: 'string' } }, required: ['path', 'content'] } },
     { name: 'delete_path', description: 'Löscht eine Datei oder (rekursiv) einen Ordner im Workspace.', schema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } },
-    { name: 'create_folder', description: 'Legt einen leeren Ordner im Workspace an.', schema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } }
+    { name: 'create_folder', description: 'Legt einen leeren Ordner im Workspace an.', schema: { type: 'object', properties: { path: { type: 'string' } }, required: ['path'] } },
+    { name: 'edit_file', description: 'Ersetzt in einer bestehenden Datei genau eine Textstelle: old_text muss exakt (inkl. Einrückung) und genau einmal vorkommen. Für kleine Änderungen statt write_file nutzen; der Nutzer sieht einen Diff.', schema: { type: 'object', properties: { path: { type: 'string' }, old_text: { type: 'string' }, new_text: { type: 'string' } }, required: ['path', 'old_text', 'new_text'] } },
+    { name: 'rename_path', description: 'Benennt eine Datei oder einen Ordner um bzw. verschiebt sie/ihn (rekursiv).', schema: { type: 'object', properties: { from: { type: 'string' }, to: { type: 'string' } }, required: ['from', 'to'] } },
+    { name: 'search_files', description: 'Volltextsuche über den ganzen Workspace (max. 50 Treffer als Datei:Zeile:Ausschnitt). Standard: Textsuche ohne Groß-/Kleinschreibung; regex=true für reguläre Ausdrücke; path schränkt auf einen Ordner ein.', schema: { type: 'object', properties: { query: { type: 'string' }, regex: { type: 'boolean' }, path: { type: 'string' } }, required: ['query'] } },
+    { name: 'project_overview', description: 'Gibt einen Überblick über das gesamte Projekt: Dateibaum mit Größen/Zeilen, Dateitypen, Einstiegspunkte (index.html, package.json, README), häufige Imports/Links.', schema: { type: 'object', properties: {} } }
   ];
-  const FS_SYSTEM_PROMPT = 'Du bist Mistral mit Zugriff auf einen virtuellen Browser-Workspace (kein echtes Dateisystem, kein Bash, kein Server-Zugriff -- rein clientseitig in dieser Browser-Session). Nutze list_files/read_file/write_file/delete_path/create_folder, um Dateien zu lesen, anzulegen, zu ändern oder zu löschen. Pfade sind relativ (z.B. "src/app.js"). Schreibe nie Zugangsdaten, API-Keys oder Passwörter in Dateien. Antworte knapp -- die eigentliche Arbeit passiert über die Tools, nicht über lange Erklärungen.';
-  const MAX_TURNS = 8;
+  const FS_SYSTEM_PROMPT = 'Du bist Mistral mit Zugriff auf einen virtuellen Browser-Workspace (kein echtes Dateisystem, kein Bash, kein Server-Zugriff -- rein clientseitig in dieser Browser-Session). Du arbeitest wie ein Coding-Agent an einem Projekt (anlegen, lesen, ändern, umbenennen, löschen). Vorgehen: (1) Verschaffe dir zuerst mit project_overview und search_files einen Überblick, statt zu raten; lies nur die nötigen Dateien (read_file, bei großen Dateien mit start_line/end_line). (2) Bei unklaren oder großen Aufgaben stelle kurz Rückfragen bzw. schlage einen Plan vor und diskutiere ihn, bevor du viel schreibst. (3) Für kleine Änderungen nutze edit_file (exakter, eindeutiger old_text) statt die ganze Datei neu zu schreiben; write_file nur für neue Dateien oder echte Neufassungen. (4) Nutze rename_path zum Umbenennen/Verschieben und delete_path zum Löschen. (5) Prüfe nach Änderungen kurz (read_file oder search_files), ob das Ergebnis stimmt. Der Nutzer bestätigt Änderungen an bestehenden Dateien per Diff. Pfade sind relativ (z.B. "src/app.js"). Schreibe nie Zugangsdaten, API-Keys oder Passwörter in Dateien. Antworte knapp -- die eigentliche Arbeit passiert über die Tools, nicht über lange Erklärungen.';
+  const MAX_TURNS = 16;
   const usage = { in: 0, out: 0 };
   function showUsage() { const el = document.getElementById('usageInfo'); if (el) el.textContent = usage.in + ' / ' + usage.out + ' Tokens'; }
   function sseLines(res, onData) {
     const reader = res.body.getReader(); const decoder = new TextDecoder(); let buf = '';
     return (async () => {
       while (true) {
-        const { done, value } = await reader.read();
+        const { done, value } = await reader.read(); if (typeof armWatchdog === 'function' && !done) armWatchdog();
         buf += decoder.decode(value || new Uint8Array(), { stream: !done });
         const lines = buf.split(/\r?\n/); buf = lines.pop();
         for (const line of lines) { const at = line.indexOf('data:'); if (at < 0) continue; const s = line.slice(at + 5).trim(); if (s && s !== '[DONE]') { try { onData(JSON.parse(s)); } catch (_) {} } }
@@ -706,6 +718,533 @@
     const historyContent = blocks.filter(Boolean).filter((b) => b.type !== 'text' || b.text.length > 0)
       .map((b) => b.type === 'tool_use' ? { type: 'tool_use', id: b.id, name: b.name, input: b.input } : { type: 'text', text: b.text });
     return { rawBlocks, historyContent };
+  }
+  /* =====================================================================
+     TIGHT-FEATURES: Diff-Freigabe, Snapshots/Undo, Dedup, Secrets-Scanner,
+     Stop-Button, lesbare Proxy-Fehler. Rein clientseitig, ohne Pakete.
+     ===================================================================== */
+  const SNAP_MAX = 20;
+  let SNAPS = {};                       // path -> [{ ts, content|null, by }]  (null = Datei existierte vorher nicht)
+  let TURN = { done: new Map() };       // pro Agent-Turn: path+content -> outcome (Doppel-Schreiben verhindern)
+  let RUNNING = false;
+  let currentAbort = null;              // AbortController des laufenden Turns
+
+  function fmtTime(ts) { try { return new Date(ts).toLocaleTimeString('de-DE', { hour: '2-digit', minute: '2-digit', second: '2-digit' }); } catch (_) { return ''; } }
+  function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+  function flash(msg) {
+    const t = el('div', 'flash-toast', msg); document.body.appendChild(t);
+    setTimeout(() => t.remove(), 2600);
+  }
+
+  /* ---------- Snapshots (IndexedDB) ---------- */
+  async function loadSnaps() {
+    try { const s = await idbKeyval.get('mistralide-snaps'); if (s && typeof s === 'object') SNAPS = s; }
+    catch (e) { console.warn('Snapshots laden fehlgeschlagen:', e); }
+    updateUndoRow();
+  }
+  async function persistSnaps() {
+    try { await idbKeyval.set('mistralide-snaps', SNAPS); }
+    catch (e) { console.warn('Snapshots speichern fehlgeschlagen:', e); }
+  }
+  function pushSnap(path, content, by) {
+    const list = SNAPS[path] || (SNAPS[path] = []);
+    list.push({ ts: Date.now(), content: content, by: by || 'KI' });
+    while (list.length > SNAP_MAX) list.shift();
+    persistSnaps(); updateUndoRow();
+  }
+  function latestSnap() {
+    let best = null;
+    for (const p in SNAPS) { const l = SNAPS[p]; if (l && l.length) { const s = l[l.length - 1]; if (!best || s.ts >= best.snap.ts) best = { path: p, snap: s }; } }
+    return best;
+  }
+  function updateUndoRow() {
+    const info = document.getElementById('undoInfo'); if (!info) return;
+    const b = latestSnap();
+    info.textContent = b ? 'Letzte KI-Änderung: ' + b.path + ' (' + fmtTime(b.snap.ts) + ')' : 'Noch keine KI-Änderung';
+    const u = document.getElementById('undoBtn'); if (u) u.disabled = !b;
+  }
+  function syncTab(path, content) {
+    const t = openTabs.get(path);
+    if (t && t.cm && t.cm.getValue() !== content) t.cm.setValue(content);
+  }
+  function currentTextOf(path) { const f = fsFiles.get(path); return f && !f.isImage ? f.content : null; }
+  function setFileOrDelete(path, content) {
+    if (content === null) {
+      try { deletePath(path); } catch (_) {}
+      if (openTabs.has(path)) closeTab(path);
+    } else {
+      writeFile(path, content); syncTab(path, content);
+    }
+    renderFsTree(); persistFs();
+  }
+  function undoFile(path) {
+    const list = SNAPS[path];
+    if (!list || !list.length) { flash('Kein Verlauf für ' + path); return false; }
+    const snap = list.pop();
+    if (!list.length) delete SNAPS[path];
+    setFileOrDelete(path, snap.content);
+    persistSnaps(); updateUndoRow();
+    flash('Rückgängig: ' + path);
+    return true;
+  }
+  function restoreSnap(path, snap) {
+    pushSnap(path, currentTextOf(path), 'vor Wiederherstellung');
+    setFileOrDelete(path, snap.content);
+    flash('Wiederhergestellt: ' + path + ' (' + fmtTime(snap.ts) + ')');
+  }
+  function openHistory(path) {
+    if (!path) { const b = latestSnap(); path = b && b.path; }
+    if (!path) { flash('Noch kein Verlauf vorhanden'); return; }
+    const ov = el('div', 'n-modal-overlay open');
+    const box = el('div', 'n-modal review-modal');
+    const head = el('div', 'n-modal-header'); head.appendChild(el('strong', '', 'Verlauf: ' + path));
+    const body = el('div', 'n-modal-body');
+    const list = SNAPS[path] || [];
+    if (!list.length) body.appendChild(el('p', '', 'Keine Snapshots für diese Datei (max. ' + SNAP_MAX + ', nur vor KI-Änderungen).'));
+    list.slice().reverse().forEach((s) => {
+      const row = el('div', 'hist-row');
+      row.appendChild(el('span', 'hist-t', fmtTime(s.ts)));
+      row.appendChild(el('span', 'hist-by', s.by));
+      row.appendChild(el('span', 'hist-sz', s.content === null ? '(Datei war neu)' : s.content.length + ' Zeichen'));
+      const b = el('button', 'n-btn n-btn-sm n-btn-secondary', 'Wiederherstellen');
+      b.addEventListener('click', () => { restoreSnap(path, s); ov.remove(); });
+      row.appendChild(b); body.appendChild(row);
+    });
+    const foot = el('div', 'review-foot'); const c = el('button', 'n-btn n-btn-secondary', 'Schließen');
+    c.addEventListener('click', () => ov.remove()); foot.appendChild(c); body.appendChild(foot);
+    box.appendChild(head); box.appendChild(body); ov.appendChild(box);
+    ov.addEventListener('click', (e) => { if (e.target === ov) ov.remove(); });
+    document.body.appendChild(ov);
+  }
+
+  /* ---------- Zeilen-Diff (LCS, Prefix/Suffix-getrimmt) ---------- */
+  function diffLines(a, b) {
+    const A = a.split('\n'), B = b.split('\n');
+    let s = 0; while (s < A.length && s < B.length && A[s] === B[s]) s++;
+    let ea = A.length, eb = B.length;
+    while (ea > s && eb > s && A[ea - 1] === B[eb - 1]) { ea--; eb--; }
+    const ops = []; let ia = 1, ib = 1;
+    for (let i = 0; i < s; i++) ops.push({ t: ' ', a: ia++, b: ib++, x: A[i] });
+    const n = ea - s, m = eb - s;
+    if (n > 0 && m > 0 && n * m <= 2500000) {
+      const W = m + 1; const dp = new Uint32Array((n + 1) * W);
+      for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+        dp[i * W + j] = A[s + i] === B[s + j] ? dp[(i + 1) * W + j + 1] + 1 : Math.max(dp[(i + 1) * W + j], dp[i * W + j + 1]);
+      let i = 0, j = 0;
+      while (i < n && j < m) {
+        if (A[s + i] === B[s + j]) { ops.push({ t: ' ', a: ia++, b: ib++, x: A[s + i] }); i++; j++; }
+        else if (dp[(i + 1) * W + j] >= dp[i * W + j + 1]) { ops.push({ t: '-', a: ia++, b: null, x: A[s + i] }); i++; }
+        else { ops.push({ t: '+', a: null, b: ib++, x: B[s + j] }); j++; }
+      }
+      for (; i < n; i++) ops.push({ t: '-', a: ia++, b: null, x: A[s + i] });
+      for (; j < m; j++) ops.push({ t: '+', a: null, b: ib++, x: B[s + j] });
+    } else {
+      for (let i = 0; i < n; i++) ops.push({ t: '-', a: ia++, b: null, x: A[s + i] });
+      for (let j = 0; j < m; j++) ops.push({ t: '+', a: null, b: ib++, x: B[s + j] });
+    }
+    for (let i = ea; i < A.length; i++) ops.push({ t: ' ', a: ia++, b: ib++, x: A[i] });
+    return ops;
+  }
+  // Gruppiert Aenderungen mit ctx Zeilen Kontext zu Hunks.
+  function buildHunks(ops, ctx) {
+    const keep = new Array(ops.length).fill(false);
+    ops.forEach((o, i) => { if (o.t !== ' ') for (let k = Math.max(0, i - ctx); k <= Math.min(ops.length - 1, i + ctx); k++) keep[k] = true; });
+    const hunks = []; let cur = null;
+    ops.forEach((o, i) => {
+      if (keep[i]) { if (!cur) { cur = []; hunks.push(cur); } cur.push(o); } else cur = null;
+    });
+    return hunks;
+  }
+  function diffStats(ops) { let add = 0, del = 0; ops.forEach((o) => { if (o.t === '+') add++; else if (o.t === '-') del++; }); return { add, del }; }
+  function renderDiff(container, oldText, newText) {
+    let ops;
+    if (oldText === null) ops = String(newText).split('\n').map((x, i) => ({ t: '+', a: null, b: i + 1, x }));
+    else ops = diffLines(oldText, newText);
+    const st = diffStats(ops);
+    const hunks = oldText === null ? [ops] : buildHunks(ops, 3);
+    let rows = 0; const CAP = 3000;
+    hunks.forEach((h) => {
+      if (rows >= CAP) return;
+      const first = h[0];
+      if (oldText !== null) container.appendChild(el('div', 'df-hunk', '@@ alt ab Z.' + (first.a != null ? first.a : '-') + ' · neu ab Z.' + (first.b != null ? first.b : '-') + ' @@'));
+      for (const o of h) {
+        if (rows++ >= CAP) break;
+        const r = el('div', 'df-row ' + (o.t === '+' ? 'df-add' : o.t === '-' ? 'df-del' : ''));
+        r.appendChild(el('span', 'df-n', o.a != null ? String(o.a) : ''));
+        r.appendChild(el('span', 'df-n', o.b != null ? String(o.b) : ''));
+        r.appendChild(el('span', 'df-s', o.t));
+        r.appendChild(el('span', 'df-x', o.x));
+        container.appendChild(r);
+      }
+    });
+    if (rows >= CAP) container.appendChild(el('div', 'df-hunk', '… Anzeige gekürzt (' + CAP + ' Zeilen)'));
+    return st;
+  }
+
+  /* ---------- Secrets-Scanner ---------- */
+  const SECRET_RULES = [
+    ['API-Key (sk-…)', /\bsk-[A-Za-z0-9_-]{16,}/g],
+    ['Google-Key (AIza…)', /\bAIza[0-9A-Za-z_-]{20,}/g],
+    ['Bearer-Token', /\bBearer\s+[A-Za-z0-9._~+\/=-]{12,}/g],
+    ['Private Key', /-----BEGIN [A-Z ]*PRIVATE KEY-----/g],
+    ['password=', /\bpass(?:word|wd)\s*[=:]\s*["']?[^\s"',;]{3,}/gi],
+    ['AWS/GitHub-Token', /\b(?:AKIA[0-9A-Z]{16}|gh[pousr]_[A-Za-z0-9]{30,})/g]
+  ];
+  function maskSecret(s) { return s.length <= 10 ? s.slice(0, 3) + '…' : s.slice(0, 5) + '…' + s.slice(-2); }
+  function scanSecrets(text) {
+    const found = []; const lines = String(text).split('\n');
+    lines.forEach((ln, i) => {
+      for (const [label, re] of SECRET_RULES) {
+        re.lastIndex = 0; const m = re.exec(ln);
+        if (m && found.length < 12) found.push({ rule: label, line: i + 1, snippet: maskSecret(m[0]) });
+      }
+    });
+    return found;
+  }
+
+  /* ---------- Review-Modal (Diff + Secrets) ---------- */
+  function reviewModal(path, oldText, newText, secrets) {
+    return new Promise((resolve) => {
+      const ov = el('div', 'n-modal-overlay open'); ov.id = 'reviewOverlay';
+      const box = el('div', 'n-modal review-modal');
+      const head = el('div', 'n-modal-header');
+      head.appendChild(el('strong', '', (oldText === null ? 'Neue Datei prüfen: ' : 'Änderung prüfen: ') + path));
+      const stat = el('span', 'review-stat', ''); head.appendChild(stat);
+      const body = el('div', 'n-modal-body');
+      let chk = null;
+      if (secrets && secrets.length) {
+        const w = el('div', 'review-warn');
+        w.appendChild(el('strong', '', '⚠ Mögliche Zugangsdaten im Inhalt:'));
+        secrets.forEach((s) => w.appendChild(el('div', '', '• Zeile ' + s.line + ': ' + s.rule + ' (' + s.snippet + ')')));
+        const lab = el('label', 'review-ack'); chk = document.createElement('input'); chk.type = 'checkbox'; chk.id = 'secretAck';
+        lab.appendChild(chk); lab.appendChild(document.createTextNode(' Ich habe das geprüft und will trotzdem schreiben.'));
+        w.appendChild(lab); body.appendChild(w);
+      }
+      const dc = el('div', 'df-box'); body.appendChild(dc);
+      const st = renderDiff(dc, oldText, newText);
+      stat.textContent = oldText === null ? ' · +' + st.add + ' Zeilen' : ' · +' + st.add + ' / −' + st.del;
+      const foot = el('div', 'review-foot');
+      const no = el('button', 'n-btn n-btn-secondary', 'Ablehnen'); no.dataset.act = 'reject';
+      const yes = el('button', 'n-btn n-btn-primary', 'Anwenden'); yes.dataset.act = 'apply';
+      if (chk) { yes.disabled = true; chk.addEventListener('change', () => { yes.disabled = !chk.checked; }); }
+      foot.appendChild(no); foot.appendChild(yes); body.appendChild(foot);
+      box.appendChild(head); box.appendChild(body); ov.appendChild(box); document.body.appendChild(ov);
+      const onKey = (e) => { if (e.key === 'Escape') done(false); };
+      const done = (r) => { document.removeEventListener('keydown', onKey); ov.remove(); resolve(r); };
+      document.addEventListener('keydown', onKey);
+      yes.addEventListener('click', () => { if (!yes.disabled) done(true); });
+      no.addEventListener('click', () => done(false));
+      ov.addEventListener('click', (e) => { if (e.target === ov) done(false); });
+    });
+  }
+
+  /* ---------- write_file mit Freigabe, Dedup, Snapshot ---------- */
+  async function guardedWrite(inputPath, inputContent) {
+    const p = normalizePath(inputPath);
+    if (!p) throw new Error('Leerer Pfad');
+    const content = String(inputContent == null ? '' : inputContent);
+    const key = p + '\u0000' + content;
+    if (TURN.done.has(key)) {
+      const prev = TURN.done.get(key);
+      return prev.ok ? { ok: true, result: 'bereits geschrieben: ' + p + ' (identischer Aufruf im selben Turn, übersprungen)' } : prev;
+    }
+    const existing = fsFiles.get(p);
+    const oldText = existing && !existing.isImage ? existing.content : null;
+    let outcome;
+    if (oldText !== null && oldText === content) {
+      outcome = { ok: true, result: 'unverändert: ' + p + ' (Inhalt identisch)' };
+    } else {
+      const secrets = scanSecrets(content);
+      const needsDiff = oldText !== null && oldText.length > 0;
+      let ok = true;
+      if (needsDiff || secrets.length) ok = await reviewModal(p, needsDiff ? oldText : null, content, secrets);
+      if (!ok) outcome = { ok: false, error: 'Vom Nutzer abgelehnt: Schreiben von ' + p };
+      else {
+        if (!existing || !existing.isImage) pushSnap(p, oldText, 'KI');
+        writeFile(p, content); syncTab(p, content);
+        outcome = { ok: true, result: 'geschrieben: ' + p };
+      }
+    }
+    TURN.done.set(key, outcome);
+    return outcome;
+  }
+  function snapshotForDelete(p) {
+    const f = fsFiles.get(p);
+    if (f) { if (!f.isImage) pushSnap(p, f.content, 'KI-Löschen'); return; }
+    const pre = p + '/';
+    for (const [k, v] of fsFiles) if (k.startsWith(pre) && !v.isImage) pushSnap(k, v.content, 'KI-Löschen (Ordner)');
+  }
+
+  /* ---------- Fehlertexte, Abbruch ---------- */
+  async function proxyError(res) {
+    let data = null, txt = '';
+    try { txt = await res.text(); data = JSON.parse(txt); } catch (_) { data = txt ? { message: txt.slice(0, 300) } : {}; }
+    return Object.assign(new Error('Proxy ' + res.status), { status: res.status, data });
+  }
+  function errText(err) {
+    if (err && err.name === 'AbortError') return '⏹ Abgebrochen.';
+    const st = err && err.status, d = err && err.data;
+    let detail = '';
+    if (d) detail = (d.error && (d.error.message || (typeof d.error === 'string' ? d.error : ''))) || d.message || '';
+    if (typeof detail !== 'string') { try { detail = JSON.stringify(detail); } catch (_) { detail = ''; } }
+    let head;
+    if (st === 429) head = 'Rate-Limit bzw. Tageslimit des Proxys erreicht (429) – bitte später erneut versuchen.';
+    else if (st === 401 || st === 403) head = 'Der Proxy hat den Zugriff abgelehnt (' + st + ').';
+    else if (st === 404) head = 'Proxy-Endpunkt nicht gefunden (404).';
+    else if (st >= 500) head = 'Proxy bzw. Modell-Server meldet einen Fehler (' + st + ').';
+    else if (err instanceof TypeError) head = 'Proxy nicht erreichbar (Netzwerk, CORS oder offline).';
+    else head = String((err && err.message) || err);
+    return 'Fehler: ' + head + (detail && head.indexOf(detail) < 0 ? ' [' + detail.slice(0, 300) + ']' : '');
+  }
+  function setBusy(b) { const s = document.getElementById('chatStop'); if (s) s.style.display = b ? '' : 'none'; }
+  // Schliesst einen unfertigen Verlauf (Abbruch, Fehler, Schritt-Limit): nie 'tool' direkt vor 'user'.
+  function repairHistoryEnd() {
+    const last = history[history.length - 1]; if (!last) return;
+    if (last.role === 'user') {
+      history.push({ role: 'assistant', content: [{ type: 'text', text: '(abgebrochen)' }] });
+    } else if (last.role === 'assistant' && Array.isArray(last.content)) {
+      const calls = last.content.filter((b) => b.type === 'tool_use');
+      if (calls.length) history.push({ role: 'user', content: calls.map((c) => ({ type: 'tool_result', tool_use_id: c.id, name: c.name, content: 'FEHLER: nicht ausgeführt (abgebrochen)', is_error: true })) }),
+        history.push({ role: 'assistant', content: [{ type: 'text', text: '(abgebrochen)' }] });
+    }
+  }
+  // Watchdog: bricht ab, wenn der Proxy WD_MS lang nichts liefert (kein Byte / Stream haengt).
+  const WD_MS = parseInt((/[?&]wd=(\d+)/.exec(location.search) || [])[1], 10) || 60000;
+  const WD = { t: null, fired: false };
+  function armWatchdog() { clearTimeout(WD.t); WD.t = setTimeout(() => { WD.fired = true; if (currentAbort) currentAbort.abort(); }, WD_MS); }
+  function stopWatchdog() { clearTimeout(WD.t); }
+
+  /* ---------- Sanitizer (Whitelist) fuer Modell-Markdown ---------- */
+  const SAN_TAGS = new Set(['P','BR','HR','PRE','CODE','SPAN','DIV','EM','STRONG','B','I','U','S','DEL','INS','SUB','SUP','BLOCKQUOTE','UL','OL','LI','H1','H2','H3','H4','H5','H6','TABLE','THEAD','TBODY','TR','TH','TD','A','IMG','DETAILS','SUMMARY','KBD']);
+  const SAN_DROP = new Set(['SCRIPT','STYLE','IFRAME','OBJECT','EMBED','LINK','META','FORM','INPUT','BUTTON','TEXTAREA','SELECT','SVG','MATH','TEMPLATE','NOSCRIPT','BASE','FRAME','FRAMESET','AUDIO','VIDEO']);
+  function sanUrl(v, img) {
+    const s = String(v).replace(/[\u0000-\u0020\u00a0]+/g, '').toLowerCase();
+    if (img) return /^(https:\/\/|data:image\/(png|jpe?g|gif|webp);base64,)/.test(s);
+    return /^(https?:|mailto:|#)/.test(s) || !/^[a-z][a-z0-9+.-]*:/.test(s);
+  }
+  function sanitizeHtml(html) {
+    const doc = new DOMParser().parseFromString('<!doctype html><body>' + String(html), 'text/html');
+    (function walk(node) {
+      Array.from(node.childNodes).forEach((ch) => {
+        if (ch.nodeType === 3) return;
+        if (ch.nodeType !== 1) { ch.remove(); return; }
+        const tag = ch.tagName.toUpperCase();
+        if (SAN_DROP.has(tag)) { ch.remove(); return; }
+        walk(ch);
+        if (!SAN_TAGS.has(tag)) { while (ch.firstChild) node.insertBefore(ch.firstChild, ch); ch.remove(); return; }
+        Array.from(ch.attributes).forEach((at) => {
+          const n = at.name.toLowerCase();
+          const ok = (n === 'class' && /^[\w\s-]*$/.test(at.value)) ||
+            (tag === 'A' && n === 'href' && sanUrl(at.value, false)) ||
+            (tag === 'IMG' && n === 'src' && sanUrl(at.value, true)) ||
+            (tag === 'IMG' && n === 'alt') || (n === 'title') ||
+            ((tag === 'TD' || tag === 'TH') && n === 'align') || (tag === 'OL' && n === 'start') || (tag === 'LI' && n === 'value');
+          if (!ok) ch.removeAttribute(at.name);
+        });
+        if (tag === 'A') { ch.setAttribute('rel', 'noopener noreferrer'); ch.setAttribute('target', '_blank'); }
+      });
+    })(doc.body);
+    return doc.body.innerHTML;
+  }
+  // Fence laenger als jede Backtick-Folge im Inhalt -> Inhalt kann den Codeblock nie verlassen.
+  function codeFence(lang, content) {
+    const runs = String(content).match(/`+/g) || []; const n = Math.max(3, ...runs.map((r) => r.length + 1));
+    const f = '`'.repeat(n); return f + lang + '\n' + content + '\n' + f;
+  }
+  function spinnerLabel(container, label) {
+    container.textContent = '';
+    const sp = el('span', 'n-spinner'); sp.style.cssText = 'width:0.9rem;height:0.9rem;border-width:2px;vertical-align:middle;';
+    container.appendChild(sp); container.appendChild(document.createTextNode(' ' + label));
+  }
+
+  function initFeatures() {
+    const ub = document.getElementById('undoBtn'), hb = document.getElementById('histBtn'), sb = document.getElementById('chatStop');
+    if (ub) ub.addEventListener('click', () => { const b = latestSnap(); if (b) undoFile(b.path); else flash('Noch keine KI-Änderung'); });
+    if (hb) hb.addEventListener('click', () => { const b = latestSnap(); openHistory(b ? b.path : (activeTabId !== 'chat' && activeTabId !== 'empty' ? activeTabId : null)); });
+    if (sb) sb.addEventListener('click', () => { if (currentAbort) currentAbort.abort(); });
+    tabContent.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-act="undo"],[data-act="hist"]'); if (!btn) return;
+      const pane = btn.closest('.tab-pane'); const path = pane && pane.dataset.path; if (!path) return;
+      if (btn.dataset.act === 'undo') undoFile(path); else openHistory(path);
+    });
+    const cb = document.getElementById('clearChatBtn');
+    if (cb) cb.addEventListener('click', () => {
+      if (currentAbort) { flash('Erst Stop drücken'); return; }
+      history.length = 0; persistHistory(); resetChain();
+      msgList.innerHTML = ''; addMessage('assistant', 'Chat geleert. Der Workspace bleibt unverändert.');
+    });
+    loadSnaps();
+  }
+
+  /* =====================================================================
+     AGENT-TOOLS (Replit-Agent-Faehigkeiten): list/read mit Bereich, search_files,
+     project_overview, edit_file, rename_path. Rein clientseitig (RAG-Ersatz ohne Embeddings).
+     ===================================================================== */
+  const READONLY_TOOLS = new Set(['read_file', 'list_files', 'search_files', 'project_overview']);
+  function fmtBytes(n) { return n < 1024 ? n + ' B' : n < 1048576 ? (n / 1024).toFixed(1) + ' KB' : (n / 1048576).toFixed(1) + ' MB'; }
+  function lineCount(s) { return s ? s.split('\n').length : 0; }
+  function pathExists(p) {
+    if (fsFiles.has(p) || fsEmptyFolders.has(p)) return true;
+    const pre = p + '/';
+    for (const k of fsFiles.keys()) if (k.startsWith(pre)) return true;
+    for (const k of fsEmptyFolders) if (k.startsWith(pre)) return true;
+    return false;
+  }
+  function toolList(input) {
+    const entries = listFiles(input.path || '');
+    if (!entries.length) return { ok: true, result: '(leer)' };
+    const CAP = 500;
+    const lines = entries.slice(0, CAP).map((e) => {
+      if (e.type === 'folder') return '📁 ' + e.path;
+      const f = fsFiles.get(e.path);
+      return '📄 ' + e.path + (f.isImage ? ' (Bild)' : ' (' + lineCount(f.content) + ' Z., ' + fmtBytes(f.content.length) + ')');
+    });
+    if (entries.length > CAP) lines.push('… ' + (entries.length - CAP) + ' weitere Einträge');
+    return { ok: true, result: lines.join('\n') };
+  }
+  function toolRead(input) {
+    const p = normalizePath(input.path); const f = fsFiles.get(p);
+    if (!f) return { ok: false, error: 'Datei nicht gefunden: ' + input.path };
+    if (f.isImage) return { ok: false, error: 'Binärdatei (Bild), kann nicht als Text gelesen werden.' };
+    const lines = f.content.split('\n'); const total = lines.length;
+    const s = input.start_line != null ? Math.max(1, parseInt(input.start_line, 10) || 1) : null;
+    const e = input.end_line != null ? Math.min(total, parseInt(input.end_line, 10) || total) : null;
+    if (s !== null || e !== null) {
+      const a = s || 1, b = e || total;
+      if (a > total) return { ok: false, error: 'start_line ' + a + ' liegt hinter dem Dateiende (' + total + ' Zeilen).' };
+      return { ok: true, result: '[Zeilen ' + a + '-' + b + ' von ' + total + ']\n' + lines.slice(a - 1, b).join('\n') };
+    }
+    const MAXC = 100000;
+    if (f.content.length > MAXC) return { ok: true, result: f.content.slice(0, MAXC) + '\n[… gekürzt: ' + f.content.length + ' Zeichen, ' + total + ' Zeilen. Nutze start_line/end_line für den Rest.]' };
+    return { ok: true, result: f.content };
+  }
+  function toolSearch(input) {
+    const q = String(input.query == null ? '' : input.query);
+    if (!q) return { ok: false, error: 'query darf nicht leer sein' };
+    let re;
+    try { re = input.regex ? new RegExp(q, 'i') : new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'i'); }
+    catch (e) { return { ok: false, error: 'Ungültiger regulärer Ausdruck: ' + e.message }; }
+    const pre = normalizePath(input.path || ''); const prefix = pre ? pre + '/' : '';
+    const MAX = 50; const out = []; let more = false;
+    outer: for (const [path, f] of fsFiles) {
+      if (f.isImage || (prefix && !(path.startsWith(prefix) || path === pre))) continue;
+      const lines = f.content.split('\n');
+      for (let i = 0; i < lines.length; i++) {
+        if (re.test(lines[i])) {
+          if (out.length >= MAX) { more = true; break outer; }
+          out.push(path + ':' + (i + 1) + ': ' + lines[i].trim().slice(0, 160));
+        }
+      }
+    }
+    if (!out.length) return { ok: true, result: 'Keine Treffer für "' + q + '".' };
+    return { ok: true, result: out.join('\n') + (more ? '\n[… weitere Treffer abgeschnitten, Suche eingrenzen (max. ' + MAX + ')]' : '') };
+  }
+  function topCounts(map, n) { return Array.from(map.entries()).sort((a, b) => b[1] - a[1]).slice(0, n).map((e) => e[0] + (e[1] > 1 ? ' (' + e[1] + 'x)' : '')); }
+  function toolOverview() {
+    const files = Array.from(fsFiles.entries());
+    if (!files.length && !fsEmptyFolders.size) return { ok: true, result: 'Der Workspace ist leer.' };
+    let bytes = 0, lines = 0; const exts = new Map(), links = new Map(), imports = new Map(), entries = [];
+    const ENTRY = /^(index\.html?|package\.json|readme(\.\w+)?|main\.(py|js|ts)|app\.(py|js|ts)|server\.js|index\.(js|ts)|manifest\.json|requirements\.txt|dockerfile)$/i;
+    let pkg = '';
+    const bump = (m, k) => m.set(k, (m.get(k) || 0) + 1);
+    for (const [path, f] of files) {
+      const ext = extOf(path) || '(ohne)'; bump(exts, ext);
+      const base = path.split('/').pop();
+      if (ENTRY.test(base)) entries.push(path);
+      if (f.isImage) { bytes += f.content.length; continue; }
+      bytes += f.content.length; lines += lineCount(f.content);
+      if (/^(html?)$/.test(ext)) { let m; const re = /(?:src|href)\s*=\s*["']([^"'#][^"']*)["']/gi; while ((m = re.exec(f.content))) bump(links, m[1]); }
+      if (/^(js|mjs|cjs|jsx|ts|tsx)$/.test(ext)) { let m; const r1 = /import\s[^'"]*?from\s*['"]([^'"]+)['"]/g, r2 = /import\s*['"]([^'"]+)['"]/g, r3 = /require\(\s*['"]([^'"]+)['"]\s*\)/g; for (const r of [r1, r2, r3]) while ((m = r.exec(f.content))) bump(imports, m[1]); }
+      if (ext === 'py') { let m; const r = /^\s*(?:from\s+([\w.]+)\s+import|import\s+([\w.]+))/gm; while ((m = r.exec(f.content))) bump(imports, m[1] || m[2]); }
+      if (base.toLowerCase() === 'package.json') { try { const j = JSON.parse(f.content); pkg = 'package.json: name=' + (j.name || '?') + '; scripts=' + Object.keys(j.scripts || {}).join(',') + '; deps=' + Object.keys(j.dependencies || {}).slice(0, 10).join(','); } catch (_) { pkg = 'package.json: nicht parsebar'; } }
+    }
+    const out = [];
+    out.push('Dateien: ' + files.length + ', Ordner (leer): ' + fsEmptyFolders.size + ', ca. ' + fmtBytes(bytes) + ', ' + lines + ' Textzeilen');
+    out.push('Typen: ' + topCounts(exts, 12).join(', '));
+    out.push('Einstiegspunkte: ' + (entries.length ? entries.join(', ') : '(keine erkannt)'));
+    if (pkg) out.push(pkg);
+    if (links.size) out.push('Häufige Links/Skripte (HTML): ' + topCounts(links, 12).join(', '));
+    if (imports.size) out.push('Häufige Imports: ' + topCounts(imports, 12).join(', '));
+    out.push('Baum:');
+    const CAP = 200;
+    listFiles('').slice(0, CAP).forEach((e) => {
+      if (e.type === 'folder') { out.push('  📁 ' + e.path + '/'); return; }
+      const f = fsFiles.get(e.path); out.push('  ' + e.path + (f.isImage ? ' (Bild)' : ' (' + lineCount(f.content) + ' Z., ' + fmtBytes(f.content.length) + ')'));
+    });
+    const total = files.length + fsEmptyFolders.size; if (total > CAP) out.push('  … ' + (total - CAP) + ' weitere');
+    let res = out.join('\n'); if (res.length > 14000) res = res.slice(0, 14000) + '\n[… gekürzt]';
+    return { ok: true, result: res };
+  }
+  async function toolEdit(input) {
+    const p = normalizePath(input.path); const f = fsFiles.get(p);
+    if (!f) return { ok: false, error: 'Datei nicht gefunden: ' + input.path + ' (neue Dateien mit write_file anlegen)' };
+    if (f.isImage) return { ok: false, error: 'Binärdatei (Bild) kann nicht bearbeitet werden.' };
+    const oldT = String(input.old_text == null ? '' : input.old_text), newT = String(input.new_text == null ? '' : input.new_text);
+    if (!oldT) return { ok: false, error: 'old_text darf nicht leer sein' };
+    const n = f.content.split(oldT).length - 1;
+    if (n === 0) return { ok: false, error: 'old_text nicht gefunden (0 Treffer). Prüfe Leerzeichen und Einrückung mit read_file.' };
+    if (n > 1) return { ok: false, error: 'old_text kommt ' + n + 'x vor – bitte mit mehr Kontext eindeutig machen.' };
+    const at = f.content.indexOf(oldT);
+    const r = await guardedWrite(p, f.content.slice(0, at) + newT + f.content.slice(at + oldT.length));
+    return r.ok ? { ok: true, result: String(r.result).replace(/^geschrieben/, 'bearbeitet') } : r;
+  }
+  async function toolRename(input) {
+    const from = normalizePath(input.from), to = normalizePath(input.to);
+    if (!from || !to) return { ok: false, error: 'from und to sind Pflicht' };
+    if (from === to) return { ok: false, error: 'Quelle und Ziel sind identisch' };
+    if (!pathExists(from)) return { ok: false, error: 'Nicht gefunden: ' + from };
+    if (!fsFiles.has(from) && to.startsWith(from + '/')) return { ok: false, error: 'Ein Ordner kann nicht in sich selbst verschoben werden' };
+    const parts = to.split('/'); for (let i = 1; i < parts.length; i++) { const anc = parts.slice(0, i).join('/'); if (fsFiles.has(anc)) return { ok: false, error: 'Zielpfad blockiert: "' + anc + '" ist eine Datei' }; }
+    if (pathExists(to)) {
+      const ok = await confirmAction('"' + to + '" existiert bereits und würde durch "' + from + '" ersetzt. Fortfahren?');
+      if (!ok) return { ok: false, error: 'Vom Nutzer abgelehnt: Umbenennen nach ' + to };
+      snapshotForDelete(to); deletePath(to);
+    }
+    const pre = from + '/'; const moved = [];
+    for (const k of Array.from(fsFiles.keys())) if (k === from || k.startsWith(pre)) moved.push(k);
+    const wasOpen = Array.from(openTabs.keys()).filter((k) => k === from || k.startsWith(pre)); const active = activeTabId;
+    wasOpen.forEach((k) => closeTab(k));
+    moved.forEach((k) => {
+      const nk = to + k.slice(from.length); fsFiles.set(nk, fsFiles.get(k)); fsFiles.delete(k);
+      if (SNAPS[k]) { SNAPS[nk] = SNAPS[k]; delete SNAPS[k]; }
+    });
+    for (const k of Array.from(fsEmptyFolders)) if (k === from || k.startsWith(pre)) { fsEmptyFolders.delete(k); fsEmptyFolders.add(to + k.slice(from.length)); }
+    wasOpen.forEach((k) => openFileTab(to + k.slice(from.length), { activate: k === active }));
+    renderFsTree(); persistFs(); persistSnaps(); updateUndoRow();
+    return { ok: true, result: 'umbenannt/verschoben: ' + from + ' → ' + to + (moved.length > 1 ? ' (' + moved.length + ' Dateien)' : '') };
+  }
+
+  /* ---------- Info-Dialog + robuster Import ---------- */
+  function infoModal(title, lines) {
+    const ov = el('div', 'n-modal-overlay open'); ov.id = 'infoOverlay';
+    const box = el('div', 'n-modal review-modal'); const head = el('div', 'n-modal-header'); head.appendChild(el('strong', '', title));
+    const body = el('div', 'n-modal-body'); const dc = el('div', 'df-box'); dc.style.padding = '.5rem .7rem'; dc.style.whiteSpace = 'pre-wrap';
+    dc.textContent = lines.join('\n'); body.appendChild(dc);
+    const foot = el('div', 'review-foot'); const ok = el('button', 'n-btn n-btn-primary', 'OK'); ok.addEventListener('click', () => ov.remove()); foot.appendChild(ok); body.appendChild(foot);
+    box.appendChild(head); box.appendChild(body); ov.appendChild(box); document.body.appendChild(ov);
+  }
+  const IMPORT_MAX_FILE = 1048576, IMPORT_MAX_TOTAL = 20971520;
+  const IMPORT_SKIP_DIR = /(^|\/)(\.git|node_modules|\.svn|\.hg|__pycache__|\.idea|\.vscode|dist|\.next)(\/|$)/;
+  const BINARY_EXT = new Set(['zip','gz','tar','rar','7z','exe','dll','so','bin','pdf','mp3','mp4','mov','avi','wav','ogg','webm','woff','woff2','ttf','otf','eot','psd','class','jar','pyc','db','sqlite','iso','dmg','doc','docx','xls','xlsx','ppt','pptx','heic','tif','tiff']);
+  async function importFiles(fileList, readText, readUrl) {
+    const arr = Array.from(fileList); let total = 0, ok = 0; const skipped = [];
+    const skip = (p, why) => skipped.push(p + ' – ' + why);
+    for (const file of arr) {
+      const rel = normalizePath(file.webkitRelativePath || file.name); const ext = extOf(rel);
+      if (!rel) continue;
+      if (IMPORT_SKIP_DIR.test(rel)) { skip(rel, 'Ordnerfilter (.git/node_modules/…)'); continue; }
+      if (file.size > IMPORT_MAX_FILE) { skip(rel, 'größer als 1 MB (' + fmtBytes(file.size) + ')'); continue; }
+      if (total + file.size > IMPORT_MAX_TOTAL) { skip(rel, 'Gesamtlimit 20 MB erreicht'); continue; }
+      if (isImageExt(ext)) { fsFiles.set(rel, { content: await readUrl(file), isImage: true }); total += file.size; ok++; continue; }
+      if (BINARY_EXT.has(ext)) { skip(rel, 'Binärdatei'); continue; }
+      const txt = await readText(file);
+      if (txt.slice(0, 8000).indexOf('\u0000') >= 0) { skip(rel, 'Binärdatei'); continue; }
+      fsFiles.set(rel, { content: txt, isImage: false }); total += file.size; ok++;
+    }
+    renderFsTree(); await persistFs();
+    if (skipped.length) infoModal('Import: ' + ok + ' importiert, ' + skipped.length + ' übersprungen', skipped.slice(0, 200).concat(skipped.length > 200 ? ['… und ' + (skipped.length - 200) + ' weitere'] : []));
+    else flash(ok + ' Datei(en) importiert (' + fmtBytes(total) + ')');
+    return { ok, skipped };
   }
   function extractPartialJsonStringField(partialJson, fieldName) {
     // Anthropic serialisiert mit Leerzeichen nach dem Doppelpunkt (z.B. `"path": "..."`),
@@ -742,7 +1281,13 @@
   const mistralTools = FS_TOOLS.map((t) => ({ type: 'function', function: { name: t.name, description: t.description, parameters: t.schema } }));
   function toMistralMessages(hist) {
     const out = [{ role: 'system', content: FS_SYSTEM_PROMPT }];
-    for (const m of hist.slice(-40)) {
+    let startAt = 0;
+    if (hist.length > 40) { // nur an einer sauberen Grenze schneiden: Beginn = echte User-Textnachricht
+      startAt = hist.length - 40;
+      while (startAt < hist.length && !(hist[startAt].role === 'user' && typeof hist[startAt].content === 'string')) startAt++;
+      if (startAt >= hist.length) { startAt = hist.length - 1; while (startAt > 0 && !(hist[startAt].role === 'user' && typeof hist[startAt].content === 'string')) startAt--; }
+    }
+    for (const m of hist.slice(startAt)) {
       if (m.role === 'user') {
         if (typeof m.content === 'string') out.push({ role: 'user', content: m.content });
         else m.content.forEach((r) => out.push({ role: 'tool', tool_call_id: r.tool_use_id, name: r.name, content: r.content }));
@@ -755,13 +1300,35 @@
         out.push(msg);
       }
     }
+    return repairMistral(out);
+  }
+  // Letzte Sicherung: jedes tool_call hat ein tool-Ergebnis, kein 'tool' direkt vor 'user', keine verwaisten tools.
+  function repairMistral(msgs) {
+    const out = [];
+    for (let i = 0; i < msgs.length; i++) {
+      const m = msgs[i];
+      if (m.role === 'assistant' && m.tool_calls) {
+        out.push(m);
+        const names = {}; m.tool_calls.forEach((c) => { names[c.id] = c.function.name; });
+        let j = i + 1;
+        while (j < msgs.length && msgs[j].role === 'tool') {
+          if (names[msgs[j].tool_call_id] !== undefined) { out.push(msgs[j]); delete names[msgs[j].tool_call_id]; }
+          j++;
+        }
+        Object.keys(names).forEach((id) => out.push({ role: 'tool', tool_call_id: id, name: names[id], content: 'FEHLER: nicht ausgeführt' }));
+        i = j - 1;
+        if (j < msgs.length && msgs[j].role === 'user') out.push({ role: 'assistant', content: '(abgebrochen)' });
+      } else if (m.role === 'tool') { continue; }
+      else out.push(m);
+    }
     return out;
   }
+  function resetChain() {}
   async function streamModel(hist, { onTextDelta, onToolStep, onToolInputDelta } = {}) {
     const body = { model: MODEL, messages: toMistralMessages(hist), tools: mistralTools, tool_choice: 'auto', max_tokens: 8192, temperature: 0.3, stream: true };
-    const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
+    const res = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: currentAbort ? currentAbort.signal : undefined });
     if (res.status === 404) throw Object.assign(new Error('Mistral-Proxy ist noch nicht eingerichtet (404). Siehe MISTRAL-PROXY.md.'), {});
-    if (!res.ok) { const d = await res.json().catch(() => ({})); throw Object.assign(new Error('Proxy ' + res.status), { status: res.status, data: d }); }
+    if (!res.ok) throw await proxyError(res);
     let text = ''; const calls = {}; let finish = null;
     const blocks = [];
     await sseLines(res, (e) => {
@@ -829,7 +1396,7 @@
             header.textContent = '📝 Geschrieben: ' + block.input.path;
             bubble.appendChild(header);
             const codeDiv = document.createElement('div'); bubble.appendChild(codeDiv);
-            renderMarkdown(codeDiv, '```' + (EXT_TO_LANG[extOf(block.input.path || '')] || '') + '\n' + block.input.content + '\n```');
+            renderMarkdown(codeDiv, codeFence(EXT_TO_LANG[extOf(block.input.path || '')] || '', block.input.content));
           } else {
             const d = document.createElement('div'); d.className = 'tool-step';
             d.textContent = '🔧 ' + toolStepText(block.name, block.input);
@@ -868,7 +1435,7 @@
   let snippetCounter = 0;
 
   function renderMarkdown(container, text) {
-    container.innerHTML = marked.parse(text);
+    container.innerHTML = sanitizeHtml(marked.parse(text));
     container.querySelectorAll('pre > code').forEach((codeEl) => {
       const pre = codeEl.parentElement;
       const langMatch = /language-(\w+)/.exec(codeEl.className || '');
@@ -909,12 +1476,13 @@
 
   function toolStepText(name, input) {
     if (name === 'write_file') return 'write_file(' + input.path + ', ' + (input.content || '').length + ' Zeichen)';
-    return name + '(' + JSON.stringify(input) + ')';
+    return name + '(' + JSON.stringify(input).slice(0, 200) + ')';
   }
 
   const EXT_TO_LANG = { html: 'html', htm: 'html', py: 'python', js: 'javascript', mjs: 'javascript', cjs: 'javascript', jsx: 'javascript', ts: 'typescript', tsx: 'typescript', css: 'css', json: 'json', sh: 'bash', bash: 'bash', java: 'java', c: 'c', h: 'c', cpp: 'cpp', cc: 'cpp', cs: 'csharp', md: 'markdown', markdown: 'markdown', yml: 'yaml', yaml: 'yaml', sql: 'sql' };
 
   async function runAgentTurn(userText) {
+    TURN = { done: new Map() }; currentAbort = new AbortController(); WD.fired = false; RUNNING = true; resetChain(); setBusy(true);
     history.push({ role: 'user', content: userText });
     currentBubble = addMessage('assistant', '');
     currentBubble.innerHTML = '<span class="n-spinner"></span>';
@@ -925,6 +1493,7 @@
       while (iterations++ < MAX_TURNS) {
         const blockEls = {}; // index -> DOM-Element, fuer Live-Updates waehrend des Streams
         const lastPreviewTs = {}; // index -> Timestamp der letzten Live-Vorschau-Aktualisierung (Throttle, siehe onToolInputDelta)
+        armWatchdog();
         const data = await streamModel(
           history,
           {
@@ -941,7 +1510,7 @@
                 blockEls[index].className = 'tool-step-live';
                 const header = document.createElement('div');
                 header.className = 'tool-step';
-                header.innerHTML = '<span class="n-spinner" style="width:0.9rem;height:0.9rem;border-width:2px;vertical-align:middle;"></span> ' + block.name + ' ...';
+                spinnerLabel(header, block.name + ' ...');
                 blockEls[index].appendChild(header);
                 currentBubble.appendChild(blockEls[index]);
               } else if (block.name === 'write_file' && typeof block.input.content === 'string') {
@@ -956,7 +1525,7 @@
                 const codeDiv = document.createElement('div');
                 blockEls[index].appendChild(codeDiv);
                 const lang = EXT_TO_LANG[extOf(block.input.path || '')] || '';
-                renderMarkdown(codeDiv, '```' + lang + '\n' + block.input.content + '\n```');
+                renderMarkdown(codeDiv, codeFence(lang, block.input.content));
               } else {
                 blockEls[index].innerHTML = '';
                 blockEls[index].className = 'tool-step';
@@ -978,7 +1547,7 @@
               let pre = blockEls[index].querySelector('.live-code-preview');
               if (!pre) {
                 const path = extractPartialJsonStringField(block.partialJson, 'path');
-                blockEls[index].innerHTML = '<div class="tool-step">📝 Schreibe ' + (path || '...') + '</div>';
+                blockEls[index].textContent = ''; { const th = document.createElement('div'); th.className = 'tool-step'; th.textContent = '📝 Schreibe ' + (path || '...'); blockEls[index].appendChild(th); }
                 pre = document.createElement('pre');
                 pre.className = 'live-code-preview';
                 blockEls[index].appendChild(pre);
@@ -991,7 +1560,7 @@
               if (phase === 'start') {
                 blockEls[index] = document.createElement('div');
                 blockEls[index].className = 'tool-step';
-                blockEls[index].innerHTML = '<span class="n-spinner" style="width:0.9rem;height:0.9rem;border-width:2px;vertical-align:middle;"></span> Denkt nach ...';
+                spinnerLabel(blockEls[index], 'Denkt nach ...');
                 currentBubble.appendChild(blockEls[index]);
               } else if (blockEls[index]) {
                 blockEls[index].remove(); // Denkprozess selbst wird nicht dauerhaft angezeigt, nur der Zwischenstand waehrend des Wartens
@@ -1015,12 +1584,14 @@
         const toolResults = [];
         for (const block of data.historyContent) {
           if (block.type !== 'tool_use') continue;
+          if (currentAbort && currentAbort.signal.aborted) { toolResults.push({ type: 'tool_result', tool_use_id: block.id, name: block.name, name: block.name, content: 'FEHLER: vom Nutzer abgebrochen', is_error: true }); continue; }
           const outcome = await executeFsTool(block.name, block.input);
-          if (outcome.ok && block.name !== 'read_file' && block.name !== 'list_files') treeChanged = true;
+          if (!outcome.ok && (block.name === 'write_file' || block.name === 'edit_file' || block.name === 'rename_path' || block.name === 'delete_path')) { const nd = document.createElement('div'); nd.className = 'tool-step'; nd.textContent = '⛔ ' + (outcome.error || 'abgelehnt'); currentBubble.appendChild(nd); }
+          if (outcome.ok && !READONLY_TOOLS.has(block.name)) treeChanged = true;
           // Neu geschriebene Datei sofort als Editor-Tab bereitstellen -- im Split-Modus
           // gleich aktiv anzeigen (man sieht sie live neben dem Chat entstehen), im
           // Tab-Modus nur oeffnen ohne wegzuschalten (man ist ja gerade mitten im Chat).
-          if (outcome.ok && block.name === 'write_file') openFileTab(normalizePath(block.input.path), { activate: splitMode });
+          if (outcome.ok && (block.name === 'write_file' || block.name === 'edit_file')) openFileTab(normalizePath(block.input.path), { activate: splitMode });
           toolResults.push({ type: 'tool_result', tool_use_id: block.id, name: block.name, content: outcome.ok ? String(outcome.result) : ('FEHLER: ' + outcome.error), is_error: !outcome.ok });
         }
         history.push({ role: 'user', content: toolResults });
@@ -1032,16 +1603,17 @@
       }
     } catch (err) {
       if (firstChunk) currentBubble.innerHTML = '';
-      const d = document.createElement('div'); d.textContent = 'Fehler: ' + (err.data?.error?.message || err.data?.error || err.message || err);
+      const d = document.createElement('div'); d.textContent = errText(err); if (WD.fired) d.textContent = 'Fehler: Zeitüberschreitung – der Proxy hat ' + Math.round(WD_MS / 1000) + ' s lang nichts geliefert.';
       currentBubble.appendChild(d);
     } finally {
+      stopWatchdog(); repairHistoryEnd(); currentAbort = null; RUNNING = false; setBusy(false);
       persistHistory(); // auch bei Fehlern mitten in der Tool-Schleife -- bis dahin gelaufene Runden bleiben erhalten
     }
   }
 
   async function handleSend() {
     const text = chatInput.value.trim();
-    if (!text) return;
+    if (!text || RUNNING) return;
     chatInput.value = ''; chatInput.style.height = 'auto';
     chatSend.disabled = true;
     addMessage('user', text);
@@ -1051,6 +1623,7 @@
   chatInput.addEventListener('keydown', (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend(); } });
 
   /* -- Init -- */
+  initFeatures();
   loadFs().then(renderFsTree);
   loadHistory().then((hadSaved) => {
     if (hadSaved) {
