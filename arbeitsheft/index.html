@@ -54,6 +54,7 @@ label{font-size:14px;cursor:pointer}input[type=checkbox]{width:16px;height:16px;
  h1{font-size:28px}h2{font-size:24px}h3{font-size:17px;margin:18px 0 8px;break-after:avoid}
  .karte,.p,.uebung,tr,.stufe,.ergebnis,.hinweis{break-inside:avoid}textarea{min-height:44px}
 }
+section.modul{scroll-margin-top:72px}
 </style><style id="pk">
 .pk{position:sticky;top:0;z-index:100;background:#1b2030;border-bottom:1px solid #3b4358;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:16px/1.5 Arial,Helvetica,sans-serif;text-align:left}
 .pk a.pk-logo{font:22px Georgia,serif;color:#6aa9f4;text-decoration:none;margin-right:10px}
@@ -1256,4 +1257,13 @@ document.querySelectorAll('.p button').forEach(b=>b.onclick=()=>{
   const alt=()=>{const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();document.execCommand('copy');a.remove();ok()};
   navigator.clipboard?navigator.clipboard.writeText(t).then(ok,alt):alt();
 });
+(function(){
+  const ziel=()=>{const h=location.hash.slice(1);return h&&document.getElementById(h)};
+  if(!ziel())return;
+  const align=()=>{const el=ziel();if(el)el.scrollIntoView()};
+  let aktiv=true;
+  ['wheel','touchstart','keydown'].forEach(ev=>window.addEventListener(ev,()=>{aktiv=false},{passive:true}));
+  document.addEventListener('load',e=>{if(aktiv&&e.target&&e.target.tagName==='IMG')align()},true);
+  window.addEventListener('load',()=>{align();setTimeout(()=>{align();aktiv=false},2000)});
+})();
 </script></body></html>
