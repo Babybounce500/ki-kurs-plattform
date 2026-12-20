@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="120 119 1725 832" width="1725" height="832">
+<rect x="120" y="119" width="1725" height="832" fill="#111418"/>
+<line x1="960.0" y1="320.0" x2="782.7" y2="196.1" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="960.0" y1="320.0" x2="960.0" y2="180.0" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="960.0" y1="320.0" x2="1137.3" y2="196.1" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1302.4" y1="472.0" x2="1450.4" y2="332.5" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1302.4" y1="472.0" x2="1530.6" y2="428.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1302.4" y1="472.0" x2="1559.9" y2="534.9" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1171.6" y1="718.0" x2="1440.4" y2="755.7" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1171.6" y1="718.0" x2="1312.7" y2="831.2" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="1171.6" y1="718.0" x2="1153.5" y2="880.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="748.4" y1="718.0" x2="766.5" y2="880.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="748.4" y1="718.0" x2="607.3" y2="831.2" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="748.4" y1="718.0" x2="479.6" y2="755.7" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="617.6" y1="472.0" x2="360.1" y2="534.9" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="617.6" y1="472.0" x2="389.4" y2="428.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="617.6" y1="472.0" x2="469.6" y2="332.5" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
+<line x1="960" y1="540" x2="960.0" y2="320.0" stroke="#5a3ec8" stroke-width="3"/>
+<line x1="960" y1="540" x2="1302.4" y2="472.0" stroke="#5a3ec8" stroke-width="3"/>
+<line x1="960" y1="540" x2="1171.6" y2="718.0" stroke="#5a3ec8" stroke-width="3"/>
+<line x1="960" y1="540" x2="748.4" y2="718.0" stroke="#5a3ec8" stroke-width="3"/>
+<line x1="960" y1="540" x2="617.6" y2="472.0" stroke="#5a3ec8" stroke-width="3"/>
+<line x1="960.0" y1="320.0" x2="1302.4" y2="472.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
+<line x1="1302.4" y1="472.0" x2="1171.6" y2="718.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
+<line x1="1171.6" y1="718.0" x2="748.4" y2="718.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
+<circle cx="960" cy="540" r="46" fill="#00e0ff"/>
+<text x="960" y="640" fill="#ffffff" font-family="Segoe UI,Arial" font-size="36" font-weight="bold" text-anchor="middle">Excel und Daten</text>
+<circle cx="960.0" cy="320.0" r="24" fill="#5a3ec8"/>
+<text x="994.0" y="328.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Datenaufbereitung</text>
+<circle cx="782.7" cy="196.1" r="9" fill="#ff9800"/>
+<text x="766.7" y="202.1" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="766.7" dy="0">Daten holen, säubern, befragen</tspan></text>
+<circle cx="960.0" cy="180.0" r="9" fill="#ff9800"/>
+<text x="976.0" y="186.0" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="976.0" dy="0">Spalten prüfen: eine Bedeutung</tspan></text>
+<circle cx="1137.3" cy="196.1" r="9" fill="#ff9800"/>
+<text x="1153.3" y="192.1" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1153.3" dy="0">Fehler meist im</tspan><tspan x="1153.3" dy="20">Säuberungsschritt</tspan></text>
+<circle cx="1302.4" cy="472.0" r="24" fill="#5a3ec8"/>
+<text x="1336.4" y="480.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Formeln &amp; Tabellen</text>
+<circle cx="1450.4" cy="332.5" r="9" fill="#ff9800"/>
+<text x="1466.4" y="328.5" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1466.4" dy="0">Grundformeln: SUMME,</tspan><tspan x="1466.4" dy="20">MITTELWERT, WENN</tspan></text>
+<circle cx="1530.6" cy="428.8" r="9" fill="#ff9800"/>
+<text x="1546.6" y="434.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1546.6" dy="0">Strg+T: Liste zu Tabelle</tspan></text>
+<circle cx="1559.9" cy="534.9" r="9" fill="#ff9800"/>
+<text x="1575.9" y="540.9" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1575.9" dy="0">Datenüberprüfung: feste Werte</tspan></text>
+<circle cx="1171.6" cy="718.0" r="24" fill="#5a3ec8"/>
+<text x="1205.6" y="726.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Power Query nutzen</text>
+<circle cx="1440.4" cy="755.7" r="9" fill="#ff9800"/>
+<text x="1456.4" y="751.7" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1456.4" dy="0">Duplikate entfernen, Format</tspan><tspan x="1456.4" dy="20">angleichen</tspan></text>
+<circle cx="1312.7" cy="831.2" r="9" fill="#ff9800"/>
+<text x="1328.7" y="827.2" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1328.7" dy="0">Schritte gespeichert, Original</tspan><tspan x="1328.7" dy="20">unverändert</tspan></text>
+<circle cx="1153.5" cy="880.8" r="9" fill="#ff9800"/>
+<text x="1169.5" y="886.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1169.5" dy="0">Fehler bei Strukturänderung</tspan></text>
+<circle cx="748.4" cy="718.0" r="24" fill="#5a3ec8"/>
+<text x="714.4" y="726.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="end">Auswertung zeigen</text>
+<circle cx="766.5" cy="880.8" r="9" fill="#ff9800"/>
+<text x="750.5" y="876.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="750.5" dy="0">Pivot-Tabellen: Überblick in</tspan><tspan x="750.5" dy="20">Sekunden</tspan></text>
+<circle cx="607.3" cy="831.2" r="9" fill="#ff9800"/>
+<text x="591.3" y="827.2" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="591.3" dy="0">Diagrammtypen: Balken, Linie,</tspan><tspan x="591.3" dy="20">Kreis</tspan></text>
+<circle cx="479.6" cy="755.7" r="9" fill="#ff9800"/>
+<text x="463.6" y="761.7" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="463.6" dy="0">Achsen bei null beginnen</tspan></text>
+<circle cx="617.6" cy="472.0" r="24" fill="#5a3ec8"/>
+<text x="583.6" y="480.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="end">Was-wäre-wenn-Analyse</text>
+<circle cx="360.1" cy="534.9" r="9" fill="#ff9800"/>
+<text x="344.1" y="530.9" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="344.1" dy="0">Zielwertsuche: rückwärts</tspan><tspan x="344.1" dy="20">rechnen</tspan></text>
+<circle cx="389.4" cy="428.8" r="9" fill="#ff9800"/>
+<text x="373.4" y="424.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="373.4" dy="0">Szenario-Manager: Varianten</tspan><tspan x="373.4" dy="20">vergleichen</tspan></text>
+<circle cx="469.6" cy="332.5" r="9" fill="#ff9800"/>
+<text x="453.6" y="338.5" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="453.6" dy="0">Annahmen dokumentieren</tspan></text>
+</svg>
