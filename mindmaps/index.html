@@ -10,6 +10,7 @@
 html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 body.lock{overflow:hidden}
 main{max-width:1200px;margin:0 auto;padding:1.5rem 1rem 3rem}
+body{margin:0}
 h1{font-size:1.7rem;margin:.2rem 0 .4rem}
 .intro{color:var(--mu);max-width:70ch;margin:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:1.6rem}
@@ -21,7 +22,7 @@ h1{font-size:1.7rem;margin:.2rem 0 .4rem}
 footer{margin-top:2rem;color:var(--mu);font-size:.9rem}
 footer a{color:var(--ac)}
 /* Wahl */
-#choose{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#05070bd9;padding:1rem}
+#choose{position:fixed;inset:0;z-index:250;display:none;align-items:center;justify-content:center;background:#05070bd9;padding:1rem}
 #choose.open{display:flex}
 .cbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;width:min(460px,100%);text-align:center}
 .cbox img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
@@ -35,7 +36,7 @@ footer a{color:var(--ac)}
 .cact button{font-size:.95rem!important;padding:.6rem .4rem!important}
 .cx{margin-top:.9rem;background:none;border:0;color:var(--mu);cursor:pointer;font:inherit;min-height:40px}
 /* Viewer: ein einziger undurchsichtiger Vollbild-Container */
-#view{position:fixed;inset:0;z-index:100;background:#0b0e13;display:none;flex-direction:column}
+#view{position:fixed;inset:0;z-index:300;background:#0b0e13;display:none;flex-direction:column}
 #view.open{display:flex}
 .bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;padding-top:max(.5rem,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:#10141b;flex:none}
 .bar h2{font-size:1rem;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -94,9 +95,20 @@ footer a{color:var(--ac)}
 @media(prefers-reduced-motion:reduce){.star,.flame,.cloud,.walk,.rem,.items li{animation:none!important}.items li{opacity:1}#walker{transition:none}}
 @media(max-width:640px){.keys{display:none}.bar h2{font-size:.9rem}.tabs button{padding:.4rem .6rem}.hidem{display:none}}
 @media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
+.pk{position:sticky;top:0;z-index:100;background:#1b2030;border-bottom:1px solid #3b4358;padding:12px 24px;display:flex;gap:16px;align-items:center;flex-wrap:wrap;font:16px/1.5 Arial,Helvetica,sans-serif;text-align:left}
+.pk a.pk-logo{font:22px Georgia,serif;color:#6aa9f4;text-decoration:none;margin-right:10px}
+.pk nav{display:flex;gap:4px;flex-wrap:wrap}
+.pk nav a{padding:6px 12px;border-radius:8px;text-decoration:none;font-size:14px;color:#9aa3b8}
+.pk nav a:hover{color:#8fbdf7;background:#2a3145}.pk nav a[aria-current=page]{color:#8fbdf7;background:#2a3145}
+.pk #pk-t{position:absolute;opacity:0;pointer-events:none}
+.pk label.pk-b{display:none;margin-left:auto;cursor:pointer;padding:6px 12px;border:1px solid #3b4358;border-radius:8px;color:#d5d9e2;font-size:20px;line-height:1;user-select:none}
+.pk #pk-t:focus-visible~label.pk-b{outline:2px solid #6aa9f4;outline-offset:2px}
+@media(max-width:860px){.pk{padding:10px 14px;gap:10px}.pk label.pk-b{display:block}.pk nav{display:none;flex-direction:column;width:100%;gap:2px}.pk #pk-t:checked~nav{display:flex}.pk nav a{padding:12px 14px;font-size:16px}}
+@media(max-width:480px){.pk a.pk-logo{font-size:19px}}
 </style>
 </head>
 <body>
+<div class="pk"><a class="pk-logo" href="../index.html">KI-Kurs</a><input type="checkbox" id="pk-t" aria-hidden="true" tabindex="-1"><label class="pk-b" for="pk-t" aria-label="Menü öffnen oder schließen">&#9776;</label><nav aria-label="Hauptmenü"><a href="../index.html">Kurs</a><a href="../landing/index.html">Angebot</a><a href="../preise/index.html">Preise</a><a href="../ebook/index.html">Gratis E-Book</a><a href="../arbeitsheft/index.html">Übungen</a><a href="../index.html#hb">Handbücher</a><a href="../prompts/index.html">Prompts</a><a href="../templates/index.html">Templates</a><a href="../ebooks/index.html">E-Books</a><a href="../ads/index.html">Ads</a><a href="../tools/index.html">Tools</a><a href="../mindmaps/index.html" aria-current="page">Mind Maps</a><a href="../amazon/index.html">Amazon</a><a href="../lex/index.html">LEX-VEKTOR</a></nav></div>
 <main>
   <h1>Mind Maps &amp; Karteikarten</h1>
   <p class="intro">Wähle ein Modul: Du bekommst die Mind Map zum Zoomen, 15 Karteikarten zum Lernen oder den animierten Rundgang durch dein Gedächtnisschloss. 57 von 63 Modulen verfügbar, weitere folgen.</p>
