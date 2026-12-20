@@ -1,68 +1,74 @@
-<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="146 119 1623 822" width="1623" height="822">
-<rect x="146" y="119" width="1623" height="822" fill="#111418"/>
-<line x1="960.0" y1="320.0" x2="782.7" y2="196.1" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="960.0" y1="320.0" x2="960.0" y2="180.0" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="960.0" y1="320.0" x2="1137.3" y2="196.1" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1302.4" y1="472.0" x2="1450.4" y2="332.5" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1302.4" y1="472.0" x2="1530.6" y2="428.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1302.4" y1="472.0" x2="1559.9" y2="534.9" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1171.6" y1="718.0" x2="1440.4" y2="755.7" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1171.6" y1="718.0" x2="1312.7" y2="831.2" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="1171.6" y1="718.0" x2="1153.5" y2="880.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="748.4" y1="718.0" x2="766.5" y2="880.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="748.4" y1="718.0" x2="607.3" y2="831.2" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="748.4" y1="718.0" x2="479.6" y2="755.7" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="617.6" y1="472.0" x2="360.1" y2="534.9" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="617.6" y1="472.0" x2="389.4" y2="428.8" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="617.6" y1="472.0" x2="469.6" y2="332.5" stroke="#00e0ff" stroke-opacity="0.30" stroke-width="2"/>
-<line x1="960" y1="540" x2="960.0" y2="320.0" stroke="#5a3ec8" stroke-width="3"/>
-<line x1="960" y1="540" x2="1302.4" y2="472.0" stroke="#5a3ec8" stroke-width="3"/>
-<line x1="960" y1="540" x2="1171.6" y2="718.0" stroke="#5a3ec8" stroke-width="3"/>
-<line x1="960" y1="540" x2="748.4" y2="718.0" stroke="#5a3ec8" stroke-width="3"/>
-<line x1="960" y1="540" x2="617.6" y2="472.0" stroke="#5a3ec8" stroke-width="3"/>
-<line x1="960.0" y1="320.0" x2="1302.4" y2="472.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
-<line x1="1171.6" y1="718.0" x2="748.4" y2="718.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
-<line x1="617.6" y1="472.0" x2="1302.4" y2="472.0" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.55"/>
-<circle cx="960" cy="540" r="46" fill="#00e0ff"/>
-<text x="960" y="640" fill="#ffffff" font-family="Segoe UI,Arial" font-size="36" font-weight="bold" text-anchor="middle">KI im Büro</text>
-<circle cx="960.0" cy="320.0" r="24" fill="#5a3ec8"/>
-<text x="994.0" y="328.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Postfach entlasten</text>
-<circle cx="782.7" cy="196.1" r="9" fill="#ff9800"/>
-<text x="766.7" y="202.1" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="766.7" dy="0">Entwürfe erstellen</tspan></text>
-<circle cx="960.0" cy="180.0" r="9" fill="#ff9800"/>
-<text x="976.0" y="186.0" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="976.0" dy="0">Zusammenfassen/Umformen</tspan></text>
-<circle cx="1137.3" cy="196.1" r="9" fill="#ff9800"/>
-<text x="1153.3" y="202.1" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1153.3" dy="0">Strichliste für Wiederholungen</tspan></text>
-<circle cx="1302.4" cy="472.0" r="24" fill="#5a3ec8"/>
-<text x="1336.4" y="480.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Postfach bändigen</text>
-<circle cx="1450.4" cy="332.5" r="9" fill="#ff9800"/>
-<text x="1466.4" y="328.5" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1466.4" dy="0">5 häufige Antworten als</tspan><tspan x="1466.4" dy="20">Vorlagen</tspan></text>
-<circle cx="1530.6" cy="428.8" r="9" fill="#ff9800"/>
-<text x="1546.6" y="434.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1546.6" dy="0">Auftrag mit Platzhaltern</tspan></text>
-<circle cx="1559.9" cy="534.9" r="9" fill="#ff9800"/>
-<text x="1575.9" y="530.9" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1575.9" dy="0">Verärgerte Anfragen</tspan><tspan x="1575.9" dy="20">standardisieren</tspan></text>
-<circle cx="1171.6" cy="718.0" r="24" fill="#5a3ec8"/>
-<text x="1205.6" y="726.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="start">Verträge &amp; Recht</text>
-<circle cx="1440.4" cy="755.7" r="9" fill="#ff9800"/>
-<text x="1456.4" y="761.7" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1456.4" dy="0">Fristen/Pflichten extrahieren</tspan></text>
-<circle cx="1312.7" cy="831.2" r="9" fill="#ff9800"/>
-<text x="1328.7" y="837.2" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1328.7" dy="0">Original prüfen</tspan></text>
-<circle cx="1153.5" cy="880.8" r="9" fill="#ff9800"/>
-<text x="1169.5" y="886.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="start"><tspan x="1169.5" dy="0">Musterverträge üben</tspan></text>
-<circle cx="748.4" cy="718.0" r="24" fill="#5a3ec8"/>
-<text x="714.4" y="726.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="end">Übersetzen</text>
-<circle cx="766.5" cy="880.8" r="9" fill="#ff9800"/>
-<text x="750.5" y="886.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="750.5" dy="0">Kundensprache nutzen</tspan></text>
-<circle cx="607.3" cy="831.2" r="9" fill="#ff9800"/>
-<text x="591.3" y="837.2" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="591.3" dy="0">Zurückübersetzen lassen</tspan></text>
-<circle cx="479.6" cy="755.7" r="9" fill="#ff9800"/>
-<text x="463.6" y="761.7" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="463.6" dy="0">Fachwörterbuch mitgeben</tspan></text>
-<circle cx="617.6" cy="472.0" r="24" fill="#5a3ec8"/>
-<text x="583.6" y="480.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="22" font-weight="bold" text-anchor="end">Zusammenfassen &amp; Berichte</text>
-<circle cx="360.1" cy="534.9" r="9" fill="#ff9800"/>
-<text x="344.1" y="540.9" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="344.1" dy="0">Betrifft-Bezug prüfen</tspan></text>
-<circle cx="389.4" cy="428.8" r="9" fill="#ff9800"/>
-<text x="373.4" y="434.8" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="373.4" dy="0">Ausnahmen anfordern</tspan></text>
-<circle cx="469.6" cy="332.5" r="9" fill="#ff9800"/>
-<text x="453.6" y="338.5" fill="#ced4da" font-family="Segoe UI,Arial" font-size="16" text-anchor="end"><tspan x="453.6" dy="0">Feste Gliederung nutzen</tspan></text>
+<svg xmlns="http://www.w3.org/2000/svg" data-cropped="1" viewBox="0 27 1920 1005" width="1920" height="1005">
+<rect x="0" y="27" width="1920" height="1005" fill="#111418"/>
+<line x1="960.0" y1="290.0" x2="719.9" y2="125.2" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960.0" y1="290.0" x2="960.0" y2="100.0" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960.0" y1="290.0" x2="1200.1" y2="125.2" stroke="#00e0ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1340.4" y1="462.7" x2="1531.4" y2="272.3" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1340.4" y1="462.7" x2="1644.8" y2="404.0" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1340.4" y1="462.7" x2="1679.8" y2="551.4" stroke="#b388ff" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1195.1" y1="742.3" x2="1553.2" y2="789.3" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1195.1" y1="742.3" x2="1383.2" y2="896.0" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="1195.1" y1="742.3" x2="1164.7" y2="961.8" stroke="#ffb74d" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="724.9" y1="742.3" x2="755.3" y2="961.8" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="724.9" y1="742.3" x2="536.8" y2="896.0" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="724.9" y1="742.3" x2="366.8" y2="789.3" stroke="#69f0ae" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="579.6" y1="462.7" x2="240.2" y2="551.4" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="579.6" y1="462.7" x2="275.2" y2="404.0" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="579.6" y1="462.7" x2="388.6" y2="272.3" stroke="#ff80ab" stroke-opacity="0.35" stroke-width="2"/>
+<line x1="960" y1="540" x2="960.0" y2="290.0" stroke="#00e0ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1340.4" y2="462.7" stroke="#b388ff" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="1195.1" y2="742.3" stroke="#ffb74d" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="724.9" y2="742.3" stroke="#69f0ae" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960" y1="540" x2="579.6" y2="462.7" stroke="#ff80ab" stroke-width="4" stroke-opacity="0.8"/>
+<line x1="960.0" y1="290.0" x2="1340.4" y2="462.7" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.45"/>
+<line x1="1195.1" y1="742.3" x2="579.6" y2="462.7" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.45"/>
+<line x1="724.9" y1="742.3" x2="1340.4" y2="462.7" stroke="#ffb74d" stroke-width="2" stroke-dasharray="8 6" stroke-opacity="0.45"/>
+<circle cx="960" cy="540" r="58" fill="#0b2a31" stroke="#00e0ff" stroke-width="4"/>
+<text x="960" y="554" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="40" font-weight="bold" text-anchor="middle">3</text>
+<text x="960" y="652" fill="#ffffff" font-family="Segoe UI,Arial" font-size="34" font-weight="bold" text-anchor="middle">KI im Büro</text>
+<circle cx="960.0" cy="290.0" r="32" fill="#1a1d23" stroke="#00e0ff" stroke-width="4"/>
+<text x="960.0" y="301.0" font-size="30" text-anchor="middle">🚦</text>
+<text x="960.0" y="244.0" fill="#00e0ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="middle">Daten-Ampel</text>
+<circle cx="1340.4" cy="462.7" r="32" fill="#1a1d23" stroke="#b388ff" stroke-width="4"/>
+<text x="1340.4" y="473.7" font-size="30" text-anchor="middle">📧</text>
+<text x="1386.4" y="470.7" fill="#b388ff" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start">E-Mail-Management</text>
+<circle cx="1195.1" cy="742.3" r="32" fill="#1a1d23" stroke="#ffb74d" stroke-width="4"/>
+<text x="1195.1" y="753.3" font-size="30" text-anchor="middle">📄</text>
+<text x="1241.1" y="750.3" fill="#ffb74d" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="start">Dokumentenmanagement</text>
+<circle cx="724.9" cy="742.3" r="32" fill="#1a1d23" stroke="#69f0ae" stroke-width="4"/>
+<text x="724.9" y="753.3" font-size="30" text-anchor="middle">💬</text>
+<text x="678.9" y="750.3" fill="#69f0ae" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end">Kundensupport</text>
+<circle cx="579.6" cy="462.7" r="32" fill="#1a1d23" stroke="#ff80ab" stroke-width="4"/>
+<text x="579.6" y="473.7" font-size="30" text-anchor="middle">📷</text>
+<text x="533.6" y="470.7" fill="#ff80ab" font-family="Segoe UI,Arial" font-size="25" font-weight="bold" text-anchor="end">OCR-Texterkennung</text>
+<circle cx="719.9" cy="125.2" r="8" fill="#00e0ff"/>
+<text x="703.9" y="120.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="703.9" dy="0">Grün: öffentliche Infos</tspan><tspan x="703.9" dy="21">und Übungstexte</tspan></text>
+<circle cx="960.0" cy="100.0" r="8" fill="#00e0ff"/>
+<text x="976.0" y="95.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="976.0" dy="0">Gelb: interne Dinge ohne</tspan><tspan x="976.0" dy="21">Namen</tspan></text>
+<circle cx="1200.1" cy="125.2" r="8" fill="#00e0ff"/>
+<text x="1216.1" y="120.2" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1216.1" dy="0">Rot: Passwörter und</tspan><tspan x="1216.1" dy="21">sensible Daten</tspan></text>
+<circle cx="1531.4" cy="272.3" r="8" fill="#b388ff"/>
+<text x="1547.4" y="267.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1547.4" dy="0">Häufigste Antworten als</tspan><tspan x="1547.4" dy="21">Vorlagen sammeln</tspan></text>
+<circle cx="1644.8" cy="404.0" r="8" fill="#b388ff"/>
+<text x="1660.8" y="399.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1660.8" dy="0">Platzhalter für</tspan><tspan x="1660.8" dy="21">individuelle Anpassung</tspan></text>
+<circle cx="1679.8" cy="551.4" r="8" fill="#b388ff"/>
+<text x="1695.8" y="546.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1695.8" dy="0">Assistent passt Vorlagen</tspan><tspan x="1695.8" dy="21">an Anfragen an</tspan></text>
+<circle cx="1553.2" cy="789.3" r="8" fill="#ffb74d"/>
+<text x="1569.2" y="784.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1569.2" dy="0">CSV für Tabellen als</tspan><tspan x="1569.2" dy="21">reiner Text</tspan></text>
+<circle cx="1383.2" cy="896.0" r="8" fill="#ffb74d"/>
+<text x="1399.2" y="891.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1399.2" dy="0">TXT für Mitschriften und</tspan><tspan x="1399.2" dy="21">Rohberichte</tspan></text>
+<circle cx="1164.7" cy="961.8" r="8" fill="#ffb74d"/>
+<text x="1180.7" y="956.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="start"><tspan x="1180.7" dy="0">KI erstellt CSV/TXT aus</tspan><tspan x="1180.7" dy="21">Stichpunkten</tspan></text>
+<circle cx="755.3" cy="961.8" r="8" fill="#69f0ae"/>
+<text x="739.3" y="956.8" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="739.3" dy="0">Häufige Fragen automatisch</tspan><tspan x="739.3" dy="21">beantworten</tspan></text>
+<circle cx="536.8" cy="896.0" r="8" fill="#69f0ae"/>
+<text x="520.8" y="891.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="520.8" dy="0">Grenze setzen: Bot</tspan><tspan x="520.8" dy="21">übergibt an Team</tspan></text>
+<circle cx="366.8" cy="789.3" r="8" fill="#69f0ae"/>
+<text x="350.8" y="784.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="350.8" dy="0">Ablauf skizzieren: Bot-</tspan><tspan x="350.8" dy="21">Einsatz und Team-Übernahme</tspan></text>
+<circle cx="240.2" cy="551.4" r="8" fill="#ff80ab"/>
+<text x="224.2" y="546.4" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="224.2" dy="0">Bild muss scharf, gerade,</tspan><tspan x="224.2" dy="21">vollständig sein</tspan></text>
+<circle cx="275.2" cy="404.0" r="8" fill="#ff80ab"/>
+<text x="259.2" y="399.0" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="259.2" dy="0">Erkennung klappt schlecht</tspan><tspan x="259.2" dy="21">bei Schatten/Knicken</tspan></text>
+<circle cx="388.6" cy="272.3" r="8" fill="#ff80ab"/>
+<text x="372.6" y="257.3" fill="#dfe5ea" font-family="Segoe UI,Arial" font-size="17" text-anchor="end"><tspan x="372.6" dy="0">Alte Unterlagen</tspan><tspan x="372.6" dy="21">digitalisieren und</tspan><tspan x="372.6" dy="21">durchsuchbar machen</tspan></text>
 </svg>
