@@ -2772,6 +2772,7 @@ function ahsBundle(html, entry, R) {
   function b64(s) { var u = unescape(encodeURIComponent(s)); return (typeof btoa === 'function') ? btoa(u) : Buffer.from(u, 'binary').toString('base64'); }
   function escTag(s, tag) { return String(s).replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag); }
   function cssIn(path, txt, seen) {
+    txt = txt.replace(/\/\*[\s\S]*?\*\//g, '');   /* Kommentare (auch mit @import/url im Text) entfernen */
     txt = txt.replace(/@import\s+(?:url\(\s*)?(["']?)([^"')\s;]+)\1\s*\)?([^;]*);/gi, function (m, q, ref) {
       if (isExt(ref)) return m;
       var p = resolve(path, ref); if (!p) { warn.push('CSS @import nicht gefunden: ' + ref + ' (in ' + path + ')'); return m; }

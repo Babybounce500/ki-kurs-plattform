@@ -4399,6 +4399,7 @@ function ahsBundle(html, entry, R) {
   function b64(s) { var u = unescape(encodeURIComponent(s)); return (typeof btoa === 'function') ? btoa(u) : Buffer.from(u, 'binary').toString('base64'); }
   function escTag(s, tag) { return String(s).replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag); }
   function cssIn(path, txt, seen) {
+    txt = txt.replace(/\/\*[\s\S]*?\*\//g, '');   /* Kommentare (auch mit @import/url im Text) entfernen */
     txt = txt.replace(/@import\s+(?:url\(\s*)?(["']?)([^"')\s;]+)\1\s*\)?([^;]*);/gi, function (m, q, ref) {
       if (isExt(ref)) return m;
       var p = resolve(path, ref); if (!p) { warn.push('CSS @import nicht gefunden: ' + ref + ' (in ' + path + ')'); return m; }
@@ -5238,6 +5239,10 @@ function ahsBundle(html, entry, R) {
         var pth = null;
         if (code.length) { var mk = code[0].match(MARK_RE); if (mk && okPath(mk[1])) { pth = mk[1]; code.shift(); } }
         if (!pth) { var im = info.match(/([\w\-.\/]+\.[a-z0-9]{1,5})(?![\w])/i); if (im && okPath(im[1])) pth = im[1]; }
+        if (!pth && prevLine) {
+          var m2 = prevLine.match(MARK_RE);
+          if (m2 && okPath(m2[1])) { pth = m2[1]; var ls = segs[segs.length - 1]; if (ls && ls.type === 'text') { var arr = ls.text.split('\n'); for (var q = arr.length - 1; q >= 0; q--) { if (arr[q].trim()) { arr.splice(q, 1); break; } } ls.text = arr.join('\n'); if (!ls.text.trim()) segs.pop(); } }
+        }
         if (!pth && prevLine) { var pm = prevLine.match(/^[\s#*>\-]*(?:datei|file|pfad)?\s*:?\s*\**`?([\w\-.\/]+\.[a-z0-9]{1,5})`?\**[\s:*]*$/i); if (pm && okPath(pm[1])) pth = pm[1]; }
         segs.push({ type: 'code', lang: lang, code: code.join('\n'), closed: closed, path: pth });
       } else { buf.push(lines[i]); i++; }
@@ -5452,12 +5457,25 @@ function ahsBundle(html, entry, R) {
       var code = editor.getValue(), cut = code.length > MAX_FILE;
       parts.push('[Aktive Datei: ' + f + (cut ? ' (gekürzt auf ' + MAX_FILE + ' Zeichen)' : '') + ']\n```\n' + code.slice(0, MAX_FILE) + '\n```'); note.push(f.split('/').pop());
     }
+    if (useFile) {
+      var pl = []; (function w(n) { if (!n) return; if (n.kind === 'file' && typeof n.content === 'string' && !/^data:/.test(n.content)) pl.push(n); (n.children || []).forEach(w); })(fileTree);
+      if (pl.length > 1) {
+        var act = String(typeof currentActiveFile !== 'undefined' && currentActiveFile ? currentActiveFile : f || '').replace(/^\.?\//, '');
+        parts.push('[Projektbaum – alle Dateien]\n' + pl.map(function (x) { return '- ' + x.path + ' (' + x.content.length + ' Zeichen)'; }).join('\n'));
+        var refd = {}; ((editor.getValue().match(/(?:src|href)\s*=\s*["']([^"']+)["']/gi)) || []).forEach(function (m) { refd[m.replace(/^[^"']*["']|["']$/g, '').replace(/^\.?\//, '')] = 1; });
+        var others = pl.filter(function (x) { return x.path !== act; }).sort(function (a, b) { return (refd[b.path] ? 1 : 0) - (refd[a.path] ? 1 : 0) || a.content.length - b.content.length; });
+        var budget = 16000, skipped = [];
+        others.forEach(function (x) { if (!/\.(html?|css|js|mjs|json|svg|md|txt|xml)$/i.test(x.path)) return; if (x.content.length <= budget) { budget -= x.content.length; parts.push('[Datei: ' + x.path + ']\n```\n' + x.content + '\n```'); } else skipped.push(x.path); });
+        if (skipped.length) parts.push('[Nicht mitgesendet, zu groß: ' + skipped.join(', ') + ']');
+        note.push(pl.length + ' Dateien');
+      }
+    }
     if (useSel && s) { parts.push('[Ausgewählter Text, Zeilen ' + s.from + '–' + s.to + ']\n```\n' + s.text.slice(0, MAX_SEL) + '\n```'); note.push('Auswahl ' + s.lines + ' Zeilen'); }
     return { text: parts.join('\n\n'), note: note.join(', ') };
   }
 
   /* ====== Prompts ====== */
-  var SYS_BASE = 'Du bist der Coding-Assistent im „AI HTML Studio“ (Browser-Editor für HTML, CSS und JavaScript). Antworte auf Deutsch, knapp und praxisnah. Code immer in Markdown-Codeblöcken mit Sprachangabe. Liefere vollständig lauffähigen Code, der in einer einzelnen HTML-Datei funktioniert, wenn nichts anderes verlangt ist. Wenn der Nutzer eine App, Website oder ein Projekt mit mehreren Dateien verlangt oder CSS/JS getrennt haben will: liefere ALLE Dateien vollständig, je Datei EIN Codeblock, dessen ERSTE Zeile ein Pfad-Kommentar ist, z. B. <\u0021-- file: index.html -->, /* file: css/style.css */, // file: js/main.js. Binde lokale Dateien relativ ein (<link href="css/style.css">, <script type="module" src="js/main.js">, import … from \"./util.js\"). Für kleine Aufgaben bleibt es bei einer einzelnen HTML-Datei ohne Pfad-Kommentar. Der Nutzer arbeitet vermutlich mobil: kurze Erklärungen. Frage nie nach Passwörtern, API-Schlüsseln oder Personendaten.';
+  var SYS_BASE = 'Du bist der Coding-Assistent im „AI HTML Studio“ (Browser-Editor für HTML, CSS und JavaScript). Antworte auf Deutsch, knapp und praxisnah. Code immer in Markdown-Codeblöcken mit Sprachangabe. Liefere vollständig lauffähigen Code, der in einer einzelnen HTML-Datei funktioniert, wenn nichts anderes verlangt ist. Wenn der Nutzer eine App, Website oder ein Projekt mit mehreren Dateien verlangt oder CSS/JS getrennt haben will: liefere ALLE Dateien vollständig, je Datei EIN Codeblock, dessen ERSTE Zeile ein Pfad-Kommentar ist, z. B. <\u0021-- file: index.html -->, /* file: css/style.css */, // file: js/main.js. Binde lokale Dateien relativ ein (<link href="css/style.css">, <script type="module" src="js/main.js">, import … from \"./util.js\"). Wenn ein [Projektbaum] mitgeschickt wird, kennst du alle Dateien des Projekts: \"verdrahten\" heißt, <link>, <script src> und import-Pfade so zu setzen, dass sie zu den vorhandenen Dateien passen; liefere dann nur die geänderten Dateien vollständig, je Datei ein Codeblock mit Pfad-Kommentar, und erfinde keine neuen Dateien, wenn der Nutzer keine will. Für kleine Aufgaben bleibt es bei einer einzelnen HTML-Datei ohne Pfad-Kommentar. Der Nutzer arbeitet vermutlich mobil: kurze Erklärungen. Frage nie nach Passwörtern, API-Schlüsseln oder Personendaten.';
   var SYS_EDIT = ' MODUS „DIREKT BEARBEITEN“: Antworte mit höchstens zwei Sätzen Erklärung und DANACH entweder (A) GENAU EINEM Codeblock mit der KOMPLETTEN neuen Datei, oder (B) einem oder mehreren SEARCH/REPLACE-Blöcken im Format\n<<<<<<< SEARCH\n(exakter, unveränderter Originaltext)\n=======\n(neuer Text)\n>>>>>>> REPLACE\nSEARCH muss wortwörtlich und eindeutig in der aktiven Datei vorkommen. Nutze B für kleine Änderungen, A für große Umbauten. Keine weiteren Codeblöcke.';
 
   /* ====== Streaming-Adapter ====== */
