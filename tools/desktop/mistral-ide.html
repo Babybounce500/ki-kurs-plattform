@@ -325,6 +325,15 @@ html.m-mob .tab-bar{touch-action:pan-x}
   .mdl{max-height:100%}
   .mdl-ta{min-height:20vh}
 }
+@media (min-width:600px) and (max-height:499.98px){
+  html.m-ls .chat-tools{flex-wrap:nowrap;overflow-x:auto;padding:.15rem .4rem;gap:.25rem}
+  html.m-ls .chat-tools .n-btn{padding:.15rem .45rem;min-height:32px;font-size:.72rem;flex:0 0 auto}
+  html.m-ls .chat-tools .ct-grow{display:none}
+  html.m-ls .n-chat-inputbar{gap:.3rem}
+  html.m-ls .n-chat-inputbar .n-textarea{min-width:9rem;min-height:40px}
+  html.m-ls .n-chat-inputbar .n-btn{padding-inline:.5rem}
+  html.m-ls .n-chat-inputbar .n-btn .cp-t{display:none}
+}
 @media (max-width:380px){.mt{font-size:.66rem}.neural-brand{font-size:.95rem}.cp-t{display:none}}
 @media (max-width:480px){.cp-t{display:none}.pv-bar select{flex-basis:5rem}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
