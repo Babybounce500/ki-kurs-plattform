@@ -3467,7 +3467,8 @@ function ahsBundle(html, entry, R) {
   try { AUTO_APPLY = localStorage.getItem(SLIM_ID + 'ide-autoapply') === '1'; } catch (_) {}
   function slimFire(list, a, b) { list.slice().forEach((f) => { try { f(a, b); } catch (e) { console.warn('[Festplatte]', e); } }); }
   function notifyFolder(kind, p) { slimFire(SLIM_FLD, kind, p); }
-  function slimAddon() { let s = ''; try { s = SLIM_ADD.map((f) => f()).filter(Boolean).join('\n\n'); } catch (_) {} return s ? '\n\n' + s : ''; }
+  function treeAddon() { try { if (!fsFiles.size) return ''; const o = toolOverview(); let t = String(o.result || ''); if (t.length > 6000) t = t.slice(0, 6000) + '\n[… gekürzt, nutze list_files/read_file]'; return '[Aktueller Projektbaum – immer aktuell, du musst ihn nicht erst abfragen]\n' + t + '\nBeim Verdrahten (<link>, <script src>, import-Pfade) die Pfade exakt an diese Dateien anpassen; vorhandene Dateien vor dem Ändern mit read_file lesen, keine unnötigen neuen Dateien anlegen.'; } catch (_) { return ''; } }
+  function slimAddon() { let s = ''; try { s = SLIM_ADD.map((f) => f()).filter(Boolean).concat([treeAddon()]).filter(Boolean).join('\n\n'); } catch (_) {} return s ? '\n\n' + s : ''; }
   function slimDrawerOpened() { slimFire(SLIM_DRW); }
   {
     const _writeFile = writeFile;
