@@ -11,25 +11,24 @@
   .intro{color:#adb5bd;max-width:75ch;line-height:1.6;}
   .head-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
   .slide-start{background:#00e0ff;color:#000;border:none;border-radius:8px;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer;min-height:44px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-top:2rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:2rem;}
   .tile{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
-  .tile img{width:100%;height:220px;object-fit:cover;object-position:top;background:#000;}
-  .tile-body{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+  .tile .thumb{width:100%;height:170px;object-fit:cover;background:#000;}
+  .tile .svg{width:100%;height:auto;background:#111418;border-top:1px solid #2a2f38;border-bottom:1px solid #2a2f38;}
+  .tile-body{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
   .tile-body h2{font-size:1.1rem;margin:.2rem 0;}
-  .tile-body p{margin:0;color:#adb5bd;font-size:.9rem;}
   .cat{font-size:.75rem;color:#00e0ff;text-transform:uppercase;letter-spacing:.04em;}
-  .actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem;flex-wrap:wrap;}
-  .actions a{display:inline-block;background:#5a3ec8;color:#fff;text-decoration:none;padding:.6rem 1rem;border-radius:8px;min-height:44px;box-sizing:border-box;}
-  .actions a:last-child{background:#00e0ff;color:#000;}
+  .cards{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem;}
+  .mini-card{background:#14171c;border:1px solid #2a2f38;border-left:3px solid #00e0ff;border-radius:8px;padding:.7rem .9rem;}
+  .mini-card .q{font-weight:600;font-size:.95rem;}
+  .mini-card .a{color:#adb5bd;font-size:.85rem;margin-top:.3rem;line-height:1.45;}
   footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
   footer a{color:#00e0ff;}
   #slideshow{position:fixed;inset:0;background:rgba(10,12,16,.97);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
   #slideshow.open{display:flex;}
-  #ss-img{max-width:92vw;max-height:74vh;object-fit:contain;border-radius:10px;background:#000;}
+  #ss-img{max-width:94vw;max-height:76vh;object-fit:contain;border-radius:10px;background:#111418;}
   #ss-title{color:#fff;font-size:1.2rem;margin:1rem 0 .3rem;text-align:center;}
   #ss-counter{color:#adb5bd;font-size:.9rem;}
-  #ss-links{margin-top:.6rem;display:flex;gap:.8rem;}
-  #ss-links a{color:#00e0ff;text-decoration:none;font-size:.95rem;}
   .ss-btn{position:absolute;top:50%;transform:translateY(-50%);background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;}
   #ss-prev{left:1rem;} #ss-next{right:1rem;}
   #ss-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
@@ -42,126 +41,96 @@
     <h1>Mind Maps – KI-Kurs</h1>
     <button id="slide-start" class="slide-start">Diashow starten</button>
   </div>
-  <p class="intro">Jedes Kursmodul mit kuratierter Mindmap (Key Points + Verknüpfungen) und Karteikarten aus dem Spickzettel. 10 von 63 Modulen verfügbar.</p>
+  <p class="intro">Original-Thumbnails, Mindmaps als SVG und Karteikarten aus den Spickzetteln. 10 von 63 Modulen verfügbar. Eigene Karten erstellst du im Tools-Bereich.</p>
   <div class="grid">
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-01.png" alt="Mindmap Vorschau Modul 01: KI-Grundlagen" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg" alt="Original-Thumbnail Modul 01: KI-Grundlagen" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg" alt="Mindmap als SVG, Modul 01: KI-Grundlagen" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 1: KI-Grundlagen</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=01" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=01" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was sind KI-Assistenten?</div><div class="a">Programme mit Musterlernen aus Beispielen</div></div><div class="mini-card"><div class="q">Wie antworten KI-Assistenten typisch?</div><div class="a">Schnell &amp; sprachlich stark wie ein Praktikant</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-02.png" alt="Mindmap Vorschau Modul 02: Gute Aufträge" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg" alt="Original-Thumbnail Modul 02: Gute Aufträge" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg" alt="Mindmap als SVG, Modul 02: Gute Aufträge" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 2: Gute Aufträge</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=02" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=02" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was macht einen guten KI-Auftrag aus?</div><div class="a">Ziel, Kontext und Form klar definieren</div></div><div class="mini-card"><div class="q">Wie steuert man die Antwortlänge der KI?</div><div class="a">Mit Worten wie &#x27;höchstens acht Sätze&#x27; im Chat</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-03.png" alt="Mindmap Vorschau Modul 03: KI im Büro" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg" alt="Original-Thumbnail Modul 03: KI im Büro" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg" alt="Mindmap als SVG, Modul 03: KI im Büro" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 3: KI im Büro</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=03" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=03" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was darf KI im Büro NICHT übernehmen?</div><div class="a">Entscheidungen, Kundenbeziehungen, Verantwortung</div></div><div class="mini-card"><div class="q">Wie vermeidet man KI-Fehler im Postfach?</div><div class="a">Strichliste für Wiederholungen führen</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-04.png" alt="Mindmap Vorschau Modul 04: Excel und Daten" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg" alt="Original-Thumbnail Modul 04: Excel und Daten" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg" alt="Mindmap als SVG, Modul 04: Excel und Daten" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 4: Excel und Daten</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=04" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=04" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Drei Schritte jeder Datenauswertung?</div><div class="a">Daten holen, säubern, befragen</div></div><div class="mini-card"><div class="q">Wo entstehen die meisten Fehler?</div><div class="a">Im Säuberungsschritt</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-05.png" alt="Mindmap Vorschau Modul 05: Content und Social Media" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg" alt="Original-Thumbnail Modul 05: Content und Social Media" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg" alt="Mindmap als SVG, Modul 05: Content und Social Media" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 5: Content und Social Media</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=05" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=05" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Wo findet man Content-Ideen?</div><div class="a">Alltagsmomente, Kundenfragen, Erfolgsmomente notieren</div></div><div class="mini-card"><div class="q">Wie viele Hauptkanäle wählen?</div><div class="a">Ein Hauptkanal, höchstens ein zweiter</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-06.png" alt="Mindmap Vorschau Modul 06: Anwendungsfälle" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg" alt="Original-Thumbnail Modul 06: Anwendungsfälle" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg" alt="Mindmap als SVG, Modul 06: Anwendungsfälle" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 6: Anwendungsfälle</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=06" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=06" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was misst man vor Pilotstart?</div><div class="a">Zehn echte Vorgänge stoppen</div></div><div class="mini-card"><div class="q">Wann ist ein Vorgang Kandidat?</div><div class="a">Täglich wiederkehrend mit gleichen Schritten</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-07.png" alt="Mindmap Vorschau Modul 07: Skills und Agenten" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg" alt="Original-Thumbnail Modul 07: Skills und Agenten" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg" alt="Mindmap als SVG, Modul 07: Skills und Agenten" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 7: Skills und Agenten</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=07" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=07" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was ist ein Skill?</div><div class="a">Anleitung für genau eine Aufgabe</div></div><div class="mini-card"><div class="q">Warum Skills statt allgemeiner Assistent?</div><div class="a">Kennt deinen Betrieb nicht</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-08.png" alt="Mindmap Vorschau Modul 08: Coding mit KI" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg" alt="Original-Thumbnail Modul 08: Coding mit KI" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg" alt="Mindmap als SVG, Modul 08: Coding mit KI" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 8: Coding mit KI</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=08" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=08" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was ist HTML in Bezug auf eine Webseite?</div><div class="a">Gerüst mit Tags in spitzen Klammern</div></div><div class="mini-card"><div class="q">Wie prüft man Code am besten mit KI?</div><div class="a">Jede Zeile einzeln erklären lassen</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-09.png" alt="Mindmap Vorschau Modul 09: KI-Verordnung" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg" alt="Original-Thumbnail Modul 09: KI-Verordnung" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg" alt="Mindmap als SVG, Modul 09: KI-Verordnung" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 9: KI-Verordnung</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=09" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=09" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was ist bei Hochrisiko-KI-Systemen besonders wichtig?</div><div class="a">Menschliche Kontrolle und Fachleute hinzuziehen</div></div><div class="mini-card"><div class="q">Welcher Fokus hat die KI-Verordnung?</div><div class="a">Systeme und deren Risiko</div></div></div>
       </div>
     </article>
     <article class="tile">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-10.png" alt="Mindmap Vorschau Modul 10: Angebot und Umsetzung" loading="lazy">
+      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg" alt="Original-Thumbnail Modul 10: Angebot und Umsetzung" loading="lazy">
+      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg" alt="Mindmap als SVG, Modul 10: Angebot und Umsetzung" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 10: Angebot und Umsetzung</h2>
-        <p>5 Key Points · 15 Karteikarten</p>
-        <div class="actions">
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=10" target="_blank" rel="noopener">Mindmap öffnen</a>
-          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=10" target="_blank" rel="noopener">Karten üben</a>
-        </div>
+        <div class="cards"><div class="mini-card"><div class="q">Was ist der erste Schritt bei der KI-Wertschöpfung?</div><div class="a">Ärgernis beim Kunden konkret reduzieren</div></div><div class="mini-card"><div class="q">Wie validiert man ein KI-Problem?</div><div class="a">5 Kundengespräche ohne Idee zu verkaufen</div></div></div>
       </div>
     </article>
   </div>
@@ -174,13 +143,12 @@
   <img id="ss-img" src="" alt="">
   <div id="ss-title"></div>
   <div id="ss-counter"></div>
-  <div id="ss-links"><a id="ss-mm" href="#" target="_blank" rel="noopener">Mindmap öffnen</a><a id="ss-k" href="#" target="_blank" rel="noopener">Karten üben</a></div>
   <button id="ss-next" class="ss-btn" aria-label="Naechste Folie">›</button>
-  <div class="ss-hint">Pfeiltasten blättern · Esc beendet · Tippen/wischen auf Mobil</div>
+  <div class="ss-hint">Pfeiltasten blättern · Esc beendet · Wischen auf Mobil</div>
 </div>
 
 <script>
-const SLIDES = [{"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.png", "title": "Modul 1: KI-Grundlagen", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=01", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=01"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.png", "title": "Modul 2: Gute Aufträge", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=02", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=02"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.png", "title": "Modul 3: KI im Büro", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=03", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=03"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.png", "title": "Modul 4: Excel und Daten", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=04", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=04"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.png", "title": "Modul 5: Content und Social Media", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=05", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=05"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.png", "title": "Modul 6: Anwendungsfälle", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=06", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=06"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.png", "title": "Modul 7: Skills und Agenten", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=07", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=07"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.png", "title": "Modul 8: Coding mit KI", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=08", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=08"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.png", "title": "Modul 9: KI-Verordnung", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=09", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=09"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.png", "title": "Modul 10: Angebot und Umsetzung", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=10", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=10"}];
+const SLIDES = [{"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg", "title": "Modul 1: KI-Grundlagen"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg", "title": "Modul 2: Gute Aufträge"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg", "title": "Modul 3: KI im Büro"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg", "title": "Modul 4: Excel und Daten"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg", "title": "Modul 5: Content und Social Media"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg", "title": "Modul 6: Anwendungsfälle"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg", "title": "Modul 7: Skills und Agenten"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg", "title": "Modul 8: Coding mit KI"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg", "title": "Modul 9: KI-Verordnung"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg", "title": "Modul 10: Angebot und Umsetzung"}];
 const ss = document.getElementById('slideshow');
 const ssImg = document.getElementById('ss-img');
 const ssTitle = document.getElementById('ss-title');
@@ -193,8 +161,6 @@ function ssShow(i){
   ssImg.src = s.img; ssImg.alt = s.title;
   ssTitle.textContent = s.title;
   ssCounter.textContent = (ssIndex + 1) + ' / ' + SLIDES.length;
-  document.getElementById('ss-mm').href = s.modul;
-  document.getElementById('ss-k').href = s.karten;
 }
 function ssOpen(i){ ssIndex = i; ssShow(i); ss.classList.add('open'); }
 function ssClose(){ ss.classList.remove('open'); }
