@@ -334,8 +334,14 @@ html.m-mob .tab-bar{touch-action:pan-x}
 :root[data-theme="light"]{--bg:#fff7ef;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(194,65,12,.08),transparent 60%),#fff7ef;--surface:#ffffff;--surface-2:#fdeedd;--surface-hover:#fbe3c9;--border-strong:rgba(194,65,12,.35);--accent:#c2410c;--accent-strong:#9a3412;--accent-contrast:#ffffff;--accent-glow:rgba(194,65,12,.25);}
 @media (prefers-color-scheme: light){:root:not([data-theme="dark"]){--bg:#fff7ef;--bg-grad:radial-gradient(ellipse at 50% -10%,rgba(194,65,12,.08),transparent 60%),#fff7ef;--surface:#ffffff;--surface-2:#fdeedd;--surface-hover:#fbe3c9;--border-strong:rgba(194,65,12,.35);--accent:#c2410c;--accent-strong:#9a3412;--accent-contrast:#ffffff;--accent-glow:rgba(194,65,12,.25);}}</style>
 <style>/* Festplatte (fsa) im Workspace-Drawer */
-.fs-tree{min-height:150px}.fsa-sec .fsa-list{max-height:90px}
-.fsa-sec{flex:0 1 auto;max-height:34%;overflow:auto;border-bottom:1px solid var(--border);background:var(--surface)}
+/* Workspace-Drawer: EINE scrollende Spalte, nichts wird mehr zusammengequetscht */
+.fs-drawer{overflow-y:auto;overflow-x:hidden}@media(min-width:900px){.fs-drawer{width:min(88vw,380px)}}
+.fs-drawer>*{flex:0 0 auto}
+.fs-drawer .fs-drawer-header{position:sticky;top:0;z-index:2;background:var(--surface)}
+.fs-drawer .fs-tree{flex:0 0 auto;min-height:220px;overflow:visible}
+.fsa-sec{max-height:none;overflow:visible;border-bottom:1px solid var(--border);background:var(--surface)}
+.fsa-sec .fsa-list{max-height:140px}
+.fs-actions #fsExportZip,.fs-actions button[style*="grid-column"]{grid-column:1/-1}
 .fsa-sec:empty{display:none}
 .n-modal-overlay .n-modal-body>p{white-space:pre-wrap;overflow-wrap:anywhere;max-height:50vh;overflow:auto}
 .fsa-modal-body{white-space:normal;overflow-wrap:anywhere;max-height:60vh;overflow:auto}
@@ -2742,19 +2748,97 @@ html.m-mob .tab-bar{touch-action:pan-x}
     ref.split('/').forEach((seg) => { if (seg === '..') parts.pop(); else if (seg && seg !== '.') parts.push(seg); });
     return parts.join('/');
   }
+  /* ---- Modulare Vorschau (CSS/JS/Module/Bilder aus dem Dateibaum) ---- */
+/* Modulare Vorschau: bindet lokale CSS/JS/Bilder aus dem Dateibaum ein.
+   R = { text(path)->string|null, img(path)->dataURL|null, exists(path)->bool }  (Pfade normalisiert, ohne fuehrendes "./")
+   Unterstuetzt: <link rel=stylesheet>, @import, url(), <script src> (klassisch/defer/async), type="module" mit import/export/dynamic import
+   (Modulgraph als data:-URLs, Zyklen werden gemeldet), <img src>, <source src>, <link rel=icon>, <video poster>. */
+function ahsBundle(html, entry, R) {
+  var warn = [], modCache = {};
+  function isExt(u) { return !u || /^(?:[a-z][a-z0-9+.-]*:|\/\/|#)/i.test(u); }
+  function norm(parts) { var o = []; parts.forEach(function (s) { if (s === '..') o.pop(); else if (s && s !== '.') o.push(s); }); return o.join('/'); }
+  function resolve(from, ref) {
+    if (isExt(ref)) return null;
+    ref = String(ref).split('#')[0].split('?')[0]; if (!ref) return null;
+    try { ref = decodeURIComponent(ref); } catch (e) {}
+    var base = ref.charAt(0) === '/' ? [] : String(from || '').split('/').slice(0, -1);
+    var p = norm(base.concat(ref.split('/')));
+    if (R.exists(p)) return p;
+    var bn = ref.split('/').pop(), hit = null, n = 0;                      /* Notnagel: eindeutiger Dateiname irgendwo im Baum */
+    (R.list ? R.list() : []).forEach(function (q) { if (q.split('/').pop() === bn) { hit = q; n++; } });
+    return n === 1 ? hit : null;
+  }
+  function imgOf(p) { var d = R.img && R.img(p); if (d) return d; if (/\.svg$/i.test(p)) { var t = R.text(p); if (t != null) return 'data:image/svg+xml;base64,' + b64(t); } return null; }
+  function b64(s) { var u = unescape(encodeURIComponent(s)); return (typeof btoa === 'function') ? btoa(u) : Buffer.from(u, 'binary').toString('base64'); }
+  function escTag(s, tag) { return String(s).replace(new RegExp('</' + tag, 'gi'), '<\\/' + tag); }
+  function cssIn(path, txt, seen) {
+    txt = txt.replace(/@import\s+(?:url\(\s*)?(["']?)([^"')\s;]+)\1\s*\)?([^;]*);/gi, function (m, q, ref) {
+      if (isExt(ref)) return m;
+      var p = resolve(path, ref); if (!p) { warn.push('CSS @import nicht gefunden: ' + ref + ' (in ' + path + ')'); return m; }
+      if (seen[p]) { warn.push('CSS @import Zyklus: ' + p); return ''; }
+      var t = R.text(p); if (t == null) return m; var s2 = {}; for (var k in seen) s2[k] = 1; s2[p] = 1;
+      return '/* import: ' + p + ' */\n' + cssIn(p, t, s2);
+    });
+    return txt.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi, function (m, q, ref) {
+      if (isExt(ref)) return m; var p = resolve(path, ref), d = p && imgOf(p); return d ? 'url("' + d + '")' : m;
+    });
+  }
+  function rewriteJs(path, code, stack) {
+    return code.replace(/(\bimport\s*(?:[\w*${}\s,]+?\s*from\s*)?|\bexport\s*(?:\*(?:\s+as\s+\w+)?|\{[^}]*\})\s*from\s*|\bimport\s*\(\s*)(["'])([^"'\n]+)\2/g, function (m, pre, q, spec) {
+      if (isExt(spec)) return m;
+      var p = resolve(path, /^[./]/.test(spec) ? spec : './' + spec);
+      if (!p) { if (/^[./]/.test(spec)) warn.push('Modul nicht gefunden: ' + spec + ' (in ' + path + ')'); return m; }
+      var u = modUrl(p, stack); return u ? pre + q + u + q : m;
+    });
+  }
+  function modUrl(p, stack) {
+    if (modCache[p]) return modCache[p];
+    if (stack.indexOf(p) >= 0) { warn.push('Import-Zyklus: ' + stack.concat(p).join(' -> ')); return null; }
+    var t = R.text(p); if (t == null) return null;
+    return (modCache[p] = 'data:text/javascript;base64,' + b64(rewriteJs(p, t, stack.concat(p))));
+  }
+  function attr(tag, name) { var m = new RegExp('\\b' + name + '\\s*=\\s*(["\'])(.*?)\\1', 'i').exec(tag); return m ? m[2] : null; }
+  function dropAttr(tag, name) { return tag.replace(new RegExp('\\s+' + name + '\\s*=\\s*(["\']).*?\\1', 'i'), ''); }
+  /* 1) Inline-<style>: @import/url() aufloesen */
+  html = html.replace(/(<style\b[^>]*>)([\s\S]*?)(<\/style>)/gi, function (m, a, css, c) { return /@import|url\(/i.test(css) ? a + escTag(cssIn(entry, css, {}), 'style') + c : m; });
+  /* 2) Stylesheets */
+  html = html.replace(/<link\b[^>]*>/gi, function (tag) {
+    var rel = attr(tag, 'rel') || '', href = attr(tag, 'href'); if (!href || isExt(href)) return tag;
+    var p = resolve(entry, href);
+    if (/stylesheet/i.test(rel)) { var t = p && R.text(p); if (t == null) { warn.push('Stylesheet nicht gefunden: ' + href); return tag; } var s = {}; s[p] = 1; return '<style>/* ' + p + ' */\n' + escTag(cssIn(p, t, s), 'style') + '\n</style>'; }
+    if (/icon/i.test(rel) && p) { var d = imgOf(p); if (d) return tag.replace(/href\s*=\s*(["']).*?\1/i, 'href="' + d + '"'); }
+    return tag;
+  });
+  /* 3) Skripte */
+  html = html.replace(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi, function (m, attrs, body) {
+    var tag = '<script' + attrs + '>', src = attr(tag, 'src'), type = (attr(tag, 'type') || '').toLowerCase(), isMod = type === 'module';
+    if (src) {
+      if (isExt(src)) return m;
+      var p = resolve(entry, src), t = p && R.text(p); if (t == null) { warn.push('Skript nicht gefunden: ' + src); return m; }
+      var rest = dropAttr('<script' + attrs + '>', 'src');
+      if (isMod) return rest + '/* ' + p + ' */\n' + escTag(rewriteJs(p, t, [p]), 'script') + '\n<\/script>';
+      if (/\b(defer|async)\b/i.test(attrs)) return '<script' + attrs.replace(/\s+src\s*=\s*(["']).*?\1/i, '') + ' src="data:text/javascript;base64,' + b64('/* ' + p + ' */\n' + t) + '"><\/script>';
+      return rest + '/* ' + p + ' */\n' + escTag(t, 'script') + '\n<\/script>';
+    }
+    if (isMod && /\b(import|export)\b/.test(body)) return '<script' + attrs + '>' + escTag(rewriteJs(entry, body, [entry]), 'script') + '<\/script>';
+    return m;
+  });
+  /* 4) Bilder und Medien */
+  html = html.replace(/(<(?:img|source|video|audio|input)\b[^>]*?\b(?:src|poster)\s*=\s*)(["'])(.*?)\2/gi, function (m, pre, q, ref) {
+    var p = resolve(entry, ref), d = p && imgOf(p); return d ? pre + q + d + q : m;
+  });
+  if (warn.length) { var w = '<script>try{console.warn(' + JSON.stringify('Modulare Vorschau: ' + warn.join(' | ')).replace(/</g, '\\u003c') + ')}catch(e){}<\/script>'; html = /<head[^>]*>/i.test(html) ? html.replace(/<head[^>]*>/i, function (m) { return m + w; }) : w + html; }
+  return { html: html, warnings: warn };
+}
+
   function buildPreviewDoc(path) {
     const f = fsFiles.get(path); let html = f && !f.isImage ? f.content : '';
-    const text = (p) => { const g = p && fsFiles.get(p); return g && !g.isImage ? g.content : null; };
-    html = html.replace(/<link\b[^>]*>/gi, (tag) => {
-      if (!/rel\s*=\s*["']?stylesheet/i.test(tag)) return tag; const m = /href\s*=\s*(["'])(.*?)\1/i.exec(tag); const c = m && text(resolveRef(path, m[2]));
-      return c == null ? tag : '<style>\n' + c.replace(/<\/style/gi, '<\\/style') + '\n</style>';
-    });
-    html = html.replace(/<script\b([^>]*?)\bsrc\s*=\s*(["'])(.*?)\2([^>]*)>\s*<\/script>/gi, (all, a, q, src, b) => {
-      const c = text(resolveRef(path, src)); return c == null ? all : '<script' + a + b + '>\n' + c.replace(/<\/script/gi, '<\\/script') + '\n<\/script>';
-    });
-    html = html.replace(/(<img\b[^>]*?\bsrc\s*=\s*)(["'])(.*?)\2/gi, (all, pre, q, src) => {
-      const g = fsFiles.get(resolveRef(path, src) || ''); return g && g.isImage && typeof g.content === 'string' ? pre + q + g.content + q : all;
-    });
+    const R = {
+      text: (p) => { const g = fsFiles.get(p); return g && !g.isImage ? g.content : null; },
+      img: (p) => { const g = fsFiles.get(p); return g && g.isImage && typeof g.content === 'string' ? g.content : null; },
+      exists: (p) => fsFiles.has(p), list: () => Array.from(fsFiles.keys())
+    };
+    html = ahsBundle(html, path, R).html;
     const inj = '<script>' + PV_BRIDGE + '<\/script>';
     if (/<head[^>]*>/i.test(html)) html = html.replace(/<head[^>]*>/i, (m) => m + inj); else html = inj + html;
     return html;
