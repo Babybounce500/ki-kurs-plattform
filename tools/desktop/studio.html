@@ -4092,8 +4092,9 @@ def _get_output():
 
             if (currentActiveFile === filename) {
                 if (openTabs.length > 0) {
-                    currentActiveFile = openTabs[0];
-                    switchToTab(currentActiveFile);
+                    var nextTab = openTabs[0];
+                    currentActiveFile = null; // wichtig: sonst schreibt switchToTab() den Editorinhalt der geschlossenen Datei in die naechste Datei
+                    switchToTab(nextTab);
                 } else {
                     currentActiveFile = null;
                     editor.setValue('Keine Datei geöffnet');
@@ -5226,12 +5227,55 @@ function ahsBundle(html, entry, R) {
     var R = { text: function (q) { return q in byPath ? byPath[q] : null; }, img: function () { return null; }, exists: function (q) { return q in byPath; }, list: function () { return Object.keys(byPath); } };
     return window.ahsBundle(entry.code, entry.path, R).html;
   }
+  var LANG_OF = { html: 'html', htm: 'html', css: 'css', js: 'javascript', mjs: 'javascript', json: 'json', svg: 'xml', xml: 'xml', md: 'markdown', ts: 'typescript', txt: 'text' };
+  function looksProse(l) { var x = l.trim(); return x.length > 20 && /^[A-ZÄÖÜ"„*_#>\-]/.test(x) && x.split(/\s+/).length >= 5 && !/[;{}()=<>\[\]]\s*$/.test(x) && !/[{}<>=;]/.test(x); }
+  // Gemini & Co. zaeunen oft nur den ersten Block; weitere Dateien stehen ungezaeunt hinter "/* file: x */"-Markern.
+  function fenceMarked(t) {
+    var lines = t.split('\n'), out = [], inF = false, fch = '', i = 0, found = 0, hasIndexMark = false;
+    while (i < lines.length) {
+      var L = lines[i], fm = L.match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (fm) {
+        if (!inF) { inF = true; fch = fm[1][0]; } else if (fm[1][0] === fch && /^\s{0,3}(`{3,}|~{3,})\s*$/.test(L)) inF = false;
+        out.push(L); i++; continue;
+      }
+      var mk = !inF && L.match(MARK_RE);
+      if (mk && okPath(mk[1])) {
+        var region = [L]; i++;
+        while (i < lines.length && !/^\s{0,3}(`{3,}|~{3,})/.test(lines[i]) && !(MARK_RE.test(lines[i]) && okPath((lines[i].match(MARK_RE) || [])[1]))) { region.push(lines[i]); i++; }
+        var tail = []; while (region.length > 1 && (!region[region.length - 1].trim() || looksProse(region[region.length - 1]))) tail.unshift(region.pop());
+        var ext = (mk[1].split('.').pop() || '').toLowerCase();
+        if (region.length > 1) { found++; out.push('```' + (LANG_OF[ext] || '')); region.forEach(function (r) { out.push(r); }); out.push('```'); tail.forEach(function (r) { out.push(r); }); }
+        else { region.forEach(function (r) { out.push(r); }); tail.forEach(function (r) { out.push(r); }); }
+        continue;
+      }
+      out.push(L); i++;
+    }
+    return { text: out.join('\n'), found: found };
+  }
+  function markEntry(t) {
+    // gezaeunter HTML-Block ohne Marker + weitere markierte Dateien: als index.html behandeln
+    var lines = t.split('\n'), inF = false, fch = '', marks = [], blocks = [];
+    for (var i = 0; i < lines.length; i++) {
+      var fm = lines[i].match(/^\s{0,3}(`{3,}|~{3,})/);
+      if (fm) { if (!inF) { inF = true; fch = fm[1][0]; blocks.push({ start: i, first: (lines[i + 1] || '') }); } else if (fm[1][0] === fch && /^\s{0,3}(`{3,}|~{3,})\s*$/.test(lines[i])) inF = false; continue; }
+    }
+    var allMarks = 0, idxMark = false; blocks.forEach(function (b) { var m = b.first.match(MARK_RE); if (m && okPath(m[1])) { allMarks++; if (/(^|\/)index\.html?$/i.test(m[1])) idxMark = true; } });
+    if (!allMarks || idxMark) return t;
+    for (var k = blocks.length - 1; k >= 0; k--) {
+      var b = blocks[k]; if (MARK_RE.test(b.first)) continue;
+      if (/<\!doctype html|<html[\s>]/i.test(lines.slice(b.start + 1, b.start + 6).join('\n'))) { lines.splice(b.start + 1, 0, '<\!-- file: index.html -->'); break; }
+    }
+    return lines.join('\n');
+  }
   function autoFence(t) {
     t = String(t || '');
-    if (/^\s{0,3}(`{3,}|~{3,})/m.test(t)) return t;
-    var a = t.search(/<\!doctype html|<html[\s>]/i); if (a < 0) return t;
-    var rest = t.slice(a), e = rest.search(/<\/html>/i), end = e >= 0 ? a + e + 7 : t.length;
-    return t.slice(0, a).replace(/\n?$/, '\n') + '```html\n' + t.slice(a, end).replace(/\s+$/, '') + '\n```' + t.slice(end);
+    if (!/^\s{0,3}(`{3,}|~{3,})/m.test(t)) {
+      var a = t.search(/<\!doctype html|<html[\s>]/i);
+      if (a >= 0) { var rest = t.slice(a), e = rest.search(/<\/html>/i), end = e >= 0 ? a + e + 7 : t.length;
+        t = t.slice(0, a).replace(/\n?$/, '\n') + '```html\n' + t.slice(a, end).replace(/\s+$/, '') + '\n```' + t.slice(end); }
+    }
+    if (/(?:file|datei|path|pfad)\s*:/i.test(t)) { var r = fenceMarked(t); if (r.found) t = r.text; t = markEntry(t); }
+    return t;
   }
   function splitFences(text) {
     var lines = normalizeSR(autoFence(text)).split('\n'), segs = [], buf = [], i = 0;
@@ -5366,6 +5410,11 @@ function ahsBundle(html, entry, R) {
       var name = parts[parts.length - 1], ex = node.children.filter(function (x) { return x.kind === 'file' && x.name === name; })[0];
       if (ex) ex.content = f.code; else node.children.push({ name: name, kind: 'file', path: f.path, content: f.code });
     });
+    try { // aktive Datei wurde ersetzt: Editor angleichen, sonst ueberschreibt saveCurrentFile() beim Tab-Wechsel die KI-Version mit dem alten Editorinhalt
+      var actNow = (typeof currentActiveFile !== 'undefined') ? currentActiveFile : null;
+      var hitAct = actNow ? files.filter(function (f) { return f.path === actNow; })[0] : null;
+      if (hitAct) editor.setValue(hitAct.code, -1);
+    } catch (e) {}
     try { showFileTree(); renderFileTree(); saveFilesToStorage(); } catch (e) {}
     var entry = files.filter(function (f) { return /(^|\/)index\.html?$/i.test(f.path); })[0] || files.filter(function (f) { return /\.html?$/i.test(f.path); })[0] || files[0];
     try { openFileInTab(entry.path); editor.setValue(entry.code, -1); } catch (e) {}
