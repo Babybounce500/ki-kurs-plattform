@@ -121,14 +121,75 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
 .spin{display:inline-block;width:12px;height:12px;border:2px solid var(--blue2);border-right-color:transparent;border-radius:50%;animation:s .8s linear infinite;vertical-align:-2px}
 @keyframes s{to{transform:rotate(360deg)}}
 [hidden]{display:none!important}
+/* Mobile / Touch (Review 2026-12-20) */
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:rgba(96,165,250,.2)}
+body{min-height:100vh;min-height:100dvh}
+button,.chip,summary,a.btn,.ex{touch-action:manipulation}
+.drawer{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+.answer,.card,.step,.msg,.aibox,.eg{overflow-wrap:anywhere}
+body.lock{overflow:hidden}
+.hbtn.back{text-decoration:none;color:var(--txt);display:inline-flex;align-items:center;gap:4px}
+section.panel,#answer{scroll-margin-top:10px}
+@media (pointer:coarse){
+ .hbtn,.menubtn,.modes button,.chip,.btn,.ex,.fstate button,details.grp summary{min-height:44px}
+ .hbtn,.menubtn,.btn,.chip,.modes button,.fstate button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+ .hbtn{min-width:44px;padding:0 14px;font-size:14px}
+ .hbtn.back{padding:0 12px}
+ .btn{padding:0 14px;font-size:14px}
+ .menubtn{font-size:14px}
+ .chip{padding:0 14px;font-size:14px}
+ .grpchips{gap:8px}
+ .fstate,.fstate button,.step,.cpath,.stat,.guar,.eg{font-size:14px}
+ .fstate button{padding:0 8px;margin-left:2px}
+ .ex{font-size:15px;padding:10px 14px}
+ textarea#q,.lawsearch,#neg,.chatrow input,select{font-size:16px}
+ .lawsearch{padding:10px 12px;min-height:44px}
+ .chatrow input{min-height:44px;padding:8px 12px}
+ .drawer .close{position:sticky;top:0;z-index:2}
+ .actions{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+ .strip{display:none}
+ .norm{font-size:14px}
+ .mrow .lawsearch{flex:1;min-width:0}
+ #neg{min-width:0}
+}
+@media (pointer:coarse) and (max-height:500px){
+ header{position:static;-webkit-backdrop-filter:none;backdrop-filter:none}
+ .drawer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
+@media (max-width:640px){
+ header{position:static;-webkit-backdrop-filter:none;backdrop-filter:none;padding:10px 14px;gap:6px 10px}
+ .logo{font-size:16px;letter-spacing:.12em;order:2}
+ .hbtn.back{order:1;padding:0}
+ .hbtn{padding:0 10px}
+ .hbtn .bt{display:none}
+ #btnEgress{order:3;margin-left:auto}
+ #btnSettings{order:4}
+ .pack{order:5;flex:0 0 auto;font-size:11px;letter-spacing:.08em;padding:3px 10px}
+ .stats{order:6;flex:1 0 100%;margin-left:0;font-size:13px}
+ .stats.ready{display:none}
+ main{padding:14px 14px 24px}
+ .hero{padding:16px;border-radius:14px}
+ .hero h1{font-size:19px;line-height:1.3}
+ .hero p.sub{font-size:15px}
+ .modes button{flex:1;padding:8px 6px;font-size:14px;line-height:1.25}
+ .qrow{flex-direction:column}
+ textarea#q{min-height:104px}
+ #go{min-height:48px;width:100%}
+ .card{padding:14px}
+ .answer{padding:16px}
+ .drawer{padding:14px 14px calc(20px + env(safe-area-inset-bottom))}
+ .drawer.left{width:100vw}
+ footer{padding:0 14px 28px;font-size:14px}
+}
 </style>
 </head>
 <body>
 <header>
+  <a class="hbtn back" href="index.html" aria-label="Zur Übersicht der Fachpakete" title="Zur Übersicht"><span aria-hidden="true">←</span><span class="bt"> Übersicht</span></a>
   <span class="logo">LEX·VEKTOR</span>
   <span class="pack">Steuern & Buchführung</span>
   <span class="stats" id="stats">lädt Vektoren…</span>
-  <button class="hbtn" id="btnEgress" title="Was hat den Browser verlassen?">🛡️ Datenfluss <span class="badge" id="egressCount">0</span></button>
+  <button class="hbtn" id="btnEgress" title="Was hat den Browser verlassen?" aria-label="Datenfluss anzeigen">🛡️ <span class="bt">Datenfluss</span> <span class="badge" id="egressCount">0</span></button>
   <button class="hbtn" id="btnSettings" title="Einstellungen">⚙︎</button>
 </header>
 
@@ -141,8 +202,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
       <button data-mode="search">🔎 Nur Vektorsuche</button>
     </div>
     <div class="qrow">
-      <textarea id="q" rows="2" placeholder="Frage stellen oder Norm suchen, z. B. „Welche Kündigungsfrist gilt nach 6 Jahren?“ oder „§ 626 BGB“"></textarea>
-      <button id="go">LOS</button>
+      <textarea id="q" rows="2" enterkeyhint="search" autocomplete="off" placeholder="Frage stellen oder Norm suchen"></textarea>
+      <button id="go" disabled>LOS</button>
     </div>
     <div class="toolbar">
       <button class="menubtn" id="btnMenu" title="Beispielfragen, Quellen filtern"><span class="burger">☰</span> Beispiele &amp; Quellen</button>
@@ -744,6 +805,8 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
   const $ = (s) => document.querySelector(s);
   const esc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const META = JSON.parse($('#lex-meta').textContent);
+  { const ce = { arbeitsrecht: '§ 626 BGB', 'ki-recht': 'Art. 6 AI Act', 'datenschutz-ki': 'Art. 15 DSGVO', steuer: '§ 14 UStG', 'kirche-ki': 'KDG § 35' }[META.pack];
+    if (META.examples && META.examples.length) $('#q').placeholder = 'Frage stellen oder Norm suchen, z. B. „' + META.examples.slice().sort((a, b) => a.length - b.length)[0] + '“' + (ce ? ' oder „' + ce + '“' : ''); }
   const CHUNKS = JSON.parse($('#lex-chunks').textContent);
   const SETTINGS_KEY = 'lexv-settings';
   const settings = Object.assign({ model: 'mistral-small-latest' }, JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}'));
@@ -817,6 +880,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
     });
   });
   syncFilter();
+  { const top = Object.keys(counts).sort((a, b) => counts[b] - counts[a])[0]; if (top) $('#lawSearch').placeholder = 'Quelle suchen, z. B. ' + top; }
 
   (META.examples || []).forEach((t) => {
     const b = document.createElement('button');
@@ -831,11 +895,13 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
     document.querySelectorAll('.modes button').forEach((x) => x.classList.toggle('active', x === b));
   });
   $('#go').onclick = run;
+  $('#go').disabled = false;
+  $('#stats').classList.add('ready');
   $('#q').addEventListener('keydown', (e) => { if (e.key === 'Enter' && (e.ctrlKey || e.metaKey || !e.shiftKey)) { e.preventDefault(); run(); } });
 
   /* ---------- Drawer ---------- */
-  const openDrawer = (id) => { document.querySelectorAll('aside.drawer').forEach((d) => d.hidden = d.id !== id); $('#backdrop').hidden = false; };
-  const closeMenu = () => { document.querySelectorAll('aside.drawer').forEach((d) => d.hidden = true); $('#backdrop').hidden = true; };
+  const openDrawer = (id) => { document.querySelectorAll('aside.drawer').forEach((d) => d.hidden = d.id !== id); $('#backdrop').hidden = false; document.body.classList.add('lock'); };
+  const closeMenu = () => { document.querySelectorAll('aside.drawer').forEach((d) => d.hidden = true); $('#backdrop').hidden = true; document.body.classList.remove('lock'); };
   $('#btnMenu').onclick = () => openDrawer('menuDrawer');
   $('#btnEgress').onclick = () => openDrawer('egressDrawer');
   $('#btnSettings').onclick = () => openDrawer('settingsDrawer');
@@ -972,11 +1038,21 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
   });
 
   /* ---------- Ausführen ---------- */
+  // Mobil: Ergebnisse liegen unter dem Eingabefeld, daher nach Start und nach Ergebnis dorthin scrollen
+  function toPanel(sel) {
+    if (!window.matchMedia('(max-width:640px),(pointer:coarse)').matches) return;
+    const p = $(sel);
+    if (p && !p.hidden && p.getBoundingClientRect().top > 12) p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
   async function run() {
     const q = $('#q').value.trim();
     if (!q) return;
     $('#go').disabled = true;
-    try { mode === 'agent' ? await runAgent(q) : await runSearch(q); }
+    try {
+      const job = mode === 'agent' ? runAgent(q) : runSearch(q);
+      toPanel(mode === 'agent' ? '#agentPanel' : '#searchPanel'); // Mobil: Ergebnisbereich ins Bild holen
+      await job;
+    }
     finally { $('#go').disabled = false; }
   }
 
@@ -988,7 +1064,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
       res.innerHTML = '';
       const strip = $('#strip'); strip.innerHTML = '';
       if (!hits.length) { res.innerHTML = '<div class="step">Keine Treffer im gewählten Filter.</div>'; return; }
-      const max = hits[0].sim, min = hits[hits.length - 1].sim;
+      const sims = hits.map((h) => h.sim), max = Math.max(...sims), min = Math.min(...sims);
       hits.forEach((h) => {
         res.appendChild(card(h.idx, h.sim));
         const d = document.createElement('div'); d.className = 'strip-dot';
@@ -997,6 +1073,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
         d.onclick = () => document.getElementById('c-' + h.idx).scrollIntoView({ behavior: 'smooth', block: 'center' });
         strip.appendChild(d);
       });
+      toPanel('#searchPanel');
     } catch (e) { res.innerHTML = '<div class="step err">' + esc(e.message) + '</div>'; }
   }
 
@@ -1038,7 +1115,7 @@ footer{max-width:1180px;margin:30px auto;padding:0 28px 40px;color:var(--mut);fo
         w.querySelector('button').onclick = () => { clearFilter(); run(); };
         trace.appendChild(w);
       }
-      const ans = $('#answer'); ans.hidden = false; ans.innerHTML = md(r.answer);
+      const ans = $('#answer'); ans.hidden = false; ans.innerHTML = md(r.answer); toPanel('#answer');
       if (r.cited.length) { $('#citedHead').hidden = false; r.cited.forEach((i) => $('#cited').appendChild(card(i, r.sims.get(i), { prefix: 'a', cited: true }))); }
       if (r.used.length) { $('#usedHead').hidden = false; r.used.forEach((i) => $('#used').appendChild(card(i, r.sims.get(i), { prefix: 'u' }))); }
     } catch (e) {
