@@ -5561,7 +5561,7 @@ function ahsBundle(html, entry, R) {
     if (!(await ensureConsent())) return;
     var sendImg = pendImg; pendImg = null; if (window.__chImgClear) window.__chImgClear();
     if (sendImg && model !== 'gemini') { model = 'gemini'; selEl.value = 'gemini'; kv.set('ahs_model', 'gemini'); }
-    var cx = buildContext();
+    var cx = buildContext(); if (sendImg) cx = { text: '', note: 'Bild' };
     var editMode = $('#chEdit').checked, system = SYS_BASE + (editMode ? SYS_EDIT : '');
     history.push({ role: 'user', content: text, ctx: cx.note, img: sendImg || null });
     var ui = history.length - 1;
@@ -5569,7 +5569,7 @@ function ahsBundle(html, entry, R) {
     var empty = $('#chEmpty'); if (empty) empty.remove();
     msgsEl.appendChild(els[ui] = buildMsgEl(history[ui], ui, true)); msgsEl.appendChild(els[ai] = buildMsgEl(history[ai], ai, false)); toBottom();
     inputEl.value = ''; autosize();
-    var api = [], src = history.slice(0, ai).filter(function (m) { return !m.err && m.content; }).slice(-MAX_HIST);
+    var api = [], src = history.slice(0, ai).filter(function (m) { return !m.err && m.content; }).slice(sendImg ? -1 : -MAX_HIST);
     src.forEach(function (m) { var o = { role: m.role, content: m === history[ui] && cx.text ? cx.text + '\n\n[Auftrag]\n' + m.content : m.content }; if (m.img && m === history[ui]) o.img = m.img; api.push(o); });
     while (api.length && api[0].role !== 'user') api.shift();
     ctrl = new AbortController(); timedOut = false; setBusy(true); liveReset(); live.on = liveEligible();
@@ -5973,9 +5973,14 @@ function ahsBundle(html, entry, R) {
       if (file.size > 15 * 1024 * 1024) { toast('Bild zu groß (max. 15 MB)'); return; }
       var url = URL.createObjectURL(file), im = new Image();
       im.onload = function () {
-        var max = 1400, k = Math.min(1, max / Math.max(im.width, im.height)), w = Math.round(im.width * k), h = Math.round(im.height * k);
-        var c = document.createElement('canvas'); c.width = w; c.height = h; var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
-        var full = c.toDataURL('image/jpeg', 0.86), k2 = Math.min(1, 160 / Math.max(w, h)), c2 = document.createElement('canvas'); c2.width = Math.round(w * k2); c2.height = Math.round(h * k2); c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height);
+        /* Der Proxy lehnt Anfragen ab, die geschaetzt ueber 16.000 Token liegen (Bytes/4): Bild adaptiv auf ca. 36 KB (Base64) verkleinern */
+        var full = null, w = 0, h = 0, tries = [[900, .72], [760, .66], [640, .6], [540, .55], [460, .5], [380, .45]];
+        for (var ti = 0; ti < tries.length; ti++) {
+          var k = Math.min(1, tries[ti][0] / Math.max(im.width, im.height)); w = Math.round(im.width * k); h = Math.round(im.height * k);
+          var c = document.createElement('canvas'); c.width = w; c.height = h; var cx = c.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, w, h); cx.drawImage(im, 0, 0, w, h);
+          full = c.toDataURL('image/jpeg', tries[ti][1]); if (full.length - 23 <= 36 * 1024) break;
+        }
+        var k2 = Math.min(1, 160 / Math.max(w, h)), c2 = document.createElement('canvas'); c2.width = Math.round(w * k2); c2.height = Math.round(h * k2); c2.getContext('2d').drawImage(c, 0, 0, c2.width, c2.height);
         URL.revokeObjectURL(url);
         pendImg = { mime: 'image/jpeg', data: full.split(',')[1], thumb: c2.toDataURL('image/jpeg', 0.8), w: w, h: h };
         renderChip();
