@@ -243,6 +243,19 @@
             font-family: 'Fira Code', monospace;
         }
 
+
+        /* ROBUSTE CODE-BLOECKE */
+        .lc-text{white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-word}
+        .lc-code{margin:.6rem 0;border:1px solid #555;border-radius:8px;overflow:hidden;background:#2d2d2d;max-width:100%}
+        .lc-code-h{display:flex;align-items:center;gap:.4rem;padding:.3rem .5rem;background:#1b1b1b;color:#9fd3ff;font:600 12px/1.2 monospace;flex-wrap:wrap}
+        .lc-code-h .lc-lang{flex:1;min-width:3rem;text-transform:uppercase;letter-spacing:.05em}
+        .lc-code-h button{background:#3a3a3a;color:#fff;border:1px solid #666;border-radius:5px;padding:.25rem .6rem;min-height:30px;cursor:pointer;font:12px sans-serif}
+        .lc-code-h button:hover{background:#505050}
+        .lc-code pre{margin:0;border-radius:0;max-height:70vh;overflow:auto;white-space:pre;tab-size:2;-webkit-user-select:text;user-select:text}
+        .lc-code pre code{white-space:pre;display:block;font-family:'Fira Code',Consolas,monospace;font-size:13px;line-height:1.5;color:#e6e6e6;background:none;text-shadow:none}
+        .lc-open{border-color:#ffb300}
+        .lc-toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);background:#111;color:#fff;border:1px solid #888;border-radius:8px;padding:.5rem 1rem;z-index:9999;font:14px sans-serif;opacity:0;transition:opacity .2s;pointer-events:none}
+        .lc-toast.on{opacity:1}
         .highlighted {
             background-color: #ffeb3b;
             color: #000;
@@ -356,6 +369,10 @@
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-python.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-html.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-javascript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-json.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-typescript.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-bash.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.28.0/components/prism-sql.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
 
     <!-- Consolidated JavaScript: All LeCode Functions -->
@@ -535,13 +552,47 @@
         ].join('\n');
         const MAX_CODE_CTX = 30000;
 
+        // ══════════════ ROBUSTER CODE-PARSER (toleriert offene/kaputte Fences) ══════════════
+        function parseBlocks(text) {
+            const lines = String(text || '').split('\n'), out = [];
+            let buf = [], cur = null;
+            const flush = () => { if (buf.length) { out.push({ type: 'text', text: buf.join('\n') }); buf = []; } };
+            for (const line of lines) {
+                if (!cur) {
+                    const m = /^\s{0,3}(`{3,}|~{3,})\s*([\w+#.-]*)[^\n]*$/.exec(line);
+                    if (m) { flush(); cur = { type: 'code', lang: (m[2] || '').toLowerCase(), fence: m[1], lines: [], closed: false }; continue; }
+                    buf.push(line);
+                } else {
+                    const t = line.trim();
+                    if (t.length >= cur.fence.length && /^(`+|~+)$/.test(t) && t[0] === cur.fence[0]) { cur.code = cur.lines.join('\n'); cur.closed = true; out.push(cur); cur = null; continue; }
+                    const g = /^(.*\S)\s*(`{3,})\s*$/.exec(line); // Schluss-Fence am Zeilenende: "</html>```"
+                    if (g && cur.fence[0] === '`') { cur.lines.push(g[1]); cur.code = cur.lines.join('\n'); cur.closed = true; out.push(cur); cur = null; continue; }
+                    cur.lines.push(line);
+                }
+            }
+            if (cur) { cur.code = cur.lines.join('\n'); out.push(cur); } else flush();
+            return out;
+        }
+        const LANG_ALIAS = { js: 'javascript', mjs: 'javascript', jsx: 'javascript', node: 'javascript', ts: 'typescript', tsx: 'typescript', html: 'markup', htm: 'markup', xml: 'markup', svg: 'markup', vue: 'markup', py: 'python', sh: 'bash', shell: 'bash', zsh: 'bash', yml: 'yaml', md: 'markdown' };
+        const LANG_EXT = { markup: 'html', javascript: 'js', typescript: 'ts', python: 'py', css: 'css', json: 'json', bash: 'sh', sql: 'sql', yaml: 'yml', markdown: 'md', plaintext: 'txt' };
+        function detectLang(lang, code) {
+            let l = LANG_ALIAS[lang] || lang || '';
+            if (/<!doctype|<html[\s>]/i.test(code)) return 'markup';
+            if (!l || l === 'text' || l === 'txt' || l === 'plain') {
+                if (/^\s*[{\[]/.test(code) && /"\s*:/.test(code)) l = 'json';
+                else if (/(^|\n)\s*(def |import \w+|from \w+ import )/.test(code)) l = 'python';
+                else if (/\b(function|const|let|var|=>)\b/.test(code)) l = 'javascript';
+                else if (/[.#]?[\w-]+\s*\{[^}]*:[^}]*;/.test(code)) l = 'css';
+                else if (/<\/?[a-z][\w-]*[\s>]/i.test(code)) l = 'markup';
+                else l = 'plaintext';
+            }
+            return l;
+        }
+        function langLabel(l) { return l === 'markup' ? 'html' : l; }
         function extractHtml(text) {
             if (!text) return '';
-            const re = /```(?:html|htm)?\s*\n([\s\S]*?)(?:```|$)/gi; let m, best = '';
-            while ((m = re.exec(text)) !== null) {
-                const c = m[1];
-                if (/<(!doctype|html|body|head)\b/i.test(c) && c.length >= best.length) best = c;
-            }
+            let best = '';
+            parseBlocks(text).forEach(b => { if (b.type === 'code' && /<(!doctype|html|body|head)\b/i.test(b.code) && b.code.length >= best.length) best = b.code; });
             return best.trim();
         }
         function currentCode() {
@@ -551,7 +602,27 @@
             }
             return '';
         }
-        function stripCode(t) { return t.replace(/```[\s\S]*?(```|$)/g, '[Code siehe Aktueller Code]'); }
+        function stripCode(t) { return parseBlocks(t).map(b => b.type === 'code' ? '[Code siehe Aktueller Code]' : b.text).join('\n'); }
+        function normalizeFences(t) {
+            const b = parseBlocks(t), last = b[b.length - 1];
+            if (last && last.type === 'code' && !last.closed && /<\/html>\s*$/i.test(last.code)) return t.replace(/\s*$/, '') + '\n```';
+            return t;
+        }
+        function mergeContinuation(before, add) {
+            let a = String(add || '');
+            const bl = parseBlocks(before), last = bl[bl.length - 1];
+            if (last && last.type === 'code' && !last.closed) a = a.replace(/^\s*(```|~~~)[\w+#.-]*[ \t]*\n/, '');
+            const probeLen = Math.min(20, a.length);
+            if (probeLen >= 20) {
+                const probe = a.slice(0, probeLen);
+                let idx = before.lastIndexOf(probe);
+                while (idx >= 0 && idx >= before.length - 8000) {
+                    if (a.startsWith(before.slice(idx))) { a = a.slice(before.length - idx); break; }
+                    idx = idx > 0 ? before.lastIndexOf(probe, idx - 1) : -1;
+                }
+            }
+            return before + a;
+        }
         function textOfFiles(files) {
             return (files || []).filter(f => f.type === 'pdf' && f.text).map(f => '\n\n[Anhang ' + f.name + ']\n' + f.text.slice(0, 12000)).join('');
         }
@@ -640,10 +711,11 @@
         }
         function callModel(extraUser, onChunk) { return currentModel === 'gemini' ? callGeminiAPIStream(extraUser, onChunk) : callMistralAPIStream(extraUser, onChunk); }
         function looksIncomplete(t) {
-            const fences = (t.match(/```/g) || []).length;
-            if (fences % 2 === 1) return true;
-            const h = extractHtml(t); if (h && /<!doctype|<html/i.test(h) && !/<\/html>\s*$/i.test(h)) return true;
-            return false;
+            const b = parseBlocks(t), last = b[b.length - 1];
+            if (!last || last.type !== 'code') return false;
+            const isHtml = /<!doctype|<html[\s>]/i.test(last.code);
+            if (isHtml) return !/<\/html>\s*$/i.test(last.code);
+            return !last.closed;
         }
         function syncOutput(text) {
             const h = extractHtml(text);
@@ -664,6 +736,7 @@
         }
 
         // ══════════════════════ MAIN API CALL WITH STREAMING ════════════════════
+        let contRounds = 0;
         async function fetchChatCompletion() {
             if (isLoading) return;
             const prompt = userPromptElement.value.trim();
@@ -684,9 +757,11 @@
                     scheduleUpdateChatDisplay();
                     syncOutput(chatHistory[idx].content);
                 });
+                contRounds = 0;
+                chatHistory[idx].content = normalizeFences(chatHistory[idx].content);
                 updateChatDisplay();
                 syncOutput(chatHistory[idx].content);
-                isIncomplete = looksIncomplete(response);
+                isIncomplete = looksIncomplete(chatHistory[idx].content);
                 updateButtonStates();
                 if (autoContinueEnabled && isIncomplete) {
                     if (continuationTimeout) clearTimeout(continuationTimeout);
@@ -718,15 +793,20 @@
                 if (li < 0 || chatHistory[li].role !== 'assistant') throw new Error('Nichts zum Fortsetzen.');
                 const before = chatHistory[li].content;
                 const tail = before.slice(-400);
+                let addAll = '';
                 const response = await callModel('Deine letzte Antwort wurde abgeschnitten. Setze EXAKT an dieser Stelle fort, ohne etwas zu wiederholen und ohne neuen Codeblock zu öffnen, falls einer offen ist. Ende bisher:\n' + tail, (chunk) => {
-                    chatHistory[li].content += chunk;
+                    addAll += chunk;
+                    chatHistory[li].content = mergeContinuation(before, addAll);
                     scheduleUpdateChatDisplay();
                     syncOutput(chatHistory[li].content);
                 });
+                chatHistory[li].content = normalizeFences(mergeContinuation(before, addAll));
+                contRounds++;
                 updateChatDisplay();
+                syncOutput(chatHistory[li].content);
                 isIncomplete = looksIncomplete(chatHistory[li].content);
                 updateButtonStates();
-                if (autoContinueEnabled && isIncomplete) {
+                if (autoContinueEnabled && isIncomplete && contRounds < 4) {
                     if (continuationTimeout) clearTimeout(continuationTimeout);
                     continuationTimeout = setTimeout(() => { continueMessage(); }, 1500);
                 }
@@ -748,6 +828,70 @@
         }
 
         // ══════════════════════ CHAT DISPLAY WITH CODE HIGHLIGHTING ══════════════════════
+        // ══════════════════════ CODE-BOX, KOPIEREN, DOWNLOAD ══════════════════════
+        const hlCache = new Map();
+        function highlightSafe(code, lang) {
+            try {
+                if (typeof Prism === 'undefined' || !Prism.languages || !Prism.languages[lang] || code.length > 150000) return null;
+                const key = lang + '\u0000' + code;
+                if (hlCache.has(key)) return hlCache.get(key);
+                const h = Prism.highlight(code, Prism.languages[lang], lang);
+                if (hlCache.size > 60) hlCache.delete(hlCache.keys().next().value);
+                hlCache.set(key, h); return h;
+            } catch (e) { console.warn('Prism-Fehler, zeige Klartext:', e); return null; }
+        }
+        function lcToast(msg) {
+            let t = document.getElementById('lcToast');
+            if (!t) { t = document.createElement('div'); t.id = 'lcToast'; t.className = 'lc-toast'; document.body.appendChild(t); }
+            t.textContent = msg; t.classList.add('on'); clearTimeout(t._t); t._t = setTimeout(() => t.classList.remove('on'), 1800);
+        }
+        async function copyText(txt) {
+            try { if (navigator.clipboard && window.isSecureContext) { await navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+            try {
+                const ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.cssText = 'position:fixed;left:-9999px;top:0;opacity:0';
+                document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, txt.length);
+                const ok = document.execCommand('copy'); document.body.removeChild(ta); return ok;
+            } catch (e) { return false; }
+        }
+        function downloadFile(name, content, mime) {
+            const blob = new Blob([content], { type: (mime || 'text/plain') + ';charset=utf-8' });
+            const url = URL.createObjectURL(blob), a = document.createElement('a');
+            a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1500);
+        }
+        function snippetFile(code, lang) {
+            const ext = LANG_EXT[lang] || 'txt';
+            return { name: (ext === 'html' ? 'snippet' : 'snippet') + '.' + ext, mime: ext === 'html' ? 'text/html' : (ext === 'json' ? 'application/json' : 'text/plain') };
+        }
+        function buildCodeBox(b, open) {
+            const code = (b.code || '').replace(/^\n+|\s+$/g, '');
+            const lang = detectLang(LANG_ALIAS[b.lang] || b.lang, code);
+            const box = document.createElement('div'); box.className = 'lc-code' + (open ? ' lc-open' : '');
+            const h = document.createElement('div'); h.className = 'lc-code-h';
+            const lab = document.createElement('span'); lab.className = 'lc-lang'; lab.textContent = langLabel(lang) + (open ? ' · wird geschrieben …' : '');
+            const bc = document.createElement('button'); bc.type = 'button'; bc.textContent = 'Copy';
+            bc.onclick = async () => { lcToast((await copyText(code)) ? 'Code kopiert ✓' : 'Kopieren nicht möglich – bitte Code markieren'); };
+            const bd = document.createElement('button'); bd.type = 'button'; bd.textContent = 'DL';
+            bd.onclick = () => { const f = snippetFile(code, lang); downloadFile(f.name, code, f.mime); lcToast(f.name + ' geladen'); };
+            h.appendChild(lab); h.appendChild(bc); h.appendChild(bd); box.appendChild(h);
+            const pre = document.createElement('pre'), c = document.createElement('code');
+            c.className = 'language-' + lang;
+            const hl = open ? null : highlightSafe(code, lang);
+            if (hl !== null) c.innerHTML = hl; else c.textContent = code;
+            pre.appendChild(c); box.appendChild(pre);
+            box.dataset.lang = lang; box._raw = code;
+            return box;
+        }
+        function lastCodeInfo() {
+            for (let i = chatHistory.length - 1; i >= 0; i--) {
+                const m = chatHistory[i]; if (m.role !== 'assistant') continue;
+                const html = extractHtml(m.content); if (html) return { code: html, lang: 'markup' };
+                const cs = parseBlocks(m.content).filter(b => b.type === 'code');
+                if (cs.length) { const b = cs[cs.length - 1], code = b.code.replace(/^\n+|\s+$/g, ''); return { code, lang: detectLang(LANG_ALIAS[b.lang] || b.lang, code) }; }
+            }
+            return null;
+        }
+
         function updateChatDisplay() {
             chatHistoryElement.innerHTML = "";
             chatHistory.forEach(message => {
@@ -768,53 +912,20 @@
                     messageDiv.appendChild(fileIndicator);
                 }
 
-                const codeBlockRegex = /```(?:html|javascript|js|css|python|java|cpp|c|json|xml|sql|php|ruby|go|rust|typescript|ts|markdown|md|yaml|yml)?\n?([\s\S]*?)\n?```/gi;
-                let lastIndex = 0;
-                let match;
-
-                while ((match = codeBlockRegex.exec(message.content)) !== null) {
-                    if (match.index > lastIndex) {
-                        const text = message.content.substring(lastIndex, match.index);
-                        if (text.trim()) {
-                            messageDiv.appendChild(document.createTextNode(text));
-                        }
+                const streamingLast = isLoading && message === chatHistory[chatHistory.length - 1];
+                parseBlocks(message.content).forEach(b => {
+                    if (b.type === 'text') {
+                        if (!b.text.trim()) return;
+                        const d = document.createElement('div'); d.className = 'lc-text'; d.textContent = b.text.replace(/^\n+|\n+$/g, ''); messageDiv.appendChild(d);
+                        return;
                     }
-
-                    const codeContent = match[1];
-                    let language = 'plaintext';
-                    
-                    if (codeContent.includes('<!DOCTYPE') || codeContent.includes('<html')) language = 'html';
-                    else if (codeContent.includes('function ') || codeContent.includes('const ') || codeContent.includes('let ')) language = 'javascript';
-                    else if (codeContent.includes('def ')) language = 'python';
-                    else if (codeContent.includes('import ')) language = 'java';
-                    
-                    const pre = document.createElement("pre");
-                    const codeElement = document.createElement("code");
-                    codeElement.className = `language-${language}`;
-                    codeElement.textContent = codeContent.trim();
-                    pre.appendChild(codeElement);
-                    messageDiv.appendChild(pre);
-
-                    lastIndex = codeBlockRegex.lastIndex;
-                }
-
-                if (lastIndex < message.content.length) {
-                    const remainingText = message.content.substring(lastIndex);
-                    if (remainingText.trim()) {
-                        messageDiv.appendChild(document.createTextNode(remainingText));
-                    }
-                }
+                    if (!b.closed && !String(b.code || '').trim() && !streamingLast) return; // leerer, loser Fence
+                    messageDiv.appendChild(buildCodeBox(b, streamingLast && !b.closed));
+                });
 
                 chatHistoryElement.appendChild(messageDiv);
             });
 
-            if (typeof Prism !== 'undefined') {
-                try {
-                    Prism.highlightAll();
-                } catch (e) {
-                    console.warn('Prism highlighting failed:', e);
-                }
-            }
             chatHistoryElement.scrollTop = chatHistoryElement.scrollHeight;
         }
 
@@ -859,47 +970,14 @@
         }
 
         function downloadSnippet() {
-            const assistantMessages = document.querySelectorAll(".assistant-message pre code");
-            if (assistantMessages.length > 0) {
-                const lastCodeBlock = assistantMessages[assistantMessages.length - 1];
-                const snippet = lastCodeBlock.textContent;
-                const blob = new Blob([snippet], { type: "text/html" });
-                const url = window.URL.createObjectURL(blob);
-                const a = document.createElement("a");
-                a.href = url;
-                a.download = "snippet.html";
-                document.body.appendChild(a);
-                a.click();
-                document.body.removeChild(a);
-                window.URL.revokeObjectURL(url);
-            } else {
-                alert("No code snippet to download!");
-            }
+            const i = lastCodeInfo();
+            if (!i) { lcToast('Kein Code zum Herunterladen'); return; }
+            const f = snippetFile(i.code, i.lang); downloadFile(f.name, i.code, f.mime); lcToast(f.name + ' geladen');
         }
-
-        function highlightLastAssistantResponse() {
-            const assistantMessages = document.querySelectorAll(".assistant-message pre code");
-            if (assistantMessages.length > 0) {
-                const lastCodeBlock = assistantMessages[assistantMessages.length - 1];
-                lastCodeBlock.classList.add("highlighted");
-                const range = document.createRange();
-                range.selectNodeContents(lastCodeBlock);
-                const selection = window.getSelection();
-                selection.removeAllRanges();
-                selection.addRange(range);
-                try {
-                    document.execCommand("copy");
-                    alert("Code snippet copied to clipboard!");
-                } catch (err) {
-                    console.error("Error copying text: ", err);
-                }
-                setTimeout(() => {
-                    lastCodeBlock.classList.remove("highlighted");
-                    selection.removeAllRanges();
-                }, 1000);
-            } else {
-                alert("No code snippet to highlight!");
-            }
+        async function highlightLastAssistantResponse() {
+            const i = lastCodeInfo();
+            if (!i) { lcToast('Kein Code zum Kopieren'); return; }
+            lcToast((await copyText(i.code)) ? 'Code kopiert ✓' : 'Kopieren nicht möglich');
         }
 
         // ══════════════════════ STORAGE & PREFERENCES ══════════════════════
