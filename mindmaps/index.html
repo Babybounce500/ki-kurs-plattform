@@ -45,6 +45,8 @@ footer a{color:var(--ac)}
 #stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:none;cursor:grab;background:#111418}
 #stage.drag{cursor:grabbing}
 #mm{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+#mmload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);pointer-events:none}
+#mmload.off{display:none}
 .zoom{position:absolute;right:.7rem;bottom:.7rem;display:flex;gap:.4rem;z-index:2}
 #cards{flex:1;min-height:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem;gap:1rem;overflow:auto}
 .prog{width:min(860px,100%);height:6px;background:#1d222b;border-radius:99px;overflow:hidden;flex:none}
@@ -100,7 +102,7 @@ footer a{color:var(--ac)}
     <h2 id="vtitle"></h2>
     <div class="tabs" role="tablist"><button id="tmm" role="tab">Mind Map</button><button id="tkk" role="tab">Karten</button></div>
   </div>
-  <div id="stage"><img id="mm" alt=""><div class="zoom"><button class="vbtn" id="zout" aria-label="Verkleinern">−</button><button class="vbtn" id="zfit" aria-label="Einpassen">⤢</button><button class="vbtn" id="zin" aria-label="Vergrößern">+</button></div></div>
+  <div id="stage"><div id="mmload">Lade Mind Map …</div><img id="mm" alt=""><div class="zoom"><button class="vbtn" id="zout" aria-label="Verkleinern">−</button><button class="vbtn" id="zfit" aria-label="Einpassen">⤢</button><button class="vbtn" id="zin" aria-label="Vergrößern">+</button></div></div>
   <div id="cards">
     <div class="prog"><i id="pbar"></i></div>
     <div class="flip" id="flip" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="in">
@@ -131,7 +133,7 @@ function build(){
   $('tmm').classList.toggle('on',mode==='mm');$('tkk').classList.toggle('on',mode==='kk');
   $('tmm').setAttribute('aria-selected',mode==='mm');$('tkk').setAttribute('aria-selected',mode==='kk');
   $('stage').style.display=mode==='mm'?'block':'none';$('cards').style.display=mode==='kk'?'flex':'none';
-  if(mode==='mm'){const im=$('mm');im.onload=()=>{nw=im.naturalWidth||1920;nh=im.naturalHeight||1080;fit()};im.alt='Mind Map Modul '+m.num+': '+m.title;im.src=m.svg;if(im.complete&&im.naturalWidth){nw=im.naturalWidth;nh=im.naturalHeight;fit()}}
+  if(mode==='mm'){const im=$('mm');$('mmload').classList.remove('off');im.style.visibility='hidden';im.onload=()=>{nw=im.naturalWidth||1920;nh=im.naturalHeight||1080;fit();im.style.visibility='';$('mmload').classList.add('off')};im.onerror=()=>{$('mmload').textContent='Mind Map konnte nicht geladen werden.'};im.alt='Mind Map Modul '+m.num+': '+m.title;im.src=m.svg;if(im.complete&&im.naturalWidth){nw=im.naturalWidth;nh=im.naturalHeight;fit();im.style.visibility='';$('mmload').classList.add('off')}}
   else{order=m.karten.map((_,i)=>i);if(shuf)order.sort(()=>Math.random()-.5);cidx=Math.min(cidx,order.length-1);showCard()}
 }
 $('tmm').onclick=()=>{mode='mm';build();setHash()};$('tkk').onclick=()=>{mode='kk';build();setHash()};
