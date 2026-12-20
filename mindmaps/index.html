@@ -9,178 +9,177 @@
   main{max-width:1200px;margin:0 auto;}
   h1{font-size:1.8rem;}
   .intro{color:#adb5bd;max-width:75ch;line-height:1.6;}
-  .head-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
-  .slide-start{background:#00e0ff;color:#000;border:none;border-radius:8px;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer;min-height:44px;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(340px,1fr));gap:1.5rem;margin-top:2rem;}
-  .tile{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
-  .tile .thumb{width:100%;height:170px;object-fit:cover;background:#000;}
-  .tile .svg{width:100%;height:auto;background:#111418;border-top:1px solid #2a2f38;border-bottom:1px solid #2a2f38;}
-  .tile-body{padding:1.2rem;display:flex;flex-direction:column;gap:.6rem;flex:1;}
-  .tile-body h2{font-size:1.1rem;margin:.2rem 0;}
-  .cat{font-size:.75rem;color:#00e0ff;text-transform:uppercase;letter-spacing:.04em;}
-  .cards{display:flex;flex-direction:column;gap:.6rem;margin-top:.4rem;}
-  .mini-card{background:#14171c;border:1px solid #2a2f38;border-left:3px solid #00e0ff;border-radius:8px;padding:.7rem .9rem;}
-  .mini-card .q{font-weight:600;font-size:.95rem;}
-  .mini-card .a{color:#adb5bd;font-size:.85rem;margin-top:.3rem;line-height:1.45;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:2rem;}
+  .tile{background:none;border:none;padding:0;cursor:pointer;border-radius:12px;}
+  .tile img{width:100%;height:190px;object-fit:cover;display:block;border:1px solid #2a2f38;border-radius:12px;transition:transform .2s,border-color .2s;}
+  .tile:hover img,.tile:focus-visible img{transform:scale(1.02);border-color:#00e0ff;}
   footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
   footer a{color:#00e0ff;}
-  #slideshow{position:fixed;inset:0;background:rgba(10,12,16,.97);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
-  #slideshow.open{display:flex;}
-  #ss-img{max-width:94vw;max-height:76vh;object-fit:contain;border-radius:10px;background:#111418;}
-  #ss-title{color:#fff;font-size:1.2rem;margin:1rem 0 .3rem;text-align:center;}
-  #ss-counter{color:#adb5bd;font-size:.9rem;}
-  .ss-btn{position:absolute;top:50%;transform:translateY(-50%);background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;}
-  #ss-prev{left:1rem;} #ss-next{right:1rem;}
-  #ss-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
-  .ss-hint{position:absolute;bottom:1rem;color:#868e96;font-size:.85rem;text-align:center;}
+  .overlay{position:fixed;inset:0;background:rgba(10,12,16,.97);z-index:9999;display:none;}
+  .overlay.open{display:flex;}
+  #chooser{align-items:center;justify-content:center;}
+  .chooser-box{background:#1a1d23;border:1px solid #2a2f38;border-radius:16px;padding:2rem;text-align:center;max-width:90vw;}
+  .chooser-box h2{margin-top:0;font-size:1.3rem;}
+  .ch-actions{display:flex;gap:1rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap;}
+  .ch-actions button{background:#5a3ec8;color:#fff;border:none;border-radius:10px;padding:1rem 1.6rem;font-size:1.1rem;cursor:pointer;min-height:52px;}
+  .ch-actions button:last-child{background:#00e0ff;color:#000;}
+  #ch-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
+  #viewer{flex-direction:column;align-items:center;justify-content:center;}
+  #v-scroll{overflow:auto;width:96vw;height:76vh;}
+  #v-content{min-width:100%;display:flex;justify-content:center;align-items:flex-start;}
+  #v-content img{width:1600px;max-width:none;flex:none;}
+  .card-slide{max-width:1000px;margin:0 auto;padding:2.5rem;background:#1a1d23;border:1px solid #2a2f38;border-radius:16px;}
+  .cs-mod{color:#00e0ff;margin-bottom:1rem;font-size:1rem;}
+  .cs-q{font-size:2rem;font-weight:700;margin-bottom:1.2rem;line-height:1.35;}
+  .cs-a{font-size:1.4rem;color:#ced4da;line-height:1.6;}
+  .cs-count{margin-top:1.5rem;color:#868e96;font-size:.95rem;}
+  #v-counter{color:#adb5bd;font-size:.95rem;margin-top:.8rem;text-align:center;}
+  .v-btn{position:absolute;top:50%;transform:translateY(-50%);background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;}
+  #v-prev{left:1rem;} #v-next{right:1rem;}
+  #v-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
 </style>
 </head>
 <body>
 <main>
-  <div class="head-row">
-    <h1>Mind Maps – KI-Kurs</h1>
-    <button id="slide-start" class="slide-start">Diashow starten</button>
-  </div>
-  <p class="intro">Original-Thumbnails, Mindmaps als SVG und Karteikarten aus den Spickzetteln. 10 von 63 Modulen verfügbar. Eigene Karten erstellst du im Tools-Bereich.</p>
+  <h1>Mind Maps – KI-Kurs</h1>
+  <p class="intro">Original-Thumbnails der Module. Auf ein Modul klicken, um die Mind Map oder die Karteikarten groß und scrollbar zu öffnen. 10 von 63 Modulen verfügbar.</p>
   <div class="grid">
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg" alt="Original-Thumbnail Modul 01: KI-Grundlagen" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg" alt="Mindmap als SVG, Modul 01: KI-Grundlagen" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 1: KI-Grundlagen</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was sind KI-Assistenten?</div><div class="a">Programme mit Musterlernen aus Beispielen</div></div><div class="mini-card"><div class="q">Wie antworten KI-Assistenten typisch?</div><div class="a">Schnell &amp; sprachlich stark wie ein Praktikant</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg" alt="Original-Thumbnail Modul 02: Gute Aufträge" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg" alt="Mindmap als SVG, Modul 02: Gute Aufträge" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 2: Gute Aufträge</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was macht einen guten KI-Auftrag aus?</div><div class="a">Ziel, Kontext und Form klar definieren</div></div><div class="mini-card"><div class="q">Wie steuert man die Antwortlänge der KI?</div><div class="a">Mit Worten wie &#x27;höchstens acht Sätze&#x27; im Chat</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg" alt="Original-Thumbnail Modul 03: KI im Büro" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg" alt="Mindmap als SVG, Modul 03: KI im Büro" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 3: KI im Büro</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was darf KI im Büro NICHT übernehmen?</div><div class="a">Entscheidungen, Kundenbeziehungen, Verantwortung</div></div><div class="mini-card"><div class="q">Wie vermeidet man KI-Fehler im Postfach?</div><div class="a">Strichliste für Wiederholungen führen</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg" alt="Original-Thumbnail Modul 04: Excel und Daten" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg" alt="Mindmap als SVG, Modul 04: Excel und Daten" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 4: Excel und Daten</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Drei Schritte jeder Datenauswertung?</div><div class="a">Daten holen, säubern, befragen</div></div><div class="mini-card"><div class="q">Wo entstehen die meisten Fehler?</div><div class="a">Im Säuberungsschritt</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg" alt="Original-Thumbnail Modul 05: Content und Social Media" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg" alt="Mindmap als SVG, Modul 05: Content und Social Media" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 5: Content und Social Media</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Wo findet man Content-Ideen?</div><div class="a">Alltagsmomente, Kundenfragen, Erfolgsmomente notieren</div></div><div class="mini-card"><div class="q">Wie viele Hauptkanäle wählen?</div><div class="a">Ein Hauptkanal, höchstens ein zweiter</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg" alt="Original-Thumbnail Modul 06: Anwendungsfälle" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg" alt="Mindmap als SVG, Modul 06: Anwendungsfälle" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 6: Anwendungsfälle</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was misst man vor Pilotstart?</div><div class="a">Zehn echte Vorgänge stoppen</div></div><div class="mini-card"><div class="q">Wann ist ein Vorgang Kandidat?</div><div class="a">Täglich wiederkehrend mit gleichen Schritten</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg" alt="Original-Thumbnail Modul 07: Skills und Agenten" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg" alt="Mindmap als SVG, Modul 07: Skills und Agenten" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 7: Skills und Agenten</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was ist ein Skill?</div><div class="a">Anleitung für genau eine Aufgabe</div></div><div class="mini-card"><div class="q">Warum Skills statt allgemeiner Assistent?</div><div class="a">Kennt deinen Betrieb nicht</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg" alt="Original-Thumbnail Modul 08: Coding mit KI" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg" alt="Mindmap als SVG, Modul 08: Coding mit KI" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 8: Coding mit KI</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was ist HTML in Bezug auf eine Webseite?</div><div class="a">Gerüst mit Tags in spitzen Klammern</div></div><div class="mini-card"><div class="q">Wie prüft man Code am besten mit KI?</div><div class="a">Jede Zeile einzeln erklären lassen</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg" alt="Original-Thumbnail Modul 09: KI-Verordnung" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg" alt="Mindmap als SVG, Modul 09: KI-Verordnung" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 9: KI-Verordnung</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was ist bei Hochrisiko-KI-Systemen besonders wichtig?</div><div class="a">Menschliche Kontrolle und Fachleute hinzuziehen</div></div><div class="mini-card"><div class="q">Welcher Fokus hat die KI-Verordnung?</div><div class="a">Systeme und deren Risiko</div></div></div>
-      </div>
-    </article>
-    <article class="tile">
-      <img class="thumb" src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg" alt="Original-Thumbnail Modul 10: Angebot und Umsetzung" loading="lazy">
-      <img class="svg" src="https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg" alt="Mindmap als SVG, Modul 10: Angebot und Umsetzung" loading="lazy">
-      <div class="tile-body">
-        <span class="cat">Videokurs</span>
-        <h2>Modul 10: Angebot und Umsetzung</h2>
-        <div class="cards"><div class="mini-card"><div class="q">Was ist der erste Schritt bei der KI-Wertschöpfung?</div><div class="a">Ärgernis beim Kunden konkret reduzieren</div></div><div class="mini-card"><div class="q">Wie validiert man ein KI-Problem?</div><div class="a">5 Kundengespräche ohne Idee zu verkaufen</div></div></div>
-      </div>
-    </article>
+    <button class="tile" data-modul="01" aria-label="Modul 1: KI-Grundlagen – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg" alt="Modul 1: KI-Grundlagen" loading="lazy">
+    </button>
+    <button class="tile" data-modul="02" aria-label="Modul 2: Gute Aufträge – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg" alt="Modul 2: Gute Aufträge" loading="lazy">
+    </button>
+    <button class="tile" data-modul="03" aria-label="Modul 3: KI im Büro – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg" alt="Modul 3: KI im Büro" loading="lazy">
+    </button>
+    <button class="tile" data-modul="04" aria-label="Modul 4: Excel und Daten – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg" alt="Modul 4: Excel und Daten" loading="lazy">
+    </button>
+    <button class="tile" data-modul="05" aria-label="Modul 5: Content und Social Media – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg" alt="Modul 5: Content und Social Media" loading="lazy">
+    </button>
+    <button class="tile" data-modul="06" aria-label="Modul 6: Anwendungsfälle – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg" alt="Modul 6: Anwendungsfälle" loading="lazy">
+    </button>
+    <button class="tile" data-modul="07" aria-label="Modul 7: Skills und Agenten – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg" alt="Modul 7: Skills und Agenten" loading="lazy">
+    </button>
+    <button class="tile" data-modul="08" aria-label="Modul 8: Coding mit KI – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg" alt="Modul 8: Coding mit KI" loading="lazy">
+    </button>
+    <button class="tile" data-modul="09" aria-label="Modul 9: KI-Verordnung – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg" alt="Modul 9: KI-Verordnung" loading="lazy">
+    </button>
+    <button class="tile" data-modul="10" aria-label="Modul 10: Angebot und Umsetzung – Mind Map oder Karteikarten wählen">
+      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg" alt="Modul 10: Angebot und Umsetzung" loading="lazy">
+    </button>
   </div>
   <footer><a href="https://babybounce500.github.io/ki-kurs-plattform/">Zurück zum KI-Kurs</a></footer>
 </main>
 
-<div id="slideshow" role="dialog" aria-modal="true" aria-label="Diashow Mind Maps">
-  <button id="ss-close" aria-label="Diashow schliessen">×</button>
-  <button id="ss-prev" class="ss-btn" aria-label="Vorherige Folie">‹</button>
-  <img id="ss-img" src="" alt="">
-  <div id="ss-title"></div>
-  <div id="ss-counter"></div>
-  <button id="ss-next" class="ss-btn" aria-label="Naechste Folie">›</button>
-  <div class="ss-hint">Pfeiltasten blättern · Esc beendet · Wischen auf Mobil</div>
+<div id="chooser" class="overlay" role="dialog" aria-modal="true" aria-label="Ansicht wählen">
+  <button id="ch-close" aria-label="Schliessen">×</button>
+  <div class="chooser-box">
+    <h2 id="ch-title"></h2>
+    <div class="ch-actions">
+      <button id="ch-mm">Mind Map</button>
+      <button id="ch-karten">Karteikarten</button>
+    </div>
+  </div>
+</div>
+
+<div id="viewer" class="overlay" role="dialog" aria-modal="true" aria-label="Mind Maps und Karteikarten">
+  <button id="v-close" aria-label="Schliessen">×</button>
+  <button id="v-prev" class="v-btn" aria-label="Zurueck">‹</button>
+  <div id="v-scroll"><div id="v-content"></div></div>
+  <button id="v-next" class="v-btn" aria-label="Weiter">›</button>
+  <div id="v-counter"></div>
 </div>
 
 <script>
-const SLIDES = [{"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg", "title": "Modul 1: KI-Grundlagen"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg", "title": "Modul 2: Gute Aufträge"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg", "title": "Modul 3: KI im Büro"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg", "title": "Modul 4: Excel und Daten"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg", "title": "Modul 5: Content und Social Media"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg", "title": "Modul 6: Anwendungsfälle"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg", "title": "Modul 7: Skills und Agenten"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg", "title": "Modul 8: Coding mit KI"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg", "title": "Modul 9: KI-Verordnung"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg", "title": "Modul 10: Angebot und Umsetzung"}];
-const ss = document.getElementById('slideshow');
-const ssImg = document.getElementById('ss-img');
-const ssTitle = document.getElementById('ss-title');
-const ssCounter = document.getElementById('ss-counter');
-let ssIndex = 0;
-function ssShow(i){
-  if(!SLIDES.length)return;
-  ssIndex = (i + SLIDES.length) % SLIDES.length;
-  const s = SLIDES[ssIndex];
-  ssImg.src = s.img; ssImg.alt = s.title;
-  ssTitle.textContent = s.title;
-  ssCounter.textContent = (ssIndex + 1) + ' / ' + SLIDES.length;
-}
-function ssOpen(i){ ssIndex = i; ssShow(i); ss.classList.add('open'); }
-function ssClose(){ ss.classList.remove('open'); }
-document.getElementById('slide-start').addEventListener('click', ()=>ssOpen(0));
-document.getElementById('ss-close').addEventListener('click', ssClose);
-document.getElementById('ss-prev').addEventListener('click', ()=>ssShow(ssIndex-1));
-document.getElementById('ss-next').addEventListener('click', ()=>ssShow(ssIndex+1));
-document.addEventListener('keydown', e=>{
-  if(!ss.classList.contains('open'))return;
-  if(e.key==='ArrowRight')ssShow(ssIndex+1);
-  else if(e.key==='ArrowLeft')ssShow(ssIndex-1);
-  else if(e.key==='Escape')ssClose();
+const MODULES = [{"nn": "01", "num": 1, "title": "KI-Grundlagen", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg", "karten": [{"front": "Was sind KI-Assistenten?", "back": "Programme mit Musterlernen aus Beispielen"}, {"front": "Wie antworten KI-Assistenten typisch?", "back": "Schnell & sprachlich stark wie ein Praktikant"}, {"front": "Warum machen KI-Assistenten Fehler?", "back": "Weil sie Muster lernen und nicht Betriebswissen haben"}, {"front": "Wie behandelt man einen KI-Assistenten richtig?", "back": "Anleiten & Ergebnis prüfen"}, {"front": "Erster Schritt zur Nutzung eines KI-Assistenten?", "back": "Website-Anbieter registrieren & E-Mail bestätigen"}, {"front": "Worauf bei der Anmeldung achten?", "back": "Richtige Adresse & Authentizität prüfen"}, {"front": "Wie sichert man das Konto?", "back": "Passwort & 2FA aktivieren"}, {"front": "Welche Adresse für berufliche Nutzung?", "back": "Arbeitsadresse des Betriebs nutzen"}, {"front": "Wie schreibt man einen guten KI-Auftrag?", "back": "Klarheit, Kontext, Struktur, Test"}, {"front": "Was bedeutet 'Klarheit' im Auftrag?", "back": "Ziel in einem Satz formulieren"}, {"front": "Was gehört zum 'Kontext' im Auftrag?", "back": "Rolle, Empfänger, Vorwissen angeben"}, {"front": "Wie prüft man KI-Ergebnisse?", "back": "Fakten, Quellen, Sinn & Folgen beachten"}, {"front": "Was prüft man bei Fakten?", "back": "Namen, Zahlen, Daten einzeln kontrollieren"}, {"front": "Wann prüft man Quellen?", "back": "Jeden Link öffnen & Inhalt vergleichen"}, {"front": "Was bedeutet 'Daten-Ampel'?", "back": "Grün, Gelb, Rot für Datennutzung"}]}, {"nn": "02", "num": 2, "title": "Gute Aufträge", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg", "karten": [{"front": "Was macht einen guten KI-Auftrag aus?", "back": "Ziel, Kontext und Form klar definieren"}, {"front": "Wie steuert man die Antwortlänge der KI?", "back": "Mit Worten wie 'höchstens acht Sätze' im Chat"}, {"front": "Wann fragt man nach fehlenden Infos?", "back": "Bei kniffligen Aufgaben vor Start"}, {"front": "Was gehört in den Hintergrund eines Auftrags?", "back": "Wer du bist und für wen das Ergebnis ist"}, {"front": "Wofür dient ein Beispiel im Auftrag?", "back": "Trifft den gewünschten Ton"}, {"front": "Warum ist ein Ziel pro Auftrag wichtig?", "back": "Klarheit für KI und Ergebnis"}, {"front": "Wie beschreibt man den Ton der KI?", "back": "Mit einem Bild, z. B. wie ein eingespieltes Team"}, {"front": "Wann nutzt man eine Tabelle?", "back": "Zum Vergleichen von Daten"}, {"front": "Wie geht man bei langen Texten vor?", "back": "Erst Überblick, dann Gliederung, dann Abschnitt"}, {"front": "Wann liest man die genaue Textpassage?", "back": "Bei Verträgen oder kritischen Dokumenten"}, {"front": "Was ist der erste Schritt bei der Verbesserung?", "back": "Fragen, lesen, gezielt ändern, nochmal prüfen"}, {"front": "Warum hilft 'Mach das besser' nicht?", "back": "Zu vage – konkrete Fehler benennen"}, {"front": "Was gehört in die Vorlage nach jedem Einsatz?", "back": "Handgeänderte Inhalte übernehmen"}, {"front": "Wo prüft man Zahlen und Namen?", "back": "An der Quelle, nicht beim selben Modell"}, {"front": "Wofür dient eine Struktur im Auftrag?", "back": "Nummerierte Punkte oder Zwischenüberschriften"}]}, {"nn": "03", "num": 3, "title": "KI im Büro", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg", "karten": [{"front": "Was darf KI im Büro NICHT übernehmen?", "back": "Entscheidungen, Kundenbeziehungen, Verantwortung"}, {"front": "Wie vermeidet man KI-Fehler im Postfach?", "back": "Strichliste für Wiederholungen führen"}, {"front": "Wie standardisiert man Antworten auf verärgerte Anfragen?", "back": "Entschuldigung ohne Ausreden, zwei Termine, max. sechs Sätze"}, {"front": "Was muss bei Vertragsprüfung durch KI beachtet werden?", "back": "Originalangaben prüfen, Bewertung durch Fachperson"}, {"front": "Warum zurückübersetzen lassen?", "back": "Grobe Missverständnisse erkennen"}, {"front": "Wie macht man Scans durchsuchbar?", "back": "Scans durchsuchbar machen"}, {"front": "Welche Gefahr besteht bei CSV-Dateien?", "back": "Umlaute verrutschen, führende Nullen verschwinden"}, {"front": "Wie prüft man KI-generierte Berichte?", "back": "Betrifft-Bezug prüfen, Ausnahmen anfordern"}, {"front": "Welche Gliederung sollte für Berichte genutzt werden?", "back": "Feste Gliederung, nichts dazuerfinden"}, {"front": "Wie vermeidet man Fehler bei Postleitzahlen in CSV?", "back": "Führende Nullen prüfen"}, {"front": "Was muss bei Übersetzungen mit KI beachtet werden?", "back": "Kundensprache nutzen, Fachwörterbuch mitgeben"}, {"front": "Wie prüft man KI-generierte Vertragsinhalte?", "back": "Fristen/Pflichten extrahieren, Paragrafenangaben nutzen"}, {"front": "Warum sollte man Musterverträge üben?", "back": "Prüfwerkzeug für Paragrafenangaben"}, {"front": "Welche drei Berichtsausgaben sind üblich?", "back": "Chefin, Team, Ablage"}, {"front": "Wie fotografiert man Dokumente richtig?", "back": "Blatt flach, Licht von der Seite, ganzes Blatt im Bild"}]}, {"nn": "04", "num": 4, "title": "Excel und Daten", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg", "karten": [{"front": "Drei Schritte jeder Datenauswertung?", "back": "Daten holen, säubern, befragen"}, {"front": "Wo entstehen die meisten Fehler?", "back": "Im Säuberungsschritt"}, {"front": "Wichtigster Grundsatz bei Spalten?", "back": "Jede Spalte hat eine Bedeutung"}, {"front": "Wichtigste Grundformeln in Excel?", "back": "SUMME, MITTELWERT, WENN"}, {"front": "Tastenkombi für Tabelle aus Liste?", "back": "Strg + T"}, {"front": "Zweck der Datenüberprüfung?", "back": "Nur feste Werte zulassen"}, {"front": "Power Query: Original bleibt...?", "back": "Unverändert"}, {"front": "Power Query: Was passiert bei Strukturänderung?", "back": "Fehler wird gemeldet"}, {"front": "Beste Methode für schnellen Überblick?", "back": "Pivot-Tabellen"}, {"front": "Diagrammtyp für Anteile?", "back": "Kreisdiagramm"}, {"front": "Diagrammtyp für Entwicklung?", "back": "Liniendiagramm"}, {"front": "Wichtigster Grundsatz bei Diagrammachsen?", "back": "Achsen bei null beginnen"}, {"front": "Zielwertsuche: Was wird berechnet?", "back": "Rückwärts: Stundensatz für Ziel"}, {"front": "Szenario-Manager: Wofür nutzen?", "back": "Varianten vergleichen"}, {"front": "KI in Excel: Wichtigster Sicherheitshinweis?", "back": "Keine echten Kundendaten hochladen"}]}, {"nn": "05", "num": 5, "title": "Content und Social Media", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg", "karten": [{"front": "Wo findet man Content-Ideen?", "back": "Alltagsmomente, Kundenfragen, Erfolgsmomente notieren"}, {"front": "Wie viele Hauptkanäle wählen?", "back": "Ein Hauptkanal, höchstens ein zweiter"}, {"front": "Was ist wichtiger als Hochglanz?", "back": "Authentizität (z. B. Handyvideo)"}, {"front": "Wie viele feste Beiträge pro Woche?", "back": "Zwei feste Tage statt sechs Beiträge"}, {"front": "Was prüft man vor dem Posten?", "back": "Rechte, Einwilligungen, Impressum"}, {"front": "Wie testet man Beitragsqualität?", "back": "Laut vorlesen und Scroll-Stopp prüfen"}, {"front": "Welche drei ersten Sätze fordern?", "back": "Frage, Tatsache, typischer Fehler"}, {"front": "Welche Bilder bevorzugen?", "back": "Echte Fotos (Arbeit, Team, Referenzen)"}, {"front": "Wie oft analysiert man Statistiken?", "back": "Monatlich drei Zahlen: gesehen, reagiert, gemeldet"}, {"front": "Was kennzeichnet man bei KI-Inhalten?", "back": "KI-Erzeugtes als solches markieren"}, {"front": "Wie strukturiert man Geschichten?", "back": "Jemand, Problem, Lösung, Mitnahme"}, {"front": "Welche Kanäle wählt man?", "back": "Kundenbefragung: wo informieren sie sich?"}, {"front": "Was prüft man bei Bildern?", "back": "Hände, Schrift, Logos, Einwilligungen"}, {"front": "Wie plant man Beiträge?", "back": "Einmal im Monat Entwürfe sammeln lassen"}, {"front": "Was fragt man Neukunden?", "back": "Wie sind Sie auf uns gekommen?"}]}, {"nn": "06", "num": 6, "title": "Anwendungsfälle", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg", "karten": [{"front": "Was misst man vor Pilotstart?", "back": "Zehn echte Vorgänge stoppen"}, {"front": "Wann ist ein Vorgang Kandidat?", "back": "Täglich wiederkehrend mit gleichen Schritten"}, {"front": "Drei Spalten der Landkarte?", "back": "Kommt rein, wird bearbeitet, geht raus"}, {"front": "Wo sitzen Zeitfresser?", "back": "An Übergängen zwischen Spalten"}, {"front": "Branchenidee für Handwerk?", "back": "Sprachnotiz wird Gesprächsnotiz + Angebot"}, {"front": "Branchenidee für Handel?", "back": "Shop-Suchen ohne Treffer = Marktforschung"}, {"front": "Prüffilter: Wann lohnt sich KI?", "back": "Ablauf erklärt, einfache Regel reicht nicht"}, {"front": "Pilot-Dauer und Teamgröße?", "back": "4 Wochen, kleines Team"}, {"front": "Pilot-Ende: Drei Optionen?", "back": "Ausbauen, ändern oder beenden"}, {"front": "Wann 'Nein' zu KI sagen?", "back": "Schwere Fehler ohne Prüfmöglichkeit"}, {"front": "Was ist kein Pilot-Ende?", "back": "Niederlage"}, {"front": "Voraussetzung für Pilot?", "back": "Menschliche Freigabe Pflicht"}, {"front": "Prüffilter: Wann oft vorkommend?", "back": "Anzahl pro Woche notieren"}, {"front": "Prüffilter: Wer prüft?", "back": "Name, keine Abteilung"}, {"front": "Warum Ausgangswert messen?", "back": "Erfolgsmeldung ohne Gefühl"}]}, {"nn": "07", "num": 7, "title": "Skills und Agenten", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg", "karten": [{"front": "Was ist ein Skill?", "back": "Anleitung für genau eine Aufgabe"}, {"front": "Warum Skills statt allgemeiner Assistent?", "back": "Kennt deinen Betrieb nicht"}, {"front": "Bestandteile eines Skills", "back": "Zweck, Anleitung, Prüfung"}, {"front": "Was steht in der Kopfzeile eines Skills?", "back": "Name und Trigger-Bedingung"}, {"front": "Warum Testfälle aufheben?", "back": "Aus Hoffnung wird Wissen"}, {"front": "Drei Testfall-Arten", "back": "Normal, Lücke, Störfall"}, {"front": "Was ist ein Störfall-Test?", "back": "Fremder Befehl muss ignoriert werden"}, {"front": "Unterschied Assistent vs Agent", "back": "Assistent antwortet, Agent entscheidet"}, {"front": "Was ist ein Ablauf?", "back": "Vorgegebene Schritte, leicht prüfbar"}, {"front": "Wann ist ein Agent gefährlich?", "back": "Bei unklaren Grenzen"}, {"front": "Sicherheitsregel für Zugriff", "back": "So viel wie nötig, Nur-Lesen zuerst"}, {"front": "Was ist Prompt Injection?", "back": "Fremde Inhalte als Daten behandeln"}, {"front": "Wann muss man Freigabe geben?", "back": "Bei Schreiben, Senden, Löschen, Bezahlen"}, {"front": "Was tun bei schwankenden Ergebnissen?", "back": "Fehlende Modell-Infos suchen"}, {"front": "Was ist der stille Ausfall?", "back": "Fehler ohne Meldung"}]}, {"nn": "08", "num": 8, "title": "Coding mit KI", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg", "karten": [{"front": "Was ist HTML in Bezug auf eine Webseite?", "back": "Gerüst mit Tags in spitzen Klammern"}, {"front": "Wie prüft man Code am besten mit KI?", "back": "Jede Zeile einzeln erklären lassen"}, {"front": "Welche Datei ist die Startseite einer Webseite?", "back": "index.html"}, {"front": "Wie aktiviert man GitHub Pages?", "back": "In Einstellungen unter Pages"}, {"front": "Warum sollte man öffentliche Repos vorsichtig behandeln?", "back": "Öffentlich heißt wirklich öffentlich"}, {"front": "Welche Rolle hat CSS bei einer Webseite?", "back": "Definiert das Aussehen"}, {"front": "Worauf muss man bei Farbwahl achten?", "back": "Ausreichender Kontrast"}, {"front": "Warum sollte man eine Seite zuerst auf dem Handy testen?", "back": "Responsive Design prüfen"}, {"front": "Wie testet man die Bedienbarkeit mit Tastatur?", "back": "Menü-Knopf per Tastatur bedienbar machen"}, {"front": "Wo findet man Fehlermeldungen im Browser?", "back": "Konsole in Entwicklerwerkzeugen (F12)"}, {"front": "Wie repariert man Code abschnittsweise?", "back": "Nur Einstieg ändern, Rest bleibt"}, {"front": "Wofür steht 2FA bei GitHub?", "back": "Zwei-Faktor-Anmeldung für Sicherheit"}, {"front": "Was ist eine API?", "back": "Schnittstelle für Programmkommunikation"}, {"front": "Warum sollte man API-Schlüssel nicht im Browser-Code einbinden?", "back": "Schlüssel wie Kreditkarte, unsicher"}, {"front": "Was gehört in eine professionelle Webseite?", "back": "Impressum und Datenschutzerklärung"}]}, {"nn": "09", "num": 9, "title": "KI-Verordnung", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg", "karten": [{"front": "Was ist bei Hochrisiko-KI-Systemen besonders wichtig?", "back": "Menschliche Kontrolle und Fachleute hinzuziehen"}, {"front": "Welcher Fokus hat die KI-Verordnung?", "back": "Systeme und deren Risiko"}, {"front": "Welcher Fokus hat die DSGVO?", "back": "Personenbezogene Daten"}, {"front": "Nenne drei personenbezogene Daten.", "back": "Name, Adresse, Beruf"}, {"front": "Welche drei Grundsätze gelten für KI-Systeme?", "back": "Zweck, Sparsamkeit, Sicherheit"}, {"front": "Was muss bei der Transparenz gegenüber Nutzern beachtet werden?", "back": "KI-Kennzeichnung und Offenlegung"}, {"front": "Wann müssen KI-Texte für die Öffentlichkeit gekennzeichnet werden?", "back": "Immer, außer bei menschlicher Verantwortung"}, {"front": "Wie oft muss die Werkzeugliste geprüft werden?", "back": "Alle drei Monate"}, {"front": "Was gehört in die KI-Richtlinie auf einer Seite?", "back": "Erlaubt, verboten, zuständig"}, {"front": "Was ist bei automatischen Entscheidungen zu tun?", "back": "Menschliche Kontrolle sicherstellen"}, {"front": "Welche Daten gehören ins Firmenkonto?", "back": "Firmendaten"}, {"front": "Was ist der Zweck der Auftragsverarbeitung?", "back": "Rechtliche Absicherung bei Datenverarbeitung"}, {"front": "Wann ist die Transparenzpflicht besonders relevant?", "back": "Bei begrenztem Risiko"}, {"front": "Was passiert bei Verstößen gegen die KI-Verordnung?", "back": "Schnelles Melden wird gelobt"}, {"front": "Welche Daten sind besonders schützenswert?", "back": "Gesundheitsdaten, Daten von Kindern"}]}, {"nn": "10", "num": 10, "title": "Angebot und Umsetzung", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg", "karten": [{"front": "Was ist der erste Schritt bei der KI-Wertschöpfung?", "back": "Ärgernis beim Kunden konkret reduzieren"}, {"front": "Wie validiert man ein KI-Problem?", "back": "5 Kundengespräche ohne Idee zu verkaufen"}, {"front": "Welche vier Ertragswege gibt es?", "back": "Dienstleistung, Abo, Lizenz, geteilte Erlöse"}, {"front": "Welche drei Träger entscheiden über Tragfähigkeit?", "back": "Funktionieren, Bedienbarkeit, Pflege"}, {"front": "Was ist das schwächste Glied bei Trägern?", "back": "Entscheidend für Machbarkeit"}, {"front": "Wie wächst man mit KI umsichtig?", "back": "Stufenweise: Bereich → Kundengruppe → Standort"}, {"front": "Welche Werkzeuggruppen für KI nutzen?", "back": "Assistenten, Bildgeneratoren, Texterkennung"}, {"front": "Wie prüft man Schnittstellenkosten?", "back": "Gebühren vs. Einnahmen pro Vorgang"}, {"front": "Wann ist es kein Geschäft, sondern Arbeit?", "back": "Kosten und Erlös liegen nah beieinander"}, {"front": "Welche Rechtsgrundlage für Chatbots?", "back": "Einwilligung und klarer Hinweis nötig"}, {"front": "Wie testet man KI-Marketing?", "back": "Nur eine Variable pro Test, Erfolgskriterium vorher"}, {"front": "Was misst man besser als Klicks?", "back": "Anfragen"}, {"front": "Welcher Startpunkt für KI-Umsetzung?", "back": "Häufigstes Kundenärgernis"}, {"front": "Wie wählt man das richtige Werkzeug?", "back": "Nach eigenem Engpass, nicht Bekanntheit"}, {"front": "Wie lange dauert die KI-Umsetzung?", "back": "Vier Wochen mit definierten Schritten"}]}];
+const chooser = document.getElementById('chooser');
+const viewer = document.getElementById('viewer');
+const vContent = document.getElementById('v-content');
+const vCounter = document.getElementById('v-counter');
+let currentModule = null, mode = null, modIndex = 0, cardIndex = 0;
+
+document.querySelectorAll('.tile').forEach(btn=>{
+  btn.addEventListener('click', ()=>{
+    currentModule = MODULES.find(m=>m.nn===btn.dataset.modul);
+    document.getElementById('ch-title').textContent = 'Modul ' + currentModule.num + ': ' + currentModule.title;
+    chooser.classList.add('open');
+  });
 });
-let ssTouchX = null;
-ss.addEventListener('touchstart', e=>{ ssTouchX = e.changedTouches[0].clientX; }, {passive:true});
-ss.addEventListener('touchend', e=>{
-  if(ssTouchX===null)return;
-  const dx = e.changedTouches[0].clientX - ssTouchX;
-  if(Math.abs(dx)>50)ssShow(ssIndex + (dx<0?1:-1));
-  ssTouchX = null;
+document.getElementById('ch-close').addEventListener('click', ()=>chooser.classList.remove('open'));
+document.getElementById('ch-mm').addEventListener('click', ()=>startViewer('mindmap'));
+document.getElementById('ch-karten').addEventListener('click', ()=>startViewer('karten'));
+document.getElementById('v-close').addEventListener('click', ()=>viewer.classList.remove('open'));
+
+function startViewer(m){
+  mode = m;
+  modIndex = MODULES.indexOf(currentModule);
+  cardIndex = 0;
+  chooser.classList.remove('open');
+  viewer.classList.add('open');
+  renderViewer();
+}
+function renderViewer(){
+  const m = MODULES[modIndex];
+  vContent.innerHTML = '';
+  if(mode==='mindmap'){
+    const img = document.createElement('img');
+    img.src = m.svg; img.alt = 'Mind Map Modul ' + m.num + ': ' + m.title;
+    vContent.appendChild(img);
+    vCounter.textContent = 'Modul ' + m.num + ': ' + m.title + ' · ' + (modIndex+1) + ' / ' + MODULES.length;
+  }else{
+    const k = m.karten[cardIndex];
+    const box = document.createElement('div');
+    box.className = 'card-slide';
+    const mod = document.createElement('div'); mod.className='cs-mod'; mod.textContent='Modul '+m.num+': '+m.title;
+    const q = document.createElement('div'); q.className='cs-q'; q.textContent=k.front;
+    const a = document.createElement('div'); a.className='cs-a'; a.textContent=k.back;
+    const c = document.createElement('div'); c.className='cs-count'; c.textContent='Karte '+(cardIndex+1)+' / '+m.karten.length;
+    box.appendChild(mod); box.appendChild(q); box.appendChild(a); box.appendChild(c);
+    vContent.appendChild(box);
+    vCounter.textContent = 'Modul ' + (modIndex+1) + ' / ' + MODULES.length;
+  }
+  document.getElementById('v-scroll').scrollTop = 0;
+  document.getElementById('v-scroll').scrollLeft = 0;
+}
+function nextSlide(){
+  const m = MODULES[modIndex];
+  if(mode==='mindmap'){ modIndex=(modIndex+1)%MODULES.length; }
+  else if(cardIndex < m.karten.length-1){ cardIndex++; }
+  else { modIndex=(modIndex+1)%MODULES.length; cardIndex=0; }
+  renderViewer();
+}
+function prevSlide(){
+  const m = MODULES[modIndex];
+  if(mode==='mindmap'){ modIndex=(modIndex-1+MODULES.length)%MODULES.length; }
+  else if(cardIndex>0){ cardIndex--; }
+  else { modIndex=(modIndex-1+MODULES.length)%MODULES.length; cardIndex=MODULES[modIndex].karten.length-1; }
+  renderViewer();
+}
+document.getElementById('v-next').addEventListener('click', nextSlide);
+document.getElementById('v-prev').addEventListener('click', prevSlide);
+document.addEventListener('keydown', e=>{
+  if(viewer.classList.contains('open')){
+    if(e.key==='ArrowRight')nextSlide();
+    else if(e.key==='ArrowLeft')prevSlide();
+    else if(e.key==='Escape')viewer.classList.remove('open');
+  }else if(chooser.classList.contains('open') && e.key==='Escape'){
+    chooser.classList.remove('open');
+  }
+});
+let touchX = null;
+viewer.addEventListener('touchstart', e=>{ touchX=e.changedTouches[0].clientX; }, {passive:true});
+viewer.addEventListener('touchend', e=>{
+  if(touchX===null)return;
+  const dx=e.changedTouches[0].clientX-touchX;
+  if(Math.abs(dx)>50){ dx<0?nextSlide():prevSlide(); }
+  touchX=null;
 }, {passive:true});
 </script>
 </body>
