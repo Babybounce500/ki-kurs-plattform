@@ -1470,8 +1470,14 @@ body.wrap-code .msg-md pre,body.wrap-code .msg-md pre code,body.wrap-code .code-
       switch (name) {
         case 'list_files': return toolList(input);
         case 'read_file': return toolRead(input);
-        case 'write_file':
-          return await guardedWrite(input.path, input.content);
+        case 'write_file': {
+          const wp = normalizePath(input.path), ex = fsFiles.get(wp);
+          if (ex && !ex.isImage && String(ex.content || '').trim() && !READ_SEEN.has(wp) && String(ex.content) !== String(input.content))
+            return { ok: false, error: '"' + wp + '" existiert bereits mit Inhalt und wurde in diesem Chat noch nicht gelesen. Nichts wurde überschrieben. Lies die Datei zuerst mit read_file und ändere sie gezielt mit edit_file, oder wähle einen anderen Pfad (z. B. einen neuen Unterordner).' };
+          const wr = await guardedWrite(input.path, input.content);
+          if (wr && wr.ok) READ_SEEN.add(wp);
+          return wr;
+        }
         case 'edit_file': return await toolEdit(input);
         case 'rename_path': return await toolRename(input);
         case 'search_files': return toolSearch(input);
@@ -2294,10 +2300,12 @@ body.wrap-code .msg-md pre,body.wrap-code .msg-md pre code,body.wrap-code .code-
     if (entries.length > CAP) lines.push('… ' + (entries.length - CAP) + ' weitere Einträge');
     return { ok: true, result: lines.join('\n') };
   }
+  const READ_SEEN = new Set(); // Pfade, die die KI in diesem Chat gelesen oder selbst geschrieben hat
   function toolRead(input) {
     const p = normalizePath(input.path); const f = fsFiles.get(p);
     if (!f) return { ok: false, error: 'Datei nicht gefunden: ' + input.path };
     if (f.isImage) return { ok: false, error: 'Binärdatei (Bild), kann nicht als Text gelesen werden.' };
+    READ_SEEN.add(p);
     const lines = f.content.split('\n'); const total = lines.length;
     const s = input.start_line != null ? Math.max(1, parseInt(input.start_line, 10) || 1) : null;
     const e = input.end_line != null ? Math.min(total, parseInt(input.end_line, 10) || total) : null;
