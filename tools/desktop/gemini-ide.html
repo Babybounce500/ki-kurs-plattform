@@ -355,6 +355,29 @@ html.m-mob .tab-bar{touch-action:pan-x}
 @keyframes micpulse{50%{opacity:.6}}
 .mic-hint{font-size:.72rem;padding:.2rem .6rem;opacity:.9}
 #chatMic[hidden],.mic-hint[hidden]{display:none!important}
+
+/* ---- Voll-Breite Chat, Umbruch-Schalter, Chat-Verwaltung ---- */
+#pane-chat .n-chat-messages{max-width:none!important;padding-inline:clamp(10px,2.5vw,40px)}
+#pane-chat .n-chat-inputbar{max-width:none}
+.n-msg-row .n-bubble{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.msg-md pre,.code-block-wrap pre{max-width:100%}
+body.wrap-code .msg-md pre,body.wrap-code .msg-md pre code,body.wrap-code .code-block-wrap pre,body.wrap-code .code-block-wrap pre code{white-space:pre-wrap!important;overflow-wrap:anywhere;word-break:break-word;overflow-x:hidden}
+.chat-tools{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;padding:.3rem .6rem;border-bottom:1px solid var(--border);flex:0 0 auto}
+.chat-tools .n-btn{font-size:.78rem;padding:.2rem .6rem;white-space:nowrap}
+.chat-tools .ct-grow{flex:1}
+.chat-tools .n-btn[aria-pressed="true"]{outline:2px solid var(--accent,#ff7000);outline-offset:-2px}
+.ct-ov{position:fixed;inset:0;z-index:2500;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;padding:12px}
+.ct-box{background:var(--surface,#fff);color:var(--text,#111);border:1px solid var(--border,#ccc);border-radius:12px;width:min(560px,100%);max-height:min(80dvh,640px);display:flex;flex-direction:column;overflow:hidden}
+.ct-box h3{margin:0;padding:.8rem 1rem;font-size:1rem;border-bottom:1px solid var(--border,#ccc)}
+.ct-list{overflow:auto;padding:.5rem;display:flex;flex-direction:column;gap:.4rem}
+.ct-item{display:flex;gap:.5rem;align-items:center;border:1px solid var(--border,#ccc);border-radius:8px;padding:.5rem .6rem}
+.ct-item .ct-t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.85rem}
+.ct-item small{opacity:.7;display:block}
+.ct-foot{padding:.6rem 1rem;border-top:1px solid var(--border,#ccc);text-align:right}
+#pane-chat .n-msg-row{max-width:none!important;margin-inline:0!important;width:100%}
+#pane-chat .n-msg-row.n-msg-user .n-bubble{max-width:min(100%,80ch)}
+@media (max-width:480px){#pane-chat .n-msg-row>.n-avatar{display:none}.chat-tools .ct-grow{display:none}.chat-tools #ctWrap{flex:0 0 auto}.tool-step{word-break:break-all}}
+@media (max-width:600px){.chat-tools .n-btn{flex:1 1 auto;min-height:40px}}
 </style>
 </head>
 <body>
@@ -409,6 +432,7 @@ html.m-mob .tab-bar{touch-action:pan-x}
         <div class="tab-content" id="tabContent">
           <div class="tab-pane active" id="pane-chat">
             <div class="n-chat" style="height:100%;">
+              <div class="chat-tools" id="chatTools"><button class="n-btn n-btn-sm n-btn-secondary" id="ctNew" title="Aktuellen Chat sichern und einen neuen starten">＋ Neuer Chat</button><button class="n-btn n-btn-sm n-btn-secondary" id="ctSave" title="Chat als Markdown-Datei herunterladen">💾 Chat speichern</button><button class="n-btn n-btn-sm n-btn-secondary" id="ctList" title="Gespeicherte Chats öffnen">📂 Chats</button><span class="ct-grow"></span><button class="n-btn n-btn-sm n-btn-secondary" id="ctWrap" aria-pressed="false" title="Zeilenumbruch in Code-Blöcken">↩ Umbruch</button></div>
               <div class="n-chat-messages" id="msgList">
                 <div class="n-msg-row n-msg-assistant">
                   <div class="n-avatar">AI</div>
@@ -2109,6 +2133,88 @@ html.m-mob .tab-bar{touch-action:pan-x}
     container.appendChild(sp); container.appendChild(document.createTextNode(' ' + label));
   }
 
+
+  /* ---- Chat-Verwaltung: neuer Chat / speichern / gespeicherte Chats / Zeilenumbruch ---- */
+  const CHAT_KEY = 'geminiide-saved-chats';
+  function chatTitle(h) { const u = h.find((m) => m.role === 'user' && typeof m.content === 'string'); return (u ? u.content : 'Chat').replace(/\s+/g, ' ').slice(0, 60); }
+  function chatToMd(h) {
+    const out = ['# Chat-Export', '', '_' + new Date().toLocaleString('de-DE') + '_', ''];
+    h.forEach((m) => {
+      if (m.role === 'user') { if (typeof m.content === 'string') out.push('## Du', '', m.content, ''); return; }
+      const bl = Array.isArray(m.content) ? m.content : [{ type: 'text', text: m.content }];
+      bl.forEach((b) => {
+        if (b.type === 'text' && b.text) out.push('## KI', '', b.text, '');
+        else if (b.type === 'tool_use') out.push('> 🔧 ' + b.name + (b.input && b.input.path ? ' `' + b.input.path + '`' : ''), '');
+      });
+    });
+    return out.join('\n');
+  }
+  function slimHistory(h) {
+    return JSON.parse(JSON.stringify(h), (k, v) => (k === 'content' && typeof v === 'string' && v.length > 1500) ? v.slice(0, 1500) + '\n[… gekürzt]' : v);
+  }
+  function hasUserTurn() { return history.some((m) => m.role === 'user' && typeof m.content === 'string'); }
+  async function archiveChat() {
+    if (!hasUserTurn()) return false;
+    let list = []; try { list = (await idbKeyval.get(CHAT_KEY)) || []; } catch (_) {}
+    list.unshift({ id: Date.now(), title: chatTitle(history), ts: Date.now(), history: slimHistory(history) });
+    try { await idbKeyval.set(CHAT_KEY, list.slice(0, 30)); } catch (e) { storageFail(e, 'Gespeicherte Chats'); return false; }
+    return true;
+  }
+  function resetChatUI(msg) { history.length = 0; persistHistory(); resetChain(); msgList.innerHTML = ''; addMessage('assistant', msg); }
+  async function openChatsModal() {
+    let list = []; try { list = (await idbKeyval.get(CHAT_KEY)) || []; } catch (_) {}
+    const ov = document.createElement('div'); ov.className = 'ct-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-modal', 'true');
+    const box = document.createElement('div'); box.className = 'ct-box'; ov.appendChild(box);
+    const h3 = document.createElement('h3'); h3.textContent = 'Gespeicherte Chats'; box.appendChild(h3);
+    const ul = document.createElement('div'); ul.className = 'ct-list'; box.appendChild(ul);
+    const close = () => ov.remove();
+    function draw() {
+      ul.innerHTML = '';
+      if (!list.length) { const e = document.createElement('div'); e.style.cssText = 'padding:1rem;opacity:.7'; e.textContent = 'Noch keine gespeicherten Chats. „＋ Neuer Chat“ sichert den aktuellen Chat automatisch.'; ul.appendChild(e); return; }
+      list.forEach((c) => {
+        const row = document.createElement('div'); row.className = 'ct-item';
+        const t = document.createElement('div'); t.className = 'ct-t'; t.textContent = c.title; const s = document.createElement('small'); s.textContent = new Date(c.ts).toLocaleString('de-DE'); t.appendChild(s);
+        const o = document.createElement('button'); o.className = 'n-btn n-btn-sm n-btn-primary'; o.textContent = 'Öffnen';
+        o.addEventListener('click', async () => {
+          if (currentAbort) { flash('Erst Stop drücken'); return; }
+          await archiveChat();
+          history.length = 0; history.push(...JSON.parse(JSON.stringify(c.history))); persistHistory(); resetChain(); msgList.innerHTML = ''; renderHistoryToUI(history); close();
+        });
+        const d = document.createElement('button'); d.className = 'n-btn n-btn-sm n-btn-secondary'; d.textContent = '🗑'; d.setAttribute('aria-label', 'Löschen');
+        d.addEventListener('click', async () => { list = list.filter((x) => x.id !== c.id); try { await idbKeyval.set(CHAT_KEY, list); } catch (_) {} draw(); });
+        row.append(t, o, d); ul.appendChild(row);
+      });
+    }
+    draw();
+    const foot = document.createElement('div'); foot.className = 'ct-foot'; const cb = document.createElement('button'); cb.className = 'n-btn n-btn-secondary'; cb.textContent = 'Schließen'; cb.addEventListener('click', close); foot.appendChild(cb); box.appendChild(foot);
+    ov.addEventListener('click', (e) => { if (e.target === ov) close(); }); document.addEventListener('keydown', function esc(e) { if (e.key === 'Escape') { close(); document.removeEventListener('keydown', esc); } });
+    document.body.appendChild(ov);
+  }
+  function initChatTools() {
+    const $ = (id) => document.getElementById(id);
+    if ($('ctNew')) $('ctNew').addEventListener('click', async () => {
+      if (currentAbort) { flash('Erst Stop drücken'); return; }
+      const saved = await archiveChat();
+      resetChatUI(saved ? 'Neuer Chat. Der alte Chat ist unter „📂 Chats“ gespeichert, der Workspace bleibt unverändert.' : 'Neuer Chat. Der Workspace bleibt unverändert.');
+    });
+    if ($('ctSave')) $('ctSave').addEventListener('click', async () => {
+      if (!hasUserTurn()) { flash('Noch nichts zu speichern'); return; }
+      await archiveChat();
+      const blob = new Blob([chatToMd(history)], { type: 'text/markdown' });
+      const a = document.createElement('a'); const d = new Date(); const p = (n) => String(n).padStart(2, '0');
+      a.href = URL.createObjectURL(blob); a.download = 'chat-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + p(d.getHours()) + p(d.getMinutes()) + '.md';
+      document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+      flash('Chat gespeichert (Download + „📂 Chats“)');
+    });
+    if ($('ctList')) $('ctList').addEventListener('click', openChatsModal);
+    const wr = $('ctWrap');
+    if (wr) {
+      const on = (function () { try { return localStorage.getItem('geminiide-wrap-code') === '1'; } catch (_) { return false; } })();
+      document.body.classList.toggle('wrap-code', on); wr.setAttribute('aria-pressed', String(on));
+      wr.addEventListener('click', () => { const n = !document.body.classList.contains('wrap-code'); document.body.classList.toggle('wrap-code', n); wr.setAttribute('aria-pressed', String(n)); try { localStorage.setItem('geminiide-wrap-code', n ? '1' : '0'); } catch (_) {} });
+    }
+  }
+
   function initFeatures() {
     const ub = document.getElementById('undoBtn'), hb = document.getElementById('histBtn'), sb = document.getElementById('chatStop');
     if (ub) ub.addEventListener('click', () => { const b = latestSnap(); if (b) undoFile(b.path); else flash('Noch keine KI-Änderung'); });
@@ -2126,6 +2232,7 @@ html.m-mob .tab-bar{touch-action:pan-x}
       msgList.innerHTML = ''; addMessage('assistant', 'Chat geleert. Der Workspace bleibt unverändert.');
     });
     loadSnaps();
+    initChatTools();
   }
 
   /* =====================================================================
@@ -2164,10 +2271,16 @@ html.m-mob .tab-bar{touch-action:pan-x}
     if (s !== null || e !== null) {
       const a = s || 1, b = e || total;
       if (a > total) return { ok: false, error: 'start_line ' + a + ' liegt hinter dem Dateiende (' + total + ' Zeilen).' };
-      return { ok: true, result: '[Zeilen ' + a + '-' + b + ' von ' + total + ']\n' + lines.slice(a - 1, b).join('\n') };
+      let chunk = lines.slice(a - 1, b).join('\n'), note = '';
+      if (chunk.length > 12000) { let cut = chunk.lastIndexOf('\n', 12000); if (cut < 6000) cut = 12000; chunk = chunk.slice(0, cut); const n2 = chunk.split('\n').length; note = '\n[… gekürzt: gelesen bis Zeile ' + (a + n2 - 1) + ', weiter mit start_line=' + (a + n2) + ']'; }
+      return { ok: true, result: '[Zeilen ' + a + '-' + b + ' von ' + total + ']\n' + chunk + note };
     }
-    const MAXC = 100000;
-    if (f.content.length > MAXC) return { ok: true, result: f.content.slice(0, MAXC) + '\n[… gekürzt: ' + f.content.length + ' Zeichen, ' + total + ' Zeilen. Nutze start_line/end_line für den Rest.]' };
+    const MAXC = 12000; // Proxy-Limit ~16000 Token pro Anfrage: grosse Dateien nur abschnittsweise lesen
+    if (f.content.length > MAXC) {
+      let cut = f.content.lastIndexOf('\n', MAXC); if (cut < MAXC * 0.5) cut = MAXC;
+      const shown = f.content.slice(0, cut).split('\n').length;
+      return { ok: true, result: f.content.slice(0, cut) + '\n[… gekürzt: ' + f.content.length + ' Zeichen, ' + total + ' Zeilen. Gelesen: Zeilen 1-' + shown + '. Lies weiter mit start_line=' + (shown + 1) + ' und end_line (max. ca. 250 Zeilen pro Aufruf) oder nutze search_files.]' };
+    }
     return { ok: true, result: f.content };
   }
   function toolSearch(input) {
