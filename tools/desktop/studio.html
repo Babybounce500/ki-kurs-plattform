@@ -5342,7 +5342,10 @@ function ahsBundle(html, entry, R) {
     var have = {}; (function wk(n) { if (!n) return; if (n.kind === 'file') have[String(n.path || '').replace(/^\.?\//, '').replace(/^\/+/, '')] = n; (n.children || []).forEach(wk); })(fileTree);
     var PH = /^\s*(?:\/\/|\/\*|#|<\!--|--)\s*(?:\.{3}|…)|(?:\.{3}|…)\s*(?:rest|restlicher|bestehend|unverändert|unchanged|existing|vorhanden|am anfang|nach dem laden|hier einfügen)/im;
     var partial = files.filter(function (f) { var ex = have[f.path]; if (!ex || typeof ex.content !== 'string') return false; return PH.test(f.code) || (ex.content.length > 400 && f.code.length < ex.content.length * 0.4); });
-    if (partial.length) files = files.filter(function (f) { return partial.indexOf(f) < 0; });
+    if (partial.length) {
+      files = files.filter(function (f) { return partial.indexOf(f) < 0; });
+      try { var ci = document.getElementById('chInput'); if (ci && !ci.value) { ci.value = 'Gib ' + partial.map(function (f) { return f.path; }).join(', ') + ' bitte VOLLSTÄNDIG aus (komplette Datei, keine Auszüge oder Platzhalter).'; ci.dispatchEvent(new Event('input', { bubbles: true })); } } catch (e) {}
+    }
     var over = files.filter(function (f) { return have[f.path]; }).map(function (f) { return f.path; });
     if (!files.length) { askConfirm('Die Antwort enthält nur unvollständige Auszüge (Platzhalter wie „// …“ oder viel kürzer als die vorhandene Datei):\n' + partial.map(function (f) { return '⚠ ' + f.path; }).join('\n') + '\n\nZum Schutz wurde nichts überschrieben. Bitte das Modell bitten, die Dateien VOLLSTÄNDIG auszugeben.', 'OK'); return; }
     var msg = files.length + ' Datei(en) im Dateibaum anlegen:\n' + files.map(function (f) { return (have[f.path] ? '↻ ' : '+ ') + f.path; }).join('\n') + (partial.length ? '\n\n⚠ ÜBERSPRUNGEN (unvollständiger Auszug, würde die Datei zerstören):\n' + partial.map(function (f) { return f.path; }).join('\n') : '') + (over.length ? '\n\n' + over.length + ' vorhandene Datei(en) werden überschrieben.' : '');
