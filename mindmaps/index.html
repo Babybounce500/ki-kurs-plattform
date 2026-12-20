@@ -2,188 +2,186 @@
 <html lang="de">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mind Maps – KI-Kurs</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mind Maps &amp; Karteikarten – KI-Kurs</title>
 <style>
-  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem 1rem;}
-  main{max-width:1200px;margin:0 auto;}
-  h1{font-size:1.8rem;}
-  .intro{color:#adb5bd;max-width:75ch;line-height:1.6;}
-  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1.5rem;margin-top:2rem;}
-  .tile{background:none;border:none;padding:0;cursor:pointer;border-radius:12px;}
-  .tile img{width:100%;height:190px;object-fit:cover;display:block;border:1px solid #2a2f38;border-radius:12px;transition:transform .2s,border-color .2s;}
-  .tile:hover img,.tile:focus-visible img{transform:scale(1.02);border-color:#00e0ff;}
-  footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
-  footer a{color:#00e0ff;}
-  .overlay{position:fixed;inset:0;background:rgba(10,12,16,.97);z-index:9999;display:none;}
-  .overlay.open{display:flex;}
-  #chooser{align-items:center;justify-content:center;}
-  .chooser-box{background:#1a1d23;border:1px solid #2a2f38;border-radius:16px;padding:2rem;text-align:center;max-width:90vw;}
-  .chooser-box h2{margin-top:0;font-size:1.3rem;}
-  .ch-actions{display:flex;gap:1rem;justify-content:center;margin-top:1.2rem;flex-wrap:wrap;}
-  .ch-actions button{background:#5a3ec8;color:#fff;border:none;border-radius:10px;padding:1rem 1.6rem;font-size:1.1rem;cursor:pointer;min-height:52px;}
-  .ch-actions button:last-child{background:#00e0ff;color:#000;}
-  #ch-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
-  #viewer{flex-direction:column;align-items:center;justify-content:center;}
-  #v-scroll{overflow:auto;width:96vw;height:76vh;}
-  #v-content{min-width:100%;display:flex;justify-content:center;align-items:flex-start;}
-  #v-content img{width:1600px;max-width:none;flex:none;}
-  .card-slide{max-width:1000px;margin:0 auto;padding:2.5rem;background:#1a1d23;border:1px solid #2a2f38;border-radius:16px;}
-  .cs-mod{color:#00e0ff;margin-bottom:1rem;font-size:1rem;}
-  .cs-q{font-size:2rem;font-weight:700;margin-bottom:1.2rem;line-height:1.35;}
-  .cs-a{font-size:1.4rem;color:#ced4da;line-height:1.6;}
-  .cs-count{margin-top:1.5rem;color:#868e96;font-size:.95rem;}
-  #v-counter{color:#adb5bd;font-size:.95rem;margin-top:.8rem;text-align:center;}
-  .v-btn{position:absolute;top:50%;transform:translateY(-50%);background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;}
-  #v-prev{left:1rem;} #v-next{right:1rem;}
-  #v-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
+:root{--bg:#0e1116;--card:#1a1d23;--line:#2a2f38;--tx:#f1f3f5;--mu:#9aa3ad;--ac:#00e0ff;--ac2:#7b5cff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body.lock{overflow:hidden}
+main{max-width:1200px;margin:0 auto;padding:1.5rem 1rem 3rem}
+h1{font-size:1.7rem;margin:.2rem 0 .4rem}
+.intro{color:var(--mu);max-width:70ch;margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1.2rem;margin-top:1.6rem}
+.tile{position:relative;background:none;border:0;padding:0;cursor:pointer;border-radius:14px;display:block}
+.tile img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block;border:1px solid var(--line);border-radius:14px;transition:transform .2s,border-color .2s,box-shadow .2s}
+.tile:hover img,.tile:focus-visible img{transform:translateY(-2px);border-color:var(--ac);box-shadow:0 6px 22px #00e0ff22}
+.tile:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.tile .nr{position:absolute;left:10px;top:10px;background:#0b0e13cc;border:1px solid var(--line);color:var(--ac);border-radius:99px;min-width:30px;height:30px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem;padding:0 .5rem}
+footer{margin-top:2rem;color:var(--mu);font-size:.9rem}
+footer a{color:var(--ac)}
+/* Wahl */
+#choose{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#05070bd9;padding:1rem}
+#choose.open{display:flex}
+.cbox{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.6rem;width:min(460px,100%);text-align:center}
+.cbox img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid var(--line)}
+.cbox h2{font-size:1.15rem;margin:1rem 0 1.1rem}
+.cact{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.cact button,.vbtn{font:inherit;cursor:pointer;border-radius:12px;border:1px solid var(--line);background:#232833;color:var(--tx);min-height:48px;padding:.6rem 1rem}
+.cact button{font-size:1.05rem;font-weight:600}
+.cact .m{background:var(--ac2);border-color:var(--ac2)}
+.cact .k{background:var(--ac);border-color:var(--ac);color:#02121a}
+.cx{margin-top:.9rem;background:none;border:0;color:var(--mu);cursor:pointer;font:inherit;min-height:40px}
+/* Viewer: ein einziger undurchsichtiger Vollbild-Container */
+#view{position:fixed;inset:0;z-index:100;background:#0b0e13;display:none;flex-direction:column}
+#view.open{display:flex}
+.bar{display:flex;align-items:center;gap:.5rem;padding:.5rem .7rem;padding-top:max(.5rem,env(safe-area-inset-top));border-bottom:1px solid var(--line);background:#10141b;flex:none}
+.bar h2{font-size:1rem;margin:0;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tabs{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.tabs button{border:0;background:none;color:var(--mu);font:inherit;padding:.4rem .8rem;min-height:40px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#02121a;font-weight:700}
+.vbtn{min-width:44px;min-height:40px;padding:.3rem .7rem}
+.vbtn:hover:not(:disabled){border-color:var(--ac)}
+#stage{flex:1;position:relative;overflow:hidden;min-height:0;touch-action:none;cursor:grab;background:#111418}
+#stage.drag{cursor:grabbing}
+#mm{position:absolute;left:0;top:0;transform-origin:0 0;max-width:none;user-select:none;-webkit-user-drag:none;will-change:transform}
+#mmload{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:var(--mu);pointer-events:none}
+#mmload.off{display:none}
+.zoom{position:absolute;right:.7rem;bottom:.7rem;display:flex;gap:.4rem;z-index:2}
+#cards{flex:1;min-height:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1rem;gap:1rem;overflow:auto}
+.prog{width:min(860px,100%);height:6px;background:#1d222b;border-radius:99px;overflow:hidden;flex:none}
+.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--ac2),var(--ac));width:0;transition:width .25s}
+.flip{width:min(860px,100%);flex:1;max-height:min(520px,62vh);min-height:260px;perspective:1400px;cursor:pointer;outline:none}
+.flip .in{position:relative;width:100%;height:100%;transition:transform .45s;transform-style:preserve-3d}
+.flip.back .in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border:1px solid var(--line);border-radius:20px;background:var(--card);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:1.6rem 1.8rem;overflow:auto}
+.face.b{transform:rotateY(180deg);background:#142129;border-color:#1c4a57}
+.face .lab{position:absolute;top:.9rem;left:1.1rem;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ac)}
+.face .t{font-size:clamp(1.3rem,3.4vw,2.1rem);font-weight:700;line-height:1.35;word-break:break-word}
+.face.b .t{font-weight:500;font-size:clamp(1.2rem,3vw,1.8rem);color:#e3f3f7}
+.face .hint{position:absolute;bottom:.8rem;color:var(--mu);font-size:.82rem}
+.crow{display:flex;gap:.6rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.cnt{color:var(--mu);min-width:7.5em;text-align:center}
+.foot{display:flex;align-items:center;justify-content:center;gap:.6rem;padding:.5rem;padding-bottom:max(.5rem,env(safe-area-inset-bottom));border-top:1px solid var(--line);background:#10141b;flex:none;color:var(--mu);font-size:.92rem}
+.keys{color:#6b7480;font-size:.8rem}
+@media(max-width:640px){.keys{display:none}.bar h2{font-size:.9rem}.tabs button{padding:.4rem .6rem}.hidem{display:none}}
+@media(prefers-reduced-motion:reduce){.flip .in{transition:none}}
 </style>
 </head>
 <body>
 <main>
-  <h1>Mind Maps – KI-Kurs</h1>
-  <p class="intro">Original-Thumbnails der Module. Auf ein Modul klicken, um die Mind Map oder die Karteikarten groß und scrollbar zu öffnen. 11 von 63 Modulen verfügbar.</p>
-  <div class="grid">
-    <button class="tile" data-modul="01" aria-label="Modul 1: KI-Grundlagen – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg" alt="Modul 1: KI-Grundlagen" loading="lazy">
-    </button>
-    <button class="tile" data-modul="02" aria-label="Modul 2: Gute Aufträge – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg" alt="Modul 2: Gute Aufträge" loading="lazy">
-    </button>
-    <button class="tile" data-modul="03" aria-label="Modul 3: KI im Büro – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg" alt="Modul 3: KI im Büro" loading="lazy">
-    </button>
-    <button class="tile" data-modul="04" aria-label="Modul 4: Excel und Daten – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg" alt="Modul 4: Excel und Daten" loading="lazy">
-    </button>
-    <button class="tile" data-modul="05" aria-label="Modul 5: Content und Social Media – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg" alt="Modul 5: Content und Social Media" loading="lazy">
-    </button>
-    <button class="tile" data-modul="06" aria-label="Modul 6: Anwendungsfälle – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg" alt="Modul 6: Anwendungsfälle" loading="lazy">
-    </button>
-    <button class="tile" data-modul="07" aria-label="Modul 7: Skills und Agenten – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg" alt="Modul 7: Skills und Agenten" loading="lazy">
-    </button>
-    <button class="tile" data-modul="08" aria-label="Modul 8: Coding mit KI – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg" alt="Modul 8: Coding mit KI" loading="lazy">
-    </button>
-    <button class="tile" data-modul="09" aria-label="Modul 9: KI-Verordnung – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg" alt="Modul 9: KI-Verordnung" loading="lazy">
-    </button>
-    <button class="tile" data-modul="10" aria-label="Modul 10: Angebot und Umsetzung – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg" alt="Modul 10: Angebot und Umsetzung" loading="lazy">
-    </button>
-    <button class="tile" data-modul="56" aria-label="Modul 56: Wie LLMs wirklich funktionieren – Mind Map oder Karteikarten wählen">
-      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-56-thumb.png" alt="Modul 56: Wie LLMs wirklich funktionieren" loading="lazy">
-    </button>
+  <h1>Mind Maps &amp; Karteikarten</h1>
+  <p class="intro">Wähle ein Modul: Du bekommst die Mind Map zum Zoomen und Verschieben oder 15 Karteikarten zum Lernen. 10 von 63 Modulen verfügbar, weitere folgen.</p>
+  <div class="grid" id="grid">
+<button class="tile" data-i="0" aria-label="Modul 1: KI-Grundlagen – Mind Map oder Karteikarten öffnen"><img src="../thumbs/01/001.jpg" alt="Modul 1: KI-Grundlagen" loading="lazy"><span class="nr">1</span></button>
+<button class="tile" data-i="1" aria-label="Modul 2: Gute Aufträge – Mind Map oder Karteikarten öffnen"><img src="../thumbs/02/001.jpg" alt="Modul 2: Gute Aufträge" loading="lazy"><span class="nr">2</span></button>
+<button class="tile" data-i="2" aria-label="Modul 3: KI im Büro – Mind Map oder Karteikarten öffnen"><img src="../thumbs/03/001.jpg" alt="Modul 3: KI im Büro" loading="lazy"><span class="nr">3</span></button>
+<button class="tile" data-i="3" aria-label="Modul 4: Excel und Daten – Mind Map oder Karteikarten öffnen"><img src="../thumbs/04/001.jpg" alt="Modul 4: Excel und Daten" loading="lazy"><span class="nr">4</span></button>
+<button class="tile" data-i="4" aria-label="Modul 5: Content und Social Media – Mind Map oder Karteikarten öffnen"><img src="../thumbs/05/001.jpg" alt="Modul 5: Content und Social Media" loading="lazy"><span class="nr">5</span></button>
+<button class="tile" data-i="5" aria-label="Modul 6: Anwendungsfälle – Mind Map oder Karteikarten öffnen"><img src="../thumbs/06/001.jpg" alt="Modul 6: Anwendungsfälle" loading="lazy"><span class="nr">6</span></button>
+<button class="tile" data-i="6" aria-label="Modul 7: Skills und Agenten – Mind Map oder Karteikarten öffnen"><img src="../thumbs/07/001.jpg" alt="Modul 7: Skills und Agenten" loading="lazy"><span class="nr">7</span></button>
+<button class="tile" data-i="7" aria-label="Modul 8: Coding mit KI – Mind Map oder Karteikarten öffnen"><img src="../thumbs/08/001.jpg" alt="Modul 8: Coding mit KI" loading="lazy"><span class="nr">8</span></button>
+<button class="tile" data-i="8" aria-label="Modul 9: KI-Verordnung – Mind Map oder Karteikarten öffnen"><img src="../thumbs/09/001.jpg" alt="Modul 9: KI-Verordnung" loading="lazy"><span class="nr">9</span></button>
+<button class="tile" data-i="9" aria-label="Modul 10: Angebot und Umsetzung – Mind Map oder Karteikarten öffnen"><img src="../thumbs/10/001.jpg" alt="Modul 10: Angebot und Umsetzung" loading="lazy"><span class="nr">10</span></button>
   </div>
-  <footer><a href="https://babybounce500.github.io/ki-kurs-plattform/">Zurück zum KI-Kurs</a></footer>
+  <footer><a href="../index.html">← Zurück zum KI-Kurs</a></footer>
 </main>
 
-<div id="chooser" class="overlay" role="dialog" aria-modal="true" aria-label="Ansicht wählen">
-  <button id="ch-close" aria-label="Schliessen">×</button>
-  <div class="chooser-box">
-    <h2 id="ch-title"></h2>
-    <div class="ch-actions">
-      <button id="ch-mm">Mind Map</button>
-      <button id="ch-karten">Karteikarten</button>
-    </div>
+<div id="choose" role="dialog" aria-modal="true" aria-labelledby="ctitle">
+  <div class="cbox">
+    <img id="cimg" alt="">
+    <h2 id="ctitle"></h2>
+    <div class="cact"><button class="m" id="cmm">Mind Map</button><button class="k" id="ckk">Karteikarten</button></div>
+    <button class="cx" id="cclose">Abbrechen</button>
   </div>
 </div>
 
-<div id="viewer" class="overlay" role="dialog" aria-modal="true" aria-label="Mind Maps und Karteikarten">
-  <button id="v-close" aria-label="Schliessen">×</button>
-  <button id="v-prev" class="v-btn" aria-label="Zurueck">‹</button>
-  <div id="v-scroll"><div id="v-content"></div></div>
-  <button id="v-next" class="v-btn" aria-label="Weiter">›</button>
-  <div id="v-counter"></div>
+<div id="view" role="dialog" aria-modal="true" aria-label="Mind Map und Karteikarten">
+  <div class="bar">
+    <button class="vbtn" id="vclose" aria-label="Schließen">✕</button>
+    <h2 id="vtitle"></h2>
+    <div class="tabs" role="tablist"><button id="tmm" role="tab">Mind Map</button><button id="tkk" role="tab">Karten</button></div>
+  </div>
+  <div id="stage"><div id="mmload">Lade Mind Map …</div><img id="mm" alt=""><div class="zoom"><button class="vbtn" id="zout" aria-label="Verkleinern">−</button><button class="vbtn" id="zfit" aria-label="Einpassen">⤢</button><button class="vbtn" id="zin" aria-label="Vergrößern">+</button></div></div>
+  <div id="cards">
+    <div class="prog"><i id="pbar"></i></div>
+    <div class="flip" id="flip" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="in">
+      <div class="face"><span class="lab">Frage</span><div class="t" id="fq"></div><span class="hint">Tippen zum Umdrehen</span></div>
+      <div class="face b"><span class="lab">Antwort</span><div class="t" id="fa"></div></div>
+    </div></div>
+    <div class="crow"><button class="vbtn" id="cprev" aria-label="Vorherige Karte">‹ Zurück</button><span class="cnt" id="ccnt"></span><button class="vbtn" id="cnext" aria-label="Nächste Karte">Weiter ›</button><button class="vbtn hidem" id="cshuf" aria-pressed="false">⇄ Mischen</button></div>
+  </div>
+  <div class="foot"><button class="vbtn" id="mprev" aria-label="Vorheriges Modul">‹ Modul</button><span id="mcnt"></span><button class="vbtn" id="mnext" aria-label="Nächstes Modul">Modul ›</button><span class="keys">· Pfeiltasten: Karte/Modul · Leertaste: umdrehen · Esc: schließen</span></div>
 </div>
 
 <script>
-const MODULES = [{"nn": "01", "num": 1, "title": "KI-Grundlagen", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.svg", "karten": [{"front": "Was sind KI-Assistenten?", "back": "Programme mit Musterlernen aus Beispielen"}, {"front": "Wie antworten KI-Assistenten typisch?", "back": "Schnell & sprachlich stark wie ein Praktikant"}, {"front": "Warum machen KI-Assistenten Fehler?", "back": "Weil sie Muster lernen und nicht Betriebswissen haben"}, {"front": "Wie behandelt man einen KI-Assistenten richtig?", "back": "Anleiten & Ergebnis prüfen"}, {"front": "Erster Schritt zur Nutzung eines KI-Assistenten?", "back": "Website-Anbieter registrieren & E-Mail bestätigen"}, {"front": "Worauf bei der Anmeldung achten?", "back": "Richtige Adresse & Authentizität prüfen"}, {"front": "Wie sichert man das Konto?", "back": "Passwort & 2FA aktivieren"}, {"front": "Welche Adresse für berufliche Nutzung?", "back": "Arbeitsadresse des Betriebs nutzen"}, {"front": "Wie schreibt man einen guten KI-Auftrag?", "back": "Klarheit, Kontext, Struktur, Test"}, {"front": "Was bedeutet 'Klarheit' im Auftrag?", "back": "Ziel in einem Satz formulieren"}, {"front": "Was gehört zum 'Kontext' im Auftrag?", "back": "Rolle, Empfänger, Vorwissen angeben"}, {"front": "Wie prüft man KI-Ergebnisse?", "back": "Fakten, Quellen, Sinn & Folgen beachten"}, {"front": "Was prüft man bei Fakten?", "back": "Namen, Zahlen, Daten einzeln kontrollieren"}, {"front": "Wann prüft man Quellen?", "back": "Jeden Link öffnen & Inhalt vergleichen"}, {"front": "Was bedeutet 'Daten-Ampel'?", "back": "Grün, Gelb, Rot für Datennutzung"}]}, {"nn": "02", "num": 2, "title": "Gute Aufträge", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/02/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.svg", "karten": [{"front": "Was macht einen guten KI-Auftrag aus?", "back": "Ziel, Kontext und Form klar definieren"}, {"front": "Wie steuert man die Antwortlänge der KI?", "back": "Mit Worten wie 'höchstens acht Sätze' im Chat"}, {"front": "Wann fragt man nach fehlenden Infos?", "back": "Bei kniffligen Aufgaben vor Start"}, {"front": "Was gehört in den Hintergrund eines Auftrags?", "back": "Wer du bist und für wen das Ergebnis ist"}, {"front": "Wofür dient ein Beispiel im Auftrag?", "back": "Trifft den gewünschten Ton"}, {"front": "Warum ist ein Ziel pro Auftrag wichtig?", "back": "Klarheit für KI und Ergebnis"}, {"front": "Wie beschreibt man den Ton der KI?", "back": "Mit einem Bild, z. B. wie ein eingespieltes Team"}, {"front": "Wann nutzt man eine Tabelle?", "back": "Zum Vergleichen von Daten"}, {"front": "Wie geht man bei langen Texten vor?", "back": "Erst Überblick, dann Gliederung, dann Abschnitt"}, {"front": "Wann liest man die genaue Textpassage?", "back": "Bei Verträgen oder kritischen Dokumenten"}, {"front": "Was ist der erste Schritt bei der Verbesserung?", "back": "Fragen, lesen, gezielt ändern, nochmal prüfen"}, {"front": "Warum hilft 'Mach das besser' nicht?", "back": "Zu vage – konkrete Fehler benennen"}, {"front": "Was gehört in die Vorlage nach jedem Einsatz?", "back": "Handgeänderte Inhalte übernehmen"}, {"front": "Wo prüft man Zahlen und Namen?", "back": "An der Quelle, nicht beim selben Modell"}, {"front": "Wofür dient eine Struktur im Auftrag?", "back": "Nummerierte Punkte oder Zwischenüberschriften"}]}, {"nn": "03", "num": 3, "title": "KI im Büro", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/03/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.svg", "karten": [{"front": "Was darf KI im Büro NICHT übernehmen?", "back": "Entscheidungen, Kundenbeziehungen, Verantwortung"}, {"front": "Wie vermeidet man KI-Fehler im Postfach?", "back": "Strichliste für Wiederholungen führen"}, {"front": "Wie standardisiert man Antworten auf verärgerte Anfragen?", "back": "Entschuldigung ohne Ausreden, zwei Termine, max. sechs Sätze"}, {"front": "Was muss bei Vertragsprüfung durch KI beachtet werden?", "back": "Originalangaben prüfen, Bewertung durch Fachperson"}, {"front": "Warum zurückübersetzen lassen?", "back": "Grobe Missverständnisse erkennen"}, {"front": "Wie macht man Scans durchsuchbar?", "back": "Scans durchsuchbar machen"}, {"front": "Welche Gefahr besteht bei CSV-Dateien?", "back": "Umlaute verrutschen, führende Nullen verschwinden"}, {"front": "Wie prüft man KI-generierte Berichte?", "back": "Betrifft-Bezug prüfen, Ausnahmen anfordern"}, {"front": "Welche Gliederung sollte für Berichte genutzt werden?", "back": "Feste Gliederung, nichts dazuerfinden"}, {"front": "Wie vermeidet man Fehler bei Postleitzahlen in CSV?", "back": "Führende Nullen prüfen"}, {"front": "Was muss bei Übersetzungen mit KI beachtet werden?", "back": "Kundensprache nutzen, Fachwörterbuch mitgeben"}, {"front": "Wie prüft man KI-generierte Vertragsinhalte?", "back": "Fristen/Pflichten extrahieren, Paragrafenangaben nutzen"}, {"front": "Warum sollte man Musterverträge üben?", "back": "Prüfwerkzeug für Paragrafenangaben"}, {"front": "Welche drei Berichtsausgaben sind üblich?", "back": "Chefin, Team, Ablage"}, {"front": "Wie fotografiert man Dokumente richtig?", "back": "Blatt flach, Licht von der Seite, ganzes Blatt im Bild"}]}, {"nn": "04", "num": 4, "title": "Excel und Daten", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.svg", "karten": [{"front": "Drei Schritte jeder Datenauswertung?", "back": "Daten holen, säubern, befragen"}, {"front": "Wo entstehen die meisten Fehler?", "back": "Im Säuberungsschritt"}, {"front": "Wichtigster Grundsatz bei Spalten?", "back": "Jede Spalte hat eine Bedeutung"}, {"front": "Wichtigste Grundformeln in Excel?", "back": "SUMME, MITTELWERT, WENN"}, {"front": "Tastenkombi für Tabelle aus Liste?", "back": "Strg + T"}, {"front": "Zweck der Datenüberprüfung?", "back": "Nur feste Werte zulassen"}, {"front": "Power Query: Original bleibt...?", "back": "Unverändert"}, {"front": "Power Query: Was passiert bei Strukturänderung?", "back": "Fehler wird gemeldet"}, {"front": "Beste Methode für schnellen Überblick?", "back": "Pivot-Tabellen"}, {"front": "Diagrammtyp für Anteile?", "back": "Kreisdiagramm"}, {"front": "Diagrammtyp für Entwicklung?", "back": "Liniendiagramm"}, {"front": "Wichtigster Grundsatz bei Diagrammachsen?", "back": "Achsen bei null beginnen"}, {"front": "Zielwertsuche: Was wird berechnet?", "back": "Rückwärts: Stundensatz für Ziel"}, {"front": "Szenario-Manager: Wofür nutzen?", "back": "Varianten vergleichen"}, {"front": "KI in Excel: Wichtigster Sicherheitshinweis?", "back": "Keine echten Kundendaten hochladen"}]}, {"nn": "05", "num": 5, "title": "Content und Social Media", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/05/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.svg", "karten": [{"front": "Wo findet man Content-Ideen?", "back": "Alltagsmomente, Kundenfragen, Erfolgsmomente notieren"}, {"front": "Wie viele Hauptkanäle wählen?", "back": "Ein Hauptkanal, höchstens ein zweiter"}, {"front": "Was ist wichtiger als Hochglanz?", "back": "Authentizität (z. B. Handyvideo)"}, {"front": "Wie viele feste Beiträge pro Woche?", "back": "Zwei feste Tage statt sechs Beiträge"}, {"front": "Was prüft man vor dem Posten?", "back": "Rechte, Einwilligungen, Impressum"}, {"front": "Wie testet man Beitragsqualität?", "back": "Laut vorlesen und Scroll-Stopp prüfen"}, {"front": "Welche drei ersten Sätze fordern?", "back": "Frage, Tatsache, typischer Fehler"}, {"front": "Welche Bilder bevorzugen?", "back": "Echte Fotos (Arbeit, Team, Referenzen)"}, {"front": "Wie oft analysiert man Statistiken?", "back": "Monatlich drei Zahlen: gesehen, reagiert, gemeldet"}, {"front": "Was kennzeichnet man bei KI-Inhalten?", "back": "KI-Erzeugtes als solches markieren"}, {"front": "Wie strukturiert man Geschichten?", "back": "Jemand, Problem, Lösung, Mitnahme"}, {"front": "Welche Kanäle wählt man?", "back": "Kundenbefragung: wo informieren sie sich?"}, {"front": "Was prüft man bei Bildern?", "back": "Hände, Schrift, Logos, Einwilligungen"}, {"front": "Wie plant man Beiträge?", "back": "Einmal im Monat Entwürfe sammeln lassen"}, {"front": "Was fragt man Neukunden?", "back": "Wie sind Sie auf uns gekommen?"}]}, {"nn": "06", "num": 6, "title": "Anwendungsfälle", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/06/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.svg", "karten": [{"front": "Was misst man vor Pilotstart?", "back": "Zehn echte Vorgänge stoppen"}, {"front": "Wann ist ein Vorgang Kandidat?", "back": "Täglich wiederkehrend mit gleichen Schritten"}, {"front": "Drei Spalten der Landkarte?", "back": "Kommt rein, wird bearbeitet, geht raus"}, {"front": "Wo sitzen Zeitfresser?", "back": "An Übergängen zwischen Spalten"}, {"front": "Branchenidee für Handwerk?", "back": "Sprachnotiz wird Gesprächsnotiz + Angebot"}, {"front": "Branchenidee für Handel?", "back": "Shop-Suchen ohne Treffer = Marktforschung"}, {"front": "Prüffilter: Wann lohnt sich KI?", "back": "Ablauf erklärt, einfache Regel reicht nicht"}, {"front": "Pilot-Dauer und Teamgröße?", "back": "4 Wochen, kleines Team"}, {"front": "Pilot-Ende: Drei Optionen?", "back": "Ausbauen, ändern oder beenden"}, {"front": "Wann 'Nein' zu KI sagen?", "back": "Schwere Fehler ohne Prüfmöglichkeit"}, {"front": "Was ist kein Pilot-Ende?", "back": "Niederlage"}, {"front": "Voraussetzung für Pilot?", "back": "Menschliche Freigabe Pflicht"}, {"front": "Prüffilter: Wann oft vorkommend?", "back": "Anzahl pro Woche notieren"}, {"front": "Prüffilter: Wer prüft?", "back": "Name, keine Abteilung"}, {"front": "Warum Ausgangswert messen?", "back": "Erfolgsmeldung ohne Gefühl"}]}, {"nn": "07", "num": 7, "title": "Skills und Agenten", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/07/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.svg", "karten": [{"front": "Was ist ein Skill?", "back": "Anleitung für genau eine Aufgabe"}, {"front": "Warum Skills statt allgemeiner Assistent?", "back": "Kennt deinen Betrieb nicht"}, {"front": "Bestandteile eines Skills", "back": "Zweck, Anleitung, Prüfung"}, {"front": "Was steht in der Kopfzeile eines Skills?", "back": "Name und Trigger-Bedingung"}, {"front": "Warum Testfälle aufheben?", "back": "Aus Hoffnung wird Wissen"}, {"front": "Drei Testfall-Arten", "back": "Normal, Lücke, Störfall"}, {"front": "Was ist ein Störfall-Test?", "back": "Fremder Befehl muss ignoriert werden"}, {"front": "Unterschied Assistent vs Agent", "back": "Assistent antwortet, Agent entscheidet"}, {"front": "Was ist ein Ablauf?", "back": "Vorgegebene Schritte, leicht prüfbar"}, {"front": "Wann ist ein Agent gefährlich?", "back": "Bei unklaren Grenzen"}, {"front": "Sicherheitsregel für Zugriff", "back": "So viel wie nötig, Nur-Lesen zuerst"}, {"front": "Was ist Prompt Injection?", "back": "Fremde Inhalte als Daten behandeln"}, {"front": "Wann muss man Freigabe geben?", "back": "Bei Schreiben, Senden, Löschen, Bezahlen"}, {"front": "Was tun bei schwankenden Ergebnissen?", "back": "Fehlende Modell-Infos suchen"}, {"front": "Was ist der stille Ausfall?", "back": "Fehler ohne Meldung"}]}, {"nn": "08", "num": 8, "title": "Coding mit KI", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/08/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.svg", "karten": [{"front": "Was ist HTML in Bezug auf eine Webseite?", "back": "Gerüst mit Tags in spitzen Klammern"}, {"front": "Wie prüft man Code am besten mit KI?", "back": "Jede Zeile einzeln erklären lassen"}, {"front": "Welche Datei ist die Startseite einer Webseite?", "back": "index.html"}, {"front": "Wie aktiviert man GitHub Pages?", "back": "In Einstellungen unter Pages"}, {"front": "Warum sollte man öffentliche Repos vorsichtig behandeln?", "back": "Öffentlich heißt wirklich öffentlich"}, {"front": "Welche Rolle hat CSS bei einer Webseite?", "back": "Definiert das Aussehen"}, {"front": "Worauf muss man bei Farbwahl achten?", "back": "Ausreichender Kontrast"}, {"front": "Warum sollte man eine Seite zuerst auf dem Handy testen?", "back": "Responsive Design prüfen"}, {"front": "Wie testet man die Bedienbarkeit mit Tastatur?", "back": "Menü-Knopf per Tastatur bedienbar machen"}, {"front": "Wo findet man Fehlermeldungen im Browser?", "back": "Konsole in Entwicklerwerkzeugen (F12)"}, {"front": "Wie repariert man Code abschnittsweise?", "back": "Nur Einstieg ändern, Rest bleibt"}, {"front": "Wofür steht 2FA bei GitHub?", "back": "Zwei-Faktor-Anmeldung für Sicherheit"}, {"front": "Was ist eine API?", "back": "Schnittstelle für Programmkommunikation"}, {"front": "Warum sollte man API-Schlüssel nicht im Browser-Code einbinden?", "back": "Schlüssel wie Kreditkarte, unsicher"}, {"front": "Was gehört in eine professionelle Webseite?", "back": "Impressum und Datenschutzerklärung"}]}, {"nn": "09", "num": 9, "title": "KI-Verordnung", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/09/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.svg", "karten": [{"front": "Was ist bei Hochrisiko-KI-Systemen besonders wichtig?", "back": "Menschliche Kontrolle und Fachleute hinzuziehen"}, {"front": "Welcher Fokus hat die KI-Verordnung?", "back": "Systeme und deren Risiko"}, {"front": "Welcher Fokus hat die DSGVO?", "back": "Personenbezogene Daten"}, {"front": "Nenne drei personenbezogene Daten.", "back": "Name, Adresse, Beruf"}, {"front": "Welche drei Grundsätze gelten für KI-Systeme?", "back": "Zweck, Sparsamkeit, Sicherheit"}, {"front": "Was muss bei der Transparenz gegenüber Nutzern beachtet werden?", "back": "KI-Kennzeichnung und Offenlegung"}, {"front": "Wann müssen KI-Texte für die Öffentlichkeit gekennzeichnet werden?", "back": "Immer, außer bei menschlicher Verantwortung"}, {"front": "Wie oft muss die Werkzeugliste geprüft werden?", "back": "Alle drei Monate"}, {"front": "Was gehört in die KI-Richtlinie auf einer Seite?", "back": "Erlaubt, verboten, zuständig"}, {"front": "Was ist bei automatischen Entscheidungen zu tun?", "back": "Menschliche Kontrolle sicherstellen"}, {"front": "Welche Daten gehören ins Firmenkonto?", "back": "Firmendaten"}, {"front": "Was ist der Zweck der Auftragsverarbeitung?", "back": "Rechtliche Absicherung bei Datenverarbeitung"}, {"front": "Wann ist die Transparenzpflicht besonders relevant?", "back": "Bei begrenztem Risiko"}, {"front": "Was passiert bei Verstößen gegen die KI-Verordnung?", "back": "Schnelles Melden wird gelobt"}, {"front": "Welche Daten sind besonders schützenswert?", "back": "Gesundheitsdaten, Daten von Kindern"}]}, {"nn": "10", "num": 10, "title": "Angebot und Umsetzung", "thumb": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/10/001.jpg", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.svg", "karten": [{"front": "Was ist der erste Schritt bei der KI-Wertschöpfung?", "back": "Ärgernis beim Kunden konkret reduzieren"}, {"front": "Wie validiert man ein KI-Problem?", "back": "5 Kundengespräche ohne Idee zu verkaufen"}, {"front": "Welche vier Ertragswege gibt es?", "back": "Dienstleistung, Abo, Lizenz, geteilte Erlöse"}, {"front": "Welche drei Träger entscheiden über Tragfähigkeit?", "back": "Funktionieren, Bedienbarkeit, Pflege"}, {"front": "Was ist das schwächste Glied bei Trägern?", "back": "Entscheidend für Machbarkeit"}, {"front": "Wie wächst man mit KI umsichtig?", "back": "Stufenweise: Bereich → Kundengruppe → Standort"}, {"front": "Welche Werkzeuggruppen für KI nutzen?", "back": "Assistenten, Bildgeneratoren, Texterkennung"}, {"front": "Wie prüft man Schnittstellenkosten?", "back": "Gebühren vs. Einnahmen pro Vorgang"}, {"front": "Wann ist es kein Geschäft, sondern Arbeit?", "back": "Kosten und Erlös liegen nah beieinander"}, {"front": "Welche Rechtsgrundlage für Chatbots?", "back": "Einwilligung und klarer Hinweis nötig"}, {"front": "Wie testet man KI-Marketing?", "back": "Nur eine Variable pro Test, Erfolgskriterium vorher"}, {"front": "Was misst man besser als Klicks?", "back": "Anfragen"}, {"front": "Welcher Startpunkt für KI-Umsetzung?", "back": "Häufigstes Kundenärgernis"}, {"front": "Wie wählt man das richtige Werkzeug?", "back": "Nach eigenem Engpass, nicht Bekanntheit"}, {"front": "Wie lange dauert die KI-Umsetzung?", "back": "Vier Wochen mit definierten Schritten"}]}, {"nn": "56", "num": 56, "title": "Wie LLMs wirklich funktionieren", "thumb": "https://babybounce500.github.io/ki-academy-tools/content/modul-56-thumb.png", "svg": "https://babybounce500.github.io/ki-academy-tools/content/modul-56.svg", "karten": [{"front": "Was ist Tokenisierung?", "back": "Aufteilung von Text in sinnvolle Einheiten (Wörter/Teile) für numerische Verarbeitung."}, {"front": "Warum sind Transformer besser als RNNs?", "back": "Parallelisierung durch Attention-Mechanismus, keine sequentielle Abhängigkeit."}, {"front": "Was macht die Attention-Schicht?", "back": "Berechnet Gewichte zwischen Tokens für kontextabhängige Bedeutung."}, {"front": "Wie funktioniert ein Embedding?", "back": "Dichte Vektordarstellung eines Tokens/Wortes im semantischen Raum."}, {"front": "Was ist ein Vektorraum?", "back": "Mehrdimensionaler Raum, in dem ähnliche Wörter nah beieinander liegen."}, {"front": "Wie misst man Ähnlichkeit zwischen Vektoren?", "back": "Kosinus-Ähnlichkeit oder euklidische Distanz."}, {"front": "Was ist RAG?", "back": "Retrieval-Augmented Generation: Externe Daten vor Modell-Eingabe einbinden."}, {"front": "Warum RAG statt reinem LLM?", "back": "Aktualität, Faktencheck, Domänenwissen ohne Retraining."}, {"front": "Was sind Guardrails in RAG?", "back": "Mechanismen, um irrelevante/geheime Daten auszufiltern."}, {"front": "Warum Proxy für API-Keys?", "back": "Clientseitige Keys vermeiden, serverseitige Injektion sicherer."}, {"front": "Wie funktioniert Multi-Modell-Routing?", "back": "Proxy wählt Modell (OpenAI/Claude/Mistral) basierend auf Anfrage."}, {"front": "Was ist ein Single-File-Deployment?", "back": "Applikation als einzige HTML-Datei ohne Build-Prozess."}, {"front": "Wie skaliert RAG mit vielen Dokumenten?", "back": "Chunking + Vektordatenbank + effiziente Retrieval-Algorithmen."}, {"front": "Was passiert bei Proxy-Ausfall?", "back": "Fallback auf lokale Suche oder Fehlermeldung an Nutzer."}, {"front": "Wie validiert man Embedding-Dimensionen?", "back": "Prüfen der Vektorlänge (z.B. 1024) und Modell-Konsistenz."}]}];
-const chooser = document.getElementById('chooser');
-const viewer = document.getElementById('viewer');
-const vContent = document.getElementById('v-content');
-const vCounter = document.getElementById('v-counter');
-let currentModule = null, mode = null, modIndex = 0, cardIndex = 0;
-
-document.querySelectorAll('.tile').forEach(btn=>{
-  btn.addEventListener('click', ()=>{
-    currentModule = MODULES.find(m=>m.nn===btn.dataset.modul);
-    document.getElementById('ch-title').textContent = 'Modul ' + currentModule.num + ': ' + currentModule.title;
-    chooser.classList.add('open');
-  });
+const M=[{"nn": "01", "num": 1, "title": "KI-Grundlagen", "thumb": "../thumbs/01/001.jpg", "svg": "content/modul-01.svg", "karten": [{"front": "Was sind KI-Assistenten?", "back": "Programme mit Musterlernen aus Beispielen"}, {"front": "Wie antworten KI-Assistenten typisch?", "back": "Schnell & sprachlich stark wie ein Praktikant"}, {"front": "Warum machen KI-Assistenten Fehler?", "back": "Weil sie Muster lernen und nicht Betriebswissen haben"}, {"front": "Wie behandelt man einen KI-Assistenten richtig?", "back": "Anleiten & Ergebnis prüfen"}, {"front": "Erster Schritt zur Nutzung eines KI-Assistenten?", "back": "Website-Anbieter registrieren & E-Mail bestätigen"}, {"front": "Worauf bei der Anmeldung achten?", "back": "Richtige Adresse & Authentizität prüfen"}, {"front": "Wie sichert man das Konto?", "back": "Passwort & 2FA aktivieren"}, {"front": "Welche Adresse für berufliche Nutzung?", "back": "Arbeitsadresse des Betriebs nutzen"}, {"front": "Wie schreibt man einen guten KI-Auftrag?", "back": "Klarheit, Kontext, Struktur, Test"}, {"front": "Was bedeutet 'Klarheit' im Auftrag?", "back": "Ziel in einem Satz formulieren"}, {"front": "Was gehört zum 'Kontext' im Auftrag?", "back": "Rolle, Empfänger, Vorwissen angeben"}, {"front": "Wie prüft man KI-Ergebnisse?", "back": "Fakten, Quellen, Sinn & Folgen beachten"}, {"front": "Was prüft man bei Fakten?", "back": "Namen, Zahlen, Daten einzeln kontrollieren"}, {"front": "Wann prüft man Quellen?", "back": "Jeden Link öffnen & Inhalt vergleichen"}, {"front": "Was bedeutet 'Daten-Ampel'?", "back": "Grün, Gelb, Rot für Datennutzung"}]}, {"nn": "02", "num": 2, "title": "Gute Aufträge", "thumb": "../thumbs/02/001.jpg", "svg": "content/modul-02.svg", "karten": [{"front": "Was macht einen guten KI-Auftrag aus?", "back": "Ziel, Kontext und Form klar definieren"}, {"front": "Wie steuert man die Antwortlänge der KI?", "back": "Mit Worten wie 'höchstens acht Sätze' im Chat"}, {"front": "Wann fragt man nach fehlenden Infos?", "back": "Bei kniffligen Aufgaben vor Start"}, {"front": "Was gehört in den Hintergrund eines Auftrags?", "back": "Wer du bist und für wen das Ergebnis ist"}, {"front": "Wofür dient ein Beispiel im Auftrag?", "back": "Trifft den gewünschten Ton"}, {"front": "Warum ist ein Ziel pro Auftrag wichtig?", "back": "Klarheit für KI und Ergebnis"}, {"front": "Wie beschreibt man den Ton der KI?", "back": "Mit einem Bild, z. B. wie ein eingespieltes Team"}, {"front": "Wann nutzt man eine Tabelle?", "back": "Zum Vergleichen von Daten"}, {"front": "Wie geht man bei langen Texten vor?", "back": "Erst Überblick, dann Gliederung, dann Abschnitt"}, {"front": "Wann liest man die genaue Textpassage?", "back": "Bei Verträgen oder kritischen Dokumenten"}, {"front": "Was ist der erste Schritt bei der Verbesserung?", "back": "Fragen, lesen, gezielt ändern, nochmal prüfen"}, {"front": "Warum hilft 'Mach das besser' nicht?", "back": "Zu vage – konkrete Fehler benennen"}, {"front": "Was gehört in die Vorlage nach jedem Einsatz?", "back": "Handgeänderte Inhalte übernehmen"}, {"front": "Wo prüft man Zahlen und Namen?", "back": "An der Quelle, nicht beim selben Modell"}, {"front": "Wofür dient eine Struktur im Auftrag?", "back": "Nummerierte Punkte oder Zwischenüberschriften"}]}, {"nn": "03", "num": 3, "title": "KI im Büro", "thumb": "../thumbs/03/001.jpg", "svg": "content/modul-03.svg", "karten": [{"front": "Was darf KI im Büro NICHT übernehmen?", "back": "Entscheidungen, Kundenbeziehungen, Verantwortung"}, {"front": "Wie vermeidet man KI-Fehler im Postfach?", "back": "Strichliste für Wiederholungen führen"}, {"front": "Wie standardisiert man Antworten auf verärgerte Anfragen?", "back": "Entschuldigung ohne Ausreden, zwei Termine, max. sechs Sätze"}, {"front": "Was muss bei Vertragsprüfung durch KI beachtet werden?", "back": "Originalangaben prüfen, Bewertung durch Fachperson"}, {"front": "Warum zurückübersetzen lassen?", "back": "Grobe Missverständnisse erkennen"}, {"front": "Wie macht man Scans durchsuchbar?", "back": "Scans durchsuchbar machen"}, {"front": "Welche Gefahr besteht bei CSV-Dateien?", "back": "Umlaute verrutschen, führende Nullen verschwinden"}, {"front": "Wie prüft man KI-generierte Berichte?", "back": "Betrifft-Bezug prüfen, Ausnahmen anfordern"}, {"front": "Welche Gliederung sollte für Berichte genutzt werden?", "back": "Feste Gliederung, nichts dazuerfinden"}, {"front": "Wie vermeidet man Fehler bei Postleitzahlen in CSV?", "back": "Führende Nullen prüfen"}, {"front": "Was muss bei Übersetzungen mit KI beachtet werden?", "back": "Kundensprache nutzen, Fachwörterbuch mitgeben"}, {"front": "Wie prüft man KI-generierte Vertragsinhalte?", "back": "Fristen/Pflichten extrahieren, Paragrafenangaben nutzen"}, {"front": "Warum sollte man Musterverträge üben?", "back": "Prüfwerkzeug für Paragrafenangaben"}, {"front": "Welche drei Berichtsausgaben sind üblich?", "back": "Chefin, Team, Ablage"}, {"front": "Wie fotografiert man Dokumente richtig?", "back": "Blatt flach, Licht von der Seite, ganzes Blatt im Bild"}]}, {"nn": "04", "num": 4, "title": "Excel und Daten", "thumb": "../thumbs/04/001.jpg", "svg": "content/modul-04.svg", "karten": [{"front": "Drei Schritte jeder Datenauswertung?", "back": "Daten holen, säubern, befragen"}, {"front": "Wo entstehen die meisten Fehler?", "back": "Im Säuberungsschritt"}, {"front": "Wichtigster Grundsatz bei Spalten?", "back": "Jede Spalte hat eine Bedeutung"}, {"front": "Wichtigste Grundformeln in Excel?", "back": "SUMME, MITTELWERT, WENN"}, {"front": "Tastenkombi für Tabelle aus Liste?", "back": "Strg + T"}, {"front": "Zweck der Datenüberprüfung?", "back": "Nur feste Werte zulassen"}, {"front": "Power Query: Original bleibt...?", "back": "Unverändert"}, {"front": "Power Query: Was passiert bei Strukturänderung?", "back": "Fehler wird gemeldet"}, {"front": "Beste Methode für schnellen Überblick?", "back": "Pivot-Tabellen"}, {"front": "Diagrammtyp für Anteile?", "back": "Kreisdiagramm"}, {"front": "Diagrammtyp für Entwicklung?", "back": "Liniendiagramm"}, {"front": "Wichtigster Grundsatz bei Diagrammachsen?", "back": "Achsen bei null beginnen"}, {"front": "Zielwertsuche: Was wird berechnet?", "back": "Rückwärts: Stundensatz für Ziel"}, {"front": "Szenario-Manager: Wofür nutzen?", "back": "Varianten vergleichen"}, {"front": "KI in Excel: Wichtigster Sicherheitshinweis?", "back": "Keine echten Kundendaten hochladen"}]}, {"nn": "05", "num": 5, "title": "Content und Social Media", "thumb": "../thumbs/05/001.jpg", "svg": "content/modul-05.svg", "karten": [{"front": "Wo findet man Content-Ideen?", "back": "Alltagsmomente, Kundenfragen, Erfolgsmomente notieren"}, {"front": "Wie viele Hauptkanäle wählen?", "back": "Ein Hauptkanal, höchstens ein zweiter"}, {"front": "Was ist wichtiger als Hochglanz?", "back": "Authentizität (z. B. Handyvideo)"}, {"front": "Wie viele feste Beiträge pro Woche?", "back": "Zwei feste Tage statt sechs Beiträge"}, {"front": "Was prüft man vor dem Posten?", "back": "Rechte, Einwilligungen, Impressum"}, {"front": "Wie testet man Beitragsqualität?", "back": "Laut vorlesen und Scroll-Stopp prüfen"}, {"front": "Welche drei ersten Sätze fordern?", "back": "Frage, Tatsache, typischer Fehler"}, {"front": "Welche Bilder bevorzugen?", "back": "Echte Fotos (Arbeit, Team, Referenzen)"}, {"front": "Wie oft analysiert man Statistiken?", "back": "Monatlich drei Zahlen: gesehen, reagiert, gemeldet"}, {"front": "Was kennzeichnet man bei KI-Inhalten?", "back": "KI-Erzeugtes als solches markieren"}, {"front": "Wie strukturiert man Geschichten?", "back": "Jemand, Problem, Lösung, Mitnahme"}, {"front": "Welche Kanäle wählt man?", "back": "Kundenbefragung: wo informieren sie sich?"}, {"front": "Was prüft man bei Bildern?", "back": "Hände, Schrift, Logos, Einwilligungen"}, {"front": "Wie plant man Beiträge?", "back": "Einmal im Monat Entwürfe sammeln lassen"}, {"front": "Was fragt man Neukunden?", "back": "Wie sind Sie auf uns gekommen?"}]}, {"nn": "06", "num": 6, "title": "Anwendungsfälle", "thumb": "../thumbs/06/001.jpg", "svg": "content/modul-06.svg", "karten": [{"front": "Was misst man vor Pilotstart?", "back": "Zehn echte Vorgänge stoppen"}, {"front": "Wann ist ein Vorgang Kandidat?", "back": "Täglich wiederkehrend mit gleichen Schritten"}, {"front": "Drei Spalten der Landkarte?", "back": "Kommt rein, wird bearbeitet, geht raus"}, {"front": "Wo sitzen Zeitfresser?", "back": "An Übergängen zwischen Spalten"}, {"front": "Branchenidee für Handwerk?", "back": "Sprachnotiz wird Gesprächsnotiz + Angebot"}, {"front": "Branchenidee für Handel?", "back": "Shop-Suchen ohne Treffer = Marktforschung"}, {"front": "Prüffilter: Wann lohnt sich KI?", "back": "Ablauf erklärt, einfache Regel reicht nicht"}, {"front": "Pilot-Dauer und Teamgröße?", "back": "4 Wochen, kleines Team"}, {"front": "Pilot-Ende: Drei Optionen?", "back": "Ausbauen, ändern oder beenden"}, {"front": "Wann 'Nein' zu KI sagen?", "back": "Schwere Fehler ohne Prüfmöglichkeit"}, {"front": "Was ist kein Pilot-Ende?", "back": "Niederlage"}, {"front": "Voraussetzung für Pilot?", "back": "Menschliche Freigabe Pflicht"}, {"front": "Prüffilter: Wann oft vorkommend?", "back": "Anzahl pro Woche notieren"}, {"front": "Prüffilter: Wer prüft?", "back": "Name, keine Abteilung"}, {"front": "Warum Ausgangswert messen?", "back": "Erfolgsmeldung ohne Gefühl"}]}, {"nn": "07", "num": 7, "title": "Skills und Agenten", "thumb": "../thumbs/07/001.jpg", "svg": "content/modul-07.svg", "karten": [{"front": "Was ist ein Skill?", "back": "Anleitung für genau eine Aufgabe"}, {"front": "Warum Skills statt allgemeiner Assistent?", "back": "Kennt deinen Betrieb nicht"}, {"front": "Bestandteile eines Skills", "back": "Zweck, Anleitung, Prüfung"}, {"front": "Was steht in der Kopfzeile eines Skills?", "back": "Name und Trigger-Bedingung"}, {"front": "Warum Testfälle aufheben?", "back": "Aus Hoffnung wird Wissen"}, {"front": "Drei Testfall-Arten", "back": "Normal, Lücke, Störfall"}, {"front": "Was ist ein Störfall-Test?", "back": "Fremder Befehl muss ignoriert werden"}, {"front": "Unterschied Assistent vs Agent", "back": "Assistent antwortet, Agent entscheidet"}, {"front": "Was ist ein Ablauf?", "back": "Vorgegebene Schritte, leicht prüfbar"}, {"front": "Wann ist ein Agent gefährlich?", "back": "Bei unklaren Grenzen"}, {"front": "Sicherheitsregel für Zugriff", "back": "So viel wie nötig, Nur-Lesen zuerst"}, {"front": "Was ist Prompt Injection?", "back": "Fremde Inhalte als Daten behandeln"}, {"front": "Wann muss man Freigabe geben?", "back": "Bei Schreiben, Senden, Löschen, Bezahlen"}, {"front": "Was tun bei schwankenden Ergebnissen?", "back": "Fehlende Modell-Infos suchen"}, {"front": "Was ist der stille Ausfall?", "back": "Fehler ohne Meldung"}]}, {"nn": "08", "num": 8, "title": "Coding mit KI", "thumb": "../thumbs/08/001.jpg", "svg": "content/modul-08.svg", "karten": [{"front": "Was ist HTML in Bezug auf eine Webseite?", "back": "Gerüst mit Tags in spitzen Klammern"}, {"front": "Wie prüft man Code am besten mit KI?", "back": "Jede Zeile einzeln erklären lassen"}, {"front": "Welche Datei ist die Startseite einer Webseite?", "back": "index.html"}, {"front": "Wie aktiviert man GitHub Pages?", "back": "In Einstellungen unter Pages"}, {"front": "Warum sollte man öffentliche Repos vorsichtig behandeln?", "back": "Öffentlich heißt wirklich öffentlich"}, {"front": "Welche Rolle hat CSS bei einer Webseite?", "back": "Definiert das Aussehen"}, {"front": "Worauf muss man bei Farbwahl achten?", "back": "Ausreichender Kontrast"}, {"front": "Warum sollte man eine Seite zuerst auf dem Handy testen?", "back": "Responsive Design prüfen"}, {"front": "Wie testet man die Bedienbarkeit mit Tastatur?", "back": "Menü-Knopf per Tastatur bedienbar machen"}, {"front": "Wo findet man Fehlermeldungen im Browser?", "back": "Konsole in Entwicklerwerkzeugen (F12)"}, {"front": "Wie repariert man Code abschnittsweise?", "back": "Nur Einstieg ändern, Rest bleibt"}, {"front": "Wofür steht 2FA bei GitHub?", "back": "Zwei-Faktor-Anmeldung für Sicherheit"}, {"front": "Was ist eine API?", "back": "Schnittstelle für Programmkommunikation"}, {"front": "Warum sollte man API-Schlüssel nicht im Browser-Code einbinden?", "back": "Schlüssel wie Kreditkarte, unsicher"}, {"front": "Was gehört in eine professionelle Webseite?", "back": "Impressum und Datenschutzerklärung"}]}, {"nn": "09", "num": 9, "title": "KI-Verordnung", "thumb": "../thumbs/09/001.jpg", "svg": "content/modul-09.svg", "karten": [{"front": "Was ist bei Hochrisiko-KI-Systemen besonders wichtig?", "back": "Menschliche Kontrolle und Fachleute hinzuziehen"}, {"front": "Welcher Fokus hat die KI-Verordnung?", "back": "Systeme und deren Risiko"}, {"front": "Welcher Fokus hat die DSGVO?", "back": "Personenbezogene Daten"}, {"front": "Nenne drei personenbezogene Daten.", "back": "Name, Adresse, Beruf"}, {"front": "Welche drei Grundsätze gelten für KI-Systeme?", "back": "Zweck, Sparsamkeit, Sicherheit"}, {"front": "Was muss bei der Transparenz gegenüber Nutzern beachtet werden?", "back": "KI-Kennzeichnung und Offenlegung"}, {"front": "Wann müssen KI-Texte für die Öffentlichkeit gekennzeichnet werden?", "back": "Immer, außer bei menschlicher Verantwortung"}, {"front": "Wie oft muss die Werkzeugliste geprüft werden?", "back": "Alle drei Monate"}, {"front": "Was gehört in die KI-Richtlinie auf einer Seite?", "back": "Erlaubt, verboten, zuständig"}, {"front": "Was ist bei automatischen Entscheidungen zu tun?", "back": "Menschliche Kontrolle sicherstellen"}, {"front": "Welche Daten gehören ins Firmenkonto?", "back": "Firmendaten"}, {"front": "Was ist der Zweck der Auftragsverarbeitung?", "back": "Rechtliche Absicherung bei Datenverarbeitung"}, {"front": "Wann ist die Transparenzpflicht besonders relevant?", "back": "Bei begrenztem Risiko"}, {"front": "Was passiert bei Verstößen gegen die KI-Verordnung?", "back": "Schnelles Melden wird gelobt"}, {"front": "Welche Daten sind besonders schützenswert?", "back": "Gesundheitsdaten, Daten von Kindern"}]}, {"nn": "10", "num": 10, "title": "Angebot und Umsetzung", "thumb": "../thumbs/10/001.jpg", "svg": "content/modul-10.svg", "karten": [{"front": "Was ist der erste Schritt bei der KI-Wertschöpfung?", "back": "Ärgernis beim Kunden konkret reduzieren"}, {"front": "Wie validiert man ein KI-Problem?", "back": "5 Kundengespräche ohne Idee zu verkaufen"}, {"front": "Welche vier Ertragswege gibt es?", "back": "Dienstleistung, Abo, Lizenz, geteilte Erlöse"}, {"front": "Welche drei Träger entscheiden über Tragfähigkeit?", "back": "Funktionieren, Bedienbarkeit, Pflege"}, {"front": "Was ist das schwächste Glied bei Trägern?", "back": "Entscheidend für Machbarkeit"}, {"front": "Wie wächst man mit KI umsichtig?", "back": "Stufenweise: Bereich → Kundengruppe → Standort"}, {"front": "Welche Werkzeuggruppen für KI nutzen?", "back": "Assistenten, Bildgeneratoren, Texterkennung"}, {"front": "Wie prüft man Schnittstellenkosten?", "back": "Gebühren vs. Einnahmen pro Vorgang"}, {"front": "Wann ist es kein Geschäft, sondern Arbeit?", "back": "Kosten und Erlös liegen nah beieinander"}, {"front": "Welche Rechtsgrundlage für Chatbots?", "back": "Einwilligung und klarer Hinweis nötig"}, {"front": "Wie testet man KI-Marketing?", "back": "Nur eine Variable pro Test, Erfolgskriterium vorher"}, {"front": "Was misst man besser als Klicks?", "back": "Anfragen"}, {"front": "Welcher Startpunkt für KI-Umsetzung?", "back": "Häufigstes Kundenärgernis"}, {"front": "Wie wählt man das richtige Werkzeug?", "back": "Nach eigenem Engpass, nicht Bekanntheit"}, {"front": "Wie lange dauert die KI-Umsetzung?", "back": "Vier Wochen mit definierten Schritten"}]}];
+const $=id=>document.getElementById(id);
+let cur=0,mode='mm',cidx=0,order=[],shuf=false,lastFocus=null;
+const grid=$('grid');
+grid.addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t)return;lastFocus=t;openChoose(+t.dataset.i)});
+function openChoose(i){cur=i;const m=M[i];$('cimg').src=m.thumb;$('ctitle').textContent='Modul '+m.num+': '+m.title;$('choose').classList.add('open');$('cmm').focus()}
+function closeChoose(){$('choose').classList.remove('open')}
+$('cclose').onclick=closeChoose;$('choose').addEventListener('click',e=>{if(e.target.id==='choose')closeChoose()});
+$('cmm').onclick=()=>openView(cur,'mm');$('ckk').onclick=()=>openView(cur,'kk');
+function setHash(){const m=M[cur];history.replaceState(null,'','#modul-'+m.nn+'/'+(mode==='mm'?'mindmap':'karten'))}
+function openView(i,md){cur=i;mode=md;closeChoose();$('view').classList.add('open');document.body.classList.add('lock');cidx=0;shuf=false;$('cshuf').setAttribute('aria-pressed','false');build();setHash()}
+function closeView(){$('view').classList.remove('open');document.body.classList.remove('lock');history.replaceState(null,'',location.pathname);if(lastFocus)lastFocus.focus()}
+$('vclose').onclick=closeView;
+function build(){
+  const m=M[cur];$('vtitle').textContent='Modul '+m.num+': '+m.title;$('mcnt').textContent=(cur+1)+' / '+M.length;
+  $('tmm').classList.toggle('on',mode==='mm');$('tkk').classList.toggle('on',mode==='kk');
+  $('tmm').setAttribute('aria-selected',mode==='mm');$('tkk').setAttribute('aria-selected',mode==='kk');
+  $('stage').style.display=mode==='mm'?'block':'none';$('cards').style.display=mode==='kk'?'flex':'none';
+  if(mode==='mm'){const im=$('mm');$('mmload').classList.remove('off');im.style.visibility='hidden';im.onload=()=>{nw=im.naturalWidth||1920;nh=im.naturalHeight||1080;fit();im.style.visibility='';$('mmload').classList.add('off')};im.onerror=()=>{$('mmload').textContent='Mind Map konnte nicht geladen werden.'};im.alt='Mind Map Modul '+m.num+': '+m.title;im.src=m.svg;if(im.complete&&im.naturalWidth){nw=im.naturalWidth;nh=im.naturalHeight;fit();im.style.visibility='';$('mmload').classList.add('off')}}
+  else{order=m.karten.map((_,i)=>i);if(shuf)order.sort(()=>Math.random()-.5);cidx=Math.min(cidx,order.length-1);showCard()}
+}
+$('tmm').onclick=()=>{mode='mm';build();setHash()};$('tkk').onclick=()=>{mode='kk';build();setHash()};
+function gotoModule(d){cur=(cur+d+M.length)%M.length;cidx=0;build();setHash()}
+$('mprev').onclick=()=>gotoModule(-1);$('mnext').onclick=()=>gotoModule(1);
+/* Karten */
+function showCard(){
+  const m=M[cur],k=m.karten[order[cidx]];$('flip').classList.remove('back');
+  $('fq').textContent=k.front;$('fa').textContent=k.back;$('ccnt').textContent='Karte '+(cidx+1)+' / '+order.length;
+  $('pbar').style.width=((cidx+1)/order.length*100)+'%';$('cprev').disabled=cidx===0;$('cnext').disabled=cidx===order.length-1;
+}
+function flip(){$('flip').classList.toggle('back')}
+$('flip').onclick=flip;
+function cnext(){if(cidx<order.length-1){cidx++;showCard()}else gotoModule(1)}
+function cprev(){if(cidx>0){cidx--;showCard()}else{gotoModule(-1);cidx=order.length-1;showCard()}}
+$('cnext').onclick=cnext;$('cprev').onclick=()=>{if(cidx>0){cidx--;showCard()}};
+$('cshuf').onclick=()=>{shuf=!shuf;$('cshuf').setAttribute('aria-pressed',shuf);$('cshuf').style.borderColor=shuf?'var(--ac)':'';cidx=0;build()};
+/* Pan/Zoom */
+let nw=1920,nh=1080,sc=1,tx=0,ty=0,fitSc=1;
+function apply(){const im=$('mm');im.style.width=nw+'px';im.style.height=nh+'px';im.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')'}
+function clampPan(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight,iw=nw*sc,ih=nh*sc;
+  tx=iw<=w?(w-iw)/2:Math.min(0,Math.max(w-iw,tx));ty=ih<=h?(h-ih)/2:Math.min(0,Math.max(h-ih,ty))}
+function fit(){const st=$('stage'),w=st.clientWidth,h=st.clientHeight;if(!w||!h)return;fitSc=Math.min(w/nw,h/nh);sc=fitSc;tx=ty=0;clampPan();apply()}
+function zoomAt(f,cx,cy){const ns=Math.min(fitSc*8,Math.max(fitSc*0.9,sc*f));const k=ns/sc;tx=cx-(cx-tx)*k;ty=cy-(cy-ty)*k;sc=ns;clampPan();apply()}
+function stc(){const r=$('stage').getBoundingClientRect();return [r.width/2,r.height/2]}
+$('zin').onclick=()=>zoomAt(1.4,...stc());$('zout').onclick=()=>zoomAt(1/1.4,...stc());$('zfit').onclick=fit;
+$('stage').addEventListener('wheel',e=>{e.preventDefault();const r=$('stage').getBoundingClientRect();zoomAt(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+const ptr=new Map();let pd=0,moved=false;
+$('stage').addEventListener('pointerdown',e=>{if(e.target.closest('.zoom'))return;$('stage').setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);$('stage').classList.add('drag');if(ptr.size===2){const a=[...ptr.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+$('stage').addEventListener('pointermove',e=>{if(!ptr.has(e.pointerId))return;const p=ptr.get(e.pointerId);
+  if(ptr.size===1){tx+=e.clientX-p[0];ty+=e.clientY-p[1];clampPan();apply()}
+  ptr.set(e.pointerId,[e.clientX,e.clientY]);
+  if(ptr.size===2){const a=[...ptr.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);if(pd){const r=$('stage').getBoundingClientRect();zoomAt(d/pd,(a[0][0]+a[1][0])/2-r.left,(a[0][1]+a[1][1])/2-r.top)}pd=d}});
+const endp=e=>{ptr.delete(e.pointerId);pd=0;if(!ptr.size)$('stage').classList.remove('drag')};
+$('stage').addEventListener('pointerup',endp);$('stage').addEventListener('pointercancel',endp);
+$('stage').addEventListener('dblclick',e=>{if(Math.abs(sc-fitSc)<.01){const r=$('stage').getBoundingClientRect();zoomAt(2.2,e.clientX-r.left,e.clientY-r.top)}else fit()});
+let sx=null;$('cards').addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});
+$('cards').addEventListener('touchend',e=>{if(sx==null)return;const dx=e.changedTouches[0].clientX-sx;sx=null;if(Math.abs(dx)>60){dx<0?cnext():(cidx>0&&(cidx--,showCard()))}});
+window.addEventListener('resize',()=>{if($('view').classList.contains('open')&&mode==='mm')fit()});
+document.addEventListener('keydown',e=>{
+  if($('choose').classList.contains('open')){if(e.key==='Escape')closeChoose();return}
+  if(!$('view').classList.contains('open'))return;
+  if(e.key==='Escape')closeView();
+  else if(mode==='kk'){if(e.key==='ArrowRight')cnext();else if(e.key==='ArrowLeft'){if(cidx>0){cidx--;showCard()}}else if(e.key===' '||e.key==='Enter'||e.key==='ArrowUp'||e.key==='ArrowDown'){if(document.activeElement.tagName!=='BUTTON'||e.key!=='Enter'){e.preventDefault();flip()}}else if(e.key==='PageDown')gotoModule(1);else if(e.key==='PageUp')gotoModule(-1)}
+  else{if(e.key==='ArrowRight'||e.key==='PageDown')gotoModule(1);else if(e.key==='ArrowLeft'||e.key==='PageUp')gotoModule(-1);else if(e.key==='+'||e.key==='=')zoomAt(1.3,...stc());else if(e.key==='-')zoomAt(1/1.3,...stc());else if(e.key==='0')fit()}
 });
-document.getElementById('ch-close').addEventListener('click', ()=>chooser.classList.remove('open'));
-document.getElementById('ch-mm').addEventListener('click', ()=>startViewer('mindmap'));
-document.getElementById('ch-karten').addEventListener('click', ()=>startViewer('karten'));
-document.getElementById('v-close').addEventListener('click', ()=>viewer.classList.remove('open'));
-
-function startViewer(m){
-  mode = m;
-  modIndex = MODULES.indexOf(currentModule);
-  cardIndex = 0;
-  chooser.classList.remove('open');
-  viewer.classList.add('open');
-  renderViewer();
-}
-function renderViewer(){
-  const m = MODULES[modIndex];
-  vContent.innerHTML = '';
-  if(mode==='mindmap'){
-    const img = document.createElement('img');
-    img.src = m.svg; img.alt = 'Mind Map Modul ' + m.num + ': ' + m.title;
-    vContent.appendChild(img);
-    vCounter.textContent = 'Modul ' + m.num + ': ' + m.title + ' · ' + (modIndex+1) + ' / ' + MODULES.length;
-  }else{
-    const k = m.karten[cardIndex];
-    const box = document.createElement('div');
-    box.className = 'card-slide';
-    const mod = document.createElement('div'); mod.className='cs-mod'; mod.textContent='Modul '+m.num+': '+m.title;
-    const q = document.createElement('div'); q.className='cs-q'; q.textContent=k.front;
-    const a = document.createElement('div'); a.className='cs-a'; a.textContent=k.back;
-    const c = document.createElement('div'); c.className='cs-count'; c.textContent='Karte '+(cardIndex+1)+' / '+m.karten.length;
-    box.appendChild(mod); box.appendChild(q); box.appendChild(a); box.appendChild(c);
-    vContent.appendChild(box);
-    vCounter.textContent = 'Modul ' + (modIndex+1) + ' / ' + MODULES.length;
-  }
-  document.getElementById('v-scroll').scrollTop = 0;
-  document.getElementById('v-scroll').scrollLeft = 0;
-}
-function nextSlide(){
-  const m = MODULES[modIndex];
-  if(mode==='mindmap'){ modIndex=(modIndex+1)%MODULES.length; }
-  else if(cardIndex < m.karten.length-1){ cardIndex++; }
-  else { modIndex=(modIndex+1)%MODULES.length; cardIndex=0; }
-  renderViewer();
-}
-function prevSlide(){
-  const m = MODULES[modIndex];
-  if(mode==='mindmap'){ modIndex=(modIndex-1+MODULES.length)%MODULES.length; }
-  else if(cardIndex>0){ cardIndex--; }
-  else { modIndex=(modIndex-1+MODULES.length)%MODULES.length; cardIndex=MODULES[modIndex].karten.length-1; }
-  renderViewer();
-}
-document.getElementById('v-next').addEventListener('click', nextSlide);
-document.getElementById('v-prev').addEventListener('click', prevSlide);
-document.addEventListener('keydown', e=>{
-  if(viewer.classList.contains('open')){
-    if(e.key==='ArrowRight')nextSlide();
-    else if(e.key==='ArrowLeft')prevSlide();
-    else if(e.key==='Escape')viewer.classList.remove('open');
-  }else if(chooser.classList.contains('open') && e.key==='Escape'){
-    chooser.classList.remove('open');
-  }
-});
-let touchX = null;
-viewer.addEventListener('touchstart', e=>{ touchX=e.changedTouches[0].clientX; }, {passive:true});
-viewer.addEventListener('touchend', e=>{
-  if(touchX===null)return;
-  const dx=e.changedTouches[0].clientX-touchX;
-  if(Math.abs(dx)>50){ dx<0?nextSlide():prevSlide(); }
-  touchX=null;
-}, {passive:true});
+/* Deep-Link */
+(function(){const h=location.hash.match(/^#modul-(\d+)\/(mindmap|karten)$/);if(h){const i=M.findIndex(x=>x.nn===h[1]);if(i>=0)openView(i,h[2]==='mindmap'?'mm':'kk')}})();
 </script>
 </body>
 </html>
