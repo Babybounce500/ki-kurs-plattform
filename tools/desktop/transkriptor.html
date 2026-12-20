@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Transkriptor – Audio & Video in Text (Cloud)</title>
+<style>
+:root{--bg:#0f1420;--card:#171e2e;--card2:#1d2639;--line:#2d3a55;--tx:#e8edf7;--mu:#93a0bb;--ac:#4ea1ff;--ok:#3ddc97;--warn:#ffb84d;--err:#ff6b6b}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--ac)}
+header{display:flex;flex-wrap:wrap;gap:.6rem 1rem;align-items:center;padding:.7rem 1rem;border-bottom:1px solid var(--line);background:#0c111b;position:sticky;top:0;z-index:5}
+header h1{font-size:1.15rem;margin:0}
+header .back{font-size:.85rem;text-decoration:none;border:1px solid var(--line);border-radius:8px;padding:.3rem .7rem;color:var(--tx)}
+header .sp{flex:1}
+header .badge{font-size:.8rem;border-radius:99px;padding:.2rem .7rem;border:1px solid}
+.badge.cloud{color:var(--warn);border-color:#6b5420;background:#2b2312}
+.badge.local{color:var(--ok);border-color:#1f6b4b;background:#10261d}
+main{max-width:1100px;margin:0 auto;padding:1rem}
+.box{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:.9rem 1rem;margin-bottom:1rem}
+.box h2{font-size:1rem;margin:0 0 .6rem}
+.warn{background:#2b2312;border:1px solid #6b5420;color:#ffd78a;border-radius:10px;padding:.6rem .9rem;font-size:.88rem;margin-bottom:1rem}
+.priv{background:#10261d;border:1px solid #1f6b4b;color:#9ef0c9;border-radius:10px;padding:.6rem .9rem;font-size:.88rem;margin-bottom:1rem}
+#drop{border:2px dashed var(--line);border-radius:14px;padding:1.6rem 1rem;text-align:center;cursor:pointer;background:var(--card2);transition:.15s}
+#drop.over{border-color:var(--ac);background:#1a2a44}
+#drop b{font-size:1.05rem}
+.row{display:flex;flex-wrap:wrap;gap:.7rem 1rem;align-items:flex-end}
+label.f{display:flex;flex-direction:column;gap:.2rem;font-size:.82rem;color:var(--mu)}
+select,input[type=text],input[type=number],textarea{background:#0f1626;color:var(--tx);border:1px solid var(--line);border-radius:8px;padding:.45rem .6rem;font:inherit;min-height:38px}
+textarea{width:100%;resize:vertical}
+button{background:var(--card2);color:var(--tx);border:1px solid var(--line);border-radius:9px;padding:.5rem .9rem;cursor:pointer;font:inherit;min-height:38px}
+button:hover:not(:disabled){border-color:var(--ac)}
+button:disabled{opacity:.45;cursor:not-allowed}
+button.pri{background:var(--ac);border-color:var(--ac);color:#06121f;font-weight:600}
+button.dan{border-color:#6b2b2b;color:#ff9b9b}
+.chk{display:flex;gap:.4rem;align-items:center;font-size:.88rem}
+.muted{color:var(--mu);font-size:.85rem}
+#bar{height:10px;background:#0f1626;border-radius:99px;overflow:hidden;border:1px solid var(--line)}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--ac),var(--ok));transition:width .25s}
+#chunks{display:flex;flex-wrap:wrap;gap:4px;margin-top:.6rem}
+#chunks span{font-size:.72rem;padding:.1rem .45rem;border-radius:6px;border:1px solid var(--line);color:var(--mu)}
+#chunks .run{color:var(--ac);border-color:var(--ac)}
+#chunks .ok{color:var(--ok);border-color:#1f6b4b}
+#chunks .err{color:var(--err);border-color:#6b2b2b;cursor:pointer}
+#status{font-size:.9rem;margin:.5rem 0 0;min-height:1.3em}
+#status.err{color:var(--err)}
+audio{width:100%;margin:.4rem 0}
+#segs{max-height:60vh;overflow:auto;border:1px solid var(--line);border-radius:10px;background:#0f1626}
+.seg{display:flex;gap:.5rem;padding:.35rem .6rem;border-bottom:1px solid #1b2438;align-items:flex-start}
+.seg.act{background:#1a2a44}
+.seg .tm{flex:none;font:12px ui-monospace,Consolas,monospace;color:var(--ac);background:none;border:1px solid var(--line);border-radius:6px;padding:.15rem .4rem;min-height:0;margin-top:.15rem}
+.seg .tx{flex:1;outline:none;min-height:1.5em;word-break:break-word}
+.seg .tx:focus{background:#16213a;border-radius:4px}
+.seg .x{flex:none;background:none;border:none;color:var(--mu);min-height:0;padding:.1rem .4rem}
+.seg mark{background:#5b4a14;color:#fff;border-radius:3px}
+.tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+#aiOut{white-space:pre-wrap;background:#0f1626;border:1px solid var(--line);border-radius:10px;padding:.7rem;margin-top:.6rem;display:none;max-height:50vh;overflow:auto}
+.hide{display:none!important}
+@media(max-width:600px){main{padding:.6rem}.seg{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<header>
+  <a class="back" href="../index.html">← Tools</a>
+  <h1>Transkriptor</h1>
+  <span class="badge cloud">☁ Cloud · schnell</span>
+  <span class="sp"></span>
+  <span class="muted" id="hdrInfo"></span>
+</header>
+<main>
+<div id="notice"></div>
+
+<div class="box">
+  <div id="drop" tabindex="0" role="button" aria-label="Audio- oder Videodatei wählen">
+    <b>Audio oder Video hierher ziehen</b><br>
+    <span class="muted">oder klicken zum Auswählen · MP3, WAV, M4A, MP4, WEBM, OGG, FLAC …</span>
+    <input type="file" id="file" accept="audio/*,video/*,.mp3,.wav,.m4a,.mp4,.webm,.ogg,.flac,.aac,.mov,.mkv,.opus" hidden>
+  </div>
+  <div class="tools">
+    <button id="btnRec">🎙 Aufnehmen</button>
+    <span class="muted" id="recInfo"></span>
+  </div>
+  <div id="fileInfo" class="muted"></div>
+</div>
+
+<div class="box">
+  <h2>Einstellungen</h2>
+  <div class="row">
+    <label class="f">Sprache
+      <select id="lang">
+        <option value="">Automatisch erkennen</option>
+        <option value="de" selected>Deutsch</option><option value="en">Englisch</option><option value="fr">Französisch</option>
+        <option value="es">Spanisch</option><option value="it">Italienisch</option><option value="pt">Portugiesisch</option>
+        <option value="nl">Niederländisch</option><option value="pl">Polnisch</option><option value="tr">Türkisch</option>
+        <option value="ru">Russisch</option><option value="ar">Arabisch</option><option value="hi">Hindi</option>
+        <option value="ja">Japanisch</option><option value="zh">Chinesisch</option>
+      </select>
+    </label>
+    <label class="f" id="fModel">Modell
+      <select id="model">
+        <option value="onnx-community/whisper-tiny">Whisper tiny (~40 MB, schnell, ungenau)</option>
+        <option value="onnx-community/whisper-base" selected>Whisper base (~80 MB, Standard)</option>
+        <option value="onnx-community/whisper-small">Whisper small (~250 MB, besser)</option>
+        <option value="onnx-community/whisper-large-v3-turbo">Whisper large-v3-turbo (~800 MB, beste Qualität, GPU)</option>
+      </select>
+    </label>
+    <label class="f" id="fDev">Rechenweg
+      <select id="device"><option value="auto">Automatisch (WebGPU, sonst CPU)</option><option value="webgpu">WebGPU</option><option value="wasm">CPU (WASM)</option></select>
+    </label>
+    <label class="f" id="fTask">Aufgabe
+      <select id="task"><option value="transcribe">Transkribieren</option><option value="translate">Ins Englische übersetzen</option></select>
+    </label>
+    <label class="f">Stückgröße
+      <select id="chunkMin">
+        <option value="1">1 Min (Test)</option><option value="2">2 Min</option><option value="4">4 Min</option>
+        <option value="6" selected>6 Min</option><option value="8">8 Min</option><option value="10">10 Min</option>
+      </select>
+    </label>
+    <label class="f" id="fPar">Parallel
+      <select id="par"><option value="1">1 (sicher)</option><option value="2" selected>2</option><option value="3">3</option></select>
+    </label>
+    <label class="chk"><input type="checkbox" id="cutSil" checked> an Sprechpausen schneiden</label>
+  </div>
+  <div class="muted" id="estimate" style="margin-top:.5rem"></div>
+  <label class="f" style="margin-top:.7rem"><span>Fachbegriffe / Korrekturen: je Zeile „falsch=richtig“, gilt für das ganze Transkript</span>
+    <textarea id="gloss" rows="2" placeholder="Empedings=Embeddings&#10;Vektordatenbank=Vektordatenbank"></textarea>
+  </label>
+  <div class="tools">
+    <button class="pri" id="btnGo" disabled>▶ Transkribieren</button>
+    <button id="btnStop" class="dan" disabled>■ Abbrechen</button>
+    <button id="btnRetry" class="hide">↻ Fehlgeschlagene Stücke wiederholen</button>
+  </div>
+  <div id="bar"><i></i></div>
+  <div id="chunks"></div>
+  <div id="status"></div>
+</div>
+
+<div class="box" id="resBox" style="display:none">
+  <h2>Transkript <span class="muted" id="resInfo"></span></h2>
+  <audio id="player" controls></audio>
+  <div class="row">
+    <label class="f" style="flex:1;min-width:180px">Suchen im Transkript<input type="text" id="q" placeholder="Wort oder Phrase …"></label>
+    <span class="muted" id="qInfo"></span>
+  </div>
+  <div class="tools"><div id="segs" style="width:100%"></div></div>
+  <div class="row">
+    <label class="f">Untertitel: Zeichen pro Zeile<input type="number" id="cpl" value="42" min="20" max="80" style="width:90px"></label>
+    <label class="f">Zeilen pro Untertitel<input type="number" id="lpc" value="2" min="1" max="3" style="width:90px"></label>
+    <label class="f">Zeitversatz (Sek.)<input type="number" id="shift" value="0" step="0.5" style="width:90px"></label>
+  </div>
+  <div class="tools">
+    <button class="pri" data-ex="txt">⬇ TXT</button>
+    <button data-ex="txtt">⬇ TXT mit Zeiten</button>
+    <button data-ex="srt">⬇ SRT</button>
+    <button data-ex="vtt">⬇ VTT</button>
+    <button data-ex="md">⬇ Markdown</button>
+    <button data-ex="json">⬇ JSON</button>
+    <button id="btnCopy">⧉ Kopieren</button>
+    <button id="btnMerge">Absätze (Fließtext) anzeigen</button>
+  </div>
+  <div class="tools " id="aiBox">
+    <span class="muted" style="align-self:center">KI-Nachbearbeitung (Mistral):</span>
+    <button data-ai="sum">Zusammenfassung</button>
+    <button data-ai="chap">Kapitel mit Zeitmarken</button>
+    <button data-ai="clean">Text bereinigen</button>
+    <button data-ai="todo">Aufgaben &amp; Kernaussagen</button>
+  </div>
+  <div id="aiOut"></div>
+</div>
+</main>
+
+<script>
+'use strict';
+const MODE='cloud';
+const OAI='https://theserver-open-ai.replit.app';
+const $=id=>document.getElementById(id);
+const S={buf:null,dur:0,name:'',url:null,segs:[],busy:false,abort:null,parts:[],worker:null,lastInfo:''};
+
+/* ---------- Hilfen ---------- */
+const pad=(n,l=2)=>String(Math.floor(n)).padStart(l,'0');
+function hms(t,sep='.',withH=true){t=Math.max(0,t);const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60),ms=Math.round((t-Math.floor(t))*1000);const mm=ms>=1000?999:ms;return (withH||h?pad(h)+':':'')+pad(m)+':'+pad(s)+sep+pad(mm,3)}
+function short(t){const h=Math.floor(t/3600),m=Math.floor(t%3600/60),s=Math.floor(t%60);return (h?h+':'+pad(m):m)+':'+pad(s)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+function status(msg,err){const e=$('status');e.textContent=msg||'';e.className=err?'err':''}
+function setBar(p){$('bar').firstElementChild.style.width=Math.round(Math.min(1,Math.max(0,p))*100)+'%'}
+function dl(name,text,type){const b=new Blob([text],{type:type||'text/plain;charset=utf-8'});const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+
+/* ---------- Hinweise ---------- */
+$('notice').innerHTML=MODE==='cloud'
+ ?'<div class="warn"><b>Datenschutz:</b> Dein Audio wird zur Transkription an einen Drittanbieter (Mistral, über den Kurs-Proxy) gesendet. Lade <b>keine</b> vertraulichen Aufnahmen, Kundengespräche oder Personendaten hoch. Für sensible Dateien nimm das <a href="transkriptor-lokal.html">Transkriptor Lokal</a> (läuft komplett im Browser).</div>'
+ :'<div class="priv"><b>Datenschutz:</b> Alles läuft in deinem Browser. Deine Datei wird nirgendwohin gesendet. Nur beim ersten Mal wird das Whisper-Modell von huggingface.co geladen und danach im Browser zwischengespeichert.</div>';
+if(MODE==='cloud'){['fModel','fDev','fTask'].forEach(i=>$(i).classList.add('hide'))}else{$('fPar').classList.add('hide')}
+
+/* ---------- Audio laden ---------- */
+async function decodeFile(file){
+  const ab=await file.arrayBuffer();
+  const AC=window.AudioContext||window.webkitAudioContext;
+  let ctx;try{ctx=new AC({sampleRate:16000})}catch(e){ctx=new AC()}
+  let audio;
+  try{audio=await ctx.decodeAudioData(ab.slice(0))}
+  finally{try{ctx.close()}catch(e){}}
+  let mono;
+  if(audio.numberOfChannels===1)mono=audio.getChannelData(0).slice();
+  else{const n=audio.length;mono=new Float32Array(n);for(let c=0;c<audio.numberOfChannels;c++){const d=audio.getChannelData(c);for(let i=0;i<n;i++)mono[i]+=d[i]}const k=1/audio.numberOfChannels;for(let i=0;i<n;i++)mono[i]*=k}
+  if(audio.sampleRate!==16000)mono=await resample(mono,audio.sampleRate,16000);
+  return mono;
+}
+async function resample(data,from,to){
+  const len=Math.ceil(data.length*to/from);
+  const oc=new OfflineAudioContext(1,len,to);const b=oc.createBuffer(1,data.length,from);b.copyToChannel(data,0);
+  const src=oc.createBufferSource();src.buffer=b;src.connect(oc.destination);src.start();
+  return (await oc.startRendering()).getChannelData(0).slice();
+}
+async function loadFile(file){
+  if(S.busy)return;
+  status('Lese und dekodiere „'+file.name+'“ …');$('btnGo').disabled=true;
+  try{
+    const buf=await decodeFile(file);
+    if(!buf.length)throw new Error('Keine Audiodaten gefunden.');
+    S.buf=buf;S.dur=buf.length/16000;S.name=file.name.replace(/\.[^.]+$/,'')||'transkript';
+    if(S.url)URL.revokeObjectURL(S.url);S.url=URL.createObjectURL(file);$('player').src=S.url;
+    S.segs=[];S.parts=[];renderSegs();$('resBox').style.display='none';$('chunks').innerHTML='';setBar(0);
+    $('fileInfo').textContent=file.name+' · '+short(S.dur)+' · '+(file.size/1048576).toFixed(1)+' MB';
+    $('btnGo').disabled=false;status('Bereit. Dauer '+short(S.dur)+'.');updateEstimate();
+  }catch(e){
+    status('Datei konnte nicht gelesen werden: '+(e&&e.message||e)+'. Tipp bei sehr großen Videos: Audio vorher mit ffmpeg extrahieren (ffmpeg -i video.mp4 -vn -ac 1 -ar 16000 audio.mp3).',true);
+  }
+}
+$('drop').onclick=()=>$('file').click();
+$('drop').onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();$('file').click()}};
+$('file').onchange=e=>{if(e.target.files[0])loadFile(e.target.files[0]);e.target.value=''};
+['dragenter','dragover'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.add('over')}));
+['dragleave','drop'].forEach(t=>$('drop').addEventListener(t,e=>{e.preventDefault();$('drop').classList.remove('over')}));
+$('drop').addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f)loadFile(f)});
+
+/* Mikrofon */
+let rec=null,recTimer=null;
+$('btnRec').onclick=async()=>{
+  if(rec){rec.stop();return}
+  try{
+    const st=await navigator.mediaDevices.getUserMedia({audio:true});
+    const chunks=[];rec=new MediaRecorder(st);const t0=Date.now();
+    rec.ondataavailable=e=>{if(e.data.size)chunks.push(e.data)};
+    rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());clearInterval(recTimer);$('btnRec').textContent='🎙 Aufnehmen';$('recInfo').textContent='';
+      const blob=new Blob(chunks,{type:rec.mimeType||'audio/webm'});rec=null;loadFile(new File([blob],'aufnahme-'+new Date().toISOString().slice(0,16).replace(/[:T]/g,'-')+'.webm'))};
+    rec.start(1000);$('btnRec').textContent='■ Aufnahme beenden';
+    recTimer=setInterval(()=>{$('recInfo').textContent='Aufnahme läuft … '+short((Date.now()-t0)/1000)},500);
+  }catch(e){status('Mikrofon nicht verfügbar: '+(e&&e.message||e),true)}
+};
+
+/* ---------- Stückelung (an Sprechpausen) ---------- */
+function planChunks(buf,targetSec,cutSilence){
+  const sr=16000,n=buf.length,tgt=Math.round(targetSec*sr);
+  if(n<=tgt*1.15)return [[0,n]];
+  const win=Math.round(sr*0.1);
+  const rms=(a)=>{let s=0;const e=Math.min(n,a+win);for(let i=a;i<e;i++)s+=buf[i]*buf[i];return Math.sqrt(s/Math.max(1,e-a))};
+  const out=[];let start=0;
+  while(n-start>tgt*1.15){
+    let cut=start+tgt;
+    if(cutSilence){
+      const lo=Math.max(start+Math.round(tgt*0.6),cut-Math.round(20*sr)),hi=Math.min(n-win,cut+Math.round(8*sr));
+      let best=1e9,bi=cut;
+      for(let p=lo;p<=hi;p+=win){const r=rms(p);if(r<best){best=r;bi=p+(win>>1)}}
+      cut=bi;
+    }
+    out.push([start,cut]);start=cut;
+  }
+  out.push([start,n]);
+  return out;
+}
+function encodeWav(buf,a,b){
+  const len=b-a,ab=new ArrayBuffer(44+len*2),v=new DataView(ab);
+  const w=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
+  w(0,'RIFF');v.setUint32(4,36+len*2,true);w(8,'WAVE');w(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);
+  v.setUint32(24,16000,true);v.setUint32(28,32000,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,len*2,true);
+  for(let i=0;i<len;i++){const s=Math.max(-1,Math.min(1,buf[a+i]));v.setInt16(44+i*2,s<0?s*0x8000:s*0x7fff,true)}
+  return new Blob([ab],{type:'audio/wav'});
+}
+function updateEstimate(){
+  if(!S.buf){$('estimate').textContent='';return}
+  const plan=planChunks(S.buf,+$('chunkMin').value*60,false);
+  const wavMB=(+$('chunkMin').value*60*32000/1048576).toFixed(1);
+  $('estimate').textContent=plan.length+' Stück'+(plan.length>1?'e':'')+' bei '+$('chunkMin').value+' Min'+(MODE==='cloud'?' (je ca. '+wavMB+' MB Upload, Limit ca. 25 MB)':'');
+}
+$('chunkMin').onchange=updateEstimate;
+
+/* ---------- Ergebnis-Verwaltung ---------- */
+function addSegs(partIdx,list){S.parts[partIdx]=list;S.segs=[].concat(...S.parts.filter(Boolean)).sort((a,b)=>a.s-b.s);renderSegs()}
+function cleanSegs(list){
+  // einfache Halluzinations-Bremse: gleicher Satz >3x in Folge entfernen
+  const out=[];let run=0;
+  for(const g of list){const t=(g.t||'').trim();if(!t)continue;const prev=out[out.length-1];
+    if(prev&&prev.t.toLowerCase()===t.toLowerCase()){run++;if(run>=3)continue}else run=0;
+    out.push({s:g.s,e:Math.max(g.e,g.s),t})}
+  return out;
+}
+function glossary(){
+  return $('gloss').value.split('\n').map(l=>l.split('=')).filter(a=>a.length>=2&&a[0].trim()).map(a=>[a[0].trim(),a.slice(1).join('=').trim()]);
+}
+function applyGloss(t){for(const [a,b] of glossary()){t=t.split(a).join(b)}return t}
+function fullText(withTime){return S.segs.map(g=>(withTime?'['+short(g.s)+'] ':'')+applyGloss(g.t.trim())).join(withTime?'\n':' ')}
+function renderSegs(){
+  const q=$('q').value.trim().toLowerCase();let hits=0;
+  const box=$('segs');
+  if(!S.segs.length){box.innerHTML='';$('resBox').style.display=S.parts.some(Boolean)?'block':'none';return}
+  $('resBox').style.display='block';
+  box.innerHTML=S.segs.map((g,i)=>{
+    let t=esc(applyGloss(g.t));
+    if(q){const re=new RegExp(q.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'),'gi');t=t.replace(re,m=>{hits++;return '<mark>'+m+'</mark>'})}
+    return '<div class="seg" data-i="'+i+'"><button class="tm" title="Hier abspielen">'+short(g.s)+'</button><div class="tx" contenteditable="true" spellcheck="false">'+t+'</div><button class="x" title="Segment löschen">✕</button></div>';
+  }).join('');
+  $('qInfo').textContent=q?hits+' Treffer':'';
+  $('resInfo').textContent='· '+S.segs.length+' Segmente · '+fullText().split(/\s+/).filter(Boolean).length+' Wörter';
+}
+$('segs').addEventListener('click',e=>{
+  const row=e.target.closest('.seg');if(!row)return;const i=+row.dataset.i;
+  if(e.target.classList.contains('tm')){$('player').currentTime=S.segs[i].s;$('player').play().catch(()=>{})}
+  if(e.target.classList.contains('x')){S.segs.splice(i,1);S.parts=[S.segs.slice()];renderSegs()}
+});
+$('segs').addEventListener('input',e=>{const row=e.target.closest('.seg');if(row&&e.target.classList.contains('tx'))S.segs[+row.dataset.i].t=e.target.textContent});
+$('q').oninput=renderSegs;$('gloss').oninput=()=>{if(S.segs.length)renderSegs()};
+$('player').ontimeupdate=()=>{
+  const t=$('player').currentTime;let k=-1;for(let i=0;i<S.segs.length;i++){if(S.segs[i].s<=t)k=i;else break}
+  document.querySelectorAll('.seg.act').forEach(x=>x.classList.remove('act'));
+  const r=$('segs').querySelector('.seg[data-i="'+k+'"]');if(r){r.classList.add('act');if(!$('segs').matches(':hover')){const bx=$('segs');const top=r.offsetTop-bx.offsetTop;if(top<bx.scrollTop||top>bx.scrollTop+bx.clientHeight-40)bx.scrollTop=top-20}}
+};
+
+/* ---------- Export ---------- */
+function cues(){
+  const cpl=+$('cpl').value||42,lines=+$('lpc').value||2,max=cpl*lines,sh=+$('shift').value||0;const out=[];
+  for(const g of S.segs){
+    const text=applyGloss(g.t.trim()).replace(/\s+/g,' ');if(!text)continue;
+    const words=text.split(' ');const parts=[];let cur='';
+    for(const w of words){if((cur?cur+' '+w:w).length>max&&cur){parts.push(cur);cur=w}else cur=cur?cur+' '+w:w}
+    if(cur)parts.push(cur);
+    const tot=parts.reduce((a,p)=>a+p.length,0)||1;let t=g.s;const dur=Math.max(0.5,g.e-g.s);
+    for(const p of parts){const d=dur*p.length/tot;
+      // Zeilenumbruch auf Zeilen verteilen
+      const w2=p.split(' ');const ls=[];let c='';for(const w of w2){if((c?c+' '+w:w).length>cpl&&c){ls.push(c);c=w}else c=c?c+' '+w:w}if(c)ls.push(c);
+      out.push({s:Math.max(0,t+sh),e:Math.max(0,t+d+sh),t:ls.join('\n')});t+=d}
+  }
+  return out;
+}
+function paragraphs(){
+  const ps=[];let cur=[],last=null;
+  for(const g of S.segs){const t=applyGloss(g.t.trim());if(!t)continue;
+    if(last!==null&&(g.s-last>2.5||cur.join(' ').length>600)){ps.push(cur.join(' '));cur=[]}
+    cur.push(t);last=g.e}
+  if(cur.length)ps.push(cur.join(' '));return ps;
+}
+function exportAs(kind){
+  if(!S.segs.length)return;const n=S.name||'transkript';
+  if(kind==='txt')dl(n+'.txt',paragraphs().join('\n\n'));
+  else if(kind==='txtt')dl(n+'-zeiten.txt',fullText(true));
+  else if(kind==='srt')dl(n+'.srt',cues().map((c,i)=>(i+1)+'\n'+hms(c.s,',')+' --> '+hms(c.e,',')+'\n'+c.t+'\n').join('\n'));
+  else if(kind==='vtt')dl(n+'.vtt','WEBVTT\n\n'+cues().map(c=>hms(c.s,'.')+' --> '+hms(c.e,'.')+'\n'+c.t+'\n').join('\n'));
+  else if(kind==='md')dl(n+'.md','# '+n+'\n\n'+S.segs.map(g=>'**['+short(g.s)+']** '+applyGloss(g.t.trim())).join('\n\n')+'\n');
+  else if(kind==='json')dl(n+'.json',JSON.stringify({datei:S.name,dauer:S.dur,modus:MODE,erstellt:new Date().toISOString(),segmente:S.segs.map(g=>({start:+g.s.toFixed(2),ende:+g.e.toFixed(2),text:applyGloss(g.t.trim())}))},null,1),'application/json');
+}
+document.querySelectorAll('[data-ex]').forEach(b=>b.onclick=()=>exportAs(b.dataset.ex));
+$('btnCopy').onclick=async()=>{const t=paragraphs().join('\n\n');try{await navigator.clipboard.writeText(t)}catch(e){const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();document.execCommand('copy');ta.remove()}status('Transkript kopiert.')};
+$('btnMerge').onclick=()=>{const o=$('aiOut');o.style.display='block';o.textContent=paragraphs().join('\n\n')};
+
+/* ---------- Ablauf ---------- */
+function renderChunks(plan,state){
+  $('chunks').innerHTML=plan.map((p,i)=>'<span class="'+(state[i]||'')+'" data-i="'+i+'" title="'+short(p[0]/16000)+' – '+short(p[1]/16000)+'">'+(i+1)+(state[i]==='err'?' ↻':'')+'</span>').join('');
+}
+let PLAN=[],STATE=[];
+async function transcribeAll(onlyFailed){
+  if(!S.buf||S.busy)return;
+  S.busy=true;S.abort=new AbortController();
+  $('btnGo').disabled=true;$('btnStop').disabled=false;$('btnRetry').classList.add('hide');
+  const t0=Date.now();
+  if(!onlyFailed){PLAN=planChunks(S.buf,+$('chunkMin').value*60,$('cutSil').checked);STATE=PLAN.map(()=>'');S.parts=[];S.segs=[];renderSegs()}
+  const todo=PLAN.map((_,i)=>i).filter(i=>onlyFailed?STATE[i]==='err':true);
+  renderChunks(PLAN,STATE);let done=PLAN.length-todo.length;
+  const upd=()=>{setBar(done/PLAN.length);renderChunks(PLAN,STATE)};
+  try{
+    if(MODE==='cloud')await runCloud(todo,()=>{done++;upd()},upd);
+    else await runLocal(todo,()=>{done++;upd()},upd);
+  }catch(e){if(!(e&&e.name==='AbortError'))status('Fehler: '+(e&&e.message||e),true)}
+  const failed=STATE.filter(s=>s==='err').length,aborted=S.abort.signal.aborted;
+  S.busy=false;$('btnGo').disabled=false;$('btnStop').disabled=true;
+  if(failed)$('btnRetry').classList.remove('hide');
+  const sec=((Date.now()-t0)/1000).toFixed(0);
+  if(aborted)status('Abgebrochen. Bisherige Ergebnisse bleiben erhalten ('+S.segs.length+' Segmente).');
+  else if(failed)status(failed+' Stück(e) fehlgeschlagen. Klicke auf „Fehlgeschlagene Stücke wiederholen“ – die fertigen bleiben erhalten.',true);
+  else{status('Fertig in '+sec+' s · '+S.segs.length+' Segmente.');setBar(1)}
+  $('hdrInfo').textContent='';
+}
+$('btnGo').onclick=()=>transcribeAll(false);
+$('btnRetry').onclick=()=>transcribeAll(true);
+$('btnStop').onclick=()=>{if(S.abort)S.abort.abort();if(S.worker&&MODE==='local'){S.worker.terminate();S.worker=null;S.workerReady=false;if(S.rej)S.rej(new DOMException('abort','AbortError'))}};
+$('chunks').onclick=e=>{const el=e.target.closest('span');if(el&&el.classList.contains('err')&&!S.busy){STATE[+el.dataset.i]='err';transcribeAll(true)}};
+
+/* ---------- Cloud ---------- */
+async function cloudChunk(i,signal){
+  const [a,b]=PLAN[i],off=a/16000,blob=encodeWav(S.buf,a,b);
+  if(blob.size>24*1048576)throw new Error('Stück '+(i+1)+' ist größer als 24 MB – wähle eine kleinere Stückgröße.');
+  let lastErr;
+  for(let att=0;att<4;att++){
+    if(signal.aborted)throw new DOMException('abort','AbortError');
+    try{
+      const fd=new FormData();fd.append('model','voxtral-mini-latest');fd.append('file',blob,'teil'+(i+1)+'.wav');
+      fd.append('timestamp_granularities','segment');const lg=$('lang').value;if(lg)fd.append('language',lg);
+      const r=await fetch(OAI+'/mistral/v1/audio/transcriptions',{method:'POST',body:fd,signal});
+      if(!r.ok){const tx=await r.text().catch(()=>'');const er=new Error('HTTP '+r.status+(tx?' '+tx.slice(0,120):''));er.status=r.status;throw er}
+      const j=await r.json();let segs=(j.segments||[]).map(s=>({s:off+(+s.start||0),e:off+(+s.end||0),t:(s.text||'').trim()}));
+      if(!segs.length&&j.text)segs=[{s:off,e:b/16000,t:j.text.trim()}];
+      return {segs:cleanSegs(segs),sec:j.usage&&j.usage.prompt_audio_seconds};
+    }catch(e){
+      if(e&&e.name==='AbortError')throw e;
+      lastErr=e;if(e.status&&e.status<500&&e.status!==429&&e.status!==408)break;
+      await sleep(1200*Math.pow(2,att));
+    }
+  }
+  throw lastErr;
+}
+async function runCloud(todo,onDone,upd){
+  const par=+$('par').value||1;let next=0,fatal=null;const signal=S.abort.signal;
+  async function worker(){
+    while(next<todo.length&&!signal.aborted){
+      const i=todo[next++];STATE[i]='run';upd();status('Transkribiere Stück '+(i+1)+' von '+PLAN.length+' …');
+      try{const r=await cloudChunk(i,signal);STATE[i]='ok';addSegs(i,r.segs)}
+      catch(e){if(e&&e.name==='AbortError')return;STATE[i]='err';fatal=e}
+      onDone();
+    }
+  }
+  await Promise.all(Array.from({length:Math.min(par,todo.length)},worker));
+  if(signal.aborted)throw new DOMException('abort','AbortError');
+  if(fatal&&STATE.every(s=>s==='err'))throw new Error('Alle Stücke fehlgeschlagen: '+(fatal.message||fatal));
+}
+
+/* ---------- KI-Nachbearbeitung (nur Cloud) ---------- */
+async function mistral(system,user,maxTok){
+  const body={model:'mistral-small-latest',temperature:0.2,max_tokens:maxTok||2000,stream:false,messages:[{role:'system',content:system},{role:'user',content:user}]};
+  const r=await fetch(OAI+'/mistral/chat',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const ct=r.headers.get('content-type')||'';
+  if(/event-stream/.test(ct)){const tx=await r.text();let full='';for(const l of tx.split('\n')){if(l.indexOf('data:')!==0)continue;const d=l.slice(5).trim();if(d==='[DONE]')break;try{const c=JSON.parse(d).choices[0].delta.content;if(c)full+=c}catch(e){}}return full}
+  const j=await r.json();return j.choices&&j.choices[0]&&j.choices[0].message&&j.choices[0].message.content||'';
+}
+function splitForAI(text,max){const lines=text.split('\n'),out=[];let cur='';for(const l of lines){if((cur+l).length>max&&cur){out.push(cur);cur=''}cur+=l+'\n'}if(cur)out.push(cur);return out}
+const AI={
+  sum:['Du fasst Transkripte präzise auf Deutsch zusammen. Erfinde nichts, was nicht im Text steht. Antworte in Markdown.','Fasse dieses Transkript in 5–8 Stichpunkten zusammen und nenne dann in 2–3 Sätzen das Fazit.'],
+  chap:['Du gliederst Transkripte in Kapitel. Nutze ausschließlich die vorhandenen Zeitmarken [m:ss]. Erfinde nichts.','Erstelle eine Kapitelliste, je Zeile: „m:ss – Kapitelüberschrift“. 5–12 sinnvolle Kapitel für diesen Abschnitt.'],
+  clean:['Du bereinigst Transkripte: Füllwörter und Wiederholungen entfernen, Satzzeichen und Absätze korrigieren, Inhalt und Wortwahl nicht verändern, nichts hinzufügen.','Bereinige diesen Text. Gib nur den bereinigten Text aus.'],
+  todo:['Du extrahierst aus Transkripten Kernaussagen und Aufgaben. Erfinde nichts.','Liste „Kernaussagen“ und „Aufgaben/Nächste Schritte“ (falls genannt) als Markdown-Listen.']
+};
+document.querySelectorAll('[data-ai]').forEach(b=>b.onclick=async()=>{
+  if(!S.segs.length)return;const k=b.dataset.ai,o=$('aiOut');o.style.display='block';o.textContent='KI arbeitet …';
+  document.querySelectorAll('[data-ai]').forEach(x=>x.disabled=true);
+  try{
+    const [sys,ins]=AI[k];const text=k==='chap'||k==='todo'?fullText(true):paragraphs().join('\n\n');
+    const parts=splitForAI(text,k==='clean'?12000:30000);let res=[];
+    for(let i=0;i<parts.length;i++){o.textContent='KI arbeitet … Teil '+(i+1)+'/'+parts.length;res.push((await mistral(sys,ins+'\n\nTEXT:\n'+parts[i],k==='clean'?6000:2000)).trim())}
+    if(k==='sum'&&res.length>1){o.textContent='KI fasst zusammen …';res=[await mistral(sys,'Fasse diese Teilzusammenfassungen zu einer Gesamtzusammenfassung zusammen (5–8 Stichpunkte, dann Fazit).\n\n'+res.join('\n\n'))]}
+    o.textContent=res.join(k==='clean'?'\n\n':'\n\n');
+  }catch(e){o.textContent='Fehler: '+(e&&e.message||e)}
+  document.querySelectorAll('[data-ai]').forEach(x=>x.disabled=false);
+});
+
+/* ---------- Lokal (transformers.js im Worker) ---------- */
+const WORKER_SRC=`
+import {pipeline,env} from 'https://cdn.jsdelivr.net/npm/@huggingface/transformers@3';
+let asr=null,cur='';
+self.onmessage=async e=>{
+  const m=e.data;
+  try{
+    if(m.type==='load'){
+      const dev=m.device==='wasm'?'wasm':'webgpu';
+      const tryLoad=async d=>pipeline('automatic-speech-recognition',m.model,{device:d,dtype:d==='webgpu'?{encoder_model:'fp32',decoder_model_merged:'q4'}:'q8',progress_callback:p=>self.postMessage({type:'prog',p})});
+      let used=dev;
+      if(m.device==='auto'&&!self.navigator.gpu)used='wasm';
+      try{asr=await tryLoad(used)}catch(err){if(used==='webgpu'){used='wasm';asr=await tryLoad('wasm')}else throw err}
+      cur=m.model;self.postMessage({type:'ready',device:used});
+    }else if(m.type==='run'){
+      const opt={chunk_length_s:30,stride_length_s:5,return_timestamps:true,task:m.task};
+      if(m.language)opt.language=m.language;
+      const out=await asr(m.audio,opt);
+      self.postMessage({type:'done',id:m.id,chunks:(out.chunks||[]).map(c=>({t:c.text,s:c.timestamp[0],e:c.timestamp[1]})),text:out.text});
+    }
+  }catch(err){self.postMessage({type:'error',id:m.id,msg:String(err&&err.message||err)})}
+};`;
+const LANGNAME={de:'german',en:'english',fr:'french',es:'spanish',it:'italian',pt:'portuguese',nl:'dutch',pl:'polish',tr:'turkish',ru:'russian',ar:'arabic',hi:'hindi',ja:'japanese',zh:'chinese'};
+function getWorker(){
+  if(S.worker)return S.worker;
+  const url=URL.createObjectURL(new Blob([WORKER_SRC],{type:'text/javascript'}));
+  S.worker=new Worker(url,{type:'module'});S.workerReady=false;return S.worker;
+}
+function wcall(msg,onProg){
+  return new Promise((res,rej)=>{
+    const w=getWorker();
+    const h=e=>{const d=e.data;
+      if(d.type==='prog'&&onProg)onProg(d.p);
+      else if(d.type==='ready'||d.type==='done'){w.removeEventListener('message',h);w.removeEventListener('error',he);res(d)}
+      else if(d.type==='error'){w.removeEventListener('message',h);w.removeEventListener('error',he);rej(new Error(d.msg))}
+    };
+    const he=e=>{w.removeEventListener('message',h);w.removeEventListener('error',he);S.worker=null;S.workerReady=false;rej(new Error('Worker-Fehler: '+(e.message||'Modell konnte nicht geladen werden (Netzwerk/huggingface.co erreichbar?)')))};
+    S.rej=e=>{w.removeEventListener('message',h);w.removeEventListener('error',he);rej(e)};
+    w.addEventListener('message',h);w.addEventListener('error',he);
+    w.postMessage(msg,msg.audio?[msg.audio.buffer]:[]);
+  });
+}
+async function runLocal(todo,onDone,upd){
+  const signal=S.abort.signal;
+  const model=$('model').value;
+  if(!S.workerReady||S.loadedModel!==model){
+    if(S.worker&&S.loadedModel!==model){S.worker.terminate();S.worker=null}
+    status('Lade Modell … (beim ersten Mal 40–800 MB, danach aus dem Browser-Cache)');
+    const files={};
+    const r=await wcall({type:'load',model,device:$('device').value},p=>{
+      if(p.status==='progress'&&p.file){files[p.file]=p;const tot=Object.values(files).reduce((a,x)=>a+(x.total||0),0),ld=Object.values(files).reduce((a,x)=>a+(x.loaded||0),0);
+        if(tot)status('Lade Modell … '+(ld/1048576).toFixed(0)+' / '+(tot/1048576).toFixed(0)+' MB')}
+    });
+    S.workerReady=true;S.loadedModel=model;S.device=r.device;
+  }
+  $('hdrInfo').textContent='Rechenweg: '+(S.device==='webgpu'?'WebGPU':'CPU (WASM)');
+  for(const i of todo){
+    if(signal.aborted)throw new DOMException('abort','AbortError');
+    STATE[i]='run';upd();status('Transkribiere Stück '+(i+1)+' von '+PLAN.length+' … (läuft lokal)');
+    const [a,b]=PLAN[i],off=a/16000;
+    const part=S.buf.slice(a,b);
+    try{
+      const lg=$('lang').value;
+      const d=await wcall({type:'run',id:i,audio:part,language:lg?LANGNAME[lg]:null,task:$('task').value});
+      const segs=cleanSegs((d.chunks||[]).map(c=>({s:off+(c.s||0),e:off+(c.e==null?(b-a)/16000:c.e),t:c.t})));
+      STATE[i]='ok';addSegs(i,segs);
+    }catch(e){if(signal.aborted)throw new DOMException('abort','AbortError');STATE[i]='err';status('Fehler bei Stück '+(i+1)+': '+e.message,true)}
+    onDone();
+  }
+}
+window.__T={S,planChunks,encodeWav,cues,paragraphs,exportAs,hms};
+</script>
+</body>
+</html>
