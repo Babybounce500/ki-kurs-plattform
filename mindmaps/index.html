@@ -9,6 +9,8 @@
   main{max-width:1200px;margin:0 auto;}
   h1{font-size:1.8rem;}
   .intro{color:#adb5bd;max-width:75ch;line-height:1.6;}
+  .head-row{display:flex;align-items:center;gap:1rem;flex-wrap:wrap;}
+  .slide-start{background:#00e0ff;color:#000;border:none;border-radius:8px;padding:.7rem 1.2rem;font-size:1rem;cursor:pointer;min-height:44px;}
   .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-top:2rem;}
   .tile{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
   .tile img{width:100%;height:220px;object-fit:cover;object-position:top;background:#000;}
@@ -21,27 +23,199 @@
   .actions a:last-child{background:#00e0ff;color:#000;}
   footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
   footer a{color:#00e0ff;}
+  #slideshow{position:fixed;inset:0;background:rgba(10,12,16,.97);z-index:9999;display:none;flex-direction:column;align-items:center;justify-content:center;padding:1.5rem;}
+  #slideshow.open{display:flex;}
+  #ss-img{max-width:92vw;max-height:74vh;object-fit:contain;border-radius:10px;background:#000;}
+  #ss-title{color:#fff;font-size:1.2rem;margin:1rem 0 .3rem;text-align:center;}
+  #ss-counter{color:#adb5bd;font-size:.9rem;}
+  #ss-links{margin-top:.6rem;display:flex;gap:.8rem;}
+  #ss-links a{color:#00e0ff;text-decoration:none;font-size:.95rem;}
+  .ss-btn{position:absolute;top:50%;transform:translateY(-50%);background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:50%;width:52px;height:52px;font-size:1.4rem;cursor:pointer;}
+  #ss-prev{left:1rem;} #ss-next{right:1rem;}
+  #ss-close{position:absolute;top:1rem;right:1rem;background:#1a1d23;color:#fff;border:1px solid #2a2f38;border-radius:8px;width:44px;height:44px;font-size:1.2rem;cursor:pointer;}
+  .ss-hint{position:absolute;bottom:1rem;color:#868e96;font-size:.85rem;text-align:center;}
 </style>
 </head>
 <body>
 <main>
-  <h1>Mind Maps – KI-Kurs</h1>
-  <p class="intro">Jedes Kursmodul mit eigener Mindmap und Karteikarten aus dem Spickzettel. Kachel anklicken, um die Mindmap zu bearbeiten oder die Karten zu üben. 1 von 63 Modulen verfügbar.</p>
+  <div class="head-row">
+    <h1>Mind Maps – KI-Kurs</h1>
+    <button id="slide-start" class="slide-start">Diashow starten</button>
+  </div>
+  <p class="intro">Jedes Kursmodul mit kuratierter Mindmap (Key Points + Verknüpfungen) und Karteikarten aus dem Spickzettel. 10 von 63 Modulen verfügbar.</p>
   <div class="grid">
     <article class="tile">
       <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-01.png" alt="Mindmap Vorschau Modul 01: KI-Grundlagen" loading="lazy">
       <div class="tile-body">
         <span class="cat">Videokurs</span>
         <h2>Modul 1: KI-Grundlagen</h2>
-        <p>6 Äste · 19 Karteikarten</p>
+        <p>5 Key Points · 15 Karteikarten</p>
         <div class="actions">
           <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=01" target="_blank" rel="noopener">Mindmap öffnen</a>
           <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=01" target="_blank" rel="noopener">Karten üben</a>
         </div>
       </div>
     </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-02.png" alt="Mindmap Vorschau Modul 02: Gute Aufträge" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 2: Gute Aufträge</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=02" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=02" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-03.png" alt="Mindmap Vorschau Modul 03: KI im Büro" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 3: KI im Büro</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=03" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=03" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-04.png" alt="Mindmap Vorschau Modul 04: Excel und Daten" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 4: Excel und Daten</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=04" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=04" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-05.png" alt="Mindmap Vorschau Modul 05: Content und Social Media" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 5: Content und Social Media</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=05" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=05" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-06.png" alt="Mindmap Vorschau Modul 06: Anwendungsfälle" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 6: Anwendungsfälle</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=06" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=06" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-07.png" alt="Mindmap Vorschau Modul 07: Skills und Agenten" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 7: Skills und Agenten</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=07" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=07" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-08.png" alt="Mindmap Vorschau Modul 08: Coding mit KI" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 8: Coding mit KI</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=08" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=08" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-09.png" alt="Mindmap Vorschau Modul 09: KI-Verordnung" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 9: KI-Verordnung</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=09" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=09" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-10.png" alt="Mindmap Vorschau Modul 10: Angebot und Umsetzung" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 10: Angebot und Umsetzung</h2>
+        <p>5 Key Points · 15 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=10" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=10" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
   </div>
   <footer><a href="https://babybounce500.github.io/ki-kurs-plattform/">Zurück zum KI-Kurs</a></footer>
 </main>
+
+<div id="slideshow" role="dialog" aria-modal="true" aria-label="Diashow Mind Maps">
+  <button id="ss-close" aria-label="Diashow schliessen">×</button>
+  <button id="ss-prev" class="ss-btn" aria-label="Vorherige Folie">‹</button>
+  <img id="ss-img" src="" alt="">
+  <div id="ss-title"></div>
+  <div id="ss-counter"></div>
+  <div id="ss-links"><a id="ss-mm" href="#" target="_blank" rel="noopener">Mindmap öffnen</a><a id="ss-k" href="#" target="_blank" rel="noopener">Karten üben</a></div>
+  <button id="ss-next" class="ss-btn" aria-label="Naechste Folie">›</button>
+  <div class="ss-hint">Pfeiltasten blättern · Esc beendet · Tippen/wischen auf Mobil</div>
+</div>
+
+<script>
+const SLIDES = [{"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-01.png", "title": "Modul 1: KI-Grundlagen", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=01", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=01"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-02.png", "title": "Modul 2: Gute Aufträge", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=02", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=02"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-03.png", "title": "Modul 3: KI im Büro", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=03", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=03"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-04.png", "title": "Modul 4: Excel und Daten", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=04", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=04"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-05.png", "title": "Modul 5: Content und Social Media", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=05", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=05"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-06.png", "title": "Modul 6: Anwendungsfälle", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=06", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=06"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-07.png", "title": "Modul 7: Skills und Agenten", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=07", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=07"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-08.png", "title": "Modul 8: Coding mit KI", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=08", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=08"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-09.png", "title": "Modul 9: KI-Verordnung", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=09", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=09"}, {"img": "https://babybounce500.github.io/ki-academy-tools/content/modul-10.png", "title": "Modul 10: Angebot und Umsetzung", "modul": "https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=10", "karten": "https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=10"}];
+const ss = document.getElementById('slideshow');
+const ssImg = document.getElementById('ss-img');
+const ssTitle = document.getElementById('ss-title');
+const ssCounter = document.getElementById('ss-counter');
+let ssIndex = 0;
+function ssShow(i){
+  if(!SLIDES.length)return;
+  ssIndex = (i + SLIDES.length) % SLIDES.length;
+  const s = SLIDES[ssIndex];
+  ssImg.src = s.img; ssImg.alt = s.title;
+  ssTitle.textContent = s.title;
+  ssCounter.textContent = (ssIndex + 1) + ' / ' + SLIDES.length;
+  document.getElementById('ss-mm').href = s.modul;
+  document.getElementById('ss-k').href = s.karten;
+}
+function ssOpen(i){ ssIndex = i; ssShow(i); ss.classList.add('open'); }
+function ssClose(){ ss.classList.remove('open'); }
+document.getElementById('slide-start').addEventListener('click', ()=>ssOpen(0));
+document.getElementById('ss-close').addEventListener('click', ssClose);
+document.getElementById('ss-prev').addEventListener('click', ()=>ssShow(ssIndex-1));
+document.getElementById('ss-next').addEventListener('click', ()=>ssShow(ssIndex+1));
+document.addEventListener('keydown', e=>{
+  if(!ss.classList.contains('open'))return;
+  if(e.key==='ArrowRight')ssShow(ssIndex+1);
+  else if(e.key==='ArrowLeft')ssShow(ssIndex-1);
+  else if(e.key==='Escape')ssClose();
+});
+let ssTouchX = null;
+ss.addEventListener('touchstart', e=>{ ssTouchX = e.changedTouches[0].clientX; }, {passive:true});
+ss.addEventListener('touchend', e=>{
+  if(ssTouchX===null)return;
+  const dx = e.changedTouches[0].clientX - ssTouchX;
+  if(Math.abs(dx)>50)ssShow(ssIndex + (dx<0?1:-1));
+  ssTouchX = null;
+}, {passive:true});
+</script>
 </body>
 </html>
