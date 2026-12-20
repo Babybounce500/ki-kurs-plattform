@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mind Maps – KI-Kurs</title>
+<style>
+  body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:#111418;color:#f8f9fa;margin:0;padding:2rem 1rem;}
+  main{max-width:1200px;margin:0 auto;}
+  h1{font-size:1.8rem;}
+  .intro{color:#adb5bd;max-width:75ch;line-height:1.6;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:1.5rem;margin-top:2rem;}
+  .tile{background:#1a1d23;border:1px solid #2a2f38;border-radius:12px;overflow:hidden;display:flex;flex-direction:column;}
+  .tile img{width:100%;height:220px;object-fit:cover;object-position:top;background:#000;}
+  .tile-body{padding:1.2rem;display:flex;flex-direction:column;gap:.5rem;flex:1;}
+  .tile-body h2{font-size:1.1rem;margin:.2rem 0;}
+  .tile-body p{margin:0;color:#adb5bd;font-size:.9rem;}
+  .cat{font-size:.75rem;color:#00e0ff;text-transform:uppercase;letter-spacing:.04em;}
+  .actions{display:flex;gap:.6rem;margin-top:auto;padding-top:.8rem;flex-wrap:wrap;}
+  .actions a{display:inline-block;background:#5a3ec8;color:#fff;text-decoration:none;padding:.6rem 1rem;border-radius:8px;min-height:44px;box-sizing:border-box;}
+  .actions a:last-child{background:#00e0ff;color:#000;}
+  footer{margin-top:2.5rem;color:#868e96;font-size:.85rem;}
+  footer a{color:#00e0ff;}
+</style>
+</head>
+<body>
+<main>
+  <h1>Mind Maps – KI-Kurs</h1>
+  <p class="intro">Jedes Kursmodul mit eigener Mindmap und Karteikarten aus dem Spickzettel. Kachel anklicken, um die Mindmap zu bearbeiten oder die Karten zu üben. 1 von 63 Modulen verfügbar.</p>
+  <div class="grid">
+    <article class="tile">
+      <img src="https://babybounce500.github.io/ki-academy-tools/content/modul-01.png" alt="Mindmap Vorschau Modul 01: KI-Grundlagen" loading="lazy">
+      <div class="tile-body">
+        <span class="cat">Videokurs</span>
+        <h2>Modul 1: KI-Grundlagen</h2>
+        <p>6 Äste · 19 Karteikarten</p>
+        <div class="actions">
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/mindmap-b.html?modul=01" target="_blank" rel="noopener">Mindmap öffnen</a>
+          <a href="https://babybounce500.github.io/ki-academy-tools/tools/karteikarten.html?modul=01" target="_blank" rel="noopener">Karten üben</a>
+        </div>
+      </div>
+    </article>
+  </div>
+  <footer><a href="https://babybounce500.github.io/ki-kurs-plattform/">Zurück zum KI-Kurs</a></footer>
+</main>
+</body>
+</html>
