@@ -5226,8 +5226,15 @@ function ahsBundle(html, entry, R) {
     var R = { text: function (q) { return q in byPath ? byPath[q] : null; }, img: function () { return null; }, exists: function (q) { return q in byPath; }, list: function () { return Object.keys(byPath); } };
     return window.ahsBundle(entry.code, entry.path, R).html;
   }
+  function autoFence(t) {
+    t = String(t || '');
+    if (/^\s{0,3}(`{3,}|~{3,})/m.test(t)) return t;
+    var a = t.search(/<\!doctype html|<html[\s>]/i); if (a < 0) return t;
+    var rest = t.slice(a), e = rest.search(/<\/html>/i), end = e >= 0 ? a + e + 7 : t.length;
+    return t.slice(0, a).replace(/\n?$/, '\n') + '```html\n' + t.slice(a, end).replace(/\s+$/, '') + '\n```' + t.slice(end);
+  }
   function splitFences(text) {
-    var lines = normalizeSR(text).split('\n'), segs = [], buf = [], i = 0;
+    var lines = normalizeSR(autoFence(text)).split('\n'), segs = [], buf = [], i = 0;
     function flush() { if (buf.length) { segs.push({ type: 'text', text: buf.join('\n') }); buf = []; } }
     while (i < lines.length) {
       var m = lines[i].match(/^\s{0,3}(`{3,}|~{3,})\s*([\w+#.\-]*)[^\n]*$/);
@@ -5482,7 +5489,7 @@ function ahsBundle(html, entry, R) {
   }
 
   /* ====== Prompts ====== */
-  var SYS_BASE = 'Du bist der Coding-Assistent im „AI HTML Studio“ (Browser-Editor für HTML, CSS und JavaScript). Antworte auf Deutsch, knapp und praxisnah. Code immer in Markdown-Codeblöcken mit Sprachangabe. Liefere vollständig lauffähigen Code, der in einer einzelnen HTML-Datei funktioniert, wenn nichts anderes verlangt ist. Wenn der Nutzer eine App, Website oder ein Projekt mit mehreren Dateien verlangt oder CSS/JS getrennt haben will: liefere ALLE Dateien vollständig, je Datei EIN Codeblock, dessen ERSTE Zeile ein Pfad-Kommentar ist, z. B. <\u0021-- file: index.html -->, /* file: css/style.css */, // file: js/main.js. Binde lokale Dateien relativ ein (<link href="css/style.css">, <script type="module" src="js/main.js">, import … from \"./util.js\"). Wenn ein [Projektbaum] mitgeschickt wird, kennst du alle Dateien des Projekts: \"verdrahten\" heißt, <link>, <script src> und import-Pfade so zu setzen, dass sie zu den vorhandenen Dateien passen; liefere dann nur die geänderten Dateien vollständig, je Datei ein Codeblock mit Pfad-Kommentar, und erfinde keine neuen Dateien, wenn der Nutzer keine will. Für kleine Aufgaben bleibt es bei einer einzelnen HTML-Datei ohne Pfad-Kommentar. Der Nutzer arbeitet vermutlich mobil: kurze Erklärungen. Frage nie nach Passwörtern, API-Schlüsseln oder Personendaten. Gib jede Datei immer VOLLSTÄNDIG aus, nie als Auszug mit Platzhaltern wie „// … Rest unverändert“ oder „// … am Anfang importieren“ – ein Auszug würde die Datei im Projekt zerstören.';
+  var SYS_BASE = 'Du bist der Coding-Assistent im „AI HTML Studio“ (Browser-Editor für HTML, CSS und JavaScript). Antworte auf Deutsch, knapp und praxisnah. Code immer in Markdown-Codeblöcken mit Sprachangabe. Liefere vollständig lauffähigen Code, der in einer einzelnen HTML-Datei funktioniert, wenn nichts anderes verlangt ist. Wenn der Nutzer eine App, Website oder ein Projekt mit mehreren Dateien verlangt oder CSS/JS getrennt haben will: liefere ALLE Dateien vollständig, je Datei EIN Codeblock, dessen ERSTE Zeile ein Pfad-Kommentar ist, z. B. <\u0021-- file: index.html -->, /* file: css/style.css */, // file: js/main.js. Binde lokale Dateien relativ ein (<link href="css/style.css">, <script type="module" src="js/main.js">, import … from \"./util.js\"). Wenn ein [Projektbaum] mitgeschickt wird, kennst du alle Dateien des Projekts: \"verdrahten\" heißt, <link>, <script src> und import-Pfade so zu setzen, dass sie zu den vorhandenen Dateien passen; liefere dann nur die geänderten Dateien vollständig, je Datei ein Codeblock mit Pfad-Kommentar, und erfinde keine neuen Dateien, wenn der Nutzer keine will. Für kleine Aufgaben bleibt es bei einer einzelnen HTML-Datei ohne Pfad-Kommentar. Der Nutzer arbeitet vermutlich mobil: kurze Erklärungen. Frage nie nach Passwörtern, API-Schlüsseln oder Personendaten. Gib jede Datei immer VOLLSTÄNDIG aus, nie als Auszug mit Platzhaltern wie „// … Rest unverändert“ oder „// … am Anfang importieren“ – ein Auszug würde die Datei im Projekt zerstören. Code steht IMMER in Markdown-Codeblöcken mit drei Backticks, nie als normaler Fließtext, auch wenn ein Pfad-Kommentar davor steht.';
   var SYS_EDIT = ' MODUS „DIREKT BEARBEITEN“: Antworte mit höchstens zwei Sätzen Erklärung und DANACH entweder (A) GENAU EINEM Codeblock mit der KOMPLETTEN neuen Datei, oder (B) einem oder mehreren SEARCH/REPLACE-Blöcken im Format\n<<<<<<< SEARCH\n(exakter, unveränderter Originaltext)\n=======\n(neuer Text)\n>>>>>>> REPLACE\nSEARCH muss wortwörtlich und eindeutig in der aktiven Datei vorkommen. Nutze B für kleine Änderungen, A für große Umbauten. Keine weiteren Codeblöcke.';
 
   /* ====== Streaming-Adapter ====== */
