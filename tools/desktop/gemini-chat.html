@@ -377,7 +377,7 @@ audio{width:100%;margin-top:6px;border-radius:var(--radius-sm)}
     <div class="topbar">
       <button class="mobile-menu-btn" id="menuBtn" aria-label="Menü"><i class="bi bi-list"></i></button>
       <div class="topbar-center">
-        <button class="model-selector" id="modelSelector"><span class="model-dot"></span><span id="modelLabel">3.5 Flash</span><i class="bi bi-chevron-down model-chevron"></i></button>
+        <button class="model-selector" id="modelSelector"><span class="model-dot"></span><span id="modelLabel">3.5 Flash-Lite</span><i class="bi bi-chevron-down model-chevron"></i></button>
       </div>
       <div class="topbar-right">
         <button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="Design wechseln"><i class="bi bi-palette2"></i> <span id="themeLabel">Hell</span></button>
@@ -895,9 +895,9 @@ function updateToolIndicators(){
 
 // ==================== MODEL SELECTOR ====================
 const models=[
+  {id:'gemini-3.5-flash-lite',label:'3.5 Flash-Lite'},
   {id:'gemini-3.5-flash',label:'3.5 Flash'},
-  {id:'gemini-3.5-pro',label:'3.5 Pro'},
-  {id:'gemini-3.1-flash',label:'3.1 Flash'}
+  {id:'gemini-3.1-flash-lite',label:'3.1 Flash-Lite'}
 ];
 let modelIndex=0;
 activeModel=models[modelIndex].id;

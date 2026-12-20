@@ -1,0 +1,1560 @@
+<!DOCTYPE html>
+<html lang="de" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>Genitus Inc. Aurora</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<!-- Prism.js -- echte, offizielle Bibliothek + Autoloader (laedt Sprachgrammatiken
+     automatisch nach), kein Eigenbau. Gleiches Muster wie in encyclopedia-ai-gemini.html. -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/themes/prism-tomorrow.min.css">
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/components/prism-core.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/prismjs@1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+<!--
+  V2-Upgrade nach demselben Muster wie mistral-clone.html: war eine 20-Zeilen-
+  Referenz-Migration (nur ChatWidget + chatClaude), jetzt die volle Anthropic-API-
+  Flaeche ueber unseren Proxy (server/providers/claude.js, jetzt 12 Endpunkte):
+    - Chat-Tab:    echtes Streaming/Non-Streaming (API.claudeMessage), Extended
+                    Thinking (sichtbarer, einklappbarer Denkprozess), Web-Suche
+                    (echte Zitate), Code-Ausfuehrung (Sandbox), Bild- + PDF-Anhang
+                    (Vision/PDF-Input), Token-Zaehler live waehrend des Tippens.
+    - Dateien-Tab: Anthropic Files API (Upload + Liste) -- GET-Liste gab es vorher
+                    serverseitig noch gar nicht, ergaenzt.
+    - Batches-Tab: Message Batches API (50% guenstiger), mehrere Prompts als ein
+                    Job, Status-Polling, Ergebnisse.
+    - Modell-Dropdown wird LIVE von GET /claude/models geladen (inkl. echter
+                    Capabilities pro Modell: thinking/vision/pdf/code_execution)
+                    statt hartcodierter, schnell veraltender Modell-IDs.
+  Beim Bau war lokal kein ANTHROPIC_API_KEY gesetzt -- alle Endpunkte strukturell
+  verifiziert (korrekte Requests, korrekte Fehlerbehandlung), NICHT live gegen die
+  echte Claude-API getestet. Bitte nach Setzen des Keys einmal durchklicken.
+
+  Beim Bau gefundene, gefixte Bugs im bestehenden Proxy (server/providers/claude.js):
+    1. Fehlender ANTHROPIC_API_KEY lieferte nur "Internal server error" statt einer
+       klaren Meldung, in ALLEN Claude-Routen (derselbe Bug wie zuvor in mistral.js).
+    2. GET /claude/files (Liste) fehlte komplett -- nur Einzelabruf per file_id war da.
+    3. "thinking" und "tool_choice" wurden im Body entgegengenommen, aber beim
+       Streaming-Zweig nie an Anthropic weitergereicht (nur der Non-Stream-Zweig
+       kannte "tools" ueberhaupt).
+-->
+<style>
+    :root {
+        --bg-main: #FAF9F5;
+        --bg-sidebar: #F0EEE6;
+        --bg-card: #FFFFFF;
+        --bg-hover: #E8E5DC;
+        --border-color: #E3E0D6;
+        --text-primary: #1F1E1D;
+        --text-muted: #736F68;
+        --accent: #D97757;
+        --accent-strong: #C15F3C;
+        --accent-contrast: #FFFFFF;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.05);
+        --shadow-md: 0 4px 18px rgba(0,0,0,0.1);
+        --danger: #DC2626;
+        --success: #16A34A;
+        --thinking-bg: #FDF3E7;
+        --thinking-border: #E9C79A;
+    }
+    [data-theme="dark"] {
+        --bg-main: #1A1915; --bg-sidebar: #211F1B; --bg-card: #262420; --bg-hover: #302D27;
+        --border-color: #3A362F; --text-primary: #F5F4EF; --text-muted: #A39E93;
+        --accent: #E08560; --accent-strong: #EDA07F; --accent-contrast: #1A1915;
+        --shadow-sm: 0 2px 8px rgba(0,0,0,0.3); --shadow-md: 0 4px 18px rgba(0,0,0,0.5);
+        --thinking-bg: #2A2118; --thinking-border: #4A3822;
+    }
+    [data-theme="neural"] {
+        --bg-main: #050B14; --bg-sidebar: #0A1220; --bg-card: #0F1C30; --bg-hover: #162744;
+        --border-color: #1E355B; --text-primary: #E0F2FE; --text-muted: #64748B;
+        --accent: #00F0FF; --accent-strong: #7000FF; --accent-contrast: #04141A;
+        --shadow-sm: 0 0 10px rgba(0,240,255,0.1); --shadow-md: 0 0 20px rgba(0,240,255,0.2);
+        --thinking-bg: #0A1830; --thinking-border: #1E355B;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; transition: background-color 0.25s, border-color 0.25s, color 0.25s; }
+    body { font-family: 'Inter', sans-serif; background: var(--bg-main); color: var(--text-primary); height: 100vh; height: 100dvh; overflow: hidden; display: flex; }
+
+    /* --- SIDEBAR --- */
+    .sidebar { width: 270px; background: var(--bg-sidebar); border-right: 1px solid var(--border-color); display: flex; flex-direction: column; padding: 12px; padding-top: max(12px, env(safe-area-inset-top)); flex-shrink: 0; }
+    .sidebar-header { display: flex; align-items: center; gap: 8px; margin-bottom: 14px; }
+    .brand { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.15rem; display: flex; align-items: center; gap: 8px; }
+    .brand-mark { width: 26px; height: 26px; border-radius: 8px; background: var(--accent); color: var(--accent-contrast); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; font-weight: 700; flex-shrink: 0; }
+    .model-select { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 6px; font-size: 0.8rem; font-weight: 600; color: var(--text-primary); padding: 6px 8px; width: 100%; margin-bottom: 12px; }
+
+    .tab-switcher { display: flex; background: var(--bg-hover); padding: 3px; border-radius: 8px; margin-bottom: 14px; }
+    .tab-btn { flex: 1; border: none; background: transparent; padding: 6px 0; font-size: 0.78rem; font-weight: 600; color: var(--text-muted); border-radius: 6px; cursor: pointer; }
+    .tab-btn.active { background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+
+    .btn-new-chat { background: var(--bg-card); border: 1px solid var(--border-color); color: var(--text-primary); padding: 10px 14px; border-radius: 8px; font-weight: 600; font-size: 0.88rem; display: flex; align-items: center; gap: 10px; cursor: pointer; margin-bottom: 14px; width: 100%; box-shadow: var(--shadow-sm); }
+    .btn-new-chat:hover { background: var(--bg-hover); }
+
+    .feature-section { margin-bottom: 12px; }
+    .feature-heading { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; padding: 0 4px 6px; }
+    .feature-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px; font-size: 0.82rem; border-radius: 6px; }
+    .feature-toggle-row:hover { background: var(--bg-hover); }
+    .switch { position: relative; width: 34px; height: 19px; flex-shrink: 0; }
+    .switch input { opacity: 0; width: 0; height: 0; }
+    .switch-slider { position: absolute; inset: 0; background: var(--border-color); border-radius: 20px; cursor: pointer; transition: background 0.2s; }
+    .switch-slider::before { content: ''; position: absolute; width: 15px; height: 15px; left: 2px; top: 2px; background: white; border-radius: 50%; transition: transform 0.2s; }
+    .switch input:checked + .switch-slider { background: var(--accent); }
+    .switch input:checked + .switch-slider::before { transform: translateX(15px); }
+
+    .history-section { flex: 1; overflow-y: auto; margin-top: 4px; min-height: 60px; }
+    .history-title { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: 0.5px; padding: 8px 8px 4px; display: flex; justify-content: space-between; }
+    .history-title .clear-btn { cursor: pointer; text-transform: none; font-weight: 600; }
+    .history-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 7px 8px; font-size: 0.83rem; border-radius: 6px; cursor: pointer; }
+    .history-item:hover { background: var(--bg-hover); }
+    .history-item.active { background: var(--bg-card); font-weight: 600; box-shadow: var(--shadow-sm); }
+    .history-item .h-title { flex: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .history-item .h-delete { opacity: 0; border: none; background: none; color: var(--text-muted); padding: 2px 4px; }
+    .history-item:hover .h-delete { opacity: 1; }
+    .history-item .h-delete:hover { color: var(--danger); }
+    .history-empty { font-size: 0.78rem; color: var(--text-muted); padding: 8px; }
+
+    .hub-link { display: flex; align-items: center; justify-content: space-between; text-decoration: none; color: var(--text-primary); font-size: 0.85rem; font-weight: 600; padding: 10px; border-radius: 8px; border: 1px solid var(--border-color); margin-top: 8px; }
+    .hub-link:hover { background: var(--bg-hover); }
+
+    /* --- MAIN --- */
+    .main-content { flex: 1; display: flex; flex-direction: column; height: 100%; min-width: 0; position: relative; }
+    .top-navbar { display: flex; justify-content: space-between; align-items: center; padding: 12px 20px; padding-top: max(12px, env(safe-area-inset-top)); }
+    .theme-selector { display: flex; gap: 6px; background: var(--bg-sidebar); padding: 4px; border-radius: 20px; border: 1px solid var(--border-color); }
+    .theme-btn { border: none; background: none; color: var(--text-muted); padding: 4px 10px; border-radius: 14px; font-size: 0.72rem; font-weight: 600; cursor: pointer; }
+    .theme-btn.active { background: var(--bg-card); color: var(--text-primary); box-shadow: var(--shadow-sm); }
+    .mobile-menu-btn { display: none; background: none; border: none; color: var(--text-primary); font-size: 1.2rem; padding: 6px; }
+
+    .chat-viewport { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; overflow-y: auto; padding: 20px; }
+    .chat-viewport.active-stream { justify-content: flex-start; }
+    .brand-welcome { text-align: center; margin-bottom: 28px; }
+    .brand-welcome .big-mark { width: 56px; height: 56px; border-radius: 16px; background: var(--accent); color: var(--accent-contrast); display: flex; align-items: center; justify-content: center; font-size: 1.6rem; font-weight: 700; margin: 0 auto 14px; }
+    .brand-welcome h1 { font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-size: 1.7rem; }
+
+    .stream-container { width: 100%; max-width: 760px; display: flex; flex-direction: column; gap: 22px; padding-bottom: 130px; }
+    .message-row { display: flex; gap: 14px; font-size: 0.95rem; line-height: 1.65; }
+    .message-row.user { justify-content: flex-end; }
+    .message-row.user .bubble { background: var(--bg-sidebar); border: 1px solid var(--border-color); padding: 10px 16px; border-radius: 16px 16px 2px 16px; max-width: 80%; }
+    .message-row.assistant .bubble { flex: 1; min-width: 0; }
+    .assistant-avatar { width: 26px; height: 26px; border-radius: 7px; background: var(--accent); color: var(--accent-contrast); display: flex; align-items: center; justify-content: center; font-size: 0.7rem; font-weight: 700; flex-shrink: 0; }
+    .attached-file-preview { max-width: 220px; border-radius: 10px; display: block; margin-bottom: 8px; }
+    .attached-file-chip { display: inline-flex; align-items: center; gap: 6px; background: var(--bg-hover); border-radius: 8px; padding: 6px 10px; font-size: 0.78rem; margin-bottom: 8px; }
+
+    .thinking-block { background: var(--thinking-bg); border: 1px solid var(--thinking-border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .thinking-summary { padding: 8px 12px; font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; align-items: center; gap: 8px; color: var(--text-muted); user-select: none; }
+    .thinking-body { padding: 0 12px 12px; font-size: 0.82rem; color: var(--text-muted); white-space: pre-wrap; display: none; }
+    .thinking-block.open .thinking-body { display: block; }
+    .thinking-block.open .thinking-chevron { transform: rotate(90deg); }
+    .thinking-chevron { transition: transform 0.15s; }
+
+    .tool-step { display: flex; align-items: center; gap: 8px; font-size: 0.78rem; color: var(--text-muted); background: var(--bg-hover); border-radius: 8px; padding: 6px 10px; margin-bottom: 8px; width: fit-content; }
+    .citation-list { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 4px; }
+    .citation-list a { font-size: 0.8rem; color: var(--accent-strong); word-break: break-word; }
+
+    .typing-dots { display: inline-flex; gap: 4px; padding: 6px 0; }
+    .typing-dots span { width: 6px; height: 6px; border-radius: 50%; background: var(--text-muted); animation: blink 1.2s infinite both; display: inline-block; }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; } .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    @keyframes blink { 0% { opacity: 0.2; } 20% { opacity: 1; } 100% { opacity: 0.2; } }
+
+    .bubble pre[class*="language-"] { border-radius: 8px; font-size: 0.85rem; margin: 10px 0; padding: 12px; overflow-x: auto; }
+
+    .input-container { position: absolute; bottom: 24px; width: 100%; max-width: 720px; left: 50%; transform: translateX(-50%); padding: 0 20px; padding-bottom: env(safe-area-inset-bottom); }
+    .input-container.center-mode { bottom: 40%; transform: translate(-50%, 50%); }
+    .input-box { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 12px 16px; box-shadow: var(--shadow-md); display: flex; flex-direction: column; gap: 8px; }
+    .input-field { width: 100%; border: none; background: transparent; font-family: inherit; font-size: 16px; color: var(--text-primary); outline: none; resize: none; max-height: 150px; }
+    .input-actions { display: flex; justify-content: space-between; align-items: center; }
+    .input-tools { display: flex; gap: 6px; align-items: center; color: var(--text-muted); font-size: 1.05rem; }
+    .tool-icon { cursor: pointer; padding: 5px; border-radius: 5px; background: none; border: none; color: inherit; }
+    .tool-icon:hover { color: var(--text-primary); background: var(--bg-hover); }
+    .token-count { font-size: 0.72rem; color: var(--text-muted); }
+    .btn-send { background: var(--accent); color: var(--accent-contrast); border: none; width: 32px; height: 32px; border-radius: 50%; display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; }
+    .btn-send:disabled { opacity: 0.35; cursor: not-allowed; }
+    .pending-attachments { display: flex; gap: 8px; flex-wrap: wrap; }
+    .pending-chip { display: flex; align-items: center; gap: 6px; background: var(--bg-hover); border-radius: 8px; padding: 5px 8px; font-size: 0.76rem; }
+    .pending-chip img { width: 26px; height: 26px; object-fit: cover; border-radius: 4px; }
+    .pending-chip button { border: none; background: none; color: var(--text-muted); cursor: pointer; }
+
+    /* --- TOOL PANELS (Dateien / Batches) --- */
+    .tool-panel { flex: 1; overflow-y: auto; padding: 24px; display: none; }
+    .tool-panel-inner { max-width: 820px; margin: 0 auto; }
+    .tool-panel h2 { font-size: 1.25rem; margin-bottom: 6px; display: flex; align-items: center; gap: 10px; font-family: 'Fraunces', Georgia, serif; font-weight: 600; }
+    .tool-panel .panel-desc { color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px; }
+    .panel-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 12px; padding: 18px; box-shadow: var(--shadow-sm); margin-bottom: 16px; }
+    .btn-primary { background: var(--accent); color: var(--accent-contrast); border: none; padding: 10px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.86rem; }
+    .btn-primary:hover { background: var(--accent-strong); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: var(--bg-hover); border: 1px solid var(--border-color); color: var(--text-primary); padding: 8px 16px; border-radius: 8px; font-weight: 600; cursor: pointer; font-size: 0.82rem; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .file-list, .batch-list { display: flex; flex-direction: column; gap: 6px; margin-top: 12px; }
+    .file-item, .batch-item { display: flex; justify-content: space-between; align-items: center; background: var(--bg-main); border-radius: 8px; padding: 8px 12px; font-size: 0.82rem; }
+    .file-item .f-name { font-weight: 600; } .file-item .f-meta { color: var(--text-muted); font-size: 0.76rem; }
+    .mini-empty { font-size: 0.82rem; color: var(--text-muted); }
+    .mini-textarea { width: 100%; background: var(--bg-main); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px; font-family: inherit; font-size: 0.85rem; color: var(--text-primary); resize: vertical; }
+    .status-badge { font-size: 0.72rem; padding: 2px 8px; border-radius: 20px; font-weight: 600; }
+    .status-badge.pending { background: var(--bg-hover); color: var(--text-muted); }
+    .status-badge.done { background: rgba(22,163,74,0.15); color: var(--success); }
+    .status-badge.error { background: rgba(220,38,38,0.15); color: var(--danger); }
+
+    .toast-region { position: fixed; bottom: 20px; right: 20px; z-index: 2000; display: flex; flex-direction: column; gap: 8px; max-width: min(90vw, 340px); }
+    .toast-item { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 8px; padding: 10px 14px; font-size: 0.85rem; box-shadow: var(--shadow-md); }
+    .toast-item.success { border-left: 3px solid var(--success); }
+    .toast-item.danger { border-left: 3px solid var(--danger); }
+    .toast-item.info { border-left: 3px solid var(--accent); }
+
+    .mobile-overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.4); z-index: 900; }
+    .mobile-overlay.open { display: block; }
+
+    @media (max-width: 768px) {
+        .sidebar { position: fixed; top: 0; left: 0; height: 100vh; height: 100dvh; z-index: 1000; width: min(84vw, 280px); transform: translateX(-100%); transition: transform 0.25s ease; box-shadow: 2px 0 20px rgba(0,0,0,0.2); }
+        .sidebar.open { transform: translateX(0); }
+        .mobile-menu-btn { display: flex !important; }
+        .input-container { max-width: 100%; }
+        .brand-welcome h1 { font-size: 1.4rem; }
+        .stream-container { padding-bottom: 150px; }
+    }
+
+/* ===== Responsive (sauber, ohne !important-Teppich) ===== */
+/* Startansicht: Begruessung und Eingabe untereinander (nicht mehr uebereinander) */
+.input-container.center-mode{position:static;transform:none;left:auto;bottom:auto;padding:0;width:100%}
+.chat-viewport:not(.active-stream) .brand-welcome{margin-bottom:22px}
+html,body{max-width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+.chat-viewport{padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+.input-container{padding-bottom:max(12px,env(safe-area-inset-bottom))}
+.bubble pre{max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.bubble table{display:block;max-width:100%;overflow-x:auto}
+.bubble img,.bubble video{max-width:100%;height:auto}
+.bubble{overflow-wrap:anywhere}
+.btn-send,.tool-icon,.mobile-menu-btn,.theme-btn{touch-action:manipulation}
+@media (hover:none) and (pointer:coarse){
+  .tool-icon{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+  .btn-send{width:44px;height:44px;flex:none}
+  .mobile-menu-btn{min-width:44px;min-height:44px;align-items:center;justify-content:center}
+  .theme-btn{min-height:40px}
+}
+/* Tablet */
+@media (min-width:769px) and (max-width:1024px){
+  .sidebar{width:230px}
+  .stream-container,.input-container{max-width:640px}
+}
+/* Handy hochkant + Tablet-Drawer */
+@media (max-width:768px){
+  .sidebar{visibility:hidden;box-shadow:none;transition:transform .25s ease,visibility 0s linear .25s;width:min(86vw,300px)}
+  .sidebar.open{visibility:visible;box-shadow:2px 0 24px rgba(0,0,0,.25);transition:transform .25s ease,visibility 0s}
+  .input-field{font-size:16px}
+  .input-box{padding:10px 12px;border-radius:18px}
+  .message-row{gap:10px;font-size:.95rem}
+  .message-row.user .bubble{max-width:88%}
+  .brand-welcome{margin-bottom:18px}
+  .brand-welcome .big-mark{width:48px;height:48px;margin-bottom:12px}
+  .stream-container{padding-bottom:140px;gap:18px}
+  .chat-viewport{padding-top:56px}
+  .theme-selector{max-width:calc(100vw - 96px)}
+}
+@media (max-width:420px){
+  .brand-welcome h1{font-size:1.25rem}
+  .assistant-avatar{width:22px;height:22px;font-size:.75rem}
+  .message-row.user .bubble{max-width:94%}
+}
+/* Querformat am Handy: kompakt */
+@media (max-height:480px) and (orientation:landscape){
+  .brand-welcome .big-mark{display:none}
+  .brand-welcome{margin-bottom:10px}
+  .brand-welcome h1{font-size:1.1rem}
+  .chat-viewport{padding-top:44px}
+  .stream-container{padding-bottom:110px}
+  .input-box{padding:8px 12px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+    /* Kurs-Version: keine Dateien/Batches (gemeinsames Konto) und keine Code-Ausfuehrung */
+    .tab-switcher,.tab-btn[data-tab="files"],.tab-btn[data-tab="batches"],#filesPanel,#batchesPanel,
+    .feature-toggle-row:has(#toggleCode),#attachPdfBtn{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="mobile-overlay" id="mobileOverlay"></div>
+<div class="toast-region" id="toastRegion"></div>
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+    <div class="sidebar-header">
+        <button class="mobile-menu-btn" id="closeSidebarBtn" aria-label="Menü schließen"><i class="fa-solid fa-xmark"></i></button>
+        <div class="brand"><div class="brand-mark">A</div> Genitus Inc. Aurora</div>
+    </div>
+    <select class="model-select" id="modelSelect"></select>
+
+    <div class="tab-switcher">
+        <button class="tab-btn active" data-tab="chat" onclick="switchTab('chat')">Chat</button>
+        <button class="tab-btn" data-tab="files" onclick="switchTab('files')">Dateien</button>
+        <button class="tab-btn" data-tab="batches" onclick="switchTab('batches')">Batches</button>
+    </div>
+
+    <button class="btn-new-chat" onclick="startNewChat()"><i class="fa-solid fa-plus"></i> Neuer Chat</button>
+
+    <div class="feature-section">
+        <div class="feature-heading">Fähigkeiten</div>
+        <div class="feature-toggle-row">
+            <span><i class="fa-solid fa-brain me-1"></i> Extended Thinking</span>
+            <label class="switch"><input type="checkbox" id="toggleThinking"><span class="switch-slider"></span></label>
+        </div>
+        <div class="feature-toggle-row">
+            <span><i class="fa-solid fa-globe me-1"></i> Web-Suche</span>
+            <label class="switch"><input type="checkbox" id="toggleSearch"><span class="switch-slider"></span></label>
+        </div>
+        <div class="feature-toggle-row">
+            <span><i class="fa-solid fa-terminal me-1"></i> Code-Ausführung</span>
+            <label class="switch"><input type="checkbox" id="toggleCode"><span class="switch-slider"></span></label>
+        </div>
+    </div>
+
+    <div class="history-section">
+        <div class="history-title"><span>Verlauf</span><span class="clear-btn" id="clearHistoryBtn">Leeren</span></div>
+        <div id="historyList"></div>
+    </div>
+
+    <a href="../index.html" class="hub-link"><span><i class="fa-solid fa-house me-2"></i>Zurück zu den Tools</span><i class="fa-solid fa-arrow-right"></i></a>
+</aside>
+
+<!-- MAIN -->
+<main class="main-content">
+    <div class="top-navbar">
+        <button class="mobile-menu-btn" id="openSidebarBtn" aria-label="Menü öffnen" style="display:flex;"><i class="fa-solid fa-bars"></i></button>
+        <div class="theme-selector">
+            <button class="theme-btn active" data-theme-btn="light" onclick="setTheme('light')">Light</button>
+            <button class="theme-btn" data-theme-btn="dark" onclick="setTheme('dark')">Dark</button>
+            <button class="theme-btn" data-theme-btn="neural" onclick="setTheme('neural')">Neural</button>
+        </div>
+        <span style="width:32px;"></span>
+    </div>
+
+    <!-- CHAT TAB -->
+    <div class="chat-viewport" id="chatViewport">
+        <div class="brand-welcome" id="brandWelcome">
+            <div class="big-mark">C</div>
+            <h1>Womit kann ich helfen?</h1>
+        </div>
+        <div class="stream-container" id="streamContainer" style="display:none;"></div>
+
+        <div class="input-container center-mode" id="inputContainer">
+            <div class="input-box">
+                <div class="pending-attachments" id="pendingAttachments"></div>
+                <textarea class="input-field" id="promptInput" rows="1" placeholder="Nachricht an Aurora..."></textarea>
+                <div class="input-actions">
+                    <div class="input-tools">
+                        <button class="tool-icon" id="attachImageBtn" title="Bild anhängen (Vision)"><i class="fa-solid fa-image"></i></button>
+                        <button class="tool-icon" id="attachPdfBtn" title="PDF anhängen"><i class="fa-solid fa-file-pdf"></i></button>
+                        <span class="token-count" id="tokenCount"></span>
+                    </div>
+                    <button class="btn-send" id="sendBtn" onclick="sendPrompt()"><i class="fa-solid fa-arrow-up"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <input type="file" id="imageFileInput" accept="image/*" style="display:none;">
+    <input type="file" id="pdfFileInput" accept="application/pdf" style="display:none;">
+
+    <!-- DATEIEN TAB -->
+    <div class="tool-panel" id="filesPanel">
+        <div class="tool-panel-inner">
+            <h2><i class="fa-solid fa-folder-open"></i> Dateien</h2>
+            <p class="panel-desc">Dateien-API — hochgeladene Dateien lassen sich in späteren Nachrichten referenzieren.</p>
+            <div class="panel-card">
+                <input type="file" id="filesUploadInput">
+                <button class="btn-primary" id="filesUploadBtn" onclick="uploadFile()" style="margin-left:10px;">Hochladen</button>
+                <div class="file-list" id="filesList"><div class="mini-empty">Öffne diesen Tab, um zu laden…</div></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- BATCHES TAB -->
+    <div class="tool-panel" id="batchesPanel">
+        <div class="tool-panel-inner">
+            <h2><i class="fa-solid fa-layer-group"></i> Message Batches</h2>
+            <p class="panel-desc">Viele Prompts als ein Job — 50% günstiger als einzelne Chat-Aufrufe, läuft asynchron (bis zu 24h).</p>
+            <div class="panel-card">
+                <label class="feature-heading" for="batchPrompts">Ein Prompt pro Zeile</label>
+                <textarea class="mini-textarea" id="batchPrompts" rows="5" placeholder="Fasse den Wasserkreislauf in 2 Sätzen zusammen.&#10;Nenne 3 Vorteile von Solarenergie.">Fasse den Wasserkreislauf in 2 Sätzen zusammen.
+Nenne 3 Vorteile von Solarenergie.</textarea>
+                <button class="btn-primary" id="batchCreateBtn" onclick="createBatch()" style="margin-top:10px;">Batch-Job starten</button>
+            </div>
+            <div class="panel-card">
+                <div class="feature-heading">Läuft / Zuletzt</div>
+                <div class="batch-list" id="batchList"><div class="mini-empty">Noch kein Batch gestartet.</div></div>
+            </div>
+        </div>
+    </div>
+</main>
+
+
+<!-- ============================================================
+     STANDALONE-VERSION -- Claude Chat
+     Monolithisch: kein /shared/-Ordner noetig, alles in dieser Datei.
+     API_BASE_URL fest auf die deployte Proxy-Instanz gesetzt:
+     https://glow-up-gemini.replit.app
+     Kann von ueberall gehostet/geoeffnet werden (auch file://) --
+     CORS ist serverseitig offen (kein ALLOWED_ORIGINS gesetzt).
+     ============================================================ -->
+<script>
+window.API_BASE_URL = 'https://glow-up-gemini.replit.app';
+/*
+ * Einziger Ort, der fetch() gegen den eigenen Proxy aufruft.
+ * Nie gegen Provider-URLs, nie mit API-Keys -- die liegen ausschliesslich
+ * serverseitig in server/providers/*.js als Replit Secrets.
+ *
+ * Einbindung: <script src="/shared/js/api-client.js"><\/script>
+ * Alles haengt am globalen "API"-Objekt, kein Build-Step noetig.
+ */
+(function (global) {
+  'use strict';
+
+  // Same-origin per Default (Proxy + Prototypen im selben Repl). Fuer statisches
+  // Hosting ohne Backend dahinter (z.B. VS Code "Live Server") vor diesem Script
+  // per <script>window.API_BASE_URL = 'http://localhost:5000';<\/script> auf den
+  // laufenden Node-Proxy zeigen -- CORS ist serverseitig schon offen.
+  const BASE = global.API_BASE_URL || '';
+
+  async function postJSON(path, body) {
+    const res = await fetch(BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    });
+    const data = await res.json();
+    if (!res.ok) throw Object.assign(new Error('API request failed'), { status: res.status, data });
+    return data;
+  }
+
+  async function getJSON(path, params) {
+    const qs = params && Object.keys(params).length ? '?' + new URLSearchParams(params).toString() : '';
+    const res = await fetch(BASE + path + qs);
+    const data = await res.json();
+    if (!res.ok) throw Object.assign(new Error('API request failed'), { status: res.status, data });
+    return data;
+  }
+
+  // Verpackt rohe PCM-Bytes (wie sie Gemini TTS liefert) in einen minimalen
+  // WAV-Header, damit new Audio(url) sie abspielen kann -- Browser koennen
+  // kein "nacktes" PCM ohne Container abspielen.
+  function pcmToWav(pcmBuffer, { sampleRate, numChannels, bitsPerSample }) {
+    const blockAlign = numChannels * (bitsPerSample / 8);
+    const byteRate = sampleRate * blockAlign;
+    const dataSize = pcmBuffer.byteLength;
+    const header = new ArrayBuffer(44);
+    const view = new DataView(header);
+    const writeStr = (offset, str) => { for (let i = 0; i < str.length; i++) view.setUint8(offset + i, str.charCodeAt(i)); };
+
+    writeStr(0, 'RIFF');
+    view.setUint32(4, 36 + dataSize, true);
+    writeStr(8, 'WAVE');
+    writeStr(12, 'fmt ');
+    view.setUint32(16, 16, true);
+    view.setUint16(20, 1, true); // PCM
+    view.setUint16(22, numChannels, true);
+    view.setUint32(24, sampleRate, true);
+    view.setUint32(28, byteRate, true);
+    view.setUint16(32, blockAlign, true);
+    view.setUint16(34, bitsPerSample, true);
+    writeStr(36, 'data');
+    view.setUint32(40, dataSize, true);
+
+    return new Blob([header, pcmBuffer], { type: 'audio/wav' });
+  }
+
+  async function postForm(path, formData) {
+    const res = await fetch(BASE + path, { method: 'POST', body: formData });
+    const data = await res.json();
+    if (!res.ok) throw Object.assign(new Error('API request failed'), { status: res.status, data });
+    return data;
+  }
+
+  // Generischer SSE-Reader fuer OpenAI-kompatible delta-Streams (OpenAI, Mistral, Groq, Perplexity)
+  async function streamOpenAICompatible(path, body, onDelta, onThinkingDelta) {
+    const res = await fetch(BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw Object.assign(new Error('Stream request failed'), { status: res.status, data: err });
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (const line of decoder.decode(value, { stream: true }).split('\n')) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload || payload === '[DONE]') continue;
+        try {
+          const parsed = JSON.parse(payload);
+          const content = parsed.choices?.[0]?.delta?.content;
+          if (typeof content === 'string') {
+            if (content) { full += content; if (onDelta) onDelta(content, full); }
+          } else if (Array.isArray(content)) {
+            // Reasoning-Modelle (z.B. Mistral magistral-*) liefern delta.content waehrend
+            // der Denkphase als Array von Content-Bloecken statt eines Strings --
+            // {"type":"thinking","thinking":[{"type":"text","text":"..."}]} -- live
+            // verifiziert. Naives "full += content" stringified das Array zu
+            // "[object Object]" und haengt sich dauerhaft an die Antwort (das gemeldete
+            // "immer object object"). Denk-Text wird separat behandelt (optionaler
+            // Callback), nur echte "text"-Bloecke zaehlen als sichtbare Antwort.
+            for (const block of content) {
+              if (block?.type === 'thinking' && Array.isArray(block.thinking)) {
+                const thinkingText = block.thinking.map((t) => t?.text || '').join('');
+                if (thinkingText && onThinkingDelta) onThinkingDelta(thinkingText);
+              } else if (block?.type === 'text' && block.text) {
+                full += block.text; if (onDelta) onDelta(block.text, full);
+              }
+            }
+          }
+        } catch (_) { /* ignore partial/non-JSON keepalive lines */ }
+      }
+    }
+    return full;
+  }
+
+  // Anthropic-Stream hat ein eigenes Event-Format (content_block_delta)
+  async function streamClaude(body, onDelta) {
+    const res = await fetch(BASE + '/claude/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw Object.assign(new Error('Stream request failed'), { status: res.status, data: err });
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (const line of decoder.decode(value, { stream: true }).split('\n')) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload) continue;
+        try {
+          const parsed = JSON.parse(payload);
+          const token = parsed.delta?.text;
+          if (token) {
+            full += token;
+            if (onDelta) onDelta(token, full);
+          }
+        } catch (_) { /* ignore */ }
+      }
+    }
+    return full;
+  }
+
+  // Reichhaltigere Variante fuer claudeMessage(): erfasst zusaetzlich Extended-
+  // Thinking-Deltas (delta.type === 'thinking_delta'). Tool-Use-Bloecke
+  // (server_tool_use/*_tool_result fuer Web-Suche/Code-Ausfuehrung) lassen sich
+  // aus SSE-Deltas nicht sauber/vollstaendig rekonstruieren -- claudeMessage()
+  // schaltet bei aktiven Tools deshalb auf einen normalen (nicht-gestreamten)
+  // Request um, der den kompletten content[]-Array direkt liefert.
+  async function streamClaudeRich(body, { onTextDelta, onThinkingDelta } = {}) {
+    const res = await fetch(BASE + '/claude/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw Object.assign(new Error('Stream request failed'), { status: res.status, data: err });
+    }
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let text = '';
+    let thinking = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (const line of decoder.decode(value, { stream: true }).split('\n')) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload) continue;
+        try {
+          const parsed = JSON.parse(payload);
+          if (parsed.type === 'content_block_delta') {
+            if (parsed.delta?.type === 'text_delta') {
+              text += parsed.delta.text;
+              if (onTextDelta) onTextDelta(parsed.delta.text, text);
+            } else if (parsed.delta?.type === 'thinking_delta') {
+              thinking += parsed.delta.thinking || '';
+              if (onThinkingDelta) onThinkingDelta(parsed.delta.thinking, thinking);
+            }
+          }
+        } catch (_) { /* ignore */ }
+      }
+    }
+    return { text, thinking };
+  }
+
+  // Extrahiert Text/Thinking/Zitate/Tool-Schritte aus einer NICHT-gestreamten
+  // Claude-Antwort (content[]-Array mit type: text|thinking|server_tool_use|
+  // web_search_tool_result|code_execution_tool_result).
+  function extractClaudeOutput(data) {
+    const blocks = data.content || [];
+    let text = '';
+    let thinking = '';
+    const seenUrls = new Set();
+    const citations = [];
+    const toolSteps = [];
+    for (const block of blocks) {
+      if (block.type === 'text') {
+        text += block.text || '';
+        (block.citations || []).forEach((c) => {
+          if (c.url && !seenUrls.has(c.url)) { seenUrls.add(c.url); citations.push({ url: c.url, title: c.title }); }
+        });
+      } else if (block.type === 'thinking') {
+        thinking += block.thinking || '';
+      } else if (block.type === 'server_tool_use') {
+        toolSteps.push({ type: 'tool_use', name: block.name, input: block.input });
+      } else if (block.type === 'web_search_tool_result' || block.type === 'code_execution_tool_result') {
+        toolSteps.push({ type: 'tool_result', tool: block.type, content: block.content });
+      }
+    }
+    return { text, thinking, citations, toolSteps, raw: data };
+  }
+
+  // Gemini Interactions API hat seit dem Breaking Change vom 26.05.2026 ein eigenes
+  // Stream-Event-Format: {"event_type":"step.delta","delta":{"type":"text","text":"..."}}
+  // -- NICHT das choices[0].delta-Format von OpenAI/Mistral/Groq/Perplexity.
+  async function streamGeminiInteraction(body, onDelta) {
+    const res = await fetch(BASE + '/gemini/interactions', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ ...body, stream: true })
+    });
+    if (!res.ok) {
+      const err = await res.json().catch(() => ({}));
+      throw Object.assign(new Error('Stream request failed'), { status: res.status, data: err });
+    }
+
+    const reader = res.body.getReader();
+    const decoder = new TextDecoder();
+    let full = '';
+    let interactionId = null;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      for (const line of decoder.decode(value, { stream: true }).split('\n')) {
+        if (!line.startsWith('data: ')) continue;
+        const payload = line.slice(6).trim();
+        if (!payload) continue;
+        try {
+          const parsed = JSON.parse(payload);
+          if (parsed.event_type === 'interaction.created') {
+            interactionId = parsed.interaction?.id || interactionId;
+          }
+          if (parsed.event_type === 'step.delta' && parsed.delta?.type === 'text') {
+            full += parsed.delta.text;
+            if (onDelta) onDelta(parsed.delta.text, full);
+          }
+        } catch (_) { /* ignore partial/non-JSON keepalive lines */ }
+      }
+    }
+    // Streaming liefert nur Text-Deltas, keine vollstaendigen Steps (Code-Execution,
+    // Zitate, ...). Die holen wir per Follow-up-GET nach, damit geminiInteraction()
+    // im Stream- und Non-Stream-Fall dieselbe {text, citations, raw}-Form zurueckgibt.
+    return { text: full, interactionId };
+  }
+
+  // Extrahiert Text + Zitate aus einer NICHT-gestreamten Interactions-API-Antwort.
+  // Antwortform: { steps: [{type:'model_output', content:[{type:'text', text, annotations}]}, ...] }
+  // Live gegen echtes Google-Search-Grounding getestet: dieselbe URL taucht oft
+  // mehrfach auf (einmal pro ueberlappendem Text-Abschnitt) -- hier per URL dedupliziert,
+  // sonst listet die UI dieselbe Quelle 3-4x auf.
+  function extractGeminiOutput(data) {
+    const modelOutputSteps = (data.steps || []).filter((s) => s.type === 'model_output');
+    let text = '';
+    const seenUrls = new Set();
+    const citations = [];
+    for (const step of modelOutputSteps) {
+      for (const part of step.content || []) {
+        if (part.type === 'text') {
+          text += part.text;
+          for (const a of part.annotations || []) {
+            if (a.type === 'url_citation' && !seenUrls.has(a.url)) {
+              seenUrls.add(a.url);
+              citations.push({ url: a.url, title: a.title });
+            }
+          }
+        }
+      }
+    }
+    return { text, citations, id: data.id || data.name, raw: data };
+  }
+
+  const API = {
+    // ---------- Chat ----------
+    async chatOpenAI({ messages, model, max_tokens, temperature, onDelta } = {}) {
+      if (onDelta) return streamOpenAICompatible('/api/chat', { messages, model, max_tokens, temperature }, onDelta);
+      const data = await postJSON('/api/chat', { messages, model, max_tokens, temperature });
+      return data.choices?.[0]?.message?.content ?? data;
+    },
+
+    async chatMistral({ messages, model, max_tokens, temperature, onDelta, onThinkingDelta } = {}) {
+      if (onDelta) return streamOpenAICompatible('/mistral/chat', { messages, model, max_tokens, temperature }, onDelta, onThinkingDelta);
+      const data = await postJSON('/mistral/chat', { messages, model, max_tokens, temperature });
+      const msg = data.choices?.[0]?.message;
+      if (msg && typeof msg.content !== 'string' && Array.isArray(msg.content)) {
+        // Nicht-gestreamter Fall bei Reasoning-Modellen (magistral-*): content ist auch
+        // hier ein Array von Bloecken statt eines Strings -- nur "text"-Bloecke ergeben
+        // die sichtbare Antwort, "thinking"-Bloecke werden nicht mit reingemischt.
+        return msg.content.filter((b) => b?.type === 'text').map((b) => b.text || '').join('') || data;
+      }
+      return msg?.content ?? data;
+    },
+
+    async chatGroq({ messages, model, max_tokens, temperature, onDelta } = {}) {
+      if (onDelta) return streamOpenAICompatible('/groq/chat', { messages, model, max_tokens, temperature }, onDelta);
+      const data = await postJSON('/groq/chat', { messages, model, max_tokens, temperature });
+      return data.choices?.[0]?.message?.content ?? data;
+    },
+
+    async chatPerplexity({ messages, model, onDelta, ...rest } = {}) {
+      if (onDelta) return streamOpenAICompatible('/perplexity/chat/completions', { messages, model, ...rest }, onDelta);
+      const data = await postJSON('/perplexity/chat/completions', { messages, model, ...rest });
+      return data.choices?.[0]?.message?.content ?? data;
+    },
+
+    async chatClaude({ messages, model, max_tokens, system, onDelta } = {}) {
+      if (onDelta) return streamClaude({ messages, model, max_tokens, system }, onDelta);
+      const data = await postJSON('/claude/messages', { messages, model, max_tokens, system });
+      return data.content?.[0]?.text ?? data;
+    },
+
+    // Reichhaltige Variante: Extended Thinking, Web-Suche, Code-Ausfuehrung,
+    // Zitate. Rueckgabeform {text, thinking, citations, toolSteps, raw} --
+    // gleich in Stream- und Non-Stream-Fall. Bei aktiven tools wird intern
+    // automatisch nicht-gestreamt angefragt (siehe streamClaudeRich-Kommentar).
+    async claudeMessage({ messages, model, max_tokens, system, tools, tool_choice, thinking, beta, onDelta, onThinkingDelta } = {}) {
+      const body = {
+        messages,
+        model: model || 'claude-haiku-5-5',
+        max_tokens: max_tokens || 4096,
+        ...(system && { system }),
+        ...(tools && { tools }),
+        ...(tool_choice && { tool_choice }),
+        ...(thinking && { thinking }),
+        ...(beta && { beta })
+      };
+      const canStream = !!onDelta && !tools;
+      if (canStream) {
+        const { text, thinking: thinkingText } = await streamClaudeRich(body, { onTextDelta: onDelta, onThinkingDelta });
+        return { text, thinking: thinkingText, citations: [], toolSteps: [], raw: null };
+      }
+      const data = await postJSON('/claude/messages', body);
+      return extractClaudeOutput(data);
+    },
+
+    // ---------- Claude: Modelle, Dateien, Batches ----------
+    claude: {
+      models: () => getJSON('/claude/models'),
+      filesList: () => getJSON('/claude/files'),
+      fileUpload: (file) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        return postForm('/claude/files', formData);
+      },
+      fileGet: (fileId) => getJSON(`/claude/files/${fileId}`),
+      countTokens: ({ messages, model, system } = {}) => postJSON('/claude/messages/count_tokens', { messages, model, system }),
+      batchCreate: (requests) => postJSON('/claude/messages/batches', { requests }),
+      batchGet: (batchId) => getJSON(`/claude/messages/batches/${batchId}`),
+      batchResults: (batchId) => getJSON(`/claude/messages/batches/${batchId}/results`)
+    },
+
+    async chatGemini({ model = 'gemini-3.5-flash', contents, generationConfig } = {}) {
+      // Legacy generateContent-Pfad -- laeuft weiter, aber ohne neue Features
+      // (Search-Grounding, Code-Execution, TTS). Dafuer: geminiInteraction() unten.
+      const data = await postJSON(`/gemini/models/${model}/generateContent`, { contents, ...(generationConfig && { generationConfig }) });
+      return data.candidates?.[0]?.content?.parts?.[0]?.text ?? data;
+    },
+
+    // Interactions API (seit Juni 2026 GA, empfohlen fuer alles Neue).
+    // tools: [{type:'google_search'}] / [{type:'code_execution'}] / Function-Declarations.
+    async geminiInteraction({ model = 'gemini-3.5-flash', input, tools, systemInstruction, generationConfig, responseFormat, previousInteractionId, onDelta } = {}) {
+      const body = {
+        model,
+        input,
+        ...(tools && { tools }),
+        ...(systemInstruction && { system_instruction: systemInstruction }),
+        ...(generationConfig && { generation_config: generationConfig }),
+        ...(responseFormat && { response_format: responseFormat }),
+        ...(previousInteractionId && { previous_interaction_id: previousInteractionId })
+      };
+      // Rueckgabeform ist bewusst in beiden Modi gleich ({text, citations, raw}), damit
+      // Aufrufer nicht zwischen String (Stream) und Objekt (non-Stream) unterscheiden muessen.
+      if (onDelta) {
+        const { text, interactionId } = await streamGeminiInteraction(body, onDelta);
+        // Streaming liefert nur Text-Deltas -- volle Steps (Code-Execution, Zitate,
+        // Function-Calls) per Follow-up-GET nachladen, falls eine Interaction-ID da ist.
+        if (interactionId) {
+          try {
+            const full = await getJSON(`/gemini/interactions/${interactionId}`);
+            return extractGeminiOutput(full);
+          } catch (_) { /* Follow-up-GET optional -- Text haben wir so oder so schon */ }
+        }
+        return { text, citations: [], id: interactionId, raw: { steps: [] } };
+      }
+      const data = await postJSON('/gemini/interactions', body);
+      return extractGeminiOutput(data);
+    },
+
+    // Kurzform mit Google-Search-Grounding. Gibt { text, citations, raw } zurueck --
+    // citations sind echte URLs aus der Google-Suche, nicht vom Modell erfunden.
+    async geminiSearch(prompt, model) {
+      const data = await postJSON('/gemini/search', { prompt, model });
+      return extractGeminiOutput(data);
+    },
+
+    // Kurzform mit Python-Code-Execution-Tool
+    async geminiCodeExecution(prompt, model) {
+      const data = await postJSON('/gemini/code-execution', { prompt, model });
+      return extractGeminiOutput(data);
+    },
+
+    // Text-to-Speech (Gemini TTS-Modelle). Gibt eine abspielbare Blob-URL zurueck,
+    // Server liefert rohe PCM-Bytes (24kHz, mono, 16-bit) -- kein WAV-Header,
+    // daher hier in einen minimalen WAV-Container verpackt, damit <audio> es abspielen kann.
+    async geminiSpeech(input, { model, voice, speakers } = {}) {
+      const res = await fetch(BASE + '/gemini/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input, model, voice, speakers })
+      });
+      if (!res.ok) throw new Error('Gemini TTS request failed');
+      const pcm = await res.arrayBuffer();
+      const wavBlob = pcmToWav(pcm, { sampleRate: 24000, numChannels: 1, bitsPerSample: 16 });
+      return URL.createObjectURL(wavBlob);
+    },
+
+    // Veo Videogenerierung: Long-Running-Operation (Start + Polling), keine Sofort-Antwort.
+    async geminiVeoGenerate({ prompt, model, aspectRatio, durationSeconds, resolution, image } = {}) {
+      return postJSON('/gemini/veo/generate', { prompt, model, aspectRatio, durationSeconds, resolution, image });
+    },
+    async geminiVeoOperation(operationName) {
+      return getJSON(`/gemini/veo/operations/${operationName}`);
+    },
+
+    // Laedt das fertige Veo-Video ueber den Server (der den Key hat) und gibt
+    // eine abspielbare Blob-URL zurueck.
+    async geminiVeoDownload(videoUri) {
+      const res = await fetch(BASE + '/gemini/veo/download?uri=' + encodeURIComponent(videoUri));
+      if (!res.ok) throw new Error('Video-Download fehlgeschlagen');
+      const blob = await res.blob();
+      return URL.createObjectURL(blob);
+    },
+
+    // Pollt eine Veo-Operation bis fertig und liefert die abspielbare Video-URL.
+    // onProgress(attempt) optional fuer eine Fortschrittsanzeige im UI.
+    async geminiVeoWaitForVideo(operationName, { onProgress, maxAttempts = 30, intervalMs = 10000 } = {}) {
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        const op = await this.geminiVeoOperation(operationName);
+        if (onProgress) onProgress(attempt, op);
+        if (op.done) {
+          const videoUri = op.response?.generateVideoResponse?.generatedSamples?.[0]?.video?.uri;
+          if (!videoUri) throw new Error('Kein Video in der fertigen Operation gefunden');
+          return this.geminiVeoDownload(videoUri);
+        }
+        await new Promise((r) => setTimeout(r, intervalMs));
+      }
+      throw new Error('Timeout beim Warten auf das Video (Veo braucht manchmal >5 Minuten)');
+    },
+
+    // Batch API: viele Prompts in einem async Job verarbeiten (50% guenstiger als
+    // einzelne Interactive-Calls, dauert je nach Groesse Sekunden bis zu 24h).
+    // prompts: Array von Strings. Jeder Eintrag bekommt eine "key"-Metadata, damit
+    // die Ergebnisse spaeter wieder ihrem Prompt zugeordnet werden koennen.
+    async geminiBatchCreate(prompts, { model = 'gemini-3.5-flash', displayName = 'batch-job' } = {}) {
+      const requests = prompts.map((text, i) => ({
+        request: { contents: [{ parts: [{ text }] }] },
+        metadata: { key: `request-${i}` }
+      }));
+      return postJSON(`/gemini/models/${model}/batchGenerateContent`, {
+        batch: { display_name: displayName, input_config: { requests: { requests } } }
+      });
+    },
+    async geminiBatchStatus(batchName) {
+      return getJSON(`/gemini/batches/${batchName}`);
+    },
+    // Pollt einen Batch-Job bis fertig. onProgress(attempt, job) optional fuer
+    // eine Fortschrittsanzeige. Gibt die Liste der inlinedResponses zurueck.
+    async geminiBatchWait(batchName, { onProgress, maxAttempts = 30, intervalMs = 5000 } = {}) {
+      for (let attempt = 0; attempt < maxAttempts; attempt++) {
+        const job = await this.geminiBatchStatus(batchName);
+        if (onProgress) onProgress(attempt, job);
+        if (job.done) {
+          if (job.error) throw new Error(job.error.message || 'Batch-Job fehlgeschlagen');
+          return job.response?.inlinedResponses?.inlinedResponses || [];
+        }
+        await new Promise((r) => setTimeout(r, intervalMs));
+      }
+      throw new Error('Timeout beim Warten auf den Batch-Job');
+    },
+
+    // ---------- Images ----------
+    async generateImageOpenAI({ prompt, model, size, quality, n } = {}) {
+      return postJSON('/api/images/generate', { prompt, model, size, quality, n });
+    },
+
+    // Nano-Banana-Bildgenerierung ueber die Interactions API (ersetzt das alte,
+    // nie verifizierte imagen-4-Endpoint). Extrahiert defensiv sowohl aus dem
+    // dokumentierten output_image-Kurzfeld als auch aus den rohen steps, falls
+    // Google das Kurzfeld in der REST-Antwort (anders als im SDK) nicht mitschickt.
+    // previousInteractionId: Antwort einer vorherigen generateImageGemini()-Antwort
+    // (data.id) mitgeben, um DASSELBE Bild konversationell weiterzubearbeiten.
+    async generateImageGemini({ prompt, model, aspectRatio, imageSize, referenceImages, previousInteractionId } = {}) {
+      const data = await postJSON('/gemini/images/generate', { prompt, model, aspectRatio, imageSize, referenceImages, previousInteractionId });
+      if (!data.output_image?.data) {
+        const imageStep = (data.steps || []).find((s) => s.content?.some((c) => c.type === 'image'));
+        if (imageStep) {
+          const imagePart = imageStep.content.find((c) => c.type === 'image');
+          data.output_image = { data: imagePart.data, mime_type: imagePart.mime_type };
+        }
+      }
+      data.id = data.id || data.name;
+      return data;
+    },
+
+    async generateImageLeonardo(body) {
+      return postJSON('/leonardo/generations', body);
+    },
+
+    async getLeonardoGeneration(generationId) {
+      return getJSON(`/leonardo/generations/${generationId}`);
+    },
+
+    async improveLeonardoPrompt(prompt, promptInstructions) {
+      return postJSON('/leonardo/prompt/improve', { prompt, promptInstructions });
+    },
+
+    async randomLeonardoPrompt() {
+      return postJSON('/leonardo/prompt/random', {});
+    },
+
+    // ---------- Audio ----------
+    async transcribeAudio(file, opts = {}) {
+      const formData = new FormData();
+      formData.append('file', file);
+      if (opts.model) formData.append('model', opts.model);
+      if (opts.language) formData.append('language', opts.language);
+      return postForm('/api/audio/transcriptions', formData);
+    },
+
+    async ttsSpeech(input, { voice, model, response_format } = {}) {
+      const res = await fetch(BASE + '/api/audio/speech', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ input, voice, model, response_format })
+      });
+      if (!res.ok) throw new Error('TTS request failed');
+      const blob = await res.blob();
+      return URL.createObjectURL(blob);
+    },
+
+    // ---------- Mistral (Codestral/Pixtral/Voxtral/Devstral/Agents/Libraries) ----------
+    // chatMistral() oben deckt normalen + multimodalen (Pixtral) Chat schon ab --
+    // hier nur die Faehigkeiten, die eigene Endpunkte brauchen.
+    mistral: {
+      models: () => getJSON('/mistral/models'),
+      // Codestral Fill-in-the-Middle: prompt = Code VOR der Cursorposition,
+      // suffix = Code NACH der Cursorposition (optional).
+      fim: ({ prompt, suffix, model, max_tokens, temperature } = {}) =>
+        postJSON('/mistral/fim/completions', { prompt, suffix, model, max_tokens, temperature }),
+      // OCR (Pixtral-basiert): entweder ein Bild als data:-URI oder eine echte Dokument-URL.
+      ocr: ({ imageDataUrl, documentUrl, model, pages } = {}) =>
+        postJSON('/mistral/ocr', {
+          model: model || 'mistral-ocr-latest',
+          document: documentUrl
+            ? { type: 'document_url', document_url: documentUrl }
+            : { type: 'image_url', image_url: imageDataUrl },
+          ...(pages && { pages })
+        }),
+      // Voxtral-Transkription -- multipart/form-data, kein JSON-Body.
+      transcribe: (file, { model, language, prompt } = {}) => {
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('model', model || 'voxtral-mini-2507');
+        if (language) formData.append('language', language);
+        if (prompt) formData.append('prompt', prompt);
+        return postForm('/mistral/audio/transcriptions', formData);
+      },
+      moderate: (input, model) => postJSON('/mistral/moderations', { input, model }),
+      agentsList: () => getJSON('/mistral/agents'),
+      agentCreate: (body) => postJSON('/mistral/agents', body),
+      librariesList: () => getJSON('/mistral/libraries'),
+      libraryCreate: (body) => postJSON('/mistral/libraries', body)
+    },
+
+    // ---------- EOD Historical Data ----------
+    eod: {
+      historical: (symbol, params) => getJSON(`/eod/historical/${symbol}`, params),
+      realtime: (symbol) => getJSON(`/eod/realtime/${symbol}`),
+      intraday: (symbol, interval) => getJSON(`/eod/intraday/${symbol}`, interval ? { interval } : undefined),
+      fundamentals: (symbol) => getJSON(`/eod/fundamentals/${symbol}`),
+      search: (query) => getJSON(`/eod/search/${encodeURIComponent(query)}`),
+      news: (params) => getJSON('/eod/news', params),
+      dividends: (symbol) => getJSON(`/eod/dividends/${symbol}`)
+    },
+
+    // ---------- YouTube Data API v3 ----------
+    youtube: {
+      search: (q, params) => getJSON('/youtube/search', { q, ...params }),
+      trending: (params) => getJSON('/youtube/trending', params),
+      videos: (ids) => getJSON('/youtube/videos', { ids: Array.isArray(ids) ? ids.join(',') : ids }),
+      // Oeffentliche Kanal-Statistiken ueber die normale Data API v3 (kein OAuth).
+      // Fuer PRIVATE Analytics des eigenen Kanals (Watch-Time, Traffic-Quellen,
+      // Umsatz) braeuchte es stattdessen die YouTube Analytics/Reporting API mit
+      // Google-OAuth-Login -- bewusst nicht gebaut, das ist ein deutlich groesserer
+      // Schritt (Consent-Screen, Refresh-Tokens) und war fuer "meistgesehene Videos
+      // anzeigen" nicht noetig.
+      channelResolve: (handle) => getJSON('/youtube/channel/resolve', { handle }),
+      channelVideos: (channelId, params) => getJSON('/youtube/channel/videos', { channelId, ...params })
+    },
+
+    // ---------- Wikipedia (kein Key noetig, komplett oeffentliche REST-API) ----------
+    wikipedia: {
+      search: (q, params) => getJSON('/wikipedia/search', { q, ...params }),
+      summary: (title, params) => getJSON(`/wikipedia/summary/${encodeURIComponent(title)}`, params),
+      random: (params) => getJSON('/wikipedia/random', params)
+    },
+
+    // ---------- Google Maps Platform (Geocoding + Places API New) ----------
+    // Nur Geocoding/Places laufen ueber diesen Proxy -- die Maps JavaScript API
+    // (fuer die interaktive Karte selbst) hat keinen Server-Weg, die laedt das
+    // eigene Script-Tag direkt mit einem clientseitig HTTP-Referrer-eingeschraenkten
+    // Key (siehe loadGoogleMapsScript() im jeweiligen Prototyp).
+    googlemaps: {
+      // Liefert den Maps-JS-Key automatisch, falls der Server ihn als Secret gesetzt
+      // hat -- Prototypen sollten das zuerst versuchen und nur bei null auf die
+      // manuelle localStorage-Key-Eingabe zurueckfallen.
+      config: () => getJSON('/googlemaps/config'),
+      geocode: (address) => getJSON('/googlemaps/geocode', { address }),
+      reverseGeocode: (lat, lng) => getJSON('/googlemaps/geocode/reverse', { lat, lng }),
+      placesSearch: (query, fields) => postJSON('/googlemaps/places/search', { query, fields }),
+      placesDetails: (placeId, fields) => getJSON(`/googlemaps/places/details/${encodeURIComponent(placeId)}`, fields ? { fields } : undefined),
+      placesAutocomplete: (input, sessionToken) => postJSON('/googlemaps/places/autocomplete', { input, sessionToken }),
+      // Routes API v2: origin/destination als {lat,lng}, travelMode 'DRIVE'|'BICYCLE'|'WALK'.
+      computeRoute: (origin, destination, travelMode) => postJSON('/googlemaps/routes', { origin, destination, travelMode }),
+      // Liefert einen Blob statt JSON (echtes PNG) -- fuer "Karte exportieren"-Buttons,
+      // die das Bild direkt als Datei speichern wollen (URL.createObjectURL(blob)).
+      async staticMapBlob({ center, zoom, size, maptype, markers } = {}) {
+        const qs = new URLSearchParams({
+          center, zoom: zoom || '12', size: size || '640x400', maptype: maptype || 'roadmap',
+          ...(markers && { markers: JSON.stringify(markers) })
+        });
+        const res = await fetch(BASE + '/googlemaps/staticmap?' + qs.toString());
+        if (!res.ok) {
+          const err = await res.json().catch(() => ({}));
+          throw Object.assign(new Error('Static Map request failed'), { status: res.status, data: err });
+        }
+        return res.blob();
+      }
+    },
+
+    // ---------- RapidAPI ----------
+    rapidapi: {
+      jobsSearch: (body) => postJSON('/rapidapi/jobs/search', body),
+      yahooPrice: (symbol) => getJSON(`/rapidapi/yahoo/price/${symbol}`),
+      yahooNews: (symbol) => getJSON(`/rapidapi/yahoo/news/${symbol}`),
+      // Generischer Durchreicher fuer beliebige *.rapidapi.com-Microservices
+      // (Mail-Sender, Translator, Dad-Jokes, ...) -- Host wird serverseitig validiert.
+      raw: (host, endpoint, params, method) => postJSON('/rapidapi/raw', { host, endpoint, params, method })
+    }
+  };
+
+  global.API = API;
+})(window);
+
+</script>
+<script>
+    // ==================== State ====================
+    let chats = [];
+    try { chats = JSON.parse(localStorage.getItem('claude_chats_v1') || '[]'); } catch (e) { chats = []; }
+    let activeChatId = null;
+    let isStreaming = false;
+    let pendingAttachments = []; // [{ kind: 'image'|'pdf', dataUrl, mediaType, name }]
+    let modelCapabilities = {}; // id -> capabilities
+    let filesLoaded = false;
+    const activeBatches = [];
+
+    const promptInput = document.getElementById('promptInput');
+    const inputContainer = document.getElementById('inputContainer');
+    const brandWelcome = document.getElementById('brandWelcome');
+    const chatViewport = document.getElementById('chatViewport');
+    const streamContainer = document.getElementById('streamContainer');
+    const historyList = document.getElementById('historyList');
+    const sendBtn = document.getElementById('sendBtn');
+    const modelSelect = document.getElementById('modelSelect');
+    const toggleThinking = document.getElementById('toggleThinking');
+    const toggleSearch = document.getElementById('toggleSearch');
+    const toggleCode = document.getElementById('toggleCode');
+
+    function escapeHtml(s) { return (s || '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
+    function showToast(message, type) {
+        const region = document.getElementById('toastRegion');
+        const el = document.createElement('div');
+        el.className = `toast-item ${type || 'info'}`;
+        el.textContent = message;
+        region.appendChild(el);
+        setTimeout(() => el.remove(), 4500);
+    }
+
+    // ==================== Theme ====================
+    function setTheme(theme) {
+        document.documentElement.setAttribute('data-theme', theme);
+        document.querySelectorAll('.theme-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.themeBtn === theme));
+    }
+
+    // ==================== Mobile Sidebar ====================
+    const sidebar = document.getElementById('sidebar');
+    const mobileOverlay = document.getElementById('mobileOverlay');
+    function openMobileMenu() { sidebar.classList.add('open'); mobileOverlay.classList.add('open'); }
+    function closeMobileMenu() { sidebar.classList.remove('open'); mobileOverlay.classList.remove('open'); }
+    document.getElementById('openSidebarBtn').addEventListener('click', openMobileMenu);
+    document.getElementById('closeSidebarBtn').addEventListener('click', closeMobileMenu);
+    mobileOverlay.addEventListener('click', closeMobileMenu);
+
+    // ==================== Tabs ====================
+    function switchTab(tab) {
+        document.querySelectorAll('.tab-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.tab === tab));
+        chatViewport.style.display = tab === 'chat' ? 'flex' : 'none';
+        document.getElementById('filesPanel').style.display = tab === 'files' ? 'block' : 'none';
+        document.getElementById('batchesPanel').style.display = tab === 'batches' ? 'block' : 'none';
+        if (tab === 'files' && !filesLoaded) { filesLoaded = true; loadFiles(); }
+        closeMobileMenu();
+    }
+
+    // ==================== Modelle (live, mit Capabilities) ====================
+    async function loadModels() {
+        // Kurs-Version: nur das aktuelle schnelle Haiku-Modell
+        modelCapabilities['claude-haiku-5-5'] = {};
+        modelSelect.innerHTML = '<option value="claude-haiku-5-5">Claude Haiku 5.5 (schnell)</option>';
+        try { updateFeatureAvailability(); } catch (e) {}
+    }
+    modelSelect.addEventListener('change', updateFeatureAvailability);
+    function updateFeatureAvailability() {
+        const caps = modelCapabilities[modelSelect.value];
+        if (!caps) return; // Fallback-Liste ohne Capability-Daten -- Toggles bleiben frei bedienbar
+        toggleThinking.disabled = !caps.thinking?.supported;
+        toggleCode.disabled = !caps.code_execution?.supported;
+        if (!caps.thinking?.supported) toggleThinking.checked = false;
+        if (!caps.code_execution?.supported) toggleCode.checked = false;
+    }
+
+    // ==================== Textarea Auto-Resize + Live-Tokenzähler ====================
+    let tokenCountTimer = null;
+    promptInput.addEventListener('input', function () {
+        this.style.height = 'auto';
+        this.style.height = (this.scrollHeight) + 'px';
+        clearTimeout(tokenCountTimer);
+        const text = this.value.trim();
+        const tokenEl = document.getElementById('tokenCount');
+        if (!text) { tokenEl.textContent = ''; return; }
+        tokenCountTimer = setTimeout(async () => {
+            try {
+                const data = await API.claude.countTokens({ messages: [{ role: 'user', content: text }], model: modelSelect.value });
+                tokenEl.textContent = `${data.input_tokens} Tokens`;
+            } catch (e) { tokenEl.textContent = ''; }
+        }, 600);
+    });
+    promptInput.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendPrompt(); }
+    });
+
+    // ==================== Anhänge (Bild/PDF) ====================
+    function fileToDataUrl(file) {
+        return new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(reader.result);
+            reader.onerror = reject;
+            reader.readAsDataURL(file);
+        });
+    }
+    function renderPendingAttachments() {
+        const wrap = document.getElementById('pendingAttachments');
+        wrap.innerHTML = '';
+        pendingAttachments.forEach((att, i) => {
+            const chip = document.createElement('div');
+            chip.className = 'pending-chip';
+            chip.innerHTML = `${att.kind === 'image' ? `<img src="${att.dataUrl}">` : '<i class="fa-solid fa-file-pdf"></i>'}<span></span><button title="Entfernen"><i class="fa-solid fa-xmark"></i></button>`;
+            chip.querySelector('span').textContent = att.name;
+            chip.querySelector('button').addEventListener('click', () => { pendingAttachments.splice(i, 1); renderPendingAttachments(); });
+            wrap.appendChild(chip);
+        });
+    }
+    // Proxy-Limit (ca. 16000 Token = ca. 64 KB Anfrage): Bilder auf <= ~36 KB (Base64) verkleinern
+    function shrinkImage(file) {
+        return new Promise((resolve, reject) => {
+            const r = new FileReader();
+            r.onerror = reject;
+            r.onload = () => {
+                const img = new Image();
+                img.onerror = () => reject(new Error('Bild konnte nicht gelesen werden'));
+                img.onload = () => {
+                    let q = 0.8, scale = Math.min(1, 1024 / Math.max(img.width, img.height)), out = '';
+                    const cv = document.createElement('canvas');
+                    for (let k = 0; k < 8; k++) {
+                        cv.width = Math.max(32, Math.round(img.width * scale)); cv.height = Math.max(32, Math.round(img.height * scale));
+                        const cx = cv.getContext('2d'); cx.fillStyle = '#fff'; cx.fillRect(0, 0, cv.width, cv.height); cx.drawImage(img, 0, 0, cv.width, cv.height);
+                        out = cv.toDataURL('image/jpeg', q);
+                        if (out.length <= 36000) break;
+                        if (q > 0.5) q -= 0.15; else scale *= 0.75;
+                    }
+                    resolve(out);
+                };
+                img.src = r.result;
+            };
+            r.readAsDataURL(file);
+        });
+    }
+    // Nur das letzte Bild mitsenden und den Verlauf auf Proxy-Groesse kuerzen
+    function requestMessages(msgs) {
+        let lastImg = -1;
+        msgs.forEach((m, i) => { if (Array.isArray(m.content) && m.content.some((p) => p.type === 'image')) lastImg = i; });
+        let out = msgs.map((m, i) => (Array.isArray(m.content) && i !== lastImg)
+            ? { role: m.role, content: m.content.map((p) => p.type === 'image' ? { type: 'text', text: '[früheres Bild]' } : p) } : m);
+        // Verlauf nur als Text: Denk-/Such-Bloecke aelterer Antworten (Signaturen, grosse Suchergebnisse) nicht erneut senden
+        out = out.map((m) => {
+            if (m.role !== 'assistant' || !Array.isArray(m.content)) return m;
+            const t = m.content.filter((p) => p.type === 'text' && p.text).map((p) => p.text).join('\n');
+            return { role: 'assistant', content: t || '(keine Textantwort)' };
+        });
+        const merged = [];
+        out.forEach((m) => { const l = merged[merged.length - 1]; if (l && l.role === m.role && typeof l.content === 'string' && typeof m.content === 'string') l.content += '\n\n' + m.content; else merged.push(m); });
+        out = merged;
+        while (out.length > 1 && JSON.stringify(out).length > 56000) out = out.slice(1);
+        while (out.length && out[0].role !== 'user') out = out.slice(1);
+        return out;
+    }
+    document.getElementById('attachImageBtn').addEventListener('click', () => document.getElementById('imageFileInput').click());
+    document.getElementById('imageFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const dataUrl = await shrinkImage(file);
+        pendingAttachments.push({ kind: 'image', dataUrl, mediaType: 'image/jpeg', name: file.name });
+        renderPendingAttachments();
+        e.target.value = '';
+    });
+    document.getElementById('attachPdfBtn').addEventListener('click', () => document.getElementById('pdfFileInput').click());
+    document.getElementById('pdfFileInput').addEventListener('change', async (e) => {
+        const file = e.target.files[0]; if (!file) return;
+        const dataUrl = await fileToDataUrl(file);
+        pendingAttachments.push({ kind: 'pdf', dataUrl, mediaType: 'application/pdf', name: file.name });
+        renderPendingAttachments();
+        e.target.value = '';
+    });
+
+    // ==================== Chat senden ====================
+    function currentChat() { return chats.find((c) => c.id === activeChatId); }
+
+    function buildUserContent(text) {
+        if (!pendingAttachments.length) return text;
+        const parts = [];
+        if (text) parts.push({ type: 'text', text });
+        pendingAttachments.forEach((att) => {
+            const base64 = att.dataUrl.split(',')[1];
+            if (att.kind === 'image') {
+                parts.push({ type: 'image', source: { type: 'base64', media_type: att.mediaType, data: base64 } });
+            } else {
+                parts.push({ type: 'document', source: { type: 'base64', media_type: 'application/pdf', data: base64 } });
+            }
+        });
+        return parts;
+    }
+
+    async function sendPrompt() {
+        const text = promptInput.value.trim();
+        if ((!text && !pendingAttachments.length) || isStreaming) return;
+
+        if (!activeChatId) {
+            activeChatId = 'chat_' + Date.now();
+            chats.unshift({ id: activeChatId, title: (text || 'Datei-Anfrage').substring(0, 36), messages: [], updatedAt: Date.now() });
+        }
+        const chat = currentChat();
+
+        inputContainer.classList.remove('center-mode');
+        brandWelcome.style.display = 'none';
+        chatViewport.classList.add('active-stream');
+        streamContainer.style.display = 'flex';
+
+        const userContent = buildUserContent(text);
+        appendMessage('user', text, pendingAttachments.slice());
+        chat.messages.push({ role: 'user', content: userContent });
+        promptInput.value = ''; promptInput.style.height = 'auto';
+        document.getElementById('tokenCount').textContent = '';
+        pendingAttachments = []; renderPendingAttachments();
+
+        isStreaming = true; sendBtn.disabled = true;
+        const bubble = appendMessage('assistant', '');
+        bubble.innerHTML = '<span class="typing-dots"><span></span><span></span><span></span></span>';
+
+        const tools = [];
+        if (toggleSearch.checked) tools.push({ type: 'web_search_20250305', name: 'web_search', max_uses: 5 });
+        if (toggleCode.checked) tools.push({ type: 'code_execution_20250522', name: 'code_execution' });
+        const beta = toggleCode.checked ? ['code-execution-2025-05-22'] : undefined;
+
+        try {
+            let thinkingEl = null, textEl = null;
+            const result = await API.claudeMessage({
+                messages: requestMessages(chat.messages),
+                model: modelSelect.value,
+                max_tokens: 4096,
+                tools: tools.length ? tools : undefined,
+                thinking: toggleThinking.checked ? { type: 'adaptive' } : undefined,
+                beta,
+                onDelta: (_tok, full) => {
+                    if (!textEl) { bubble.innerHTML = ''; textEl = document.createElement('div'); bubble.appendChild(textEl); }
+                    textEl.innerHTML = marked.parse(full);
+                    highlightBubbleCode(textEl);
+                    chatViewport.scrollTop = chatViewport.scrollHeight;
+                },
+                onThinkingDelta: (_tok, full) => {
+                    if (!thinkingEl) { thinkingEl = renderThinkingBlock(bubble, ''); }
+                    thinkingEl.querySelector('.thinking-body').textContent = full;
+                }
+            });
+            renderFullAssistantMessage(bubble, result);
+            chat.messages.push({ role: 'assistant', content: result.raw ? result.raw.content : [{ type: 'text', text: result.text }] });
+            chat.updatedAt = Date.now();
+            saveHistory();
+        } catch (error) {
+            bubble.innerHTML = `<span style="color: var(--danger);">Fehler: ${escapeHtml(error.message || String(error))}</span>`;
+        }
+        isStreaming = false; sendBtn.disabled = false;
+        chatViewport.scrollTop = chatViewport.scrollHeight;
+    }
+
+    function highlightBubbleCode(el) {
+        if (window.Prism) el.querySelectorAll('code[class*="language-"]').forEach((c) => Prism.highlightElement(c));
+    }
+
+    function renderThinkingBlock(bubble, text) {
+        const block = document.createElement('div');
+        block.className = 'thinking-block';
+        block.innerHTML = `<div class="thinking-summary"><i class="fa-solid fa-chevron-right thinking-chevron"></i> <i class="fa-solid fa-brain"></i> Interner Denkprozess</div><div class="thinking-body"></div>`;
+        block.querySelector('.thinking-body').textContent = text;
+        block.querySelector('.thinking-summary').addEventListener('click', () => block.classList.toggle('open'));
+        bubble.insertBefore(block, bubble.firstChild);
+        return block;
+    }
+
+    function renderFullAssistantMessage(bubble, result) {
+        bubble.innerHTML = '';
+        if (result.thinking) renderThinkingBlock(bubble, result.thinking);
+        (result.toolSteps || []).forEach((step) => {
+            const el = document.createElement('div');
+            el.className = 'tool-step';
+            if (step.type === 'tool_use') {
+                el.innerHTML = `<i class="fa-solid ${step.name === 'web_search' ? 'fa-magnifying-glass' : 'fa-terminal'}"></i> <span></span>`;
+                el.querySelector('span').textContent = step.name === 'web_search' ? `Gesucht: "${step.input?.query || ''}"` : 'Code ausgeführt';
+            } else {
+                el.innerHTML = `<i class="fa-solid fa-check"></i> Ergebnis erhalten`;
+            }
+            bubble.appendChild(el);
+        });
+        const textEl = document.createElement('div');
+        textEl.innerHTML = marked.parse(result.text || '');
+        bubble.appendChild(textEl);
+        highlightBubbleCode(textEl);
+        if (result.citations && result.citations.length) {
+            const wrap = document.createElement('div');
+            wrap.className = 'citation-list';
+            result.citations.forEach((c) => {
+                const a = document.createElement('a');
+                a.href = c.url; a.target = '_blank'; a.rel = 'noopener noreferrer';
+                a.textContent = c.title || c.url;
+                wrap.appendChild(a);
+            });
+            bubble.appendChild(wrap);
+        }
+    }
+
+    function appendMessage(role, content, attachments) {
+        const row = document.createElement('div');
+        row.className = `message-row ${role}`;
+        if (role === 'user') {
+            const attHtml = (attachments || []).map((a) => a.kind === 'image'
+                ? `<img src="${a.dataUrl}" class="attached-file-preview" alt="Angehängtes Bild">`
+                : `<div class="attached-file-chip"><i class="fa-solid fa-file-pdf"></i> ${escapeHtml(a.name)}</div>`).join('');
+            row.innerHTML = `<div class="bubble">${attHtml}<div class="bubble-text"></div></div>`;
+            row.querySelector('.bubble-text').textContent = content;
+        } else {
+            row.innerHTML = `<div class="assistant-avatar">C</div><div class="bubble"></div>`;
+        }
+        streamContainer.appendChild(row);
+        return row.querySelector('.bubble');
+    }
+
+    // ==================== Verlauf ====================
+    function saveHistory() { localStorage.setItem('claude_chats_v1', JSON.stringify(chats)); renderHistory(); }
+
+    function renderHistory() {
+        historyList.innerHTML = '';
+        if (!chats.length) { historyList.innerHTML = '<div class="history-empty">Keine gespeicherten Chats.</div>'; return; }
+        chats.forEach((chat) => {
+            const item = document.createElement('div');
+            item.className = `history-item ${chat.id === activeChatId ? 'active' : ''}`;
+            item.innerHTML = `<span class="h-title"></span><button class="h-delete"><i class="fa-solid fa-trash3"></i></button>`;
+            item.querySelector('.h-title').textContent = chat.title;
+            item.querySelector('.h-title').addEventListener('click', () => loadChat(chat.id));
+            item.querySelector('.h-delete').addEventListener('click', (e) => { e.stopPropagation(); deleteChat(chat.id); });
+            historyList.appendChild(item);
+        });
+    }
+
+    function contentToPlainText(content) {
+        if (typeof content === 'string') return content;
+        const textBlock = (content || []).find((p) => p.type === 'text');
+        return textBlock ? textBlock.text : '';
+    }
+
+    function loadChat(id) {
+        const chat = chats.find((c) => c.id === id);
+        if (!chat) return;
+        activeChatId = id;
+        streamContainer.innerHTML = '';
+        chat.messages.forEach((m) => {
+            if (m.role === 'user') {
+                appendMessage('user', contentToPlainText(m.content));
+            } else {
+                const bubble = appendMessage('assistant', '');
+                renderFullAssistantMessage(bubble, { text: contentToPlainText(m.content), thinking: '', toolSteps: [], citations: [] });
+            }
+        });
+        brandWelcome.style.display = 'none';
+        inputContainer.classList.remove('center-mode');
+        chatViewport.classList.add('active-stream');
+        streamContainer.style.display = 'flex';
+        switchTab('chat');
+        renderHistory();
+    }
+
+    function deleteChat(id) {
+        chats = chats.filter((c) => c.id !== id);
+        if (id === activeChatId) startNewChat(); else saveHistory();
+        showToast('Chat gelöscht.', 'success');
+    }
+    document.getElementById('clearHistoryBtn').addEventListener('click', () => {
+        if (!chats.length) return;
+        if (!confirm('Gesamten Verlauf löschen?')) return;
+        chats = []; startNewChat(); showToast('Verlauf geleert.', 'success');
+    });
+
+    function startNewChat() {
+        activeChatId = null;
+        streamContainer.innerHTML = ''; streamContainer.style.display = 'none';
+        brandWelcome.style.display = 'block';
+        inputContainer.classList.add('center-mode');
+        chatViewport.classList.remove('active-stream');
+        pendingAttachments = []; renderPendingAttachments();
+        switchTab('chat'); renderHistory(); saveHistory();
+    }
+
+    // ==================== Dateien-Tab ====================
+    async function loadFiles() {
+        const listEl = document.getElementById('filesList');
+        listEl.innerHTML = '<div class="mini-empty">Lade...</div>';
+        try {
+            const data = await API.claude.filesList();
+            const files = data.data || [];
+            if (!files.length) { listEl.innerHTML = '<div class="mini-empty">Noch keine Dateien.</div>'; return; }
+            listEl.innerHTML = '';
+            files.forEach((f) => {
+                const item = document.createElement('div');
+                item.className = 'file-item';
+                item.innerHTML = `<div><div class="f-name"></div><div class="f-meta"></div></div>`;
+                item.querySelector('.f-name').textContent = f.filename || f.id;
+                item.querySelector('.f-meta').textContent = `${f.size_bytes ? (f.size_bytes / 1024).toFixed(1) + ' KB' : ''} · ${f.id}`;
+                listEl.appendChild(item);
+            });
+        } catch (error) {
+            listEl.innerHTML = `<div class="mini-empty">Fehler: ${escapeHtml(error.message || String(error))}</div>`;
+        }
+    }
+    async function uploadFile() {
+        const input = document.getElementById('filesUploadInput');
+        const file = input.files[0];
+        if (!file) { showToast('Erst eine Datei auswählen.', 'info'); return; }
+        const btn = document.getElementById('filesUploadBtn');
+        btn.disabled = true; btn.textContent = 'Lädt...';
+        try {
+            await API.claude.fileUpload(file);
+            showToast('Datei hochgeladen.', 'success');
+            input.value = '';
+            loadFiles();
+        } catch (error) {
+            showToast(`Upload-Fehler: ${error.message || error}`, 'danger');
+        }
+        btn.disabled = false; btn.textContent = 'Hochladen';
+    }
+
+    // ==================== Batches-Tab ====================
+    function renderBatchList() {
+        const listEl = document.getElementById('batchList');
+        if (!activeBatches.length) { listEl.innerHTML = '<div class="mini-empty">Noch kein Batch gestartet.</div>'; return; }
+        listEl.innerHTML = '';
+        activeBatches.forEach((b) => {
+            const item = document.createElement('div');
+            item.className = 'batch-item';
+            const statusClass = b.status === 'ended' ? 'done' : (b.status === 'errored' ? 'error' : 'pending');
+            item.innerHTML = `<span></span><span class="status-badge ${statusClass}"></span>`;
+            item.querySelector('span').textContent = b.id;
+            item.querySelector('.status-badge').textContent = b.status;
+            listEl.appendChild(item);
+        });
+    }
+    async function createBatch() {
+        const lines = document.getElementById('batchPrompts').value.split('\n').map((l) => l.trim()).filter(Boolean);
+        if (!lines.length) { showToast('Mindestens einen Prompt eingeben.', 'info'); return; }
+        const btn = document.getElementById('batchCreateBtn');
+        btn.disabled = true; btn.textContent = 'Läuft...';
+        try {
+            const requests = lines.map((text, i) => ({
+                custom_id: `req-${i}`,
+                params: { model: modelSelect.value, max_tokens: 1024, messages: [{ role: 'user', content: text }] }
+            }));
+            const data = await API.claude.batchCreate(requests);
+            const entry = { id: data.id, status: data.processing_status || 'in_progress' };
+            activeBatches.unshift(entry);
+            renderBatchList();
+            showToast('Batch-Job gestartet.', 'success');
+            pollBatch(entry);
+        } catch (error) {
+            showToast(`Batch-Fehler: ${error.message || error}`, 'danger');
+        }
+        btn.disabled = false; btn.textContent = 'Batch-Job starten';
+    }
+    async function pollBatch(entry, attempt) {
+        attempt = attempt || 0;
+        if (attempt > 60) return;
+        try {
+            const data = await API.claude.batchGet(entry.id);
+            entry.status = data.processing_status;
+            renderBatchList();
+            if (data.processing_status === 'ended') { showToast(`Batch ${entry.id} fertig.`, 'success'); return; }
+            setTimeout(() => pollBatch(entry, attempt + 1), 10000);
+        } catch (error) { /* still running or transient -- naechster Versuch */ setTimeout(() => pollBatch(entry, attempt + 1), 10000); }
+    }
+
+    // ==================== Init ====================
+    loadModels();
+    renderHistory();
+</script>
+</body>
+</html>

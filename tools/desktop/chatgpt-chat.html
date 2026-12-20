@@ -421,7 +421,7 @@ audio{width:100%;margin-top:6px;border-radius:var(--radius-sm)}
     <div class="topbar">
       <button class="mobile-menu-btn" id="menuBtn" aria-label="Menü"><i class="bi bi-list"></i></button>
       <div class="topbar-center">
-        <button class="model-selector" id="modelSelector"><span id="modelLabel">GPT-4o</span> <i class="bi bi-chevron-down"></i></button>
+        <button class="model-selector" id="modelSelector"><span id="modelLabel">GPT-4o mini</span> <i class="bi bi-chevron-down"></i></button>
       </div>
       <div class="topbar-right">
         <button class="theme-btn" id="themeBtn" onclick="cycleTheme()" title="Design wechseln"><i class="bi bi-palette2"></i> <span id="themeLabel">Hell</span></button>
@@ -726,13 +726,8 @@ const recentQuotes = [];
 
 // Models
 const MODELS = [
-  {id:'gpt-4o',label:'GPT-4o',maxTokens:16384},
-  {id:'gpt-4o-mini',label:'GPT-4o mini',maxTokens:16384},
-  {id:'gpt-4.1',label:'GPT-4.1',maxTokens:32768},
-  {id:'gpt-4.1-mini',label:'GPT-4.1 mini',maxTokens:32768},
-  {id:'gpt-4.1-nano',label:'GPT-4.1 nano',maxTokens:16384},
-  {id:'o3-mini',label:'o3-mini',maxTokens:32768},
-  {id:'gpt-4.5-preview',label:'GPT-4.5 Preview',maxTokens:16384}
+  {id:'gpt-4o-mini',label:'GPT-4o mini',maxTokens:8192},
+  {id:'gpt-4.1-mini',label:'GPT-4.1 mini',maxTokens:8192}
 ];
 let modelIndex = 0;
 activeModel = MODELS[modelIndex].id;

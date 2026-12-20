@@ -303,7 +303,7 @@
 }
 
         /* Kurs-Version: keine Agenten/Bibliotheken auf dem gemeinsamen Konto */
-        #agentsCard,#librariesCard,.nav-item[onclick*="agentsCard"],.nav-item[onclick*="librariesCard"]{display:none!important}
+        #agentsCard,#librariesCard,.tab-btn[data-tab="code"],#codePanel,.tool-icon[onclick*="'code'"],.nav-item[onclick*="agentsCard"],.nav-item[onclick*="librariesCard"]{display:none!important}
     </style>
 </head>
 <body>
@@ -1430,8 +1430,8 @@ window.API_BASE_URL = 'https://glow-up-gemini.replit.app';
             try {
                 const data = await API.mistral.models();
                 const ids = (data.data || []).map((m) => m.id).sort();
-                const chatModels = ids.filter((id) => /^(mistral-(large|small|medium)|ministral|magistral|open-mistral|pixtral)/i.test(id));
-                const codeModels = ids.filter((id) => /^(codestral|devstral)/i.test(id));
+                const chatModels = ids.filter((id) => /^(mistral-small-latest|ministral-(14b|8b|3b)-latest)$/i.test(id));
+                const codeModels = [];
                 if (!chatModels.length && !codeModels.length) throw new Error('Keine passenden Modelle in der Liste gefunden');
 
                 modelSelect.innerHTML = '';
@@ -1452,14 +1452,11 @@ window.API_BASE_URL = 'https://glow-up-gemini.replit.app';
             } catch (error) {
                 console.warn('Mistral-Modelle konnten nicht live geladen werden (MISTRAL_API_KEY gesetzt?):', error.message);
                 modelSelect.innerHTML = `
-                    <optgroup label="Chat (Fallback -- kein Key erreichbar)">
-                        <option value="mistral-large-latest">mistral-large-latest</option>
+                    <optgroup label="Schnelle Modelle">
                         <option value="mistral-small-latest">mistral-small-latest</option>
-                        <option value="pixtral-large-latest">pixtral-large-latest</option>
-                    </optgroup>
-                    <optgroup label="Code (Fallback)">
-                        <option value="codestral-latest">codestral-latest</option>
-                        <option value="devstral-latest">devstral-latest</option>
+                        <option value="ministral-14b-latest">ministral-14b-latest</option>
+                        <option value="ministral-8b-latest">ministral-8b-latest</option>
+                        <option value="ministral-3b-latest">ministral-3b-latest</option>
                     </optgroup>`;
             }
         }
