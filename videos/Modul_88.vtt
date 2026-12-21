@@ -1,0 +1,448 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.950
+Willkommen zum Deep-Dive über KI und Sprache.
+
+00:00:02.950 --> 00:00:05.057
+Wir gehen vier Teile durch:
+
+00:00:05.057 --> 00:00:08.849
+Grundlagen, Übersetzen, Lesen und Verstehen sowie Praxis und Grenzen.
+
+00:00:08.849 --> 00:00:18.120
+Du erfährst, wie gut KI welche Sprachen beherrscht, wie du Übersetzungen sicher prüfst und worauf du bei Datenschutz und Aussprache achten musst.
+
+00:00:18.720 --> 00:00:21.380
+Sprache können heißt vier Dinge.
+
+00:00:21.380 --> 00:00:21.912
+Verstehen:
+
+00:00:21.912 --> 00:00:25.103
+lesen, zusammenfassen, Ton und Absicht erkennen.
+
+00:00:25.103 --> 00:00:25.635
+Übersetzen:
+
+00:00:25.635 --> 00:00:30.423
+Inhalt, Stil und Fachbegriffe in eine andere Sprache übertragen.
+
+00:00:30.423 --> 00:00:30.955
+Erzeugen:
+
+00:00:30.955 --> 00:00:34.147
+neue Texte in mehreren Sprachen schreiben.
+
+00:00:34.147 --> 00:00:36.275
+Und Sprechen und Hören:
+
+00:00:36.275 --> 00:00:38.402
+transkribieren, vorlesen, live übersetzen.
+
+00:00:38.402 --> 00:00:43.190
+Jede dieser Fähigkeiten ist in jeder Sprache unterschiedlich gut.
+
+00:00:43.790 --> 00:00:45.108
+Teil eins:
+
+00:00:45.108 --> 00:00:45.767
+Grundlagen.
+
+00:00:45.767 --> 00:00:50.380
+Wie Mehrsprachigkeit entsteht und wo sie endet.
+
+00:00:50.980 --> 00:00:56.649
+Ein Sprachmodell lernt Sprachen nicht aus einem Wörterbuch, sondern aus riesigen Textmengen.
+
+00:00:56.649 --> 00:00:59.956
+Wo viel Text existiert, ist es stark.
+
+00:00:59.956 --> 00:01:02.791
+Wo wenig existiert, wird es unsicher.
+
+00:01:02.791 --> 00:01:04.681
+Vier Begriffe helfen dir:
+
+00:01:04.681 --> 00:01:10.350
+Trainingsdaten, Token, die Übertragung von Wissen zwischen Sprachen und Englisch als Brücke.
+
+00:01:10.950 --> 00:01:12.352
+Was zeigen Studien?
+
+00:01:12.352 --> 00:01:25.899
+Bei einem Test mit Lettisch und der kleinen afrikanischen Sprache Giriama erreichte ein Spitzenmodell auf Englisch gut zweiundneunzig Prozent, auf Lettisch knapp neunundachtzig und auf Giriama gut siebzig Prozent.
+
+00:01:25.899 --> 00:01:32.907
+Ein anderer, schwererer Test zeigt über siebzig Prozent auf Englisch, aber rund vierzig auf Suaheli.
+
+00:01:32.907 --> 00:01:33.374
+Wichtig:
+
+00:01:33.374 --> 00:01:38.980
+Wie groß die Lücke ist, hängt von Sprache, Test und Modell ab.
+
+00:01:39.580 --> 00:01:41.531
+Warum liegt Englisch vorn?
+
+00:01:41.531 --> 00:01:45.921
+Erstens gibt es im Netz weit mehr englischen Text.
+
+00:01:45.921 --> 00:01:49.823
+Zweitens entstehen die meisten Tests zuerst auf Englisch.
+
+00:01:49.823 --> 00:01:56.651
+Und drittens beschreiben Forscher, dass Modelle fremde Eingaben intern oft über englisch-ähnliche Darstellungen verarbeiten.
+
+00:01:56.651 --> 00:02:03.480
+Deshalb wirken Fehler in kleinen Sprachen oft wie Fehler einer Übersetzung aus dem Englischen.
+
+00:02:04.080 --> 00:02:06.774
+Ein unterschätztes Thema ist die Token-Steuer.
+
+00:02:06.774 --> 00:02:11.714
+Dieselbe Aufgabe braucht in vielen Sprachen mehr Token als auf Englisch.
+
+00:02:11.714 --> 00:02:18.899
+Bei den zwanzig größten Sprachen im Netz sind es nach einer Studie das Eineinhalbfache bis Fünffache.
+
+00:02:18.899 --> 00:02:24.737
+Über zweihundert Sprachen gerechnet, steigt der Faktor bei einem Modell bis zum Siebzehnfachen.
+
+00:02:24.737 --> 00:02:30.126
+Mehr Token heißt höhere Kosten, längere Wartezeit und weniger Platz im Kontextfenster.
+
+00:02:30.126 --> 00:02:32.820
+Die Werte schwanken je nach Tokenizer.
+
+00:02:33.420 --> 00:02:34.758
+Teil zwei:
+
+00:02:34.758 --> 00:02:35.427
+Übersetzen.
+
+00:02:35.427 --> 00:02:38.102
+KI, DeepL oder Mensch:
+
+00:02:38.102 --> 00:02:39.440
+wann was.
+
+00:02:40.040 --> 00:02:43.612
+Wer übersetzt besser, KI, DeepL oder ein Mensch?
+
+00:02:43.612 --> 00:02:44.505
+Studien zeigen:
+
+00:02:44.505 --> 00:02:47.631
+Die besten Systeme liegen oft dicht beieinander.
+
+00:02:47.631 --> 00:02:52.989
+Beim Vergleich ganzer Dokumente bewerteten Profis die meisten Textstellen als gleich gut.
+
+00:02:52.989 --> 00:02:59.687
+Bei einem Wettbewerb lag für Englisch nach Deutsch sogar ein System vor der menschlichen Vorlage.
+
+00:02:59.687 --> 00:03:02.366
+Herstellertests solltest du mit Vorsicht lesen.
+
+00:03:02.366 --> 00:03:03.259
+Meine Faustregel:
+
+00:03:03.259 --> 00:03:05.939
+Für Entwürfe reichen KI oder DeepL.
+
+00:03:05.939 --> 00:03:08.618
+Für Veröffentlichung braucht es einen Muttersprachler.
+
+00:03:08.618 --> 00:03:12.190
+Und für Verträge und Behörden eine beglaubigte Übersetzung.
+
+00:03:12.790 --> 00:03:15.295
+So sieht ein guter Prompt aus.
+
+00:03:15.295 --> 00:03:19.053
+Du nennst Ausgangs- und Zielsprache, hier Spanisch für Lateinamerika.
+
+00:03:19.053 --> 00:03:21.976
+Du legst Zielgruppe, Anrede und Ton fest.
+
+00:03:21.976 --> 00:03:28.239
+Du gibst ein verbindliches Glossar vor, in dem etwa das Wort Skill nicht übersetzt wird.
+
+00:03:28.239 --> 00:03:30.744
+Zahlen, Namen und Links bleiben unverändert.
+
+00:03:30.744 --> 00:03:35.337
+Und am Ende lässt du dir eine Liste unsicherer Stellen ausgeben.
+
+00:03:35.337 --> 00:03:38.260
+Sie zeigt dir, wo du hinschauen musst.
+
+00:03:38.860 --> 00:03:40.826
+Qualitätskontrolle in vier Schritten.
+
+00:03:40.826 --> 00:03:42.300
+Erstens die Rückübersetzung:
+
+00:03:42.300 --> 00:03:46.722
+Du lässt zurück in die Ausgangssprache übersetzen und vergleichst.
+
+00:03:46.722 --> 00:03:48.197
+Das findet Auslassungen.
+
+00:03:48.197 --> 00:03:53.111
+Zweitens ein zweites Modell als Prüfer, das nur Fehler meldet.
+
+00:03:53.111 --> 00:03:54.585
+Drittens ein Glossar-Check:
+
+00:03:54.585 --> 00:03:57.042
+Alle Pflichtbegriffe müssen exakt vorkommen.
+
+00:03:57.042 --> 00:04:00.482
+Und viertens eine Stichprobe durch einen Muttersprachler.
+
+00:04:00.482 --> 00:04:03.430
+Schiefe Töne findet nur ein Mensch.
+
+00:04:04.030 --> 00:04:05.524
+Typische Fehler sind:
+
+00:04:05.524 --> 00:04:14.987
+Eigennamen, Zahlen und Datumsformate, die Wahl zwischen Du und Sie, Fachbegriffe, mehrdeutige Wörter, ausgelassene Sätze, falsche Freunde und Geschlechterformen.
+
+00:04:14.987 --> 00:04:18.474
+Mit einer Checkliste sind sie schnell gefunden.
+
+00:04:18.474 --> 00:04:21.960
+Ungeprüft stehen sie später auf deiner Webseite.
+
+00:04:22.560 --> 00:04:25.927
+Bei Dokumenten behandelst du Layout und Text getrennt.
+
+00:04:25.927 --> 00:04:29.295
+Erst Text extrahieren, dann übersetzen, dann neu setzen.
+
+00:04:29.295 --> 00:04:31.820
+Bei Untertiteln bleiben die Zeitmarken erhalten.
+
+00:04:31.820 --> 00:04:35.608
+Übersetzter Text ist oft länger, prüfe also die Zeilenlänge.
+
+00:04:35.608 --> 00:04:41.080
+Auch Layouts brauchen Platz, denn Deutsch und Spanisch werden häufig länger als Englisch.
+
+00:04:41.080 --> 00:04:45.710
+Teste die fertige Datei im Player und nicht nur den Text.
+
+00:04:46.310 --> 00:04:47.759
+Teil drei:
+
+00:04:47.759 --> 00:04:49.933
+Lesen und Verstehen.
+
+00:04:49.933 --> 00:04:54.280
+Fremdtexte, Ton, Schrift und gesprochene Sprache.
+
+00:04:54.880 --> 00:04:57.584
+Fremdsprachige Texte kannst du zusammenfassen lassen.
+
+00:04:57.584 --> 00:05:00.738
+Lies wichtige Stellen aber im Original nach.
+
+00:05:00.738 --> 00:05:06.597
+Bitte das Modell, Stellen wörtlich zu zitieren, dann kannst du sie selbst vergleichen.
+
+00:05:06.597 --> 00:05:10.652
+Zitate und Zahlen prüfst du immer an der Quelle.
+
+00:05:10.652 --> 00:05:16.060
+Bei Verträgen und Bescheiden hilft KI beim Verstehen, ersetzt aber keine Rechtsberatung.
+
+00:05:16.660 --> 00:05:18.415
+Beim Interpretieren gilt:
+
+00:05:18.415 --> 00:05:29.530
+Hauptaussage und Struktur, formelle Texte und gängige Redewendungen meistert KI meist solide, vor allem bei Sprachen mit vielen Daten.
+
+00:05:29.530 --> 00:05:39.475
+Fehleranfällig sind Ironie und Sarkasmus, Subtext und Kulturbezug, Dialekt und Umgangssprache sowie kleine Sprachen und gemischte Sprachen.
+
+00:05:39.475 --> 00:05:44.740
+Gerade hier wirkt KI sicher und liegt trotzdem daneben.
+
+00:05:45.340 --> 00:05:47.670
+Auch Bilder lassen sich lesen:
+
+00:05:47.670 --> 00:05:50.000
+Screenshots, Schilder, Scans und Handschrift.
+
+00:05:50.000 --> 00:05:56.057
+Bei Druckschrift in fremden Schriftsystemen wie Chinesisch, Arabisch oder Kyrillisch klappt das gut.
+
+00:05:56.057 --> 00:05:59.785
+Bei Handschrift und alten Schriften wird es unsicher.
+
+00:05:59.785 --> 00:06:03.978
+Wichtige Zahlen und Namen prüfst du im Bild selbst.
+
+00:06:03.978 --> 00:06:07.240
+Ein sauberer Scan schlägt ein schlechtes Foto.
+
+00:06:07.840 --> 00:06:12.817
+Bei gesprochener Sprache sind Akzente, Fachwörter und Sprecherwechsel die Schwachstellen.
+
+00:06:12.817 --> 00:06:15.306
+Gib Namen vorab als Liste.
+
+00:06:15.306 --> 00:06:21.279
+Live-Übersetzung ist gut für Alltag und Reise, macht aber bei Fachgesprächen Fehler.
+
+00:06:21.279 --> 00:06:26.754
+Bei der Sprachausgabe werden Eigennamen, Abkürzungen und Zahlen oft falsch gesprochen.
+
+00:06:26.754 --> 00:06:30.238
+Schreibe Zahlen aus und notiere Namen lautschriftlich.
+
+00:06:30.238 --> 00:06:32.727
+Ein Beispiel aus diesem Kurs:
+
+00:06:32.727 --> 00:06:36.709
+Das Wort Vibe klingt je nach Stimme falsch.
+
+00:06:36.709 --> 00:06:38.700
+Anhören gehört zur Qualitätskontrolle.
+
+00:06:39.300 --> 00:06:44.209
+Beim mehrsprachigen Erzeugen geht es um Lokalisierung, nicht um Wörtlichkeit.
+
+00:06:44.209 --> 00:06:48.135
+Beispiele, Redewendungen und Humor werden ans Land angepasst.
+
+00:06:48.135 --> 00:06:53.535
+Datum, Währung, Maße, Dezimalzeichen und Anrede folgen den Regeln vor Ort.
+
+00:06:53.535 --> 00:06:56.971
+Und rechtliche Hinweise prüfst du je Land.
+
+00:06:56.971 --> 00:07:02.370
+Ein lokalisierter Text soll aussehen, als wäre er dort geschrieben worden.
+
+00:07:02.970 --> 00:07:04.812
+Teil vier:
+
+00:07:04.812 --> 00:07:07.575
+Praxis und Grenzen.
+
+00:07:07.575 --> 00:07:12.180
+Workflow, Datenschutz, Verzerrung und Barrierefreiheit.
+
+00:07:12.780 --> 00:07:18.547
+So sieht ein Workflow für mehrsprachiges Kursmaterial aus.
+
+00:07:18.547 --> 00:07:19.268
+Eins:
+
+00:07:19.268 --> 00:07:25.036
+Die deutsche Quelle sichern und die Version festhalten.
+
+00:07:25.036 --> 00:07:25.757
+Zwei:
+
+00:07:25.757 --> 00:07:32.245
+Ein Glossar mit Pflichtbegriffen und Namen anlegen, mit Aussprache.
+
+00:07:32.245 --> 00:07:32.966
+Drei:
+
+00:07:32.966 --> 00:07:37.291
+Übersetzen, mit Zielgruppe, Anrede und Ton.
+
+00:07:37.291 --> 00:07:38.012
+Vier:
+
+00:07:38.012 --> 00:07:42.338
+Prüfen, per Rückübersetzung, Zweitmodell und Glossar-Check.
+
+00:07:42.338 --> 00:07:43.059
+Fünf:
+
+00:07:43.059 --> 00:07:46.664
+Eine Stichprobe durch einen Muttersprachler.
+
+00:07:46.664 --> 00:07:47.384
+Sechs:
+
+00:07:47.384 --> 00:07:48.826
+Die Freigabe.
+
+00:07:48.826 --> 00:07:51.710
+Veröffentlicht wird erst danach.
+
+00:07:52.310 --> 00:07:53.631
+Datenschutz zuerst.
+
+00:07:53.631 --> 00:08:00.894
+Vertrauliche Texte, Verträge und Personendaten gehören nicht in beliebige externe Dienste.
+
+00:08:00.894 --> 00:08:09.478
+Prüfe vorher Vertrag und Speicherung, und ob Eingaben für das Training genutzt werden.
+
+00:08:09.478 --> 00:08:12.780
+Oder nimm ein lokales Modell.
+
+00:08:13.380 --> 00:08:30.812
+Verzerrung entsteht, weil Standardsprache und Mehrheitskultur dominieren, weil oft die männliche Form als Standard gewählt wird, weil kleine Sprachen weniger Daten haben und weil viele Beispiele aus dem englischen Raum stammen.
+
+00:08:30.812 --> 00:08:32.499
+Du kannst gegensteuern.
+
+00:08:32.499 --> 00:08:36.435
+Lege Zielgruppe und Gender-Regel im Prompt fest.
+
+00:08:36.435 --> 00:08:39.247
+Verlange Beispiele aus dem Zielland.
+
+00:08:39.247 --> 00:08:42.621
+Lass eine Stichprobe von Betroffenen prüfen.
+
+00:08:42.621 --> 00:08:44.870
+Und kennzeichne maschinelle Übersetzung.
+
+00:08:45.470 --> 00:09:00.707
+Zur Barrierefreiheit gehören Untertitel für jedes Video, auch in den Zielsprachen, Einfache Sprache mit kurzen Sätzen und bekannten Wörtern sowie Sprachausgabe mit geprüfter Aussprache.
+
+00:09:00.707 --> 00:09:04.516
+KI kann vereinfachen, ein Mensch prüft.
+
+00:09:04.516 --> 00:09:08.960
+Gute Barrierefreiheit hilft allen, nicht nur Betroffenen.
+
+00:09:09.560 --> 00:09:11.487
+Zum Schluss die Checkliste.
+
+00:09:11.487 --> 00:09:12.932
+Prüfe das Sprachpaar.
+
+00:09:12.932 --> 00:09:14.859
+Halte ein Glossar bereit.
+
+00:09:14.859 --> 00:09:17.267
+Lege Zielgruppe und Anrede fest.
+
+00:09:17.267 --> 00:09:20.639
+Nutze die Rückübersetzung und ein zweites Modell.
+
+00:09:20.639 --> 00:09:22.566
+Kontrolliere Zahlen und Namen.
+
+00:09:22.566 --> 00:09:24.493
+Lass einen Muttersprachler prüfen.
+
+00:09:24.493 --> 00:09:25.938
+Kläre den Datenschutz.
+
+00:09:25.938 --> 00:09:31.237
+Und veröffentliche nichts, was kein Mensch in der Zielsprache gesehen hat.
+
+00:09:31.237 --> 00:09:32.200
+Viel Erfolg.

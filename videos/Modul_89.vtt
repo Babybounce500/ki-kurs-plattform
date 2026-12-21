@@ -1,0 +1,448 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:03.172
+Willkommen zum Deep-Dive über KI und Mathematik.
+
+00:00:03.172 --> 00:00:06.343
+Es geht um Rechnen, Naturwissenschaft und Forschung.
+
+00:00:06.343 --> 00:00:08.608
+Wir gehen vier Teile durch:
+
+00:00:08.608 --> 00:00:14.045
+wie KI rechnet, wie du verlässlich rechnest, Naturwissenschaft und Praxis mit Grenzen.
+
+00:00:14.045 --> 00:00:17.670
+Am Ende steht eine Checkliste für sichere Ergebnisse.
+
+00:00:18.270 --> 00:00:19.750
+Die Kernaussage vorweg:
+
+00:00:19.750 --> 00:00:22.711
+Ein Sprachmodell sagt wahrscheinlichen Text voraus.
+
+00:00:22.711 --> 00:00:27.646
+Es rechnet nicht, es schreibt Rechnungen auf, die richtig aussehen.
+
+00:00:27.646 --> 00:00:32.581
+Das ändert sich erst, sobald das Modell ein Werkzeug benutzt:
+
+00:00:32.581 --> 00:00:35.048
+Code, einen Taschenrechner oder Computer-Algebra.
+
+00:00:35.048 --> 00:00:36.035
+Darum gilt:
+
+00:00:36.035 --> 00:00:40.970
+KI plant, KI erklärt, ein Werkzeug rechnet, und du prüfst.
+
+00:00:41.570 --> 00:00:42.637
+Teil eins:
+
+00:00:42.637 --> 00:00:44.238
+Wie KI rechnet.
+
+00:00:44.238 --> 00:00:47.440
+Stärken, Schwächen und was Studien zeigen.
+
+00:00:48.040 --> 00:00:50.525
+Warum patzt KI beim Rechnen?
+
+00:00:50.525 --> 00:00:52.513
+Erstens bei langen Zahlen:
+
+00:00:52.513 --> 00:00:57.484
+Je mehr Stellen, desto häufiger Fehler, sogar bei einfacher Addition.
+
+00:00:57.484 --> 00:00:59.472
+Zweitens bei vielen Schritten:
+
+00:00:59.472 --> 00:01:04.442
+Ein kleiner Fehler früh zieht sich durch die ganze Rechnung.
+
+00:01:04.442 --> 00:01:06.927
+Drittens bei Rundung und Einheiten.
+
+00:01:06.927 --> 00:01:10.407
+Und viertens bei Textaufgaben mit versteckten Annahmen.
+
+00:01:10.407 --> 00:01:12.892
+Das Ergebnis klingt trotzdem überzeugend.
+
+00:01:12.892 --> 00:01:14.880
+Deshalb ist Prüfen Pflicht.
+
+00:01:15.480 --> 00:01:16.894
+Was zeigen Studien?
+
+00:01:16.894 --> 00:01:21.606
+Die Genauigkeit bei Addition sinkt mit der Länge der Zahlen.
+
+00:01:21.606 --> 00:01:28.675
+Mit einem Code-Werkzeug sinken Rechenfehler, aber Denkfehler nehmen zu, eine Studie nennt das Tool-Induced Myopia.
+
+00:01:28.675 --> 00:01:31.502
+Werkzeuge liefern manchmal still falsche Ergebnisse.
+
+00:01:31.502 --> 00:01:39.514
+Und bei dem Benchmark FrontierMath mit dreihundert Forschungsaufgaben lösten die besten Modelle zum Start unter zwei Prozent.
+
+00:01:39.514 --> 00:01:45.640
+Aktuelle Spitzenwerte schwanken je nach Quelle, sieh also direkt bei Epoch AI nach.
+
+00:01:46.240 --> 00:01:47.159
+Selbstsicherheit täuscht.
+
+00:01:47.159 --> 00:01:50.376
+Falsche Antworten klingen genauso überzeugend wie richtige.
+
+00:01:50.376 --> 00:01:55.430
+Ein langer, sauberer Rechenweg ist kein Beweis, dass das Ergebnis stimmt.
+
+00:01:56.030 --> 00:01:57.773
+Die Faustregel lautet:
+
+00:01:57.773 --> 00:02:00.097
+KI plant und erklärt.
+
+00:02:00.097 --> 00:02:01.840
+Ein Werkzeug rechnet.
+
+00:02:01.840 --> 00:02:04.164
+Du prüfst die Plausibilität.
+
+00:02:04.164 --> 00:02:07.649
+Als Werkzeuge kommen vier in Frage:
+
+00:02:07.649 --> 00:02:14.040
+Code ausführen, Computer-Algebra, eine Tabelle und ein zweiter Weg zur Gegenprobe.
+
+00:02:14.640 --> 00:02:16.250
+Teil zwei:
+
+00:02:16.250 --> 00:02:17.860
+Verlässlich rechnen.
+
+00:02:17.860 --> 00:02:21.080
+Werkzeuge, Gegenproben und Plausibilität.
+
+00:02:21.680 --> 00:02:23.932
+Viele Assistenten führen Python aus.
+
+00:02:23.932 --> 00:02:26.184
+Du siehst Code und Ergebnis.
+
+00:02:26.184 --> 00:02:32.038
+In einem Notebook wie Jupyter oder Colab ist alles nachvollziehbar, wiederholbar und speicherbar.
+
+00:02:32.038 --> 00:02:33.840
+Lies immer den Code.
+
+00:02:33.840 --> 00:02:38.794
+Ein Werkzeug rechnet richtig, aber nur das, was im Code steht.
+
+00:02:38.794 --> 00:02:44.648
+Studien zeigen, dass sich Fehler mit Werkzeug von der Arithmetik zur Logik verlagern.
+
+00:02:44.648 --> 00:02:46.900
+Prüfe darum auch den Ansatz.
+
+00:02:47.500 --> 00:02:50.246
+Für exakte Mathematik gibt es Computer-Algebra.
+
+00:02:50.246 --> 00:02:58.942
+Wolfram bietet einen Cloud-Dienst für MCP mit API-Schlüssel, einen Connector für Claude und eine lokale Variante mit eigener Engine.
+
+00:02:58.942 --> 00:03:03.518
+An Wolfram gehen nur die Anfragen, die das Modell stellt.
+
+00:03:03.518 --> 00:03:07.180
+SymPy ist eine freie Python-Bibliothek für symbolische Mathematik:
+
+00:03:07.180 --> 00:03:08.553
+Brüche, Gleichungen, Ableitungen.
+
+00:03:08.553 --> 00:03:09.468
+Der Vorteil:
+
+00:03:09.468 --> 00:03:15.876
+Ein Drittel bleibt ein Drittel und wird nicht zu null Komma drei drei drei.
+
+00:03:15.876 --> 00:03:20.910
+Preise und Bedingungen von Wolfram prüfst du vorher auf deren Seite.
+
+00:03:21.510 --> 00:03:23.789
+Ein kleines Beispiel mit SymPy.
+
+00:03:23.789 --> 00:03:26.523
+Du importierst Symbole, löse und Rational.
+
+00:03:26.523 --> 00:03:33.360
+Die Gleichung x Quadrat minus fünf x plus sechs ergibt die Lösungen zwei und drei.
+
+00:03:33.360 --> 00:03:37.462
+Ein Drittel plus ein Sechstel ergibt exakt ein Halb.
+
+00:03:37.462 --> 00:03:41.564
+Bitte die KI, solchen Code zu schreiben und auszuführen.
+
+00:03:41.564 --> 00:03:45.210
+Dann ist das Ergebnis berechnet und nicht erraten.
+
+00:03:45.810 --> 00:03:51.520
+Du kannst dir auch einen eigenen Rechner bauen, eine kleine HTML-Seite mit JavaScript.
+
+00:03:51.520 --> 00:03:53.277
+Sie rechnet unabhängig nach.
+
+00:03:53.277 --> 00:03:56.352
+Zwei Eingabefelder, ein Knopf und ein Ergebnisfeld.
+
+00:03:56.352 --> 00:03:59.865
+BigInt verhindert Rundungsfehler bei sehr großen ganzen Zahlen.
+
+00:03:59.865 --> 00:04:08.650
+So hast du eine Gegenprobe, die nicht vom Sprachmodell abhängt, und sie lässt sich für Brüche, Prozente oder Umrechnungen erweitern.
+
+00:04:09.250 --> 00:04:11.046
+Prüfe auf zwei Wegen.
+
+00:04:11.046 --> 00:04:14.190
+Das Modell rechnet, ein Werkzeug rechnet unabhängig.
+
+00:04:14.190 --> 00:04:17.783
+Weichen die Ergebnisse ab, ist das ein Alarm.
+
+00:04:17.783 --> 00:04:23.172
+Ein zweites Modell kann als Prüfer dienen, eine Tabelle als dritte Probe.
+
+00:04:23.172 --> 00:04:24.520
+Dazu kommen Plausibilitätschecks:
+
+00:04:24.520 --> 00:04:25.867
+Stimmt die Größenordnung?
+
+00:04:25.867 --> 00:04:27.214
+Stimmen die Einheiten?
+
+00:04:27.214 --> 00:04:31.705
+Funktioniert die Rechnung bei null, eins und sehr großen Werten?
+
+00:04:31.705 --> 00:04:34.400
+Und klappt die Probe durch Einsetzen?
+
+00:04:35.000 --> 00:04:36.970
+Teil drei:
+
+00:04:36.970 --> 00:04:37.955
+Naturwissenschaft.
+
+00:04:37.955 --> 00:04:42.880
+Physik, Statistik, Neurowissenschaft und Quellen.
+
+00:04:43.480 --> 00:04:48.574
+In Physik, Chemie und Biologie fängt die Dimensionsanalyse viele Fehler.
+
+00:04:48.574 --> 00:04:51.630
+Passen die Einheiten auf beiden Seiten?
+
+00:04:51.630 --> 00:04:56.723
+Gib Ergebnisse mit Messunsicherheit an, nicht als scheinbar genaue Zahl.
+
+00:04:56.723 --> 00:05:02.326
+Kleine Messfehler addieren sich, lass sie berechnen und prüfe die Annahmen.
+
+00:05:02.326 --> 00:05:04.364
+KI erklärt Zusammenhänge gut.
+
+00:05:04.364 --> 00:05:07.420
+Zahlen kommen aus Werkzeug und Messung.
+
+00:05:08.020 --> 00:05:15.555
+In der Statistik erklärt KI Verfahren gut, wählt aber oft den falschen Test, wenn die Annahmen unklar sind.
+
+00:05:15.555 --> 00:05:19.741
+Größe und Auswahl der Stichprobe entscheiden, nicht nur der Mittelwert.
+
+00:05:19.741 --> 00:05:24.765
+Speichere Auswertungen immer mit Code und Daten, damit du sie wiederholen kannst.
+
+00:05:24.765 --> 00:05:26.021
+Und merke dir:
+
+00:05:26.021 --> 00:05:30.207
+Ein p-Wert ist nicht die Wahrscheinlichkeit, dass die Hypothese stimmt.
+
+00:05:30.207 --> 00:05:32.300
+Das ist die häufigste Fehlinterpretation.
+
+00:05:32.900 --> 00:05:41.061
+In der Neurowissenschaft hilft KI, Literatur zusammenzufassen, Daten und Bildgebung auszuwerten und Begriffe zu erklären.
+
+00:05:41.061 --> 00:05:45.413
+Vorsicht beim Vergleich von Gehirn und neuronalem Netz.
+
+00:05:45.413 --> 00:05:48.677
+Das ist eine Analogie, kein Beweis.
+
+00:05:48.677 --> 00:05:50.853
+Und bei Medizin gilt:
+
+00:05:50.853 --> 00:05:54.662
+keine Diagnosen und keine Therapieempfehlungen aus KI-Antworten.
+
+00:05:54.662 --> 00:05:58.470
+Dafür gibt es Ärztinnen, Ärzte und Leitlinien.
+
+00:05:59.070 --> 00:06:02.118
+Ein wichtiges Thema sind erfundene Quellen.
+
+00:06:02.118 --> 00:06:12.784
+Eine frühe Studie fand, dass fünfundfünfzig Prozent der Zitate von GPT drei Komma fünf erfunden waren, bei GPT vier achtzehn Prozent.
+
+00:06:12.784 --> 00:06:18.880
+Ein Test mit dreizehn Modellen zeigte Halluzinationsraten zwischen vierzehn und fünfundneunzig Prozent.
+
+00:06:18.880 --> 00:06:29.546
+Eine Auswertung von zweieinhalb Millionen Arbeiten deutet auf mehr nicht existierende Referenzen seit der KI-Welle hin, das ist aber ein Preprint.
+
+00:06:29.546 --> 00:06:33.610
+Prüfe jede Quelle selbst, mit Titel und DOI.
+
+00:06:34.210 --> 00:06:41.056
+In der Forschung ist KI ein Werkzeug für Ideen, Literatur, Code und Daten.
+
+00:06:41.056 --> 00:06:44.215
+Die Verantwortung bleibt bei den Forschenden.
+
+00:06:44.215 --> 00:06:50.008
+Beispiele wie Strukturvorhersage, Materialsuche oder Beweisassistenten nennst du nur mit Primärquelle.
+
+00:06:50.008 --> 00:06:55.274
+Benchmarks wie FrontierMath testen Forschungsmathematik und werden laufend neu aufgelegt.
+
+00:06:55.274 --> 00:06:58.960
+Gib Zahlen deshalb immer mit Datum an.
+
+00:06:59.560 --> 00:07:01.334
+Teil vier:
+
+00:07:01.334 --> 00:07:03.995
+Praxis und Grenzen.
+
+00:07:03.995 --> 00:07:08.430
+Workflow, Prompt-Muster, Grenzen und Checkliste.
+
+00:07:09.030 --> 00:07:12.432
+Der Workflow in sechs Schritten.
+
+00:07:12.432 --> 00:07:13.113
+Eins:
+
+00:07:13.113 --> 00:07:17.876
+Aufgabe klären, mit Ziel, Einheiten und Genauigkeit.
+
+00:07:17.876 --> 00:07:18.556
+Zwei:
+
+00:07:18.556 --> 00:07:19.917
+Annahmen nennen.
+
+00:07:19.917 --> 00:07:20.598
+Drei:
+
+00:07:20.598 --> 00:07:26.041
+ein Werkzeug rechnen lassen, per Code oder Computer-Algebra.
+
+00:07:26.041 --> 00:07:26.722
+Vier:
+
+00:07:26.722 --> 00:07:30.804
+eine Gegenprobe auf einem zweiten Weg.
+
+00:07:30.804 --> 00:07:31.485
+Fünf:
+
+00:07:31.485 --> 00:07:34.887
+Plausibilität prüfen, Größenordnung und Einheiten.
+
+00:07:34.887 --> 00:07:35.567
+Sechs:
+
+00:07:35.567 --> 00:07:39.650
+dokumentieren, mit Code, Daten und Version.
+
+00:07:40.250 --> 00:07:43.698
+Vier Prompt-Muster reichen für den Alltag.
+
+00:07:43.698 --> 00:07:47.720
+Zeige jeden Rechenschritt und die verwendete Formel.
+
+00:07:47.720 --> 00:07:53.466
+Schreibe Python-Code, führe ihn aus und zeige Code und Ergebnis.
+
+00:07:53.466 --> 00:07:58.063
+Nenne alle Annahmen und Einheiten, bevor du rechnest.
+
+00:07:58.063 --> 00:07:58.638
+Und:
+
+00:07:58.638 --> 00:08:02.660
+Prüfe dein Ergebnis auf einem zweiten Weg.
+
+00:08:03.260 --> 00:08:07.131
+Auf diese Fehlerquellen denkt man selten:
+
+00:08:07.131 --> 00:08:20.678
+Dezimalkomma gegen Punkt, Rundung, Einheiten, fehlerhafte Eingabedaten, irreführende Diagramme, Version und Zufallswert, Fachbegriffe und die Kosten von Denkmodellen, die länger rechnen.
+
+00:08:20.678 --> 00:08:22.613
+Und denk daran:
+
+00:08:22.613 --> 00:08:25.194
+Müll rein, Müll raus.
+
+00:08:25.194 --> 00:08:32.290
+Wenn die Eingangsdaten falsch sind, hilft auch das beste Werkzeug nicht.
+
+00:08:32.890 --> 00:08:34.860
+Zu den Grenzen.
+
+00:08:34.860 --> 00:08:41.429
+Bei Medizin, Dosierung, Statik oder Elektrik ersetzt KI keine Fachperson.
+
+00:08:41.429 --> 00:08:44.056
+Prüfe Ergebnisse immer unabhängig.
+
+00:08:44.056 --> 00:08:47.340
+Die Verantwortung bleibt beim Menschen.
+
+00:08:47.940 --> 00:08:49.821
+Zum Schluss die Checkliste.
+
+00:08:49.821 --> 00:08:51.232
+Ein Werkzeug rechnet.
+
+00:08:51.232 --> 00:08:53.583
+Du hast den Code gelesen.
+
+00:08:53.583 --> 00:08:55.934
+Du hast einen zweiten Weg.
+
+00:08:55.934 --> 00:08:57.815
+Einheiten und Größenordnung stimmen.
+
+00:08:57.815 --> 00:08:59.225
+Quellen sind geprüft.
+
+00:08:59.225 --> 00:09:00.636
+Daten sind gesichert.
+
+00:09:00.636 --> 00:09:02.987
+Bei Risiko entscheidet eine Fachperson.
+
+00:09:02.987 --> 00:09:07.690
+Vertraue dem Ergebnis erst, wenn zwei unabhängige Wege dasselbe zeigen.
+
+00:09:07.690 --> 00:09:08.630
+Viel Erfolg.

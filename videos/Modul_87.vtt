@@ -1,0 +1,451 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:02.669
+Willkommen zum Deep-Dive zu Claude Code.
+
+00:00:02.669 --> 00:00:04.894
+Wir gehen vier Teile durch:
+
+00:00:04.894 --> 00:00:07.118
+Verstehen, Absichern, Erweitern und Arbeiten.
+
+00:00:07.118 --> 00:00:16.461
+Du lernst, wie Claude Code arbeitet, wie du es sicher begrenzt und wie du es mit Skills, Hooks und Agenten erweiterst.
+
+00:00:16.461 --> 00:00:19.130
+Am Ende steht eine kurze Startcheckliste.
+
+00:00:19.730 --> 00:00:22.876
+Claude Code ist kein Chat mit Dateizugriff.
+
+00:00:22.876 --> 00:00:24.674
+Es ist eine Schleife.
+
+00:00:24.674 --> 00:00:34.112
+Das Modell versteht die Aufgabe, ruft Werkzeuge auf, liest das Ergebnis und plant den nächsten Schritt, bis die Arbeit fertig ist.
+
+00:00:34.112 --> 00:00:39.056
+Was dabei wirklich passieren darf, bestimmen Berechtigungen, Hooks und die Sandbox.
+
+00:00:39.056 --> 00:00:41.303
+Anweisungen allein sind nur Bitten.
+
+00:00:41.303 --> 00:00:43.550
+Deshalb steht Absichern vor Erweitern.
+
+00:00:44.150 --> 00:00:45.663
+Teil eins:
+
+00:00:45.663 --> 00:00:46.420
+Verstehen.
+
+00:00:47.020 --> 00:00:50.258
+Alles, was Claude weiß, steht im Kontextfenster:
+
+00:00:50.258 --> 00:00:54.884
+Dateien, Regeln, Skills, Daten aus MCP-Servern und das bisherige Gespräch.
+
+00:00:54.884 --> 00:00:59.510
+Ist das Fenster voll, wird zusammengefasst, und Details gehen verloren.
+
+00:00:59.510 --> 00:01:00.436
+Darum gilt:
+
+00:01:00.436 --> 00:01:08.300
+kurz halten, nur laden, was nötig ist, und mit dem Befehl slash context nachsehen, was Platz braucht.
+
+00:01:08.900 --> 00:01:11.122
+Jeder Mechanismus hat seine Aufgabe.
+
+00:01:11.122 --> 00:01:17.342
+Die Datei CLAUDE punkt md gilt bei jedem Start und enthält Projektfakten und Befehle.
+
+00:01:17.342 --> 00:01:20.452
+Auto-Memory merkt sich Korrekturen über Sitzungen hinweg.
+
+00:01:20.452 --> 00:01:24.895
+Ein Skill ist ein Ablauf, der bei Bedarf geladen wird.
+
+00:01:24.895 --> 00:01:28.894
+Ein Hook greift bei Ereignissen ein und kann blockieren.
+
+00:01:28.894 --> 00:01:34.670
+Ein Subagent arbeitet mit eigenem Kontext, und ein MCP-Server bindet externe Dienste an.
+
+00:01:35.270 --> 00:01:35.748
+Wichtig:
+
+00:01:35.748 --> 00:01:37.658
+Anweisungen sind keine Sperren.
+
+00:01:37.658 --> 00:01:42.913
+CLAUDE punkt md, Skills und Output Styles beeinflussen, was Claude versucht.
+
+00:01:42.913 --> 00:01:47.212
+Erzwungen wird nur durch Berechtigungsregeln, Hooks und die Sandbox.
+
+00:01:47.212 --> 00:01:53.900
+Wenn eine Regel garantiert gelten muss, reicht ein Satz in einer Textdatei nicht aus.
+
+00:01:54.500 --> 00:01:56.320
+Die Installation ist kurz.
+
+00:01:56.320 --> 00:02:01.325
+Danach prüfst du mit claude minus minus version, welche Version läuft.
+
+00:02:01.325 --> 00:02:09.060
+Mit claude update aktualisierst du, claude auth status zeigt die Anmeldung, und claude doctor ist die Selbstdiagnose.
+
+00:02:09.060 --> 00:02:10.880
+Halte die Version aktuell:
+
+00:02:10.880 --> 00:02:19.070
+Viele Funktionen in diesem Deep-Dive brauchen neuere Versionen, zum Beispiel der Skill-Doktor ab zwei Punkt eins Punkt zweihundertzweiundfünfzig.
+
+00:02:19.670 --> 00:02:24.255
+Die offizielle Liste hat etwa hundertdreißig Einträge.
+
+00:02:24.255 --> 00:02:30.150
+Gemischt sind eingebaute Befehle, mitgelieferte Skills und ein Workflow.
+
+00:02:30.150 --> 00:02:32.770
+Merke dir vier Gruppen.
+
+00:02:32.770 --> 00:02:33.425
+Sitzung:
+
+00:02:33.425 --> 00:02:36.700
+clear, compact, context, resume, rewind.
+
+00:02:36.700 --> 00:02:37.355
+Arbeitsweise:
+
+00:02:37.355 --> 00:02:40.630
+model, effort, plan, goal, loop.
+
+00:02:40.630 --> 00:02:41.285
+Sicherheit:
+
+00:02:41.285 --> 00:02:43.905
+permissions, sandbox, hooks, security-review.
+
+00:02:43.905 --> 00:02:44.560
+Erweitern:
+
+00:02:44.560 --> 00:02:47.835
+memory, skills, agents, mcp, plugin.
+
+00:02:47.835 --> 00:02:55.040
+Tippe einen Schrägstrich, und das Menü zeigt, was deine Version kann.
+
+00:02:55.640 --> 00:02:56.734
+Teil zwei:
+
+00:02:56.734 --> 00:02:57.281
+Absichern.
+
+00:02:57.281 --> 00:03:02.750
+Hier entscheidet sich, wie sicher du mit Claude Code arbeitest.
+
+00:03:03.350 --> 00:03:05.620
+Es gibt sechs Modi.
+
+00:03:05.620 --> 00:03:09.593
+Default fragt bei Änderungen, Shell und Netz.
+
+00:03:09.593 --> 00:03:12.430
+Accept-edits erlaubt Dateiänderungen im Arbeitsordner.
+
+00:03:12.430 --> 00:03:15.268
+Im Planmodus wird nur erkundet.
+
+00:03:15.268 --> 00:03:20.943
+Auto lässt einen Klassifizierer entscheiden, ist aber keine harte Grenze.
+
+00:03:20.943 --> 00:03:24.915
+Dont-ask lehnt alles ab, was fragen würde.
+
+00:03:24.915 --> 00:03:28.888
+Und bypass permissions überspringt fast alle Prüfungen.
+
+00:03:28.888 --> 00:03:35.130
+Den nutzt du nur in einem Container oder einer virtuellen Maschine.
+
+00:03:35.730 --> 00:03:43.163
+Regeln werden in der Reihenfolge deny, ask, allow geprüft, und der erste Treffer entscheidet.
+
+00:03:43.163 --> 00:03:47.942
+Ein enges Allow kann ein breites Deny nicht aufheben.
+
+00:03:47.942 --> 00:03:49.004
+Aber Vorsicht:
+
+00:03:49.004 --> 00:03:52.190
+Regeln vergleichen Text, nicht die Absicht.
+
+00:03:52.190 --> 00:04:00.154
+Ein anderer Pfad, ein Umweg über sh minus c oder eine andere Option umgehen sie.
+
+00:04:00.154 --> 00:04:04.932
+Breite Erlaubnisse wie python minus c sind praktisch offen.
+
+00:04:04.932 --> 00:04:09.180
+Und die Bash-Sandbox läuft nicht auf nativem Windows.
+
+00:04:09.780 --> 00:04:12.542
+Hier ein Entwurf als Startpunkt.
+
+00:04:12.542 --> 00:04:14.752
+Der Standardmodus bleibt default.
+
+00:04:14.752 --> 00:04:23.039
+Gesperrt sind das Lesen von env-Dateien und des SSH-Ordners, git push und rm minus rf.
+
+00:04:23.039 --> 00:04:25.248
+Bei curl wird gefragt.
+
+00:04:25.248 --> 00:04:29.116
+Das ist kein Schutz, sondern eine Basis.
+
+00:04:29.116 --> 00:04:34.640
+Mit slash permissions prüfst du, ob die Regeln tatsächlich greifen.
+
+00:04:35.240 --> 00:04:41.146
+Hooks sind Programme, die Claude Code bei einem Ereignis selbst startet.
+
+00:04:41.146 --> 00:04:45.978
+Sie bekommen JSON und können blockieren, ergänzen oder umschreiben.
+
+00:04:45.978 --> 00:04:48.126
+Es gibt fünf Typen:
+
+00:04:48.126 --> 00:04:51.884
+command, http, mcp tool, prompt und agent.
+
+00:04:51.884 --> 00:04:59.401
+Das wichtigste Ereignis ist PreToolUse, es läuft vor jedem Werkzeug, und Exit-Code zwei blockiert.
+
+00:04:59.401 --> 00:05:04.770
+PostToolUse läuft dagegen erst danach und kann nichts mehr verhindern.
+
+00:05:05.370 --> 00:05:07.042
+Ein kleines Beispiel.
+
+00:05:07.042 --> 00:05:10.943
+Das Skript liest die Eingabe als JSON.
+
+00:05:10.943 --> 00:05:21.531
+Ist das Werkzeug Bash und steht git push im Befehl, schreibt es einen Grund und endet mit Exit-Code zwei.
+
+00:05:21.531 --> 00:05:26.546
+Der Aufruf wird blockiert, und Claude sieht den Grund.
+
+00:05:26.546 --> 00:05:31.562
+Aber ein reiner Textvergleich fängt Umgehungen nicht sicher ab.
+
+00:05:31.562 --> 00:05:36.020
+Setze zusätzlich Deny-Regeln und teste mit den Umgehungsformen.
+
+00:05:36.620 --> 00:05:40.084
+Hooks laufen mit deinen vollen Rechten.
+
+00:05:40.084 --> 00:05:47.588
+Lies darum jeden Hook in einem fremden Projekt, bevor du dem Ordner vertraust.
+
+00:05:47.588 --> 00:05:55.670
+Und nutze bypass permissions nie auf einem Rechner mit privaten Schlüsseln, Cloud-Zugängen oder Kundendaten.
+
+00:05:56.270 --> 00:05:57.763
+Teil drei:
+
+00:05:57.763 --> 00:05:58.510
+Erweitern.
+
+00:05:58.510 --> 00:06:02.990
+Gedächtnis, Skills, Stile, MCP und Plugins.
+
+00:06:03.590 --> 00:06:05.845
+Drei Wege geben Claude Gedächtnis.
+
+00:06:05.845 --> 00:06:10.807
+CLAUDE punkt md schreibst du selbst, für Projekt, Benutzer oder Organisation.
+
+00:06:10.807 --> 00:06:16.219
+Die Dateien werden angehängt, nicht überschrieben, und sollten unter zweihundert Zeilen bleiben.
+
+00:06:16.219 --> 00:06:18.024
+Auto-Memory schreibt Claude selbst.
+
+00:06:18.024 --> 00:06:22.083
+Per slash memory kannst du es lesen und löschen.
+
+00:06:22.083 --> 00:06:26.594
+Und Regeln im Ordner rules gelten nur für passende Dateien.
+
+00:06:26.594 --> 00:06:29.300
+Alles davon ist Kontext, keine Sperre.
+
+00:06:29.900 --> 00:06:34.378
+Ein Skill ist ein Ordner mit einer Datei SKILL punkt md.
+
+00:06:34.378 --> 00:06:38.855
+Oben stehen Name und Beschreibung, darunter die Anweisungen in normalem Text.
+
+00:06:38.855 --> 00:06:42.111
+Hier prüft er eine Seite auf mobile Darstellung.
+
+00:06:42.111 --> 00:06:45.368
+Ablegen kannst du ihn persönlich oder im Projekt.
+
+00:06:45.368 --> 00:06:49.031
+Optional sind Felder wie allowed tools und context fork.
+
+00:06:49.031 --> 00:06:49.845
+Aber Vorsicht:
+
+00:06:49.845 --> 00:06:52.288
+allowed tools gibt dem Skill Rechte.
+
+00:06:52.288 --> 00:06:54.730
+Lies Skills aus fremden Quellen vorher.
+
+00:06:55.330 --> 00:06:59.997
+Ein Output Style legt Ton und Form der Antworten fest.
+
+00:06:59.997 --> 00:07:03.265
+Eingebaut sind Proactive, Concise, Explanatory und Learning.
+
+00:07:03.265 --> 00:07:05.132
+Eigene Stile sind Markdown-Dateien.
+
+00:07:05.132 --> 00:07:11.199
+Setze keep coding instructions auf true, damit die Regeln für Code erhalten bleiben.
+
+00:07:11.199 --> 00:07:14.000
+Ein Stil ändert nie den Berechtigungsmodus.
+
+00:07:14.000 --> 00:07:16.800
+Er wirkt nur auf die Hauptunterhaltung.
+
+00:07:17.400 --> 00:07:21.726
+MCP bindet externe Dienste an, mit claude mcp add.
+
+00:07:21.726 --> 00:07:30.379
+Jeder Server füllt den Kontext, verbinde also nur, was du brauchst, und gib keine Zugangsdaten im Klartext an.
+
+00:07:30.379 --> 00:07:33.743
+Plugins bündeln Skills, Subagenten, Hooks und MCP-Server.
+
+00:07:33.743 --> 00:07:38.070
+Lies vor der Installation die Hook-Datei und die Skripte.
+
+00:07:38.070 --> 00:07:41.434
+Offizieller Marketplace heißt kuratiert, nicht automatisch risikofrei.
+
+00:07:41.434 --> 00:07:45.280
+Prüfe Herkunft, Lizenz und Datenabfluss, zuerst im Testordner.
+
+00:07:45.880 --> 00:07:47.355
+Teil vier:
+
+00:07:47.355 --> 00:07:48.093
+Arbeiten.
+
+00:07:48.093 --> 00:07:51.780
+Agenten, Browser und Best Practices.
+
+00:07:52.380 --> 00:07:54.972
+Claude Code kann Arbeit verteilen.
+
+00:07:54.972 --> 00:07:57.565
+Subagenten und Worktrees sind stabil.
+
+00:07:57.565 --> 00:08:02.231
+Dynamic Workflows, etwa slash deep-research, laufen auf bezahlten Plänen.
+
+00:08:02.231 --> 00:08:07.934
+Agent View, Agent Teams und Channels sind Research Preview oder experimentell.
+
+00:08:07.934 --> 00:08:13.119
+Mit slash goal arbeitet Claude, bis eine Bedingung erfüllt ist.
+
+00:08:13.119 --> 00:08:13.637
+Beachte:
+
+00:08:13.637 --> 00:08:19.859
+Workflows erlauben bis zu sechzehn gleichzeitige Agenten und zählen gegen dein Abo-Limit.
+
+00:08:19.859 --> 00:08:22.970
+Lies das Skript, bevor du startest.
+
+00:08:23.570 --> 00:08:26.921
+Für den Browser gibt es vier Wege.
+
+00:08:26.921 --> 00:08:31.709
+Claude in Chrome nutzt dein echtes Chrome mit deinen Logins.
+
+00:08:31.709 --> 00:08:37.933
+Gib nur Seiten frei, die nötig sind, am besten in einem eigenen Profil.
+
+00:08:37.933 --> 00:08:43.678
+Chrome DevTools MCP misst Netzwerk und Leistung, schalte vorher die Statistik ab.
+
+00:08:43.678 --> 00:08:47.508
+Playwright gibt es als CLI und als MCP.
+
+00:08:47.508 --> 00:08:51.339
+Und agent-browser nutzt je Sitzung einen eigenen Browser.
+
+00:08:51.339 --> 00:08:54.690
+Webseiten können Anweisungen enthalten, darum nur Testdaten.
+
+00:08:55.290 --> 00:08:57.205
+So gehst du vor.
+
+00:08:57.205 --> 00:09:00.078
+Beginne im Modus default oder plan.
+
+00:09:00.078 --> 00:09:02.472
+Checke vor großen Änderungen ein.
+
+00:09:02.472 --> 00:09:04.866
+Nenne Ziel, Umfang und Prüfung.
+
+00:09:04.866 --> 00:09:09.175
+Lies den Diff selbst und lass die Tests laufen.
+
+00:09:09.175 --> 00:09:19.230
+Vermeide dagegen bypass permissions auf dem Arbeitsrechner, breite Erlaubnisse wie npx Stern, Geheimnisse in den Einstellungen und ungeprüfte Skills oder Plugins.
+
+00:09:19.830 --> 00:09:21.792
+Zum Schluss die Checkliste.
+
+00:09:21.792 --> 00:09:23.263
+Prüfe die Version.
+
+00:09:23.263 --> 00:09:25.224
+Bleibe im Modus default.
+
+00:09:25.224 --> 00:09:28.657
+Setze Deny-Regeln für env-Dateien und git push.
+
+00:09:28.657 --> 00:09:30.128
+Lies fremde Hooks.
+
+00:09:30.128 --> 00:09:32.580
+Halte CLAUDE punkt md kurz.
+
+00:09:32.580 --> 00:09:34.542
+Verbinde nur nötige MCP-Server.
+
+00:09:34.542 --> 00:09:36.013
+Prüfe Plugins vorher.
+
+00:09:36.013 --> 00:09:38.465
+Und lies den Diff selbst.
+
+00:09:38.465 --> 00:09:43.369
+Veröffentliche oder sende nichts, was du nicht selbst gesehen hast.
+
+00:09:43.369 --> 00:09:44.350
+Viel Erfolg.
