@@ -339,7 +339,7 @@ function buildCastle(){
   $('csvg').innerHTML=o;
   document.querySelectorAll('#csvg .tw').forEach(g=>{g.onclick=()=>{stopTour();setRoom(+g.dataset.i)};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();stopTour();setRoom(+g.dataset.i)}}});
   setRoom(0);
-  if(!matchMedia('(prefers-reduced-motion: reduce)').matches)startTour();else{$('rplay').textContent='▶ Rundgang';$('rplay').setAttribute('aria-pressed','false')}
+  if(!TON[M[cur].num]&&!matchMedia('(prefers-reduced-motion: reduce)').matches)startTour();else stopTour()
 }
 function setRoom(i){
   const n=rooms.length;if(!n)return;ri=(i+n)%n;const r=rooms[ri],c=RC[ri%5];
@@ -349,8 +349,13 @@ function setRoom(i){
   const esc2=s=>String(s).replace(/[&<>"]/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[ch]));
   $('croom').innerHTML='<div class="rem">'+esc2(r.e)+'</div><div class="rt"><div class="rno">Raum '+(ri+1)+' von '+n+'</div><h3 style="color:'+c+'">'+esc2(r.t)+'</h3><p class="rm">🖼 Stell dir vor: '+esc2(r.m)+'</p></div><ul class="items">'+r.p.map((p,k)=>'<li style="border-left-color:'+c+';animation-delay:'+(.35+k*.5)+'s"><span class="rno">'+['Truhe','Schriftrolle','Schlüssel'][k%3]+' '+(k+1)+'</span>'+esc2(p)+'</li>').join('')+'</ul>';
 }
-function startTour(){stopTour();tour=setInterval(()=>setRoom(ri+1),9000);$('rplay').textContent='⏸ Pause';$('rplay').setAttribute('aria-pressed','true')}
-function stopTour(){if(tour){clearInterval(tour);tour=null}$('rplay').textContent='▶ Rundgang';$('rplay').setAttribute('aria-pressed','false')}
+const TON={6:'audio/Modul_06/raum_'},ton=new Audio();
+function tourLabel(){return TON[M[cur].num]?'▶ Rundgang mit Ton':'▶ Rundgang'}
+function startTour(){stopTour();const pre=TON[M[cur].num];
+  if(pre){tour=-1;const spiele=k=>{ton.onended=()=>{if(k<rooms.length){setRoom(k);spiele(k+1)}else{stopTour();setRoom(0)}};ton.src=pre+k+'.mp3';ton.play().catch(stopTour)};spiele(ri===0?0:ri+1)}
+  else tour=setInterval(()=>setRoom(ri+1),9000);
+  $('rplay').textContent='⏸ Pause';$('rplay').setAttribute('aria-pressed','true')}
+function stopTour(){if(tour){clearInterval(tour);tour=null}ton.onended=null;ton.pause();$('rplay').textContent=tourLabel();$('rplay').setAttribute('aria-pressed','false')}
 $('rplay').onclick=()=>{tour?stopTour():startTour()};
 $('rprev').onclick=()=>{stopTour();setRoom(ri-1)};$('rnext').onclick=()=>{stopTour();setRoom(ri+1)};
 /* Deep-Link */
