@@ -1,0 +1,132 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mistral Vibe Deep-Dive – Folien</title>
+<style>
+:root{--o:#FA520F;--a:#FF8205;--y:#FFD800;--r:#E10500;--ink:#1A1A1A;--mu:#6B6258;--cr:#FFFAEB;--ln:#F1E3C8}
+*{box-sizing:border-box}html,body{margin:0;height:100%;background:#2b2118;font-family:"Segoe UI",Inter,system-ui,sans-serif;color:var(--ink)}
+#stage{position:fixed;left:50%;top:50%;width:1280px;height:720px;transform-origin:0 0}
+.sl{display:none;position:absolute;inset:0;background:#fff;overflow:hidden;padding:56px 80px 64px}
+.sl.on{display:block}
+.bar{position:absolute;left:0;top:0;right:0;height:14px;background:linear-gradient(90deg,var(--y),var(--a) 40%,var(--o) 70%,var(--r))}
+h2{font-size:42px;line-height:1.15;margin:18px 0 26px;font-weight:700;letter-spacing:-.01em}
+h2::before{content:"";display:inline-block;width:14px;height:34px;background:var(--o);margin-right:16px;vertical-align:-5px}
+ul{margin:0;padding:0;list-style:none}li{position:relative;padding-left:34px;margin:0 0 15px;font-size:27px;line-height:1.35}
+li::before{content:"";position:absolute;left:0;top:13px;width:12px;height:12px;background:var(--o)}
+code{font:.86em Consolas,"Cascadia Mono",monospace;background:#FFF0DC;color:#B83A00;padding:1px 8px;border-radius:5px}
+table{border-collapse:collapse;width:100%;font-size:22px}th{background:var(--o);color:#fff;text-align:left;padding:10px 14px;font-weight:600}
+td{padding:9px 14px;border-bottom:1px solid var(--ln);vertical-align:top}tr:nth-child(even) td{background:var(--cr)}
+pre{margin:0;background:#1F1A17;color:#FFF1E0;padding:24px 30px;border-radius:12px;font:23px/1.5 Consolas,"Cascadia Mono",monospace;border-left:10px solid var(--o);white-space:pre-wrap}
+.box{padding:30px 38px;border-radius:12px;border-left:12px solid var(--o);background:var(--cr);font-size:29px;line-height:1.45}.box p{margin:0}
+.box.warn{border-color:var(--r);background:#FFF0EC}.box.tip{border-color:#1F9D55;background:#EEFAF2}
+.cols{display:flex;gap:40px}.col{flex:1;background:var(--cr);border-top:8px solid var(--o);border-radius:10px;padding:18px 28px}.col h3{margin:0 0 14px;font-size:30px;color:var(--o)}.col li{font-size:24px}
+.nt{position:absolute;left:80px;right:80px;bottom:56px;margin:0;font-size:19px;color:var(--mu);line-height:1.35}
+.ft{position:absolute;left:80px;right:80px;bottom:18px;display:flex;justify-content:space-between;font-size:15px;color:#9a8f82}
+.title,.sec{background:linear-gradient(135deg,var(--o),var(--a));color:#fff;padding:0}
+.title h1{position:absolute;left:100px;top:230px;margin:0;font-size:118px;letter-spacing:-.02em}
+.title .sub{position:absolute;left:104px;top:380px;width:980px;font-size:36px;line-height:1.3;margin:0}
+.title .meta{position:absolute;left:104px;bottom:54px;font-size:20px;margin:0;opacity:.92}
+.sec .num{position:absolute;left:100px;top:150px;font-size:200px;font-weight:800;opacity:.28;line-height:1}
+.sec h1{position:absolute;left:104px;top:340px;margin:0;font-size:88px}.sec .sub{position:absolute;left:108px;top:456px;font-size:34px;margin:0}
+.pix{position:absolute;left:100px;top:110px;display:flex;gap:10px}.sec .pix{top:auto;bottom:70px}.pix i{display:block;width:44px;height:44px}
+.title .pix{top:120px}
+#hint{position:fixed;right:14px;top:8px;color:#cdbba5;font:13px system-ui;z-index:5}
+.bigt{font-size:58px;line-height:1.18;font-weight:700;margin:40px 0 36px;letter-spacing:-.01em}.bigt::first-line{color:var(--o)}
+.chips{display:flex;flex-wrap:wrap;gap:12px}.chips span{background:var(--cr);border:2px solid var(--o);color:#8a2f00;border-radius:999px;padding:8px 22px;font-size:24px;font-weight:600}
+.chips.big span{font-size:23px;padding:10px 20px}.lead2{margin:28px 0 0;font-size:26px;line-height:1.4}
+.cards{display:grid;gap:22px}.cards.n2{grid-template-columns:1fr 1fr}.cards.n3{grid-template-columns:1fr 1fr 1fr}.cards.n4{grid-template-columns:1fr 1fr;grid-template-rows:auto auto}
+.card{background:var(--cr);border-top:8px solid var(--o);border-radius:12px;padding:20px 26px}.card h3{margin:0 0 8px;font-size:30px;color:var(--o)}.card p{margin:0;font-size:23px;line-height:1.35}
+.card pre{margin-top:14px;font-size:19px;padding:14px 18px;border-left-width:6px}.cards.n4 .card p{font-size:21px}
+.sec .teil{position:absolute;left:104px;top:120px;font-size:28px;letter-spacing:.3em;font-weight:700;opacity:.85}.sec .num{top:150px}
+@page{size:1280px 720px;margin:0}
+@media print{html,body{background:#fff;height:auto}#stage{position:static;transform:none!important;width:auto;height:auto}.sl{display:block!important;position:relative;width:1280px;height:720px;page-break-after:always;break-after:page}#hint{display:none}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+</style></head><body>
+<div id="stage"><section class="sl title"><div class="pix"><i style="background:#FFD800"></i><i style="background:#FFAF00"></i><i style="background:#FF8205"></i><i style="background:#FA520F"></i><i style="background:#E10500"></i></div><h1>Mistral Vibe</h1><p class="sub">Ein Agent für Büro und Code: Work, Terminal, Sicherheit und Erweiterungen</p><p class="meta">Deep-Dive · Stand 21.12.2026 · Quelle: offizielle Mistral-Dokumentation · inoffizielles Kursmaterial</p></section>
+<section class="sl"><div class="bar"></div><h2>Ein Agent, zwei Arbeitsweisen</h2><div class="cards n2"><div class="card"><h3>Work</h3><p>Web und Mobil. Gespräche und mehrstufige Aufgaben: recherchieren, Mails entwerfen, Folien und Tabellen bauen, Connectoren nutzen.</p></div><div class="card"><h3>Code</h3><p>Terminal, VS Code, Desktop-App, Cloud-Sitzungen. Vibe liest Dateien, ändert Code, führt Befehle aus, öffnet Pull Requests.</p></div></div><p class="nt">Seit 22.09. sind Chat und Work eine Oberfläche. Der Schalter „fast/think“ bestimmt die Tiefe, nicht der Reiter. Agents sind durch Skills ersetzt.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>2 / 25</span></div></section>
+<section class="sl sec"><div class="teil">TEIL</div><div class="num">1</div><h1>Work</h1><p class="sub">Aufgaben im Büro erledigen lassen</p><div class="pix"><i style="background:#FFD800"></i><i style="background:#FFAF00"></i><i style="background:#FF8205"></i><i style="background:#FA520F"></i><i style="background:#E10500"></i></div></section>
+<section class="sl"><div class="bar"></div><h2>So arbeitest du in Work</h2><p class="bigt">Beschreibe das Ergebnis. Vibe plant, nutzt deine Quellen und fragt vor sensiblen Aktionen nach.</p><div class="chips"><span>Connectoren</span><span>Skills mit @</span><span>Projekte</span><span>Geplante Aufgaben</span><span>Temporary Chat</span></div><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>4 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Beispiele aus der Doku</h2><div class="cards n4"><div class="card"><h3>Verträge</h3><p>„Fasse diesen 80-seitigen Vertrag zusammen und markiere die Verlängerungsrisiken.“</p></div><div class="card"><h3>Mails</h3><p>„Entwirf Antworten auf meine ungelesenen Mails vom Rechtsteam.“</p></div><div class="card"><h3>Recherche</h3><p>„Recherchiere die fünf wichtigsten Wettbewerber und erstelle einen Einseiter.“</p></div><div class="card"><h3>Folien</h3><p>„Hole das Kundenfeedback aus Notion, gruppiere es nach Themen und bereite ein Foliendeck vor.“</p></div></div><p class="nt">Sinngemäß aus der Seite „Choose Work or Code“. Vor dem Senden einer Mail fragt Vibe nach.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>5 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Vibe Slides (Public Preview)</h2><div class="cards n3"><div class="card"><h3>Erstellen</h3><p>Aus einem Prompt, einem Bericht oder deiner Tabelle: echte PowerPoint-Elemente, Diagramme, Tabellen. Zahlen nur aus deinen Quellen.</p></div><div class="card"><h3>Anpassen</h3><p>Eigene .pptx-Vorlage verwenden, per Chat ändern, Elemente kommentieren, von Hand im Editor nachbessern.</p></div><div class="card"><h3>Liefern</h3><p>Präsentieren, als .pptx oder PDF laden, in Google Slides öffnen, Link teilen.</p></div></div><p class="nt">Seit 03.12.2026 für alle bezahlten Pläne. Ansehen und Bearbeiten bis 100 Folien und 50 MB; für die besten Ergebnisse das Modell ML 4 wählen.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>6 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Daten, Analyse, Recherche</h2><div class="cards n3"><div class="card"><h3>Tabellen</h3><p>Excel und CSV analysieren, Formeln reparieren, Blätter zusammenführen, Tracker aus einem Prompt, Download als .xlsx. Formeln vor Weitergabe in Excel prüfen.</p></div><div class="card"><h3>Code Interpreter</h3><p>Sandbox für Diagramme und Datenanalyse, auf bezahlten Plänen.</p></div><div class="card"><h3>Deep Research</h3><p>Mehrquellen-Recherche mit belegtem Bericht, jetzt als Skill in Work.</p></div></div><p class="nt">Quellen: Release-Notes „Spreadsheets in Vibe Work“, Seite „Choose Work or Code“.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>7 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Wiederverwenden: Skills, Knowledge, Projekte</h2><ul><li>Skills in Work rufst du mit <code>@</code> auf; sie ersetzen die früheren Agents</li><li>Knowledge ersetzt Memories: dauerhaftes Wissen für deinen Kontext und deine Projekte</li><li>Projekte bündeln Dateien und Gespräche zu einem Vorhaben</li><li>Geplante Aufgaben führen einen Prompt einmalig oder täglich bis jährlich aus</li><li>Temporary Chat: nicht im Verlauf, nicht im Gedächtnis, nicht für Training</li></ul><p class="nt">Memories gibt es nur noch im auslaufenden Chat-Reiter. Bei Free, Pro und Team können Prompts mit Memories fürs Training genutzt werden; Opt-out in den Kontoeinstellungen.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>8 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Connectoren im Alltag</h2><div class="chips big"><span>web_search</span><span>gmail</span><span>outlook</span><span>outlook_calendar</span><span>google_calendar</span><span>google_drive_mcp</span><span>sharepoint_mcp</span><span>slack</span><span>teams</span><span>notion</span><span>linear</span><span>atlassian</span><span>github_app</span><span>box</span><span>bigquery</span><span>stripe</span></div><p class="lead2">In deinem Konto 16 Stück. Nur <code>web_search</code> braucht keine Anmeldung. Verbinde nur, was die Aufgabe braucht, prüfe die Rechte und lass Vibe vor Schreibaktionen fragen.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>9 / 25</span></div></section>
+<section class="sl sec"><div class="teil">TEIL</div><div class="num">2</div><h1>Code</h1><p class="sub">Vibe im Terminal und im Editor</p><div class="pix"><i style="background:#FFD800"></i><i style="background:#FFAF00"></i><i style="background:#FF8205"></i><i style="background:#FA520F"></i><i style="background:#E10500"></i></div></section>
+<section class="sl"><div class="bar"></div><h2>Installieren und starten</h2><pre># macOS / Linux
+curl -LsSf https://mistral.ai/vibe/install.sh | bash
+# alle Plattformen (Windows: zuerst uv installieren)
+uv tool install --python 3.14 mistral-vibe
+
+vibe --version      # Version prüfen
+vibe                # im Projektordner starten, anmelden
+vibe update         # aktualisieren</pre><p class="nt">Python 3.12 oder neuer; uv lädt es bei Bedarf. Läuft auch offline mit lokalen Modellen. Neben der CLI gibt es VS Code, Vibe Desktop und Cloud-Sitzungen.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>11 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Eingaben, die du ständig brauchst</h2><div class="cards n3"><div class="card"><h3>@  Dateien</h3><p>Datei oder Bild anhängen.</p><pre>Lies @src/agent.py und
+schlage Verbesserungen vor.</pre></div><div class="card"><h3>!  Shell</h3><p>Befehl direkt ausführen; Vibe sieht die Ausgabe.</p><pre>!git status</pre></div><div class="card"><h3>/  Befehle</h3><p>Rund 40 Slash-Befehle und deine Skills.</p><pre>/model
+/compact
+/context</pre></div></div><p class="nt">Weitere: <code>Shift+Tab</code> wechselt die Freigabe-Richtlinie, <code>Escape</code> unterbricht, <code>Ctrl+X</code> navigiert durch den Verlauf.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>12 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Sitzungen, Ziel, Schleife, Worktree</h2><pre>vibe --continue                  # letzte Sitzung fortsetzen
+vibe --resume                    # Sitzungsliste öffnen
+/rewind        /branch           # zurückspulen, abzweigen
+
+/goal make every test in tests/api pass
+/loop every 10m check the build
+
+vibe --worktree my-feature       # isolierter Git-Worktree</pre><p class="nt"><code>/goal</code> arbeitet Runde um Runde bis fertig oder blockiert. Loops laufen nur bei offener Sitzung. Beides gibt es nicht im CI-Modus.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>13 / 25</span></div></section>
+<section class="sl sec"><div class="teil">TEIL</div><div class="num">3</div><h1>Absichern</h1><p class="sub">Freigaben, Rechte, Vertrauen</p><div class="pix"><i style="background:#FFD800"></i><i style="background:#FFAF00"></i><i style="background:#FF8205"></i><i style="background:#FA520F"></i><i style="background:#E10500"></i></div></section>
+<section class="sl"><div class="bar"></div><h2>Mindestversion 2.25.4</h2><div class="box warn"><p>Sicherheitsmeldung MAI-2026-003 (14.09.2026, Schwere hoch): Sechs Lücken in der Shell-Rechteprüfung (CVE-2026-87983 bis 87988). Präparierte Befehle konnten ohne Nachfrage laufen. Behoben ab Version 2.25.4. Prüfe <code>vibe --version</code>.</p></div><p class="nt">Automatische Freigabe-Modi umgehen die Prüfung absichtlich.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>15 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Vier Freigabe-Richtlinien</h2><div class="cards n4"><div class="card"><h3>ask</h3><p>Fragt bei jedem Tool. Für fremden Code.</p></div><div class="card"><h3>accept-edits</h3><p>Standard. Edits ohne Frage, Shell fragt. Für den Alltag.</p></div><div class="card"><h3>smart-approve</h3><p>Klassifiziert und fragt bei Riskantem. Keine Sandbox.</p></div><div class="card"><h3>auto-approve</h3><p>Alles ohne Frage. Nur in Wegwerf-Umgebungen.</p></div></div><p class="nt">Wechsel: <code>--approval-policy</code>, <code>Shift+Tab</code>, <code>default_approval_policy</code> in der config.toml. Admins können auto-approve sperren.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>16 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Rechte pro Tool</h2><pre># ~/.vibe/config.toml
+default_approval_policy = &quot;ask&quot;
+outside_workdir = &quot;deny&quot;       # nichts außerhalb des Ordners
+
+[tools.write_file]
+permission = &quot;never&quot;            # always | ask | never
+
+[tools.bash]
+permission = &quot;ask&quot;
+allowlist_extra = [&quot;npm test&quot;]  # ergänzt die Standardliste
+denylist = [&quot;rm -rf&quot;]           # ersetzt die Standardliste</pre><p class="nt"><code>.env</code> und <code>.envrc</code> fragen immer. Shell-Tools prüfen nur Pfade, die im Befehl stehen. Projekt-Konfig, Skills, Hooks und Plugins laden nur in vertrauten Ordnern (<code>/trusted-folders</code>).</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>17 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Sichere Grundregeln</h2><div class="box tip"><p>Mit <code>ask</code> beginnen · vor riskanten Läufen committen · <code>auto-approve</code> nie auf Rechnern mit SSH-Schlüsseln oder Cloud-Zugängen · ein fremdes <code>.vibe/</code> prüfen, bevor du dem Ordner vertraust · MCP und Connectoren auf <code>ask</code> · ungenutzte Zugänge widerrufen.</p></div><p class="nt">Aus der Sicherheitsseite der Mistral-Doku.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>18 / 25</span></div></section>
+<section class="sl sec"><div class="teil">TEIL</div><div class="num">4</div><h1>Erweitern</h1><p class="sub">Skills, Hooks, MCP und Plugins</p><div class="pix"><i style="background:#FFD800"></i><i style="background:#FFAF00"></i><i style="background:#FF8205"></i><i style="background:#FA520F"></i><i style="background:#E10500"></i></div></section>
+<section class="sl"><div class="bar"></div><h2>Skill: eigener Befehl</h2><pre># ~/.vibe/skills/code-review/SKILL.md
+---
+name: code-review
+description: Analysiert Code-Qualität und schlägt Verbesserungen vor.
+---
+
+Prüfe zuerst Fehlerbehandlung, dann Tests. Antworte kurz.
+
+# Aufruf:  /code-review Fokus auf Fehlerbehandlung</pre><p class="nt">Projekt-Skills in <code>./.vibe/skills/</code> (nur vertraut). <code>allowed-tools</code> wird gelesen, aber NICHT erzwungen: Rechte begrenzt du am Agenten. <code>/skills</code> verwaltet, <code>/reload</code> lädt neu.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>20 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Hook: Gefährliches abfangen</h2><pre># ~/.vibe/hooks.toml
+[[hooks]]
+name = &quot;deny-rm-rf&quot;
+type = &quot;pre_tool&quot;
+match = &quot;re:bash|process_start&quot;
+command = &quot;uv run python /pfad/guard-bash&quot;
+
+# Der Hook liest JSON von stdin. Exit 0 und leer: durchlassen.
+# Exit 0 und {&quot;decision&quot;:&quot;deny&quot;,&quot;reason&quot;:&quot;…&quot;}: ablehnen.</pre><p class="nt">Neun Ereignisse: pre_tool, post_tool, pre_agent, pre_llm, post_llm, post_agent, notification, session_start, session_end. Blockiert wird per JSON, nicht per Exit-Code.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>21 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>MCP-Server und Connectoren</h2><pre>vibe mcp add linear --url https://mcp.linear.app/mcp      # OAuth
+vibe mcp add NAME --url … --api-key-env MY_KEY            # API-Key
+vibe mcp add fetch --transport stdio --command uvx --arg mcp-server-fetch
+
+/connectors      # MCP-Server und Connectoren (Alias von /mcp)
+/mcp status      # Anmeldestatus</pre><p class="nt">Connectoren pflegt Mistral, MCP-Server richtest du selbst ein. Tools heißen <code>{server}_{tool}</code> und bekommen eigene Rechte. OAuth-Tokens liegen im Schlüsselbund.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>22 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Plugins und Umzug von Claude Code</h2><ul><li>Plugin: Ordner mit <code>plugin.json</code>, bündelt Skills, MCP-Server, Hooks und Subagenten</li><li>Experimentell: Format und Verhalten können sich ändern</li><li><code>/vibe:import</code> übernimmt Anweisungen, Skills, Hooks, MCP und Rechte aus Claude Code, Codex oder OpenCode</li><li>Claude-Code-Plugin-Hooks laufen in Vibe nicht</li><li>Ergebnis eines Imports immer prüfen</li></ul><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>23 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Vibe und Claude Code im Vergleich</h2><table><thead><tr><th>Thema</th><th>Mistral Vibe</th><th>Claude Code</th></tr></thead><tbody><tr><td>Konfiguration</td><td><code>config.toml</code></td><td><code>settings.json</code></td></tr><tr><td>Projektanweisungen</td><td><code>AGENTS.md</code></td><td><code>CLAUDE.md</code></td></tr><tr><td>Skills</td><td><code>SKILL.md</code></td><td><code>SKILL.md</code></td></tr><tr><td>Hooks blockieren</td><td>JSON <code>decision: deny</code></td><td>Exit-Code 2</td></tr><tr><td>Plan-Modus</td><td>Eigener Plan-Agent</td><td>Eingebauter Modus</td></tr><tr><td>Umzug</td><td><code>/vibe:import</code></td><td>—</td></tr></tbody></table><p class="nt">Einzige Folie mit Claude-Bezug. Claude-Spalte aus der Claude-Dokumentation, vor Veröffentlichung gegenprüfen.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>24 / 25</span></div></section>
+<section class="sl"><div class="bar"></div><h2>Startcheckliste</h2><ul><li><code>vibe --version</code> prüfen, mindestens 2.25.4</li><li><code>default_approval_policy = "ask"</code> setzen</li><li>Nur gebrauchte Connectoren anmelden, Tools auf <code>ask</code></li><li>Bash-Denylist für <code>rm -rf</code> anlegen</li><li>Fremde <code>.vibe/</code>-Ordner erst nach Prüfung vertrauen</li><li>Slides und Tabellen aus Work vor der Weitergabe selbst prüfen</li></ul><p class="nt">Quelle: offizielle Mistral-Dokumentation, Stand Dezember 2026. Kein Produkt und keine Aussage von Mistral AI. Noch zu prüfen: smart-approve-Details, Admin-Config, aktuelle Modelle.</p><div class="ft"><span>Mistral Vibe Deep-Dive · inoffizielles Kursmaterial</span><span>25 / 25</span></div></section></div><div id="hint" style="transition:opacity 1s">← → Folien · F Vollbild · O Übersicht</div>
+<script>
+const st=document.getElementById('stage'),L=[...document.querySelectorAll('.sl')];let c=0;
+function fit(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.transform=`scale(${k}) translate(-50%,-50%)`;st.style.marginLeft='0';st.style.left='50%';st.style.top='50%'}
+function fitFix(){const k=Math.min(innerWidth/1280,innerHeight/720);st.style.left=(innerWidth-1280*k)/2+'px';st.style.top=(innerHeight-720*k)/2+'px';st.style.transform=`scale(${k})`}
+function go(n){c=Math.max(0,Math.min(L.length-1,n));L.forEach((s,i)=>s.classList.toggle('on',i===c));history.replaceState(null,'','#'+(c+1))}
+addEventListener('resize',fitFix);fitFix();go((parseInt(location.hash.slice(1))||1)-1);
+
+function revEls(sl){const c=sl.querySelectorAll('.card');if(c.length)return [...c];return [...sl.querySelectorAll('li, tbody tr, .chips span, .box, pre, .bigt')]}
+function grp(n){const g=Math.ceil(n/8);return i=>Math.floor(i/g)}
+function stepsOf(sl){const e=revEls(sl);return e.length?Math.floor((e.length-1)/Math.ceil(e.length/8))+1:0}
+function applyK(sl,k){const e=revEls(sl),f=grp(e.length);e.forEach((x,i)=>{x.style.visibility=f(i)<k?'visible':'hidden'})}
+const Q=new URLSearchParams(location.search);
+if(Q.get('count')){const r={};L.forEach((s,i)=>r[i+1]=stepsOf(s));document.title='STEPS '+JSON.stringify(r)}
+if(Q.get('s')){const i=parseInt(Q.get('s'))-1;go(i);document.getElementById('hint').style.display='none';const k=Q.get('k');if(k!==null)applyK(L[i],parseInt(k));document.querySelectorAll('.ft span:first-child').forEach(x=>x.style.visibility='visible')}
+addEventListener('keydown',e=>{if(['ArrowRight','PageDown',' '].includes(e.key)){go(c+1);e.preventDefault()}else if(['ArrowLeft','PageUp'].includes(e.key))go(c-1);else if(e.key==='Home')go(0);else if(e.key==='End')go(L.length-1);else if(e.key==='f')document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()});
+setTimeout(()=>{document.getElementById("hint").style.opacity=0},5000);let x0=null;addEventListener('touchstart',e=>x0=e.touches[0].clientX);addEventListener('touchend',e=>{if(x0==null)return;const d=e.changedTouches[0].clientX-x0;if(Math.abs(d)>40)go(c+(d<0?1:-1));x0=null});
+addEventListener('click',e=>{go(c+(e.clientX>innerWidth/2?1:-1))});
+</script></body></html>
