@@ -1,0 +1,1667 @@
+{
+  "meta": {
+    "title": "KI-Kurs",
+    "source": "site/index.html: const D, const SPICK; site/mindmaps/index.html: const M",
+    "moduleNumbers": [
+      1,
+      4,
+      87
+    ]
+  },
+  "paths": [
+    {
+      "id": "start",
+      "title": "Start",
+      "description": "KI verstehen und erste Aufträge sicher formulieren.",
+      "module": 1
+    },
+    {
+      "id": "buero",
+      "title": "Büro",
+      "description": "Listen, Formeln und Auswertungen mit KI bearbeiten.",
+      "module": 4
+    },
+    {
+      "id": "entwickeln",
+      "title": "Entwickeln",
+      "description": "Claude Code und Entwicklung mit klaren Grenzen.",
+      "module": 87
+    }
+  ],
+  "modules": [
+    {
+      "nr": 1,
+      "name": "KI-Grundlagen",
+      "duration": 1396,
+      "video": "https://babybounce500.github.io/ki-kurs-videos/Modul_01.mp4",
+      "vtt": "https://babybounce500.github.io/ki-kurs-videos/Modul_01.vtt",
+      "pdf": "https://babybounce500.github.io/ki-kurs-plattform/pdf/Modul_01.pdf",
+      "thumbnail": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/01/001.jpg",
+      "mindmap": "https://babybounce500.github.io/ki-kurs-plattform/mindmaps/content/modul-01.svg",
+      "exerciseUrl": "https://babybounce500.github.io/ki-kurs-plattform/arbeitsheft/index.html#m1-uebungen",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Modul 1: KI-Grundlagen",
+          "start": 0.0,
+          "interactive": false,
+          "note": "Schön, dass du da bist. Vielleicht hast du schon mit KI herumprobiert, vielleicht noch nie. Beides ist in Ordnung. In diesem Kurs geht es nicht darum, klug über die Zukunft zu reden, sondern darum, dass du morgen etwas schneller oder besser erledigst. In diese"
+        },
+        {
+          "number": 2,
+          "title": "Was ist Künstliche Intelligenz?",
+          "start": 47.2,
+          "interactive": false,
+          "note": "Was ist das überhaupt? Du benutzt KI längst: beim Diktieren, beim Übersetzen, bei Filmvorschlägen. Gemeint sind Programme, die Aufgaben lösen, für die man früher menschliches Verständnis brauchte. Der Unterschied zur normalen Software: Niemand hat jede Regel e"
+        },
+        {
+          "number": 3,
+          "title": "Was ist ChatGPT?",
+          "start": 78.4,
+          "interactive": false,
+          "note": "ChatGPT ist der bekannteste Vertreter: ein Programm, mit dem du in normalen Sätzen sprichst. Du schreibst, es antwortet, du fragst nach. Die Modelle dahinter sind seit den ersten Versionen deutlich besser geworden. Stell es dir als sehr belesenen Praktikanten"
+        },
+        {
+          "number": 4,
+          "title": "KI-Werkzeuge: Stand Dezember 2026",
+          "start": 105.5,
+          "interactive": false,
+          "note": "Es gibt mehrere große Anbieter, und die Namen wechseln schnell. Diese Folie zeigt den Stand zur Aufnahme im Dezember 2026. Lern die Liste nicht auswendig. Merk dir zwei Dinge: Es gibt schnelle, günstige Modelle für den Alltag und gründlichere für Schweres. Und"
+        },
+        {
+          "number": 5,
+          "title": "Registrierung bei ChatGPT:",
+          "start": 134.3,
+          "interactive": false,
+          "note": "Dein erster Schritt, und der dauert wenige Minuten. Website des Anbieters aufrufen, registrieren, E-Mail bestätigen, anmelden. Achte auf die richtige Adresse, denn es gibt Nachahmerseiten und Apps, die nur so tun. Nimm ein starkes, eigenes Passwort und schalte"
+        },
+        {
+          "number": 6,
+          "title": "Die ChatGPT-Benutzeroberfläche",
+          "start": 159.8,
+          "interactive": false,
+          "note": "So ist die Oberfläche aufgebaut: ein Eingabefeld, links deine früheren Gespräche und irgendwo die Einstellungen. Die Oberfläche ändert sich öfter, such also nicht nach festen Positionen. Wichtig sind drei Handgriffe: ein neues Gespräch beginnen, wenn das Thema"
+        },
+        {
+          "number": 7,
+          "title": "Dein erster Prompt: KI live",
+          "start": 185.5,
+          "interactive": true,
+          "note": "Jetzt du. Gib ein: „Erkläre mir in einfachen Worten, was Künstliche Intelligenz ist.“ Lies die Antwort und frag dich: Verstehe ich sie? Ist sie zu lang? Dann schreib dahinter: „Erklär es so, dass meine Großmutter es versteht, in vier Sätzen.“ Siehst du, wie si"
+        },
+        {
+          "number": 8,
+          "title": "Was ist Prompt-Engineering?",
+          "start": 214.1,
+          "interactive": false,
+          "note": "Das, was du eintippst, heißt Prompt. Man könnte auch schlicht Auftrag sagen. Und gute Aufträge kennst du aus dem Alltag: Wenn du jemandem sagst „mach mal Werbung“, bekommst du irgendetwas. Sagst du, für wen, wofür und wie lang, bekommst du etwas Brauchbares. M"
+        },
+        {
+          "number": 9,
+          "title": "Best Practices für gute Prompts",
+          "start": 239.0,
+          "interactive": false,
+          "note": "Drei Gewohnheiten für gute Aufträge. Klarheit: sag, was du willst, in einem Satz. Kontext: wer du bist, für wen es ist, was schon feststeht. Struktur: sag, in welcher Form du das Ergebnis brauchst, etwa als Liste oder kurze Mail. Du musst keine Zauberformeln l"
+        },
+        {
+          "number": 10,
+          "title": "Prompt-Optimierung: Ein Beispiel",
+          "start": 266.1,
+          "interactive": false,
+          "note": "Sieh dir den Unterschied an. „Erzähl mir was über Geschichte“ lässt alles offen. „Erkläre in fünf Sätzen, warum der Zweite Weltkrieg begann“ sagt Thema, Umfang und Fragestellung. Mach dasselbe mit deinem Beruf. Schreib zuerst den vagen Auftrag, dann den genaue"
+        },
+        {
+          "number": 11,
+          "title": "Wenn die KI falsch liegt",
+          "start": 291.7,
+          "interactive": false,
+          "note": "Jetzt das, was dir niemand verschweigen darf: Die KI kann falsch liegen und dabei völlig überzeugt klingen. Sie nennt Paragrafen, Zahlen oder Quellen, die es nicht gibt. Der Grund: Sie berechnet, welche Wörter passend folgen. Wahrheit prüft sie dabei nicht von"
+        },
+        {
+          "number": 12,
+          "title": "Die Prüfroutine in einer Minute",
+          "start": 318.9,
+          "interactive": false,
+          "note": "Deine Prüfroutine dauert eine Minute. Erstens Fakten: Namen, Zahlen, Daten, Preise einzeln ansehen. Zweitens Quellen: Jeden Link öffnen und lesen, ob dort wirklich das steht. Drittens Sinn: Würdest du das unter deinem Namen verschicken? Je größer die Folgen, d"
+        },
+        {
+          "number": 13,
+          "title": "Die Daten-Ampel",
+          "start": 355.0,
+          "interactive": false,
+          "note": "Bevor du Echtes eingibst, die Daten-Ampel. Grün: Öffentliches und Erfundenes, frei zum Üben. Gelb: Internes, nur im freigegebenen Geschäftskonto und ohne Namen. Rot: Passwörter, Gesundheitsdaten, Ausweise, Kundenakten, die bleiben draußen. Im Zweifel Rot und f"
+        },
+        {
+          "number": 14,
+          "title": "Vor der ersten Eingabe",
+          "start": 390.3,
+          "interactive": false,
+          "note": "Drei Dinge klärst du, bevor es losgeht. Das Konto: für die Arbeit ein geschäftliches. Die Einstellung: Werden deine Eingaben zum Training benutzt? Such den Schalter und stell ihn so ein, wie du es willst. Die Kosten: Fang mit der kostenlosen Stufe an. Bezahlen"
+        },
+        {
+          "number": 15,
+          "title": "Interaktive Übung: Prompt-Optimierung",
+          "start": 418.4,
+          "interactive": true,
+          "note": "Zeit für die erste richtige Übung. Nimm einen vagen Auftrag aus deinem Alltag, etwa „schreib eine Einladung“. Notiere, was fehlt: wer, wann, wo, Ton, Länge. Schreib ihn neu. Schick beide Fassungen in zwei getrennten Gesprächen ab und vergleiche. Dann eine Frag"
+        },
+        {
+          "number": 16,
+          "title": "Kundenservice",
+          "start": 448.0,
+          "interactive": false,
+          "note": "Ein erstes Anwendungsbeispiel: ein Helfer für Kundenfragen zu einem neuen Smartphone. Du beschreibst den Zweck, dann die Rolle: freundlich, kompetent, ehrlich, wenn er etwas nicht weiß. Du sammelst typische Fragen wie das Zurücksetzen des Passworts und spielst"
+        },
+        {
+          "number": 17,
+          "title": "Aufgabe: Mein Kundenservice-Chatbot",
+          "start": 475.4,
+          "interactive": true,
+          "note": "Jetzt mit deinem eigenen Fall. Welche drei Fragen hörst du ständig? Zeichne auf Papier: Frage kommt rein, Antwort bekannt, ja oder nein. Bei ja antwortet der Helfer, bei nein geht es an einen Menschen. Dann lass dir den Kunden vom Assistenten vorspielen, auch"
+        },
+        {
+          "number": 18,
+          "title": "Beispielszenario 2: Kreatives Schreiben",
+          "start": 503.0,
+          "interactive": false,
+          "note": "Die KI kann auch erfinden, und beim Geschichtenschreiben soll sie das sogar. Bitte um den Anfang einer Geschichte über einen Abenteurer in der Zukunft. Dann steuere: spannender, weniger Klischees, anderer Schauplatz. Warum das im Berufskurs? Weil du hier gefah"
+        },
+        {
+          "number": 19,
+          "title": "Erstellung eigener Chat-Szenarien",
+          "start": 529.7,
+          "interactive": false,
+          "note": "Drei Felder, auf denen du eigene Probeläufe bauen kannst: häufige Kundenfragen, kreative Texte, Erklärungen zu Technik oder Code. Wähle das Feld, das dir am nächsten ist, und schreib ein kleines Drehbuch: Wer fragt, was soll herauskommen, woran merkst du, dass"
+        },
+        {
+          "number": 20,
+          "title": "Beispielszenario 3: Programmierunterstützung",
+          "start": 553.9,
+          "interactive": true,
+          "note": "Hier ein kleiner Blick auf Programmierung, keine Angst. Gib ein: „Erkläre mir Schritt für Schritt, was dieser Code macht“, und füg die paar Zeilen von der Folie ein. Sie addieren zwei Zahlen und geben das Ergebnis aus. Du musst nicht programmieren wollen. Der"
+        },
+        {
+          "number": 21,
+          "title": "Aufgabe: Mein Code-Assistent",
+          "start": 582.7,
+          "interactive": true,
+          "note": "Nimm ein Stück Code, eine Tabellenformel oder einen komplizierten Satz und bitte um eine Erklärung. Dann frag nach: „Erkläre es mit einem Vergleich aus meinem Beruf.“ Lies beide Fassungen und überlege, welche dir mehr hilft. Bei Formeln kannst du sofort prüfen"
+        },
+        {
+          "number": 22,
+          "title": "Mehrschritt-Workflows: Komplexe Aufgaben",
+          "start": 608.1,
+          "interactive": true,
+          "note": "Größere Aufgaben gehst du in Schritten an. Erst: „Fass den Artikel grob zusammen.“ Dann: „Mach daraus eine Liste der wichtigsten Punkte.“ Dann vielleicht: „Was davon betrifft meinen Betrieb?“ Nach jedem Schritt schaust du hin und korrigierst, bevor es weiterge"
+        },
+        {
+          "number": 23,
+          "title": "Aufgabe: Erstelle einen Multi-Step-Workflow",
+          "start": 632.6,
+          "interactive": true,
+          "note": "Jetzt entwirfst du selbst einen Ablauf. Nimm etwas, das du jede Woche tust, und zerlege es in drei bis fünf Schritte. Schreib bei jedem dazu, ob die KI hilft oder ob nur du das kannst. Dann erklär den Ablauf jemandem in einer Minute. Wo du stockst, ist er noch"
+        },
+        {
+          "number": 24,
+          "title": "Integration in bestehende Tools",
+          "start": 656.9,
+          "interactive": false,
+          "note": "KI kann auch in Werkzeugen auftauchen, die du schon benutzt, etwa in Team-Chats wie Slack oder Microsoft Teams. Das kann bedeuten: Antworten vorschlagen, Termine vorbereiten, Gespräche zusammenfassen. Was bei dir verfügbar ist, hängt vom Tarif und von den Eins"
+        },
+        {
+          "number": 25,
+          "title": "Konzeptentwicklung für den Arbeitsplatz",
+          "start": 685.1,
+          "interactive": false,
+          "note": "Denk an deinen Arbeitsplatz. Ein Helfer fürs Büro, Unterstützung bei Terminen, schnelle Antworten auf wiederkehrende Fragen. Such dir eines aus und schreib drei Zeilen: Was nervt heute, was wäre besser, was darf dabei nicht passieren. Die dritte Zeile ist die"
+        },
+        {
+          "number": 26,
+          "title": "Was sind Skills und Plugins?",
+          "start": 713.4,
+          "interactive": false,
+          "note": "Du musst nicht jedes Mal von vorn erklären, wer du bist. Du kannst den Assistenten anpassen: mit dauerhaften Hinweisen, mit Projektordnern oder mit Plugins und Skills. Ein Skill ist eine aufgeschriebene Anleitung für eine Aufgabe, ein Plugin bündelt Anleitunge"
+        },
+        {
+          "number": 27,
+          "title": "Skill für IT-Support",
+          "start": 741.8,
+          "interactive": false,
+          "note": "Als Beispiel ein Helfer für die IT-Unterstützung im Betrieb. Er bekommt eure Anleitungen: Drucker, WLAN, Passwort vergessen. Er führt Schritt für Schritt durch und gibt ab, wenn es nicht klappt. Zwei Regeln gehören hinein: Er fragt niemals nach Passwörtern, un"
+        },
+        {
+          "number": 28,
+          "title": "Aufgabe: Eigene",
+          "start": 769.9,
+          "interactive": true,
+          "note": "Dein eigener Skill, erst einmal als Idee. Nimm zwei Minuten und sammle Aufgaben, die immer gleich laufen. Keine Bewertung, einfach aufschreiben. Dann kringle die ein, die häufig vorkommt, wenig Risiko hat und bei der du sofort erkennst, ob das Ergebnis gut ist"
+        },
+        {
+          "number": 29,
+          "title": "Multi-Step-Workflows und",
+          "start": 796.0,
+          "interactive": false,
+          "note": "Noch eine Stufe: Komplexes aufteilen, mit Rückfragen vertiefen und dem Modell Werkzeuge geben. Funktionsaufruf heißt, das Modell kann ein anderes Programm anstoßen, etwa im Kalender nachsehen. Du musst das nicht selbst programmieren, viele Assistenten bringen"
+        },
+        {
+          "number": 30,
+          "title": "Demo: Mehrstufiger Dialog",
+          "start": 824.2,
+          "interactive": false,
+          "note": "Probier ein Gespräch in drei Stufen. Erst eine Zusammenfassung zu einem Thema, etwa Heizen mit Wärmepumpe. Dann Details zu dem Punkt, der dich interessiert. Dann Empfehlungen für deine Lage, mit den nötigen Angaben. Beobachte, wie der Assistent den Faden hält."
+        },
+        {
+          "number": 31,
+          "title": "Aufgabe: Erstelle einen Multi-Step-Workflow",
+          "start": 849.5,
+          "interactive": true,
+          "note": "Übung: ein Projektplan in Gesprächsform. Nimm etwas Kleines, etwa einen Tag der offenen Tür, gern erfunden. Bitte erst um die Arbeitspakete, dann um die Reihenfolge, dann um eine einseitige Vorlage für dein Team. Prüf, ob etwas fehlt, das nur Menschen vor Ort"
+        },
+        {
+          "number": 32,
+          "title": "Wie messe ich den Erfolg?",
+          "start": 878.9,
+          "interactive": false,
+          "note": "Woher weißt du, dass es sich lohnt? Drei Maße. Zeit: wie lange vorher, wie lange nachher, inklusive Prüfen. Menge: wie viele Aufgaben wurden tatsächlich erledigt. Qualität: Wie oft musstest du nachbessern? Schreib bei deiner nächsten Aufgabe einmal die Uhrzeit"
+        },
+        {
+          "number": 33,
+          "title": "Feedback-Loops:",
+          "start": 908.9,
+          "interactive": false,
+          "note": "Besser wird es durch Rückmeldung. Frag Kollegen, was an den Texten stört. Teste zwei Varianten eines Auftrags gegeneinander, das nennt man A-B-Test, und behalte die bessere. Ändere immer nur eine Sache, sonst weißt du nicht, was gewirkt hat. Eine kleine Notiz"
+        },
+        {
+          "number": 34,
+          "title": "Aufgabe: Dein Action Plan",
+          "start": 934.0,
+          "interactive": true,
+          "note": "Jetzt ein kleiner Plan. Ziel: eine Aufgabe, ein Satz. Werkzeug: das, was du schon hast. Meilensteine: diese Woche dreimal ausprobieren, nächste Woche eine Vorlage, in zwei Wochen entscheiden. Schreib konkrete Tage dahinter. Pläne ohne Datum bleiben Pläne. Du b"
+        },
+        {
+          "number": 35,
+          "title": "Abschluss: Offene",
+          "start": 960.2,
+          "interactive": false,
+          "note": "Kurz durchatmen und sammeln. Welche Frage ist offen geblieben? Schreib sie auf. Was war heute nützlich, was war dir zu schnell? Und wohin willst du? Such die Antwort in den Hilfeseiten des Anbieters oder lass sie dir vom Assistenten erklären und prüf sie nach."
+        },
+        {
+          "number": 36,
+          "title": "Handout und Arbeitsblätter",
+          "start": 986.8,
+          "interactive": false,
+          "note": "Auf der Folie stehen Dokument, Arbeitsblätter und Beispiel-Prompts. Das meiste davon findest du im Arbeitsheft. Leg dir zusätzlich eine eigene Arbeitsmappe an: eine Checkliste, die Daten-Ampel samt Prüfroutine und deine besten Aufträge. Selbst geschrieben merk"
+        },
+        {
+          "number": 37,
+          "title": "Online-Ressourcen: OpenAI-Dokumentation",
+          "start": 1017.0,
+          "interactive": false,
+          "note": "Wenn du Genaues wissen willst, ist die offizielle Dokumentation der Anbieter die erste Adresse. Die Seite auf der Folie richtet sich vor allem an Leute, die programmieren. Für den normalen Gebrauch sind die Hilfeseiten des Anbieters verständlicher. Der Vorteil"
+        },
+        {
+          "number": 38,
+          "title": "Online-Ressourcen: YouTube-Tutorials",
+          "start": 1039.1,
+          "interactive": false,
+          "note": "Videos helfen, weil man sieht, wo geklickt wird. Such nach deiner konkreten Aufgabe statt nach „KI lernen“. Achte auf das Datum. Und sei misstrauisch bei Titeln, die schnellen Reichtum versprechen oder alles „revolutionär“ nennen. Ein gutes Video zeigt auch, w"
+        },
+        {
+          "number": 39,
+          "title": "Community-Foren: Reddit, Discord",
+          "start": 1066.5,
+          "interactive": false,
+          "note": "In Foren wie Reddit oder auf Discord-Servern tauschen Menschen Kniffe und Probleme aus. Das ist eine Fundgrube, aber ungeprüft. Kopier keine Befehle blind, installiere nichts aus unbekannter Quelle, und gib nie Kontozugänge weiter, auch nicht an hilfsbereite F"
+        },
+        {
+          "number": 40,
+          "title": "Code-Beispiele: GitHub-",
+          "start": 1092.1,
+          "interactive": false,
+          "note": "Auf GitHub liegen Programmbeispiele, etwa zu Schnittstellen und mehrstufigen Abläufen. Falls du nicht programmierst, kannst du diese Folie getrost als Ausblick nehmen. Falls doch: Lies vor dem Ausführen, was der Code tut, lass ihn dir notfalls erklären, und sc"
+        },
+        {
+          "number": 41,
+          "title": "Abschluss: Zusammenfassung der wichtigsten",
+          "start": 1115.7,
+          "interactive": true,
+          "note": "Fassen wir zusammen. KI-Assistenten sind sprachstarke Mustererkenner, nützlich und fehlbar. Gute Ergebnisse entstehen aus klaren Aufträgen mit Hintergrund. Und der Nutzen liegt im Alltag: Entwürfe, Zusammenfassungen, Erklärungen, Ideen. Kannst du jeden dieser"
+        },
+        {
+          "number": 42,
+          "title": "Abschluss: Integration in den Alltag",
+          "start": 1145.4,
+          "interactive": false,
+          "note": "Nutzen entsteht erst durch Gewohnheit. Häng die KI an einen festen Moment: montags die Wochenplanung, nach Besprechungen das Protokoll. Leg die Seite oder App dorthin, wo du sie nicht suchen musst. Und erlaube dir, sie wegzulassen, wenn es von Hand schneller g"
+        },
+        {
+          "number": 43,
+          "title": "Abschluss: Ermutigung zum Experimentieren",
+          "start": 1166.9,
+          "interactive": true,
+          "note": "Probier herum. Stell dieselbe Frage auf drei Arten. Lass dir widersprechen: „Was spricht gegen meine Idee?“ Gib ein Foto eines unverfänglichen Gegenstands hinein und frag, was man damit machen kann. Zehn Minuten spielen bringt oft mehr als eine Stunde Theorie."
+        },
+        {
+          "number": 44,
+          "title": "Nächste Schritte: Starte ein Projekt",
+          "start": 1190.6,
+          "interactive": false,
+          "note": "Ein erstes eigenes Projekt hält das Gelernte fest. Drei Vorschläge: eine Sammlung häufiger Fragen mit Antworten, ein Schreibprojekt wie eine Anleitung oder etwas Kreatives für den Verein oder die Familie. Klein genug, um es in zwei Abenden fertigzubekommen. Fe"
+        },
+        {
+          "number": 45,
+          "title": "Nächste Schritte: Tritt Community-Foren bei",
+          "start": 1215.4,
+          "interactive": false,
+          "note": "Allein lernt es sich zäh. Such dir eine Person oder Gruppe, mit der du alle zwei Wochen zwanzig Minuten tauschst: ein Erfolg, ein Fehlschlag, ein neuer Kniff. Die Fehlschläge sind das Wertvollste daran. Zum Aktuellbleiben genügt ein fester, seltener Termin. We"
+        },
+        {
+          "number": 46,
+          "title": "Motivation: Du schaffst das!",
+          "start": 1234.8,
+          "interactive": false,
+          "note": "Vielleicht denkst du: Das ist nichts für mich, ich bin kein Technikmensch. Du hast gerade mit normalen Sätzen gearbeitet, mehr verlangt der Einstieg nicht. Dein Fachwissen ist dabei der eigentliche Vorteil, denn nur du erkennst, ob eine Antwort aus deinem Beru"
+        },
+        {
+          "number": 47,
+          "title": "Wiederholung der",
+          "start": 1255.6,
+          "interactive": false,
+          "note": "Selbstcheck, ehrlich und ohne Note. Kannst du erklären, was so ein Assistent ist und warum er sich irren kann? Kannst du einen Auftrag mit Ziel, Hintergrund und Form schreiben? Hast du eine Stelle in deinem Alltag gefunden, wo er helfen könnte? Dreimal ja, dan"
+        },
+        {
+          "number": 48,
+          "title": "Nutze die bereitgestellten",
+          "start": 1280.1,
+          "interactive": false,
+          "note": "Nutz, was du jetzt hast: deine Arbeitsmappe, die Hilfeseiten der Anbieter und die Beispiele aus diesem Modul. Mein Rat: nicht alles sammeln. Such dir eine Quelle zum Nachschlagen und eine für Neuigkeiten. Und dein wichtigstes Material bleibt die eigene Notiz d"
+        },
+        {
+          "number": 49,
+          "title": "Motivation & Abschluss",
+          "start": 1301.2,
+          "interactive": true,
+          "note": "Das war viel für den Anfang. Nimm dir heute noch eine Kleinigkeit vor, solange alles frisch ist: eine Mail entwerfen lassen, einen Text vereinfachen, eine Frage erklären lassen. Prüf das Ergebnis mit den drei Wörtern Fakten, Quellen, Sinn. Wenn es beim ersten"
+        },
+        {
+          "number": 50,
+          "title": "Dein persönlicher Action",
+          "start": 1326.6,
+          "interactive": false,
+          "note": "Halte deinen persönlichen Plan schriftlich fest: ein Ziel, die Werkzeuge, drei Meilensteine mit Datum. Zum Beispiel: Bis Freitag drei Vorlagen, in zwei Wochen Zeitvergleich, in vier Wochen Entscheidung. Schreib dazu, wer dich danach fragen darf. Häng den Zette"
+        },
+        {
+          "number": 51,
+          "title": "Zusammenfassung: Deine Vorteile",
+          "start": 1352.5,
+          "interactive": false,
+          "note": "Was hast du jetzt in der Hand? Ein Grundverständnis, die Kunst, einen Auftrag zu formulieren, eine Prüfroutine, die Daten-Ampel und erste eigene Ideen. Das ist mehr, als viele haben, die täglich damit arbeiten. Es macht dich nicht zum Experten, aber zu jemande"
+        },
+        {
+          "number": 52,
+          "title": "Viel Erfolg auf deiner KI-Reise!",
+          "start": 1374.2,
+          "interactive": false,
+          "note": "Damit endet der erste Teil deiner Reise. Im nächsten Modul geht es darum, richtig gute Aufträge zu schreiben, Schritt für Schritt, mit vielen Beispielen. Bring eine echte Aufgabe mit, die dich Zeit kostet, ohne vertrauliche Angaben. An ihr üben wir. Bis dahin:"
+        }
+      ],
+      "cheatSheet": {
+        "title": "KI-Grundlagen",
+        "summary": "Du weißt, was KI-Assistenten können, wo sie irren, und stellst geprüfte gute Aufträge.",
+        "sections": [
+          {
+            "title": "Was KI-Assistenten sind",
+            "points": [
+              "Programme, die Muster aus sehr vielen Beispielen gelernt haben",
+              "Sie antworten wie ein Praktikant: schnell, sprachlich stark, ohne dein Betriebswissen",
+              "Weil sie Muster lernen, sind sie vielseitig und machen manchmal seltsame Fehler",
+              "Gut anleiten und das Ergebnis ansehen, so behandelst du ihn"
+            ]
+          },
+          {
+            "title": "Erste Schritte",
+            "points": [
+              "Auf der Website des Anbieters registrieren, E-Mail bestätigen, anmelden",
+              "Auf die richtige Adresse achten, es gibt Nachahmerseiten und Apps",
+              "Starkes eigenes Passwort und Anmeldung in zwei Schritten einschalten",
+              "Beruflich die Arbeitsadresse nehmen und klären, welches Konto dein Betrieb vorsieht"
+            ]
+          },
+          {
+            "title": "Gute Aufträge schreiben",
+            "points": [
+              "Klarheit: in einem Satz sagen, was du willst",
+              "Kontext: wer du bist, für wen es ist, was schon feststeht",
+              "Struktur: die Form nennen, etwa Liste oder kurze Mail",
+              "Test: könnte eine neue Aushilfe ohne Rückfrage loslegen"
+            ]
+          },
+          {
+            "title": "Ergebnisse prüfen",
+            "points": [
+              "Fakten: Namen, Zahlen, Daten und Preise einzeln ansehen",
+              "Quellen: jeden Link öffnen und nachlesen, ob dort wirklich das steht",
+              "Sinn: würdest du das unter deinem Namen verschicken",
+              "Je größer die Folgen, desto gründlicher die Prüfung"
+            ]
+          },
+          {
+            "title": "Daten-Ampel",
+            "points": [
+              "Grün: Öffentliches und Erfundenes, frei zum Üben",
+              "Gelb: Internes, nur im freigegebenen Geschäftskonto und ohne Namen",
+              "Rot: Passwörter, Gesundheitsdaten, Ausweise und Kundenakten bleiben draußen",
+              "Im Zweifel Rot und fragen"
+            ]
+          },
+          {
+            "title": "Nachsteuern und üben",
+            "points": [
+              "Die erste Antwort ist ein Angebot, kein Urteil, du darfst nachsteuern",
+              "Große Aufgaben in Schritten teilen und nach jedem Schritt korrigieren",
+              "Nutzen messen: Zeit, Menge, Qualität, auch mit Uhrzeit vor und nachher",
+              "KI an einen festen Moment hängen, etwa montags die Wochenplanung"
+            ]
+          }
+        ]
+      },
+      "cards": [
+        {
+          "front": "Was ist Künstliche Intelligenz?",
+          "back": "Programme, die Aufgaben mit menschlichem Verständnis lösen"
+        },
+        {
+          "front": "Wofür wird KI im Alltag genutzt?",
+          "back": "Diktieren, Übersetzen, Filmvorschläge"
+        },
+        {
+          "front": "Was ist der Unterschied zwischen KI und normaler Software?",
+          "back": "KI hat keine festen Regeln, sondern erkennt Muster"
+        },
+        {
+          "front": "Wie funktioniert ChatGPT?",
+          "back": "Antwortet in normalen Sätzen und passt sich Nachfragen an"
+        },
+        {
+          "front": "Warum wird ChatGPT als belesener Praktikant beschrieben?",
+          "back": "Weil es auf viele Fragen Antworten hat und sich anpasst"
+        },
+        {
+          "front": "Was ist ein Prompt?",
+          "back": "Der Auftrag oder die Eingabe, die du der KI gibst"
+        },
+        {
+          "front": "Was macht einen guten Prompt aus?",
+          "back": "Klarheit, Kontext und Struktur"
+        },
+        {
+          "front": "Nenne ein Beispiel für einen schlechten Prompt.",
+          "back": "„Erzähl mir was über Geschichte“"
+        },
+        {
+          "front": "Wie optimierst du einen Prompt?",
+          "back": "Von vage zu spezifisch: Thema, Umfang, Fragestellung"
+        },
+        {
+          "front": "Warum kann die KI falsch liegen?",
+          "back": "Sie berechnet passende Wörter, prüft aber keine Wahrheit"
+        },
+        {
+          "front": "Was ist die Prüfroutine in einer Minute?",
+          "back": "Fakten, Quellen und Sinn einzeln prüfen"
+        },
+        {
+          "front": "Was bedeutet die Daten-Ampel?",
+          "back": "Grün: öffentlich, Gelb: intern, Rot: sensible Daten"
+        },
+        {
+          "front": "Welche Daten gehören zu Rot?",
+          "back": "Passwörter, Gesundheitsdaten, Ausweise, Kundenakten"
+        },
+        {
+          "front": "Nenne ein Anwendungsbeispiel für KI im Beruf.",
+          "back": "Kundenservice: Fragen beantworten oder weiterleiten"
+        },
+        {
+          "front": "Wie kann KI beim kreativen Schreiben helfen?",
+          "back": "Geschichten anpassen, spannender machen, Klischees vermeiden"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "1",
+          "title": "Dein erster Auftrag",
+          "tag": "Folie 7",
+          "goal": "Gut ist es, wenn: Die Erklärung kommt ohne Fachwörter aus, und das Beispiel passt wirklich zu deinem Betrieb.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Erkläre mir in einfachen Worten, was Künstliche Intelligenz ist. Höchstens vier Sätze, mit einem Beispiel aus diesem Betrieb: {BETRIEB}."
+            },
+            {
+              "label": "Stufe 2 · Profi: Rolle und Maßstab",
+              "text": "Du bist eine geduldige Erklärerin für Menschen ohne IT-Vorkenntnisse. Erkläre in drei Schritten, was KI ist: (1) ein Vergleich aus dem Alltag von {BETRIEB}, (2) was ein Assistent kann, (3) was er nicht kann. Höchstens 120 Wörter. Danach stell mir eine Verständnisfrage und warte. Wenn ich falsch antworte, erkläre es mit einem neuen Vergleich, nicht mit denselben Worten."
+            }
+          ],
+          "noteKey": "m1u1",
+          "doneKey": "m1c1"
+        },
+        {
+          "number": "2",
+          "title": "Vage gegen genau",
+          "tag": "Folie 10",
+          "goal": "Gut ist es, wenn: Du kannst in zwei Sätzen sagen, welche Angabe in Auftrag B den Unterschied gemacht hat.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Ich schicke dir zwei Aufträge. Beantworte beide und erkläre danach in drei Sätzen, warum die zweite Antwort brauchbarer ist.\nAuftrag A: Schreib eine Einladung.\nAuftrag B: Schreib eine Einladung zum Tag der offenen Tür für die Kunden von {BETRIEB}. Freundlich, höchstens 80 Wörter, Termin als [DATUM]."
+            },
+            {
+              "label": "Stufe 2 · Profi: Gegenüberstellung mit Maßstab",
+              "text": "Beantworte beide Aufträge getrennt.\nA: Schreib eine Einladung.\nB: Schreib eine Einladung zum Tag der offenen Tür für Kunden von {BETRIEB}, freundlich, höchstens 80 Wörter, Termin als [DATUM].\nBewerte danach beide Antworten in einer Tabelle mit den Zeilen Ziel, Hintergrund, Form, Länge, Ton, jeweils 0 bis 2 Punkte mit Begründung. Schreib dann Auftrag A so um, dass er auf mindestens 8 von 10 Punkten kommt. Erkläre jede Änderung in einem Satz."
+            }
+          ],
+          "noteKey": "m1u2",
+          "doneKey": "m1c2"
+        },
+        {
+          "number": "3",
+          "title": "Die Prüfroutine üben",
+          "tag": "Folie 12",
+          "goal": "Gut ist es, wenn: Du hast beide Fehler gefunden, bevor die Auflösung kam.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Schreib einen kurzen Infotext für Kunden zum Thema Heizungswartung und baue absichtlich zwei Fehler ein. Verrate sie mir nicht. Ich suche sie mit drei Fragen: Stimmen die Fakten? Gibt es eine Quelle? Würde ich das so verschicken? Danach löst du auf."
+            },
+            {
+              "label": "Stufe 2 · Profi: Fehlerjagd mit Schwierigkeitsstufe",
+              "text": "Schreib einen Kundeninfotext von 100 Wörtern zur Heizungswartung für {BETRIEB}. Baue drei Fehler ein: einen offensichtlichen, einen versteckten und einen, der nur mit Fachwissen auffällt. Schreibe die Fehler NICHT in diese Antwort und deute sie nicht an. Gib nur den Text aus und warte. Ich nenne meine Funde, du sagst nur „Treffer“ oder „kein Treffer“. Erst wenn ich „auflösen“ schreibe, nennst du alle drei Fehler. Nach der Auflösung: Welche Prüffrage hätte den schwierigsten Fehler gefunden?"
+            }
+          ],
+          "noteKey": "m1u3",
+          "doneKey": "m1c3"
+        },
+        {
+          "number": "4",
+          "title": "Kundenfragen-Helfer proben",
+          "tag": "Folie 17",
+          "goal": "Gut ist es, wenn: Deine Antworten würdest du genauso an eine echte Kundin schicken.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Spiel einen ungeduldigen Kunden von {BETRIEB}. Stell mir nacheinander drei typische, teils unklare Fragen. Ich antworte als Betrieb. Sag mir nach jeder Antwort, was noch fehlt."
+            },
+            {
+              "label": "Stufe 2 · Profi: Rollenspiel mit Bewertungsbogen",
+              "text": "Spiel einen ungeduldigen Kunden von {BETRIEB}. Stell mir fünf Fragen, jede schwieriger: unklar formuliert, widersprüchlich, ärgerlich, mit versteckter Preisfrage, mit einer Bitte um etwas Vertrauliches. Bleib in der Rolle, bis ich „Stopp“ schreibe. Gib mir dann einen Bewertungsbogen: je Antwort Freundlichkeit, Klarheit, Vollständigkeit und Grenzen (0 bis 3 Punkte) mit je einem konkreten Verbesserungssatz."
+            }
+          ],
+          "noteKey": "m1u4",
+          "doneKey": "m1c4"
+        },
+        {
+          "number": "5",
+          "title": "Dir etwas erklären lassen",
+          "tag": "Folie 20–21",
+          "goal": "Gut ist es, wenn: Du kannst die drei Zeilen Code jemand anderem erklären.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Erkläre mir Schritt für Schritt und mit einem Vergleich aus dem Handwerk, was dieser Code macht:\ndef add(a, b):\n    return a + b\nprint(add(3, 4))"
+            },
+            {
+              "label": "Stufe 2 · Profi: Lernen durch Erklären",
+              "text": "Ich will diesen Code wirklich verstehen:\ndef add(a, b):\n    return a + b\nprint(add(3, 4))\nErkläre ihn nicht gleich. Stell mir erst drei Fragen, die zeigen, was ich schon weiß. Erkläre danach nur, was mir fehlt, mit einem Vergleich aus dem Handwerk. Gib mir zum Schluss eine Aufgabe: eine kleine Änderung, deren Ergebnis ich vorhersagen soll. Löse sie erst nach meiner Antwort."
+            }
+          ],
+          "noteKey": "m1u5",
+          "doneKey": "m1c5"
+        },
+        {
+          "number": "6",
+          "title": "Ablauf zerlegen",
+          "tag": "Folie 23",
+          "goal": "Gut ist es, wenn: Bei jedem Schritt steht, ob die KI hilft oder nur ein Mensch handelt.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Ich will eine wöchentliche Aufgabe in Schritte zerlegen. Frag mich erst, welche Aufgabe es ist. Hilf mir dann, drei bis fünf Schritte zu finden, und markiere bei jedem: KI hilft oder nur Mensch."
+            },
+            {
+              "label": "Stufe 2 · Profi: Prozess mit Rollenverteilung",
+              "text": "Ich zerlege eine wöchentliche Aufgabe. Frag mich zuerst, welche, wie oft, wie lange und wer sie macht. Zeig das Ergebnis als Tabelle mit den Spalten Schritt, Wer macht es (Mensch, KI, Programm), Dauer, Risiko wenn falsch, Prüfung. Markiere die zwei Schritte mit dem höchsten Risiko und sag, warum dort nie die KI allein entscheidet. Rechne am Ende die mögliche Zeitersparnis pro Monat aus meinen Zahlen."
+            }
+          ],
+          "noteKey": "m1u6",
+          "doneKey": "m1c6"
+        },
+        {
+          "number": "7",
+          "title": "Dein Plan",
+          "tag": "Folie 34 und 50",
+          "goal": "Gut ist es, wenn: Ziel, Werkzeug und drei Daten stehen auf einer halben Seite.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Hilf mir, einen kleinen KI-Plan zu schreiben: ein Ziel in einem Satz, ein Werkzeug, drei Meilensteine mit Datum. Frag mich die Angaben einzeln ab und gib mir am Ende alles auf einer halben Seite aus."
+            },
+            {
+              "label": "Stufe 2 · Profi: Plan mit Messpunkten",
+              "text": "Hilf mir bei einem KI-Plan für {BETRIEB}. Frag nacheinander nach: Ziel, Ausgangswert (Zahl), Werkzeug, Daten-Ampel-Farbe, Risiko, drei Meilensteinen mit Datum und einem Abbruchkriterium. Gib den Plan danach als halbe Seite aus. Prüfe ihn dann selbst: Ist das Ziel messbar? Ist der erste Meilenstein klein genug für diese Woche? Sag offen, wo der Plan zu groß ist."
+            }
+          ],
+          "noteKey": "m1u7",
+          "doneKey": "m1c7"
+        }
+      ]
+    },
+    {
+      "nr": 4,
+      "name": "Excel und Daten",
+      "duration": 1746,
+      "video": "https://babybounce500.github.io/ki-kurs-videos/Modul_04.mp4",
+      "vtt": "https://babybounce500.github.io/ki-kurs-videos/Modul_04.vtt",
+      "pdf": "https://babybounce500.github.io/ki-kurs-plattform/pdf/Modul_04.pdf",
+      "thumbnail": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/04/001.jpg",
+      "mindmap": "https://babybounce500.github.io/ki-kurs-plattform/mindmaps/content/modul-04.svg",
+      "exerciseUrl": "https://babybounce500.github.io/ki-kurs-plattform/arbeitsheft/index.html#m4-uebungen",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Modul 4: Excel und Daten",
+          "start": 0.0,
+          "interactive": false,
+          "note": "Willkommen im Excel-Modul. Vielleicht hast du zu Excel eine Vorgeschichte: eine Tabelle, die nur ein Kollege versteht, oder ein Freitagnachmittag, an dem eine Summe nicht stimmen wollte. Gute Nachricht: Du musst kein Formelgenie werden. Du brauchst eine sauber"
+        },
+        {
+          "number": 2,
+          "title": "Fundierte Excel-Kenntnisse entwickeln",
+          "start": 54.0,
+          "interactive": false,
+          "note": "Drei Dinge sollst du am Ende können. Du findest dich in Excel zurecht und vertraust deinen Formeln. Du wertest eine lange Liste aus, ohne Zeile für Zeile zu zählen. Und du zeigst das Ergebnis so, dass auch jemand ohne Excel-Kenntnisse es versteht. Überleg dir"
+        },
+        {
+          "number": 3,
+          "title": "Effiziente Datenaufbereitung",
+          "start": 83.4,
+          "interactive": false,
+          "note": "Jede Auswertung läuft in drei Schritten: Daten holen, Daten säubern, Daten befragen. Die meisten Fehler entstehen im mittleren Schritt, weil er übersprungen wird. Schau dir die Übungsdatei an. Da versteckt sich eine doppelte Rechnung, ein Name mit überflüssige"
+        },
+        {
+          "number": 4,
+          "title": "Automatisierung & Programmierung",
+          "start": 118.7,
+          "interactive": false,
+          "note": "Automatisieren heißt: Was du jeden Monat gleich machst, macht künftig der Computer. Dafür gibt es in Excel Makros und die Sprache VBA, neuere Wege mit Office Scripts, dazu Python und KI-Anbindungen. Keine Sorge, du musst nichts davon beherrschen, um Nutzen zu"
+        },
+        {
+          "number": 5,
+          "title": "Real-World Business Cases",
+          "start": 151.9,
+          "interactive": false,
+          "note": "Damit es nicht trocken bleibt, drei Fragen aus der Praxis. Finanzen: Reicht das Geld auch in drei schwachen Monaten? Vertrieb: Liegen wir über oder unter dem Ziel, und in welcher Region? Lager und Lieferanten: Wo wird es knapp, und von wem hängen wir ab? Alle"
+        },
+        {
+          "number": 6,
+          "title": "Integration moderner Technologien",
+          "start": 188.7,
+          "interactive": false,
+          "note": "Excel steht selten allein. Power BI macht aus Daten größere Berichte, Python rechnet Dinge, die mit Formeln mühsam wären, No-Code-Dienste verbinden Programme, und KI-Werkzeuge helfen beim Formulieren und Erklären. Mein Rat: Sammle keine Werkzeuge. Beginne in E"
+        },
+        {
+          "number": 7,
+          "title": "5 thematische Blöcke für strukturiertes Lernen",
+          "start": 222.5,
+          "interactive": true,
+          "note": "Der Weg durch das Modul geht vom Fundament nach oben. Erst Oberfläche und Formeln, dann Tabellen, Pivot und Diagramme, danach Automatisierung und zum Schluss die Verbindung zu anderen Werkzeugen. Die hinteren Themen sind ein Blick über den Zaun: Du erfährst, w"
+        },
+        {
+          "number": 8,
+          "title": "Einführung & Excel-Oberfläche",
+          "start": 256.1,
+          "interactive": false,
+          "note": "Willkommen im ersten Block. Bevor wir tiefer in Berechnungen einsteigen, verschaffen wir uns einen klaren Überblick über das Spielfeld. Du lernst das Menüband, die wichtigsten Leisten und die Navigation kennen, damit du dich intuitiv zurechtfindest. Wir schaue"
+        },
+        {
+          "number": 9,
+          "title": "Datenformatierung",
+          "start": 288.1,
+          "interactive": true,
+          "note": "Formatieren ist keine Kosmetik, es verhindert Missverständnisse. Ein Betrag braucht ein Währungsformat, ein Datum muss als Datum erkannt werden. Ein Test dafür: Datum und Zahlen stehen in der Zelle von allein rechtsbündig. Steht ein Datum links, ist es für Exc"
+        },
+        {
+          "number": 10,
+          "title": "& Funktionen",
+          "start": 324.1,
+          "interactive": true,
+          "note": "Die Grundausstattung an Formeln ist überschaubar. SUMME, MITTELWERT, ANZAHL und WENN tragen dich weit. Besonders nützlich ist SUMMEWENNS, also summieren, aber nur, was eine Bedingung erfüllt. Jetzt du: Schreib in eine freie Zelle: =SUMMEWENNS(G:G;D:D;\"Nord\")."
+        },
+        {
+          "number": 11,
+          "title": "Verschachtelte Funktionen",
+          "start": 367.0,
+          "interactive": false,
+          "note": "Verschachteln bedeutet, Formeln miteinander zu kombinieren, um komplexere Aufgaben zu lösen. Das beginnt bei mehrstufigen WENN-Abfragen für verzweigte Entscheidungslogiken. Bei der Datensuche gehst du über einfache Standardverweise hinaus und nutzt flexible Ko"
+        },
+        {
+          "number": 12,
+          "title": "Tabellen, Listen & Datenverwaltung",
+          "start": 400.0,
+          "interactive": true,
+          "note": "Das ist der wichtigste Handgriff des ganzen Moduls. Jetzt du: Klick irgendwo in deine Liste und drück Strg und T. Bestätige, dass es Überschriften gibt. Aus lose stehenden Zellen wird eine Tabelle. Neue Zeilen gehören automatisch dazu, Filter sind sofort da, u"
+        },
+        {
+          "number": 13,
+          "title": "Pivot-Tabellen & Pivot-Charts",
+          "start": 438.7,
+          "interactive": false,
+          "note": "Pivot-Tabellen sind dein stärkstes Werkzeug, wenn du in Sekundenschnelle den Überblick über tausende Datensätze gewinnen willst. In diesem Abschnitt schauen wir uns an, wie du Rohdaten flexibel anordnest, sinnvoll gruppierst und eigene Berechnungen integrierst"
+        },
+        {
+          "number": 14,
+          "title": "Diagrammen",
+          "start": 472.8,
+          "interactive": true,
+          "note": "Ein Diagramm soll eine Frage beantworten. Stell zuerst die Frage, dann wähl das Bild. „Wer ist größer?“ verlangt Balken. „Wie entwickelt es sich?“ verlangt eine Linie. Für eine kleine Verlaufsgrafik direkt in einer Zelle gibt es Sparklines. Jetzt du: Markiere"
+        },
+        {
+          "number": 15,
+          "title": "Query",
+          "start": 510.4,
+          "interactive": true,
+          "note": "Power Query ist deine Putzmaschine. Du zeigst ihm einmal, wie die Daten gereinigt werden, und er merkt sich jeden Schritt. Jetzt du: Wähle in deiner Tabelle „Daten“ und „Aus Tabelle/Bereich“. Im neuen Fenster entfernst du Duplikate, schneidest Leerzeichen ab u"
+        },
+        {
+          "number": 16,
+          "title": "interaktive Reports",
+          "start": 548.0,
+          "interactive": true,
+          "note": "Ein Dashboard ist das Armaturenbrett deines Betriebs: wenige Anzeigen, sofort verständlich. Plane auf Papier, bevor du klickst. Welche drei Zahlen willst du jeden Montag sehen? Wer schaut darauf, und was soll er danach tun? Erst dann legst du ein neues Blatt a"
+        },
+        {
+          "number": 17,
+          "title": "Makros & Grundlagen von VBA",
+          "start": 582.2,
+          "interactive": false,
+          "note": "In diesem Modul steigen wir in die Excel-Automatisierung ein. Du lernst die Entwicklungsumgebung kennen und siehst, wie du mit Makro-Aufzeichnungen wiederkehrende Aufgaben schnell abkürzt. Anschließend schauen wir uns den Code dahinter an: Mit den Grundlagen v"
+        },
+        {
+          "number": 18,
+          "title": "Programmierung",
+          "start": 607.4,
+          "interactive": false,
+          "note": "Wer weiter will, schreibt mit VBA eigene Funktionen und Eingabemasken. Du musst das nicht auswendig lernen. Beschreib deinem Assistenten genau, was du willst: „Ich habe eine Tabelle mit diesen Spalten. Schreib ein Makro, das je Kunde ein neues Blatt anlegt. Er"
+        },
+        {
+          "number": 19,
+          "title": "Matrixfunktionen",
+          "start": 638.6,
+          "interactive": true,
+          "note": "Neuere Excel-Versionen können mit einer Formel ganze Listen ausgeben. FILTER zeigt passende Zeilen, SORTIEREN ordnet, EINDEUTIG liefert jeden Wert nur einmal. Jetzt du: Schreib in eine freie Zelle =EINDEUTIG(C2:C62), und du erhältst deine Kundenliste ohne Wied"
+        },
+        {
+          "number": 20,
+          "title": "Power Pivot & DAX",
+          "start": 679.6,
+          "interactive": false,
+          "note": "Jetzt wird es für Fortgeschrittene interessant. Manchmal liegen Informationen in mehreren Listen: Rechnungen hier, Kundendaten dort. Statt alles in eine riesige Tabelle zu kopieren, verbindet Power Pivot die Listen über ein gemeinsames Feld, zum Beispiel die K"
+        },
+        {
+          "number": 21,
+          "title": "Business Modeling & Was wäre",
+          "start": 716.3,
+          "interactive": true,
+          "note": "Was wäre, wenn? Diese Frage ist Gold wert. Die Zielwertsuche rechnet rückwärts: Wie viel Umsatz brauche ich, damit unten eine bestimmte Zahl steht? Der Szenario-Manager speichert verschiedene Annahmen nebeneinander. Jetzt du: Bau ein Mini-Modell mit Stundensat"
+        },
+        {
+          "number": 22,
+          "title": "Reporting & KPI-Tracking",
+          "start": 752.5,
+          "interactive": false,
+          "note": "Ein Bericht, den man jeden Monat neu baut, wird irgendwann nicht mehr gebaut. Bau ihn deshalb so, dass nur die Daten getauscht werden. Die Rohdaten kommen auf ein eigenes Blatt, die Auswertung auf ein zweites, die Darstellung auf ein drittes. Ampeln helfen bei"
+        },
+        {
+          "number": 23,
+          "title": "Automatisierung",
+          "start": 782.7,
+          "interactive": false,
+          "note": "Python ist eine Programmiersprache, die bei Datenaufgaben sehr beliebt ist. Damit lassen sich viele Dateien auf einmal verarbeiten oder ausgefeilte Auswertungen erstellen. Ein typischer Fall: Aus dreißig Monatsdateien soll eine Übersicht werden. Ein Assistent"
+        },
+        {
+          "number": 24,
+          "title": "Unterstützung",
+          "start": 820.3,
+          "interactive": false,
+          "note": "KI und Excel arbeiten auf drei Stufen zusammen. Stufe eins, sofort nutzbar: Du beschreibst im Assistenten dein Problem und bekommst die Formel erklärt. Stufe zwei: Ein eingebauter Helfer wie Copilot arbeitet direkt in der Datei, sofern eure Lizenz das enthält."
+        },
+        {
+          "number": 25,
+          "title": "JavaScript – Office Scripts",
+          "start": 853.6,
+          "interactive": false,
+          "note": "Office Scripts sind die modernere Art, Abläufe aufzuzeichnen, besonders für Excel im Browser. Zusammen mit Power Automate kann daraus eine Kette werden: Eine Datei landet im Ordner, das Skript bereitet sie auf, und du bekommst eine Nachricht. Ob dir das zur Ve"
+        },
+        {
+          "number": 26,
+          "title": "& Datenabruf",
+          "start": 888.7,
+          "interactive": false,
+          "note": "Daten müssen nicht abgetippt werden. Power Query kann Tabellen von Webseiten oder aus Schnittstellen abholen, zum Beispiel Wechselkurse. Zwei Dinge solltest du prüfen. Darfst du diese Daten so nutzen? Manche Anbieter verbieten das automatische Abrufen in ihren"
+        },
+        {
+          "number": 27,
+          "title": "Excel als Backend für WebApps",
+          "start": 918.6,
+          "interactive": false,
+          "note": "Du kannst eine Excel-Datei als einfache Datenquelle für eine kleine Anwendung verwenden. Zum Ausprobieren ist das praktisch: Du testest eine Idee, ohne gleich eine Datenbank zu bauen. Aber sei ehrlich zu den Grenzen. Viele gleichzeitige Nutzer, Zugriffsrechte"
+        },
+        {
+          "number": 28,
+          "title": "interaktive Reports",
+          "start": 952.9,
+          "interactive": true,
+          "note": "Ein gutes Dashboard lässt einen vom Großen ins Kleine klicken. Oben steht der Gesamtumsatz, mit einem Klick die Region, mit dem nächsten die einzelne Rechnung. In der Pivot-Tabelle geht das ganz einfach: Jetzt du, mach einen Doppelklick auf eine Summe. Excel l"
+        },
+        {
+          "number": 29,
+          "title": "Erweiterte Datenmodellierung",
+          "start": 987.4,
+          "interactive": false,
+          "note": "Liegen die Daten in einer echten Datenbank, kann Excel das Fenster dorthin sein. Du liest sie ab und wertest sie aus. Beim Schreiben, Ändern und Löschen wird es heikel: Ein falscher Filter, und hundert Datensätze sind überschrieben. Lass dir deshalb zunächst a"
+        },
+        {
+          "number": 30,
+          "title": "Entwicklung eigener Excel-Add-Ins",
+          "start": 1018.3,
+          "interactive": false,
+          "note": "Add-ins sind Erweiterungen, die neue Knöpfe und Funktionen in Excel bringen. Sie werden mit Webtechniken gebaut, also genau mit dem, was du im Coding-Modul kennenlernst. Für dich als Anwender ist vor allem die Gegenrichtung wichtig: Bevor du ein fremdes Add-in"
+        },
+        {
+          "number": 31,
+          "title": "Tuning",
+          "start": 1047.5,
+          "interactive": false,
+          "note": "Große Dateien werden langsam und fehleranfällig. So hältst du sie gesund. Formatiere nur den Bereich, den du nutzt, nicht ganze Spalten mit allen Farben. Trenne Eingaben, Rechnungen und Darstellung. Baue Kontrollsummen ein, zum Beispiel: Stimmt die Summe der R"
+        },
+        {
+          "number": 32,
+          "title": "Praxistransfer",
+          "start": 1079.2,
+          "interactive": true,
+          "note": "Auch eine Tabelle ist ein kleines Projekt. Frag zuerst, welche Entscheidung damit getroffen werden soll. Dann skizziere auf Papier, was rein muss und was rauskommt. Bau eine erste, grobe Version und zeig sie früh der Person, die damit arbeiten wird. Fast immer"
+        },
+        {
+          "number": 33,
+          "title": "Praxis",
+          "start": 1111.8,
+          "interactive": true,
+          "note": "Irgendwann wird aus deiner Datei eine Datei für viele. Dann ändern sich die Probleme. Zwei Personen arbeiten an verschiedenen Kopien, niemand weiß, welche gilt, und jemand überschreibt eine Formel. Gegenmittel: ein einziger Speicherort, gemeinsames Bearbeiten"
+        },
+        {
+          "number": 34,
+          "title": "Excel-Grundlagen: Die",
+          "start": 1145.0,
+          "interactive": true,
+          "note": "Kurz zurück an den Anfang, als Nachschlagehilfe für alle, die neu sind. Wenn du etwas suchst, hilft oft das Suchfeld oben: Tipp ein, was du tun willst, etwa „Zeile fixieren“. Unten rechts in der Statusleiste siehst du bei markierten Zahlen sofort Summe, Mittel"
+        },
+        {
+          "number": 35,
+          "title": "Die Macht der bedingten",
+          "start": 1177.2,
+          "interactive": false,
+          "note": "Bedingte Formatierung macht Tabellen sofort lesbar. Mit Farbskalen erkennst du Trends oder Ausreißer wie auf einer Heatmap. Datenbalken verwandeln deine Zellen direkt in kompakte Balkendiagramme, sodass Größenverhältnisse sofort ins Auge springen. Für Kennzahl"
+        },
+        {
+          "number": 36,
+          "title": "WENN-Funktionen",
+          "start": 1208.7,
+          "interactive": true,
+          "note": "WENN ist die Entscheidung in deiner Tabelle: Wenn etwas zutrifft, dann dies, sonst das. Jetzt du: Ergänze neben dem Umsatz eine Spalte mit =WENN(G2>=500;\"groß\";\"klein\"). Zieh die Formel nach unten, in einer Tabelle passiert das von allein. Bei mehr als zwei od"
+        },
+        {
+          "number": 37,
+          "title": "Excel-Tabellen vs. normale Zellbereiche",
+          "start": 1247.3,
+          "interactive": true,
+          "note": "Tabelle oder normaler Bereich? Für Listen, die wachsen, fast immer die Tabelle. Sie nimmt neue Zeilen mit, und eine Formel wie =SUMME(Tabelle1[Umsatz]) liest sich wie ein Satz. Für ein frei gestaltetes Formular oder ein Deckblatt ist der normale Bereich besser"
+        },
+        {
+          "number": 38,
+          "title": "Welcher Diagrammtyp ist der richtige?",
+          "start": 1284.3,
+          "interactive": false,
+          "note": "Welches Diagramm wann? Balken, wenn du Dinge vergleichst, besonders bei langen Namen. Linie, wenn sich etwas über die Zeit entwickelt. Kreis nur für Anteile an einem Ganzen und nur mit wenigen Stücken, sonst kann niemand die Winkel vergleichen. Punktwolke, wen"
+        },
+        {
+          "number": 39,
+          "title": "Power Query: Datenimport revolutioniert",
+          "start": 1320.4,
+          "interactive": false,
+          "note": "Noch einmal Power Query, jetzt mit dem großen Bild: verbinden, umformen, laden. Der Gewinn entsteht beim zweiten Mal. Stell dir vor, du bekommst jeden Monat einen Export aus deiner Buchhaltung. Du legst die Datei in denselben Ordner, klickst auf Aktualisieren,"
+        },
+        {
+          "number": 40,
+          "title": "Dashboard-Design: Prinzipien für Wirkung",
+          "start": 1353.1,
+          "interactive": false,
+          "note": "Gestalte für den Menschen, der auf den Bericht schaut. Eine Chefin will in zehn Sekunden wissen, ob alles im Plan ist. Ein Sachbearbeiter braucht die Liste der offenen Fälle. Das sind zwei verschiedene Ansichten. Stell jede Zahl neben etwas zum Vergleichen: Zi"
+        },
+        {
+          "number": 41,
+          "title": "VBA vs. Office Scripts: Welche Wahl treffen?",
+          "start": 1382.5,
+          "interactive": false,
+          "note": "Zwei Wege zum Automatisieren. VBA ist der erfahrene Klassiker für Excel auf dem Schreibtischrechner, mit sehr viel Material und Beispielen. Office Scripts ist auf Excel im Web und die Microsoft-Cloud ausgerichtet und spielt gut mit Power Automate zusammen. Fra"
+        },
+        {
+          "number": 42,
+          "title": "Power Pivot: Das",
+          "start": 1416.2,
+          "interactive": false,
+          "note": "Ein Datenmodell ist wie ein gut sortiertes Regal: Jede Sache steht an genau einem Platz. Kunden in einer Tabelle, Rechnungen in einer anderen, verbunden über eine Kennnummer. Ändert sich eine Adresse, änderst du sie einmal. Die typischen Stolpersteine sind dop"
+        },
+        {
+          "number": 43,
+          "title": "Dynamische Arrays: Die neue Excel-",
+          "start": 1452.4,
+          "interactive": false,
+          "note": "Mit dynamischen Arrays verabschiedest du dich von unzähligen Hilfsspalten und starren Formeln. Eine einzige Eingabe genügt: Das Ergebnis breitet sich ganz von allein über benachbarte Zellen aus. Ob du Daten filterst, sortierst oder Dubletten bereinigst – deine"
+        },
+        {
+          "number": 44,
+          "title": "DAX: Die Sprache der Datenanalyse",
+          "start": 1475.6,
+          "interactive": false,
+          "note": "DAX sieht aus wie Excel, denkt aber anders. Du rechnest nicht mit einzelnen Zellen, sondern mit ganzen Spalten, und das Ergebnis hängt davon ab, was gerade gefiltert ist. Eine Kennzahl wie „Gesamtumsatz“ zeigt in der Zeile Nord den Umsatz Nord und in der Gesam"
+        },
+        {
+          "number": 45,
+          "title": "Excel & Python: Die perfekte Symbiose",
+          "start": 1507.8,
+          "interactive": false,
+          "note": "Das Zusammenspiel mit Python läuft als Kreis: Daten raus aus Excel, in Python rechnen oder zeichnen, Ergebnis zurück. Sinnvoll ist das, wenn Excel an Grenzen kommt, etwa bei sehr vielen Zeilen oder wiederkehrenden Auswertungen über viele Dateien. Lass dir das"
+        },
+        {
+          "number": 46,
+          "title": "KI-Integration: Excel wird intelligent",
+          "start": 1540.3,
+          "interactive": false,
+          "note": "Was kann KI dir in Excel wirklich abnehmen? Formeln aus normalem Deutsch erzeugen, Formeln erklären, Texte in Spalten zusammenfassen und auf Ungereimtheiten hinweisen. Die gute Anweisung nennt immer die Spalten: „Meine Tabelle heißt Rechnungen mit Datum, Regio"
+        },
+        {
+          "number": 47,
+          "title": "Excel & No-Code Plattformen verbinden",
+          "start": 1578.6,
+          "interactive": false,
+          "note": "No-Code-Dienste machen aus einer Liste kleine Anwendungen oder Abläufe, ohne dass du programmierst. Beispiel: Ein Mitarbeiter füllt unterwegs ein Formular aus, eine neue Zeile entsteht, und das Büro bekommt eine Nachricht. Überleg bei jeder Verbindung, in welc"
+        },
+        {
+          "number": 48,
+          "title": "Umfassende Geschäftsmodellierung mit Excel",
+          "start": 1610.0,
+          "interactive": true,
+          "note": "Mit Szenarien schaust du in mögliche Zukünfte, nicht in die eine wahre. Leg drei Spalten an: vorsichtig, normal, optimistisch. Für jede trägst du dieselben Annahmen ein, etwa Anzahl Aufträge, Durchschnittspreis und Kosten. Unten rechnet Excel das Ergebnis. Der"
+        },
+        {
+          "number": 49,
+          "title": "Excel-Sicherheit: Schutz sensibler Daten",
+          "start": 1646.6,
+          "interactive": false,
+          "note": "Sicherheit in Excel hat Stufen. Ein Blattschutz verhindert, dass jemand versehentlich eine Formel überschreibt. Er ist aber kein Tresor. Ausgeblendete Spalten sind gar kein Schutz, jeder kann sie wieder einblenden. Sensible Dateien verschlüsselst du mit einem"
+        },
+        {
+          "number": 50,
+          "title": "Excel-Formeln optimieren für Hochleistung",
+          "start": 1675.6,
+          "interactive": true,
+          "note": "Wird deine Datei zäh, such die Bremsen. Funktionen wie HEUTE oder INDIREKT rechnen bei jeder Änderung neu, setz sie sparsam ein, etwa einmal in einer Zelle, auf die andere verweisen. Ganze Spalten in komplizierten Formeln anzusprechen, kostet ebenfalls Zeit. U"
+        },
+        {
+          "number": 51,
+          "title": "Von der Tabelle zum interaktiven Bericht",
+          "start": 1710.7,
+          "interactive": false,
+          "note": "Und damit schließt sich der Kreis: saubere Tabelle, Analyse, verständlicher Bericht. Deine Abschlussaufgabe: Nimm die Übungsdatei, beseitige die vier Fehler, die darin versteckt sind, und beantworte drei Fragen. Welche Region bringt den meisten Umsatz? Welche"
+        }
+      ],
+      "cheatSheet": {
+        "title": "Excel und Daten",
+        "summary": "Du machst Listen sauber, wertest mit Formeln und Pivot aus und zeigst Ergebnisse verständlich.",
+        "sections": [
+          {
+            "title": "Drei Schritte jeder Auswertung",
+            "points": [
+              "Daten holen, Daten säubern, Daten befragen",
+              "Die meisten Fehler entstehen im Mittelschritt, weil er übersprungen wird",
+              "Eine schöne Auswertung aus schmutzigen Daten ist gefährlich, sie sieht überzeugend aus",
+              "Prüfen: hat jede Spalte genau eine Bedeutung"
+            ]
+          },
+          {
+            "title": "Formeln und Tabellen",
+            "points": [
+              "SUMME, MITTELWERT, ANZAHL, WENN und SUMMEWENNS tragen dich weit",
+              "Strg und T macht aus der Liste eine Tabelle, Filter sind sofort da",
+              "Datenüberprüfung erlaubt nur feste Werte, keine fünfte Schreibweise",
+              "Fehlermeldung samt Formel in den Assistenten: was ist hier falsch und warum"
+            ]
+          },
+          {
+            "title": "Säubern mit Power Query",
+            "points": [
+              "Duplikate entfernen, Leerzeichen abschneiden, Schreibweise vereinheitlichen",
+              "Die Schritte bleiben gespeichert, die nächste Datei mit Aktualisieren reinigen",
+              "Das Original bleibt unverändert",
+              "Ändert der Datenlieferant den Aufbau, meldet Power Query den Schritt"
+            ]
+          },
+          {
+            "title": "Auswerten und zeigen",
+            "points": [
+              "Pivot-Tabellen geben in Sekunden den Überblick über tausende Datensätze",
+              "Balken zum Vergleichen, Linie für die Entwicklung, Kreis nur für Anteile",
+              "Achsen bei Balken immer bei null beginnen lassen",
+              "Doppelklick auf eine Summe zeigt die Zeilen dahinter, beste Prüfmethode"
+            ]
+          },
+          {
+            "title": "Was-wäre-wenn",
+            "points": [
+              "Die Zielwertsuche rechnet rückwärts: welcher Stundensatz für dein Wunschergebnis",
+              "Der Szenario-Manager hält vorsichtig, normal und optimistisch nebeneinander",
+              "Annahmen sichtbar dazuschreiben, damit niemand Messwerte daraus macht",
+              "So wird ein Preisgespräch spürbar klarer"
+            ]
+          },
+          {
+            "title": "KI in Excel und Sicherheit",
+            "points": [
+              "Formel aus normalem Deutsch erzeugen und erklären lassen",
+              "Die Anweisung nennt Spaltennamen und das gewünschte Ergebnis",
+              "An einem kleinen Ausschnitt nachrechnen, den du selbst prüfen kannst",
+              "Keine echten Kundendaten hochladen, Spaltennamen und erfundene Zeilen reichen"
+            ]
+          }
+        ]
+      },
+      "cards": [
+        {
+          "front": "Welche drei Schritte umfasst die Datenaufbereitung?",
+          "back": "Daten holen, Daten säubern, Daten befragen"
+        },
+        {
+          "front": "Welche Funktion summiert nur bei einer Bedingung?",
+          "back": "SUMMEWENNS"
+        },
+        {
+          "front": "Wofür steht VBA?",
+          "back": "Visual Basic for Applications"
+        },
+        {
+          "front": "Welches Werkzeug reinigt Daten automatisch?",
+          "back": "Power Query"
+        },
+        {
+          "front": "Was ist der erste Schritt bei einem Dashboard?",
+          "back": "Frage stellen, die das Diagramm beantwortet"
+        },
+        {
+          "front": "Welche Diagrammart für Zeitverläufe?",
+          "back": "Liniendiagramm"
+        },
+        {
+          "front": "Was verhindert Formatieren in Excel?",
+          "back": "Missverständnisse durch falsche Darstellungen"
+        },
+        {
+          "front": "Wie erstellt man eine Tabelle in Excel?",
+          "back": "Strg + T drücken und Überschriften bestätigen"
+        },
+        {
+          "front": "Was ist der Vorteil von Excel-Tabellen?",
+          "back": "Neue Zeilen werden automatisch einbezogen"
+        },
+        {
+          "front": "Welche Funktion für mehrstufige Entscheidungen?",
+          "back": "Verschachtelte WENN-Abfragen"
+        },
+        {
+          "front": "Was verbindet Power Pivot?",
+          "back": "Mehrere Listen über ein gemeinsames Feld"
+        },
+        {
+          "front": "Welche Sprache nutzt Power Pivot?",
+          "back": "DAX"
+        },
+        {
+          "front": "Was ist ein dynamisches Array?",
+          "back": "Ergebnis breitet sich automatisch über Zellen aus"
+        },
+        {
+          "front": "Welches Tool für interaktive Berichte?",
+          "back": "Pivot-Tabelle mit Doppelklick"
+        },
+        {
+          "front": "Warum ist bedingte Formatierung nützlich?",
+          "back": "Macht Tabellen sofort lesbar durch Farbskalen"
+        }
+      ],
+      "exercises": [
+        {
+          "number": "1",
+          "title": "Übungsdatei ansehen",
+          "tag": "Folie 3 und 8",
+          "goal": "Gut ist es, wenn: Alle Spalten stehen getrennt, Umlaute sind lesbar.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Ich öffne gleich die Übungsdatei Uebungsdaten_Modul4.csv (erfundene Rechnungen, Semikolon-getrennt) in Excel. Führe mich Schritt für Schritt: Datei öffnen, Umlaute prüfen, Spalten ansehen. Warte nach jedem Schritt auf mein „weiter“."
+            },
+            {
+              "label": "Stufe 2 · Profi: Schritt-für-Schritt mit Kontrollpunkten",
+              "text": "Ich arbeite mit der Datei Uebungsdaten_Modul4.csv (erfundene Rechnungen). Führe mich in sechs Schritten durch Öffnen, Umlaute, Spaltentypen, Zeilenzahl, Auffälligkeiten, Sortierung. Nach jedem Schritt nennst du eine Kontrollzahl, die ich in Excel ablesen kann (z. B. Zeilenzahl, Summe der Spalte Umsatz). Nur wenn meine Zahl stimmt, geht es weiter. Wenn nicht, hilf mir bei der Fehlersuche, statt zu raten."
+            }
+          ],
+          "noteKey": "m4u1",
+          "doneKey": "m4c1"
+        },
+        {
+          "number": "2",
+          "title": "Formel erklären lassen",
+          "tag": "Folie 10",
+          "goal": "Gut ist es, wenn: Du kannst jeden Teil der Formel mit eigenen Worten erklären.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Meine Excel-Tabelle hat die Spalten A Rechnung, B Datum, C Kunde, D Region, E Leistung, F Menge, G Umsatz. Erkläre mir =SUMMEWENNS(G:G;D:D;\"Nord\") und gib mir drei eigene Aufgaben dieser Art. Die Lösungen erst, wenn ich frage."
+            },
+            {
+              "label": "Stufe 2 · Profi: Formeln verstehen und variieren",
+              "text": "Meine Tabelle: A Rechnung, B Datum, C Kunde, D Region, E Leistung, F Menge, G Umsatz. Erkläre =SUMMEWENNS(G:G;D:D;\"Nord\") Teil für Teil. Gib mir danach fünf Aufgaben mit steigender Schwierigkeit: eine Bedingung, zwei Bedingungen, Datumsbereich, Mittelwert statt Summe, Anteil an der Gesamtsumme. Löse nichts. Prüfe meine Formeln, wenn ich sie schicke, und sag mir bei Fehlern nur, in welchem Teil der Fehler liegt."
+            }
+          ],
+          "noteKey": "m4u2",
+          "doneKey": "m4c2"
+        },
+        {
+          "number": "3",
+          "title": "Daten säubern",
+          "tag": "Folie 11 und 15",
+          "goal": "Gut ist es, wenn: Die Datenfehler sind gefunden, ohne dass die KI sie verraten hat.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "In meiner Übungstabelle stecken vermutlich Datenfehler. Frag mich, was mir auffällt, gib mir Hinweise, ohne sofort aufzulösen, und erkläre, wie ich Doppelte, überflüssige Leerzeichen, falsche Schreibweise und leere Felder in Excel finde."
+            },
+            {
+              "label": "Stufe 2 · Profi: Datenfehler systematisch finden",
+              "text": "Hilf mir, die Übungstabelle systematisch zu prüfen. Gib mir eine Prüfliste mit mindestens acht Fehlerarten (Doppelte, Leerzeichen, Schreibweisen, leere Felder, Datum als Text, Zahl als Text, Ausreißer, widersprüchliche Werte). Je Fehlerart: so finde ich ihn in Excel, so behebe ich ihn, so dokumentiere ich die Änderung. Danach ordnest du die Fehlerarten nach Risiko für meine Auswertung."
+            }
+          ],
+          "noteKey": "m4u3",
+          "doneKey": "m4c3"
+        },
+        {
+          "number": "4",
+          "title": "Pivot und Diagramm",
+          "tag": "Folie 13–14",
+          "goal": "Gut ist es, wenn: Pivot-Summen und Gegenrechnung stimmen überein, das Diagramm hat Titel und Einheit.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Führe mich Klick für Klick zu einer Pivot-Tabelle: Umsatz je Region und je Leistung, in deutschem Excel. Warte nach jedem Schritt auf mein „weiter“. Danach wählen wir zusammen ein passendes Diagramm."
+            },
+            {
+              "label": "Stufe 2 · Profi: Pivot mit Gegenprobe",
+              "text": "Führe mich zu einer Pivot-Tabelle: Umsatz je Region und je Leistung, dazu der Anteil an der Gesamtsumme je Region. Nach jedem Schritt wartest du auf „weiter“. Bevor ich dem Ergebnis traue, gib mir eine Gegenprobe: eine Formel, die einen Wert aus der Pivot-Tabelle unabhängig nachrechnet. Schlage am Ende zwei Diagramme vor und sag, welche Aussage jedes Diagramm stützt und welche Fehlinterpretation möglich wäre."
+            }
+          ],
+          "noteKey": "m4u4",
+          "doneKey": "m4c4"
+        },
+        {
+          "number": "5",
+          "title": "Was wäre, wenn",
+          "tag": "Folie 21 und 48",
+          "goal": "Gut ist es, wenn: Du siehst, welche Annahme das Ergebnis am stärksten verändert.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Bau mit mir ein Mini-Modell in Excel: Stundensatz, Stunden pro Monat, Kosten, Ergebnis. Danach drei Fälle: vorsichtig, normal, gut. Alle Zahlen sind Übungszahlen."
+            },
+            {
+              "label": "Stufe 2 · Profi: Modell mit Sensitivität",
+              "text": "Bau mit mir ein Excel-Modell: Stundensatz, Stunden pro Monat, Materialkosten, Fixkosten, Ergebnis. Lege drei Fälle an (vorsichtig, normal, gut) und prüfe, bei welcher Stundenzahl das Ergebnis null ist. Zeig, welche Zahl das Ergebnis am stärksten verändert, wenn ich sie um zehn Prozent ändere. Alle Zahlen sind Übungszahlen. Schreib zum Schluss drei Sätze für jemanden, der das Modell nicht gebaut hat."
+            }
+          ],
+          "noteKey": "m4u5",
+          "doneKey": "m4c5"
+        },
+        {
+          "number": "6",
+          "title": "Formeln aus normalem Deutsch",
+          "tag": "Folie 46",
+          "goal": "Gut ist es, wenn: Die Formel liefert an drei Stichproben das von Hand berechnete Ergebnis.",
+          "prompts": [
+            {
+              "label": "Stufe 1: Auftrag an deine KI",
+              "text": "Meine Tabelle heißt Rechnungen und hat die Spalten Rechnung, Datum, Kunde, Region, Leistung, Menge, Umsatz. Ich will den Umsatz je Kunde im zweiten Quartal. Gib mir die Formel für deutsches Excel und eine Rechenprobe, mit der ich das Ergebnis kontrolliere."
+            },
+            {
+              "label": "Stufe 2 · Profi: Komplexe Formel mit Rechenprobe",
+              "text": "Meine Tabelle heißt Rechnungen (Rechnung, Datum, Kunde, Region, Leistung, Menge, Umsatz). Ich brauche den Umsatz je Kunde im zweiten Quartal des Jahres [JAHR], nur für Region Nord und ohne Stornos (Menge kleiner null). Gib mir die Formel für deutsches Excel, erkläre sie in einfachen Worten und baue eine zweite Formel auf anderem Weg (z. B. Pivot oder FILTER), mit der ich das Ergebnis gegenrechne. Nenne zwei Fälle, in denen die Formel falsche Ergebnisse liefert."
+            }
+          ],
+          "noteKey": "m4u6",
+          "doneKey": "m4c6"
+        }
+      ]
+    },
+    {
+      "nr": 87,
+      "name": "Claude Code im Deep-Dive",
+      "duration": 585,
+      "video": "https://babybounce500.github.io/ki-kurs-plattform/videos/Modul_87.mp4",
+      "vtt": "https://babybounce500.github.io/ki-kurs-plattform/videos/Modul_87.vtt",
+      "pdf": "https://babybounce500.github.io/ki-kurs-plattform/pdf/Modul_87.pdf",
+      "thumbnail": "https://babybounce500.github.io/ki-kurs-plattform/thumbs/87/001.jpg",
+      "mindmap": "https://babybounce500.github.io/ki-kurs-plattform/mindmaps/content/modul-87.svg",
+      "exerciseUrl": "https://babybounce500.github.io/ki-kurs-plattform/uebungen/modul-87.html",
+      "chapters": [
+        {
+          "number": 1,
+          "title": "Claude Code",
+          "start": 0,
+          "interactive": false,
+          "note": "Willkommen zum Deep-Dive zu Claude Code. Wir gehen vier Teile durch: Verstehen, Absichern, Erweitern und Arbeiten. Du lernst, wie Claude Code arbeitet, wie du es sicher begrenzt und wie du es mit Skills, Hooks und Agenten erweiterst. Am Ende steht eine kurze Startcheckliste."
+        },
+        {
+          "number": 2,
+          "title": "Mehr als ein Chat mit Dateizugriff",
+          "start": 19.7,
+          "interactive": false,
+          "note": "Claude Code ist kein Chat mit Dateizugriff. Es ist eine Schleife. Das Modell versteht die Aufgabe, ruft Werkzeuge auf, liest das Ergebnis und plant den nächsten Schritt, bis die Arbeit fertig ist. Was dabei wirklich passieren darf, bestimmen Berechtigungen, Hooks und die Sandbox. Anweisungen allein sind nur Bitten. Deshalb steht Absichern vor Erweitern."
+        },
+        {
+          "number": 3,
+          "title": "Teil 1: Verstehen",
+          "start": 44.2,
+          "interactive": false,
+          "note": "Teil eins: Verstehen."
+        },
+        {
+          "number": 4,
+          "title": "Der Kontext ist das knappe Gut",
+          "start": 47.0,
+          "interactive": false,
+          "note": "Alles, was Claude weiß, steht im Kontextfenster: Dateien, Regeln, Skills, Daten aus MCP-Servern und das bisherige Gespräch. Ist das Fenster voll, wird zusammengefasst, und Details gehen verloren. Darum gilt: kurz halten, nur laden, was nötig ist, und mit dem Befehl slash context nachsehen, was Platz braucht."
+        },
+        {
+          "number": 5,
+          "title": "Welcher Mechanismus wofür?",
+          "start": 68.9,
+          "interactive": false,
+          "note": "Jeder Mechanismus hat seine Aufgabe. Die Datei CLAUDE punkt md gilt bei jedem Start und enthält Projektfakten und Befehle. Auto-Memory merkt sich Korrekturen über Sitzungen hinweg. Ein Skill ist ein Ablauf, der bei Bedarf geladen wird. Ein Hook greift bei Ereignissen ein und kann blockieren. Ein Subagent arbeitet mit eigenem Kontext, und ein MCP-Server bindet externe Dienste an."
+        },
+        {
+          "number": 6,
+          "title": "Anweisungen sind keine Sperren",
+          "start": 95.3,
+          "interactive": false,
+          "note": "Wichtig: Anweisungen sind keine Sperren. CLAUDE punkt md, Skills und Output Styles beeinflussen, was Claude versucht. Erzwungen wird nur durch Berechtigungsregeln, Hooks und die Sandbox. Wenn eine Regel garantiert gelten muss, reicht ein Satz in einer Textdatei nicht aus."
+        },
+        {
+          "number": 7,
+          "title": "Installieren und aktuell halten",
+          "start": 114.5,
+          "interactive": false,
+          "note": "Die Installation ist kurz. Danach prüfst du mit claude minus minus version, welche Version läuft. Mit claude update aktualisierst du, claude auth status zeigt die Anmeldung, und claude doctor ist die Selbstdiagnose. Halte die Version aktuell: Viele Funktionen in diesem Deep-Dive brauchen neuere Versionen, zum Beispiel der Skill-Doktor ab zwei Punkt eins Punkt zweihundertzweiundfünfzig."
+        },
+        {
+          "number": 8,
+          "title": "Befehle: vier Gruppen",
+          "start": 139.7,
+          "interactive": false,
+          "note": "Die offizielle Liste hat etwa hundertdreißig Einträge. Gemischt sind eingebaute Befehle, mitgelieferte Skills und ein Workflow. Merke dir vier Gruppen. Sitzung: clear, compact, context, resume, rewind. Arbeitsweise: model, effort, plan, goal, loop. Sicherheit: permissions, sandbox, hooks, security-review. Erweitern: memory, skills, agents, mcp, plugin. Tippe einen Schrägstrich, und das Menü zeigt, was deine Version kann."
+        },
+        {
+          "number": 9,
+          "title": "Teil 2: Absichern",
+          "start": 175.6,
+          "interactive": false,
+          "note": "Teil zwei: Absichern. Hier entscheidet sich, wie sicher du mit Claude Code arbeitest."
+        },
+        {
+          "number": 10,
+          "title": "Die sechs Berechtigungsmodi",
+          "start": 183.4,
+          "interactive": false,
+          "note": "Es gibt sechs Modi. Default fragt bei Änderungen, Shell und Netz. Accept-edits erlaubt Dateiänderungen im Arbeitsordner. Im Planmodus wird nur erkundet. Auto lässt einen Klassifizierer entscheiden, ist aber keine harte Grenze. Dont-ask lehnt alles ab, was fragen würde. Und bypass permissions überspringt fast alle Prüfungen. Den nutzt du nur in einem Container oder einer virtuellen Maschine."
+        },
+        {
+          "number": 11,
+          "title": "Regeln: deny, ask, allow",
+          "start": 215.7,
+          "interactive": false,
+          "note": "Regeln werden in der Reihenfolge deny, ask, allow geprüft, und der erste Treffer entscheidet. Ein enges Allow kann ein breites Deny nicht aufheben. Aber Vorsicht: Regeln vergleichen Text, nicht die Absicht. Ein anderer Pfad, ein Umweg über sh minus c oder eine andere Option umgehen sie. Breite Erlaubnisse wie python minus c sind praktisch offen. Und die Bash-Sandbox läuft nicht auf nativem Windows."
+        },
+        {
+          "number": 12,
+          "title": "Vorsichtige Grundkonfiguration",
+          "start": 249.8,
+          "interactive": false,
+          "note": "Hier ein Entwurf als Startpunkt. Der Standardmodus bleibt default. Gesperrt sind das Lesen von env-Dateien und des SSH-Ordners, git push und rm minus rf. Bei curl wird gefragt. Das ist kein Schutz, sondern eine Basis. Mit slash permissions prüfst du, ob die Regeln tatsächlich greifen."
+        },
+        {
+          "number": 13,
+          "title": "Hooks: Programme zu festen Zeitpunkten",
+          "start": 275.2,
+          "interactive": false,
+          "note": "Hooks sind Programme, die Claude Code bei einem Ereignis selbst startet. Sie bekommen JSON und können blockieren, ergänzen oder umschreiben. Es gibt fünf Typen: command, http, mcp tool, prompt und agent. Das wichtigste Ereignis ist PreToolUse, es läuft vor jedem Werkzeug, und Exit-Code zwei blockiert. PostToolUse läuft dagegen erst danach und kann nichts mehr verhindern."
+        },
+        {
+          "number": 14,
+          "title": "Beispiel: git push sperren",
+          "start": 305.4,
+          "interactive": false,
+          "note": "Ein kleines Beispiel. Das Skript liest die Eingabe als JSON. Ist das Werkzeug Bash und steht git push im Befehl, schreibt es einen Grund und endet mit Exit-Code zwei. Der Aufruf wird blockiert, und Claude sieht den Grund. Aber ein reiner Textvergleich fängt Umgehungen nicht sicher ab. Setze zusätzlich Deny-Regeln und teste mit den Umgehungsformen."
+        },
+        {
+          "number": 15,
+          "title": "Hooks laufen mit deinen vollen Rechten",
+          "start": 336.6,
+          "interactive": false,
+          "note": "Hooks laufen mit deinen vollen Rechten. Lies darum jeden Hook in einem fremden Projekt, bevor du dem Ordner vertraust. Und nutze bypass permissions nie auf einem Rechner mit privaten Schlüsseln, Cloud-Zugängen oder Kundendaten."
+        },
+        {
+          "number": 16,
+          "title": "Teil 3: Erweitern",
+          "start": 356.3,
+          "interactive": false,
+          "note": "Teil drei: Erweitern. Gedächtnis, Skills, Stile, MCP und Plugins."
+        },
+        {
+          "number": 17,
+          "title": "Gedächtnis: drei Wege",
+          "start": 363.6,
+          "interactive": false,
+          "note": "Drei Wege geben Claude Gedächtnis. CLAUDE punkt md schreibst du selbst, für Projekt, Benutzer oder Organisation. Die Dateien werden angehängt, nicht überschrieben, und sollten unter zweihundert Zeilen bleiben. Auto-Memory schreibt Claude selbst. Per slash memory kannst du es lesen und löschen. Und Regeln im Ordner rules gelten nur für passende Dateien. Alles davon ist Kontext, keine Sperre."
+        },
+        {
+          "number": 18,
+          "title": "Ein Skill ist ein Ordner mit SKILL.md",
+          "start": 389.9,
+          "interactive": false,
+          "note": "Ein Skill ist ein Ordner mit einer Datei SKILL punkt md. Oben stehen Name und Beschreibung, darunter die Anweisungen in normalem Text. Hier prüft er eine Seite auf mobile Darstellung. Ablegen kannst du ihn persönlich oder im Projekt. Optional sind Felder wie allowed tools und context fork. Aber Vorsicht: allowed tools gibt dem Skill Rechte. Lies Skills aus fremden Quellen vorher."
+        },
+        {
+          "number": 19,
+          "title": "Output Styles: Ton und Rolle",
+          "start": 415.3,
+          "interactive": false,
+          "note": "Ein Output Style legt Ton und Form der Antworten fest. Eingebaut sind Proactive, Concise, Explanatory und Learning. Eigene Stile sind Markdown-Dateien. Setze keep coding instructions auf true, damit die Regeln für Code erhalten bleiben. Ein Stil ändert nie den Berechtigungsmodus. Er wirkt nur auf die Hauptunterhaltung."
+        },
+        {
+          "number": 20,
+          "title": "MCP und Plugins",
+          "start": 437.4,
+          "interactive": false,
+          "note": "MCP bindet externe Dienste an, mit claude mcp add. Jeder Server füllt den Kontext, verbinde also nur, was du brauchst, und gib keine Zugangsdaten im Klartext an. Plugins bündeln Skills, Subagenten, Hooks und MCP-Server. Lies vor der Installation die Hook-Datei und die Skripte. Offizieller Marketplace heißt kuratiert, nicht automatisch risikofrei. Prüfe Herkunft, Lizenz und Datenabfluss, zuerst im Testordner."
+        },
+        {
+          "number": 21,
+          "title": "Teil 4: Arbeiten",
+          "start": 465.9,
+          "interactive": false,
+          "note": "Teil vier: Arbeiten. Agenten, Browser und Best Practices."
+        },
+        {
+          "number": 22,
+          "title": "Agenten und parallele Arbeit",
+          "start": 472.4,
+          "interactive": false,
+          "note": "Claude Code kann Arbeit verteilen. Subagenten und Worktrees sind stabil. Dynamic Workflows, etwa slash deep-research, laufen auf bezahlten Plänen. Agent View, Agent Teams und Channels sind Research Preview oder experimentell. Mit slash goal arbeitet Claude, bis eine Bedingung erfüllt ist. Beachte: Workflows erlauben bis zu sechzehn gleichzeitige Agenten und zählen gegen dein Abo-Limit. Lies das Skript, bevor du startest."
+        },
+        {
+          "number": 23,
+          "title": "Browser: vier Wege",
+          "start": 503.6,
+          "interactive": false,
+          "note": "Für den Browser gibt es vier Wege. Claude in Chrome nutzt dein echtes Chrome mit deinen Logins. Gib nur Seiten frei, die nötig sind, am besten in einem eigenen Profil. Chrome DevTools MCP misst Netzwerk und Leistung, schalte vorher die Statistik ab. Playwright gibt es als CLI und als MCP. Und agent-browser nutzt je Sitzung einen eigenen Browser. Webseiten können Anweisungen enthalten, darum nur Testdaten."
+        },
+        {
+          "number": 24,
+          "title": "Best Practices und typische Fehler",
+          "start": 535.3,
+          "interactive": false,
+          "note": "So gehst du vor. Beginne im Modus default oder plan. Checke vor großen Änderungen ein. Nenne Ziel, Umfang und Prüfung. Lies den Diff selbst und lass die Tests laufen. Vermeide dagegen bypass permissions auf dem Arbeitsrechner, breite Erlaubnisse wie npx Stern, Geheimnisse in den Einstellungen und ungeprüfte Skills oder Plugins."
+        },
+        {
+          "number": 25,
+          "title": "Startcheckliste",
+          "start": 559.8,
+          "interactive": false,
+          "note": "Zum Schluss die Checkliste. Prüfe die Version. Bleibe im Modus default. Setze Deny-Regeln für env-Dateien und git push. Lies fremde Hooks. Halte CLAUDE punkt md kurz. Verbinde nur nötige MCP-Server. Prüfe Plugins vorher. Und lies den Diff selbst. Veröffentliche oder sende nichts, was du nicht selbst gesehen hast. Viel Erfolg."
+        }
+      ],
+      "cheatSheet": {
+        "title": "Claude Code: sicher und wirksam",
+        "summary": "Du setzt Claude Code mit klaren Grenzen ein und weißt, welcher Baustein wofür gut ist.",
+        "sections": [
+          {
+            "title": "Verstehen",
+            "points": [
+              "Claude Code arbeitet in einer Schleife: Modell, Werkzeuge, Kontext, Grenzen",
+              "Das Kontextfenster ist das knappe Gut: mit /context nachsehen",
+              "Anweisungen sind Bitten, nur Regeln, Hooks und Sandbox erzwingen",
+              "Version prüfen: claude --version, bei Bedarf claude update"
+            ]
+          },
+          {
+            "title": "Absichern",
+            "points": [
+              "Modus default oder plan zum Start, nie bypassPermissions auf dem Arbeitsrechner",
+              "Reihenfolge der Regeln: deny, ask, allow, der erste Treffer zählt",
+              "Bash-Regeln vergleichen Text und sind keine Sicherheitsgrenze",
+              "Hooks laufen mit vollen Rechten: fremde Hooks vorher lesen"
+            ]
+          },
+          {
+            "title": "Erweitern",
+            "points": [
+              "CLAUDE.md kurz halten, unter 200 Zeilen, konkret schreiben",
+              "Auto-Memory regelmäßig lesen und Falsches löschen",
+              "Skill = Ordner mit SKILL.md, allowed-tools nur bewusst setzen",
+              "MCP und Plugins: Herkunft, Lizenz, Datenabfluss prüfen"
+            ]
+          },
+          {
+            "title": "Arbeiten",
+            "points": [
+              "Subagenten und Worktrees sind stabil, Workflows zählen gegen das Abo-Limit",
+              "Claude in Chrome nutzt deine echten Logins: eigenes Profil verwenden",
+              "Ziel, Umfang und Prüfung im Auftrag nennen",
+              "Diff selbst lesen, Tests selbst laufen lassen"
+            ]
+          },
+          {
+            "title": "Tools zum Ausprobieren",
+            "points": [
+              "DeepWiki (MCP): fremde öffentliche Repos verstehen, Antworten gegenprüfen",
+              "transitions.dev: Skill und fertige Übergänge für Webseiten, eigene Lizenz lesen",
+              "CLI-Anything (HKUDS, Apache-2.0): Kommandozeile für Open-Source-Programme erzeugen",
+              "Perplexity (MCP): Websuche mit Quellen, jeder Aufruf kostet Geld",
+              "evilcharts und beui (MIT): Diagramme und animierte Komponenten"
+            ]
+          },
+          {
+            "title": "Best Practices",
+            "points": [
+              "Das fertige Ergebnis beschreiben, nicht jeden Schritt",
+              "Erst recherchieren lassen, dann bauen",
+              "Nachfragen lassen: eine Frage nach der anderen, bis der Auftrag klar ist",
+              "Ein bis zwei echte Beispiele zeigen, wie gut aussieht",
+              "Fremde Skills und Plugins erst lesen, in einem Wegwerf-Ordner testen",
+              "Bei MCP nur die Werkzeuge freigeben, die die Aufgabe braucht"
+            ]
+          }
+        ]
+      },
+      "cards": [
+        {
+          "front": "Was ist die Grundschleife von Claude Code?",
+          "back": "Modell versteht, ruft Werkzeuge auf, liest das Ergebnis und plant den nächsten Schritt."
+        },
+        {
+          "front": "Warum ist der Kontext das knappe Gut?",
+          "back": "Alles Gewusste steht im Kontextfenster; ist es voll, geht Detail durch Zusammenfassen verloren."
+        },
+        {
+          "front": "Wodurch wird eine Regel wirklich erzwungen?",
+          "back": "Durch Berechtigungsregeln, Hooks und Sandbox, nicht durch CLAUDE.md oder Skills."
+        },
+        {
+          "front": "Welche Reihenfolge gilt bei Berechtigungsregeln?",
+          "back": "Erst deny, dann ask, dann allow. Der erste Treffer entscheidet."
+        },
+        {
+          "front": "Warum sind Bash-Regeln keine Sicherheitsgrenze?",
+          "back": "Sie vergleichen Text; andere Pfade, sh -c oder andere Optionen umgehen sie."
+        },
+        {
+          "front": "Wann nutzt man bypassPermissions?",
+          "back": "Nur in einem isolierten Container oder einer virtuellen Maschine."
+        },
+        {
+          "front": "Was bewirkt Exit-Code zwei in einem PreToolUse-Hook?",
+          "back": "Der Aufruf wird blockiert, und Claude sieht den Grund."
+        },
+        {
+          "front": "Welche Hook-Typen gibt es?",
+          "back": "command, http, mcp_tool, prompt und agent."
+        },
+        {
+          "front": "Warum sollte man fremde Hooks vorher lesen?",
+          "back": "Hooks laufen mit deinen vollen Rechten."
+        },
+        {
+          "front": "Wie lang sollte eine CLAUDE.md höchstens sein?",
+          "back": "Unter 200 Zeilen, konkret und ohne Widersprüche."
+        },
+        {
+          "front": "Was ist ein Skill?",
+          "back": "Ein Ordner mit SKILL.md: Name, Beschreibung und Anweisungen für einen wiederholbaren Ablauf."
+        },
+        {
+          "front": "Was macht der Befehl /context?",
+          "back": "Er zeigt, was das Kontextfenster füllt."
+        },
+        {
+          "front": "Was ist bei Workflows zu beachten?",
+          "back": "Sie zählen gegen das Abo-Limit; Skript lesen und klein beginnen."
+        },
+        {
+          "front": "Warum ist Claude in Chrome heikel?",
+          "back": "Er arbeitet mit deinen Logins; Webseiten können Anweisungen einschleusen."
+        },
+        {
+          "front": "Was prüfst du vor einem Plugin?",
+          "back": "Herkunft, Lizenz, Hooks, MCP-Konfiguration, Skripte und Datenabfluss."
+        }
+      ],
+      "exercises": [
+        {
+          "number": "1",
+          "title": "Übung 1: Version und Zustand prüfen",
+          "tag": "",
+          "goal": "",
+          "prompts": [
+            {
+              "label": "Aufgabe",
+              "text": "Führe claude --version und claude doctor aus und notiere die Version. Suche zu drei Funktionen aus dem Modul die Mindestversion."
+            },
+            {
+              "label": "So prüfst du dich",
+              "text": "Version notiert, drei Mindestversionen verglichen, Update-Entscheidung begründet."
+            }
+          ],
+          "noteKey": "m87u1",
+          "doneKey": "m87c1"
+        },
+        {
+          "number": "2",
+          "title": "Übung 2: Eine vorsichtige Regelliste bauen",
+          "tag": "",
+          "goal": "",
+          "prompts": [
+            {
+              "label": "Aufgabe",
+              "text": "Schreibe für ein Testprojekt drei deny-Regeln (.env, SSH-Ordner, git push) und eine ask-Regel. Prüfe mit /permissions, ob sie angezeigt werden."
+            },
+            {
+              "label": "So prüfst du dich",
+              "text": "Regeln erscheinen in /permissions. Ein Versuch, die .env zu lesen, wird abgelehnt."
+            }
+          ],
+          "noteKey": "m87u2",
+          "doneKey": "m87c2"
+        },
+        {
+          "number": "3",
+          "title": "Übung 3: Einen Hook gegen git push testen",
+          "tag": "",
+          "goal": "",
+          "prompts": [
+            {
+              "label": "Aufgabe",
+              "text": "Nutze das Skript aus der Folie. Teste git push und danach git -C . push. Was passiert?"
+            },
+            {
+              "label": "So prüfst du dich",
+              "text": "Beobachtung notiert: Textvergleich fängt die Umgehung nicht sicher. Ergänzende deny-Regel formuliert."
+            }
+          ],
+          "noteKey": "m87u3",
+          "doneKey": "m87c3"
+        },
+        {
+          "number": "4",
+          "title": "Übung 4: Einen kleinen Skill schreiben",
+          "tag": "",
+          "goal": "",
+          "prompts": [
+            {
+              "label": "Aufgabe",
+              "text": "Lege einen Skill seiten-check mit Beschreibung und drei Schritten an. Rufe ihn direkt mit /seiten-check auf."
+            },
+            {
+              "label": "So prüfst du dich",
+              "text": "Skill erscheint in /skills und läuft. Beschreibung nennt, wann er passt."
+            }
+          ],
+          "noteKey": "m87u4",
+          "doneKey": "m87c4"
+        },
+        {
+          "number": "5",
+          "title": "Übung 5: CLAUDE.md prüfen und kürzen",
+          "tag": "",
+          "goal": "",
+          "prompts": [
+            {
+              "label": "Aufgabe",
+              "text": "Lass /init eine CLAUDE.md erzeugen und kürze sie auf höchstens 40 Zeilen. Entferne alles, was Claude ohnehin weiß."
+            },
+            {
+              "label": "So prüfst du dich",
+              "text": "Datei kurz, konkret, ohne Widersprüche. Befehle für Build und Test stehen drin."
+            }
+          ],
+          "noteKey": "m87u5",
+          "doneKey": "m87c5"
+        }
+      ]
+    }
+  ]
+}
