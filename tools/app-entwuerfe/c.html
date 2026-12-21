@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex"><title>App-Entwurf C: Studio</title><style>:root{--bg:#0b0912;--fl:#17131f;--fl2:#221c2e;--tx:#fbf8ff;--mu:#a79fb8;--ak:#ff7a45;--ak2:#c86bff;--rand:#2c2539;--r:26px}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%}
+body{font:16px/1.45 system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;background:#05070a;color:var(--tx);display:flex;align-items:center;justify-content:center}
+.geraet{width:390px;height:min(844px,96vh);background:var(--bg);border-radius:44px;border:10px solid #1c1f26;box-shadow:0 30px 80px #000a;overflow:hidden;position:relative;display:flex;flex-direction:column}
+@media(max-width:520px){body{display:block}.geraet{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}}
+main{flex:1;overflow-y:auto;padding:18px 18px 110px;scrollbar-width:none}
+section{display:none}section.an{display:block;animation:rein .25s ease}
+@keyframes rein{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){section.an{animation:none}}
+header{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+h1{font-size:27px;letter-spacing:-.02em;line-height:1.15}
+h2{font-size:17px;margin:24px 0 12px}
+small,.mu{color:var(--mu);font-size:13px}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
+button:focus-visible,input:focus-visible{outline:2px solid var(--ak);outline-offset:2px}
+.av{width:42px;height:42px;border-radius:50%;background:linear-gradient(135deg,var(--ak),var(--ak2));display:grid;place-items:center;font-weight:700;color:#fff}
+.karte{display:block;width:100%;background:var(--fl);border:1px solid var(--rand);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.zeile{display:flex;gap:14px;align-items:center}
+.ico{width:46px;height:46px;border-radius:14px;background:var(--fl2);display:grid;place-items:center;font-size:21px;flex:none}
+.zeile b{display:block}.zeile .rest{flex:1;min-width:0}
+.balken{height:6px;border-radius:6px;background:var(--fl2);overflow:hidden;margin-top:10px}
+.balken i{display:block;height:100%;background:linear-gradient(90deg,var(--ak),var(--ak2))}
+.knopf{display:block;width:100%;text-align:center;background:var(--ak);color:#fff;border-radius:999px;padding:14px;font-weight:600;margin-top:14px}
+.bild{position:relative;aspect-ratio:16/9;border-radius:var(--r);overflow:hidden;background:#000}
+.bild img{width:100%;height:100%;object-fit:cover}
+.play{position:absolute;inset:0;margin:auto;width:58px;height:58px;border-radius:50%;background:#fffd;color:#111;display:grid;place-items:center;font-size:22px}
+.chips{display:flex;gap:8px;overflow-x:auto;margin:14px 0;scrollbar-width:none}
+.chips button{flex:none;padding:8px 14px;border-radius:999px;background:var(--fl2);font-size:14px}
+.chips button.an{background:var(--ak);color:#fff}
+.tab{display:none}.tab.an{display:block}
+input{width:100%;font:inherit;color:var(--tx);background:var(--fl);border:1px solid var(--rand);border-radius:999px;padding:13px 18px}
+.gitter{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.gitter .karte{margin:0;min-height:118px}.gitter .ico{margin-bottom:10px}
+.lern{min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:18px;font-weight:600}
+nav{position:absolute;left:0;right:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:var(--fl);border-top:1px solid var(--rand);padding:8px 6px calc(12px + env(safe-area-inset-bottom))}
+nav button{display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;color:var(--mu);padding:4px}
+nav button span{font-size:20px}nav button.an{color:var(--ak);font-weight:700}
+.zur{font-size:14px;color:var(--mu);margin-bottom:12px}
+.hinweis{position:absolute;left:18px;right:18px;bottom:96px;background:var(--tx);color:var(--bg);border-radius:14px;padding:12px;text-align:center;font-size:14px;opacity:0;pointer-events:none;transition:opacity .2s}
+.hinweis.an{opacity:1}
+/* A: große Fortsetzen-Karte */
+.held{background:linear-gradient(150deg,#1b2a55,#10332f);border:1px solid var(--rand);border-radius:28px;padding:18px}
+.held .bild{margin:12px 0}.held,.held small{color:#eef2ff}
+/* B: Lernweg */
+.pfad{display:flex;flex-direction:column;align-items:center;gap:6px;margin-top:10px}
+.station{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;font-size:30px;text-align:center;background:var(--fl2);border-bottom:7px solid var(--rand)}
+.station.fertig{background:var(--ak2);color:#fff;border-color:#0d7a4d}
+.station.jetzt{background:var(--ak);color:#fff;border-color:#3d24b8;box-shadow:0 0 0 8px #5b3df522}
+.st{display:flex;flex-direction:column;align-items:center;text-align:center;margin-bottom:12px}.st b{margin-top:8px;font-size:14px}
+.st:nth-child(2){transform:translateX(-70px)}.st:nth-child(3){transform:translateX(60px)}.st:nth-child(4){transform:translateX(-30px)}
+/* C: Kacheln zum Wischen, schwebende Leiste */
+.wisch{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -18px;padding:0 18px 6px;scrollbar-width:none}
+.poster{flex:0 0 78%;scroll-snap-align:center;height:330px;border-radius:30px;padding:20px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;font-size:14px}
+.poster b{font-size:26px;line-height:1.1;margin:6px 0}
+.t1{background:linear-gradient(160deg,#ff7a45,#7a1f4d)}.t2{background:linear-gradient(160deg,#c86bff,#1f1b6b)}.t3{background:linear-gradient(160deg,#22c6a8,#0b3550)}
+.c nav{left:18px;right:18px;bottom:16px;border:1px solid var(--rand);border-radius:999px;background:#17131fee;backdrop-filter:blur(12px);padding:8px}
+.b h1{font-weight:800}
+.zaehler{display:flex;gap:8px}.zaehler span{background:var(--fl);border:1px solid var(--rand);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:700}
+</style></head><body><div class="geraet c"><main><section id="start" class="an"><header><div><small>KI-Kurs</small><h1>Was lernst du heute?</h1></div><div class="av">K</div></header><div class="wisch"><button class="poster t1" data-go="modul">Lernpfad · 5 Module<b>Start mit KI</b>Grundlagen, Aufträge, Sicherheit</button><button class="poster t2" data-go="modul">Lernpfad · 6 Module<b>Entwickeln mit Agenten</b>Claude Code, APIs, Tests</button><button class="poster t3" data-go="modul">Lernpfad · 5 Module<b>KI im Büro</b>Excel, Protokolle, Belege</button></div><h2>Zuletzt angesehen</h2><button class="karte" data-go="modul"><div class="zeile"><div class="ico">📊</div><div class="rest"><b>Excel und Daten</b><small>Modul 4 · noch 12 Min.</small><div class="balken"><i style="width:35%"></i></div></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">🤖</div><div class="rest"><b>Claude Code im Deep-Dive</b><small>Modul 87</small><div class="balken"><i style="width:0%"></i></div></div><span class="mu">›</span></div></button></section><section id="modul"><button class="zur" data-go="start">‹ Zurück</button><div class="bild"><img src="../../thumbs/04/001.jpg" alt="Titelfolie"><button class="play" data-bald aria-label="Abspielen">▶</button></div><h1 style="margin-top:16px">Excel und Daten</h1><small>Modul 4 · Lernpfad Start</small><div class="chips"><button class="an" data-tab="kap">Kapitel</button><button data-tab="spick">Spickzettel</button><button data-tab="ueb">Übung</button><button data-tab="karte">Karten</button></div><div class="tab an" id="kap"><button class="karte" data-go="modul"><div class="zeile"><div class="ico">1</div><div class="rest"><b>Datei vorbereiten</b><small>Beispielkapitel</small><div class="balken"><i style="width:100%"></i></div></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">2</div><div class="rest"><b>Fragen an die Tabelle</b><small>Beispielkapitel</small><div class="balken"><i style="width:40%"></i></div></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">3</div><div class="rest"><b>Ergebnis prüfen</b><small>Beispielkapitel</small><div class="balken"><i style="width:0%"></i></div></div><span class="mu">›</span></div></button></div><div class="tab" id="spick"><div class="karte"><b>Merksätze</b><p class="mu">Erst Kopie, dann Frage.<br>Summen selbst nachrechnen.<br>Keine echten Kundendaten.</p></div></div><div class="tab" id="ueb"><div class="karte"><b>Übung 1</b><p class="mu">Lade eine erfundene Umsatzliste und frage nach den drei stärksten Monaten.</p><button class="knopf" data-bald>Als erledigt markieren</button></div></div><div class="tab" id="karte"><button class="karte lern" data-dreh data-a="Was prüfst du zuerst?" data-b="Stimmen Spalten, Einheiten und Summen?">Was prüfst du zuerst?</button><small>Antippen zum Umdrehen</small></div></section><section id="suche"><h1>Suchen</h1><p style="margin:16px 0"><input type="search" placeholder="Modul, Thema, Befehl …" aria-label="Suche" id="q"></p><div id="treffer"><button class="karte" data-go="modul"><div class="zeile"><div class="ico">💬</div><div class="rest"><b>Gute Aufträge</b><small>Modul 2</small></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">📊</div><div class="rest"><b>Excel und Daten</b><small>Modul 4</small></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">🧠</div><div class="rest"><b>Skills und Agenten</b><small>Modul 7</small></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">🤖</div><div class="rest"><b>Claude Code im Deep-Dive</b><small>Modul 87</small></div><span class="mu">›</span></div></button><button class="karte" data-go="modul"><div class="zeile"><div class="ico">🛡️</div><div class="rest"><b>KI-Pannen und KI-Betrug</b><small>Modul 90</small></div><span class="mu">›</span></div></button></div></section><section id="tools"><h1>Tools</h1><small>Eine kleine Auswahl, die beim Lernen hilft</small><div class="gitter" style="margin-top:18px"><button class="karte" data-bald><div class="ico">🃏</div><b>Karteikarten</b><br><small>Wiederholen</small></button><button class="karte" data-bald><div class="ico">🗺️</div><b>Mind Map</b><br><small>Überblick</small></button><button class="karte" data-bald><div class="ico">📋</div><b>Spickzettel</b><br><small>Merkblätter</small></button><button class="karte" data-bald><div class="ico">✨</div><b>Prompts</b><br><small>Die besten 20</small></button><button class="karte" data-bald><div class="ico">✅</div><b>Selbsttest</b><br><small>Wo stehst du?</small></button></div></section><section id="profil"><h1>Profil</h1><div class="karte" style="margin-top:18px"><div class="zeile"><div class="av">K</div><div class="rest"><b>Kursteilnehmer</b><small>Demo-Ansicht</small></div></div></div><div class="gitter"><div class="karte"><h1>3</h1><small>Module begonnen</small></div><div class="karte"><h1>2 h</h1><small>Lernzeit</small></div></div><h2>Einstellungen</h2><button class="karte" data-go="profil"><div class="zeile"><div class="ico">🔔</div><div class="rest"><b>Lern-Erinnerung</b><small>Täglich 18:00</small></div><span class="mu">›</span></div></button><button class="karte" data-go="profil"><div class="zeile"><div class="ico">⬇️</div><div class="rest"><b>Offline verfügbar</b><small>Texte und Karten</small></div><span class="mu">›</span></div></button><button class="karte" data-go="profil"><div class="zeile"><div class="ico">📄</div><div class="rest"><b>Impressum und Datenschutz</b><small>Platzhalter</small></div><span class="mu">›</span></div></button></section></main><div class="hinweis" role="status">Entwurf: noch nicht verdrahtet</div><nav><button data-go="start" class=an><span>🏠</span>Lernen</button><button data-go="suche"><span>🔍</span>Suchen</button><button data-go="tools"><span>🧰</span>Tools</button><button data-go="profil"><span>👤</span>Profil</button></nav></div><script>
+const zeige=id=>{document.querySelectorAll('section').forEach(s=>s.classList.toggle('an',s.id===id));
+ document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('an',b.dataset.go===(id==='modul'?'start':id)));document.querySelector('main').scrollTop=0};
+let zeit;const bald=()=>{const h=document.querySelector('.hinweis');h.classList.add('an');clearTimeout(zeit);zeit=setTimeout(()=>h.classList.remove('an'),1600)};
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+ if(t.dataset.go)zeige(t.dataset.go);
+ else if(t.dataset.tab){t.parentNode.querySelectorAll('button').forEach(b=>b.classList.toggle('an',b===t));document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('an',x.id===t.dataset.tab))}
+ else if('dreh' in t.dataset)t.textContent=t.textContent===t.dataset.a?t.dataset.b:t.dataset.a;
+ else if('bald' in t.dataset)bald()});
+document.getElementById('q').addEventListener('input',e=>{const q=e.target.value.toLowerCase();document.querySelectorAll('#treffer .karte').forEach(k=>k.hidden=!k.textContent.toLowerCase().includes(q))});
+</script></body></html>
