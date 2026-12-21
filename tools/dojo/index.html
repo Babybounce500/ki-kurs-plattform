@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#f6f1e7">
+<title>KI-Dojo: Daten schützen – KI-Kurs</title>
+<style>
+:root{--bg:#f6f1e7;--card:#fffdf8;--ink:#1b1a17;--mut:#5f5a50;--line:#ddd4c2;--ac:#9c2f1f;--ok:#1f6b41;--okbg:#e3f1e6;--no:#a4281c;--nobg:#f9e3df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;min-height:100dvh}
+main{max-width:520px;margin:0 auto;padding:14px 16px 48px}
+header{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:10px;margin-bottom:18px}
+header b{font-size:17px;letter-spacing:.02em}header b i{color:var(--ac);font-style:normal}
+header a{color:var(--mut);text-decoration:none;font-size:14px;padding:10px 0;min-width:44px}
+h1{font:700 27px/1.15 Georgia,serif;margin-bottom:8px}
+h2{font-size:13px;text-transform:uppercase;letter-spacing:.09em;color:var(--mut);margin:22px 0 8px}
+p{margin-bottom:12px}.mut{color:var(--mut);font-size:14px}
+button{font:inherit;color:inherit;cursor:pointer}
+.haupt{display:block;width:100%;background:var(--ink);color:#fff;border:0;border-radius:12px;padding:15px;font-weight:700;margin-top:14px}
+.neben{display:block;width:100%;background:none;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px;color:var(--mut);font-size:14px}
+.stufen{list-style:none}
+.stufen li{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:8px}
+.stufen li.jetzt{border:2px solid var(--ink)}.stufen li.zu{opacity:.55}
+.stempel{width:40px;height:40px;flex:0 0 40px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:800}
+.fertig .stempel{border-color:var(--ac);color:var(--ac);transform:rotate(-12deg)}
+.stufen b{display:block}.stufen span{font-size:13.5px;color:var(--mut)}
+.kopf{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);margin-bottom:8px;font-variant-numeric:tabular-nums}
+.punkte{display:flex;gap:4px;margin-bottom:14px}.punkte i{flex:1;height:6px;border-radius:3px;background:var(--line)}
+.punkte i.g{background:var(--ok)}.punkte i.f{background:var(--no)}
+details{background:#efe8d8;border-radius:10px;padding:10px 12px;margin-bottom:14px;font-size:14px}summary{cursor:pointer;font-weight:700}
+details p{margin:8px 0 0}
+.fall{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 16px;font:600 19px/1.4 Georgia,serif;margin-bottom:14px}
+.fall small{display:block;font:13px system-ui,sans-serif;color:var(--mut);margin-top:10px}
+.wahl{display:block;width:100%;min-height:52px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px}
+.wahl b{margin-right:8px}
+.wahl.richtig{border-color:var(--ok);background:var(--okbg)}.wahl.falsch{border-color:var(--no);background:var(--nobg)}
+.wahl:disabled{cursor:default;color:var(--ink)}
+.rueck{border-radius:12px;padding:12px 14px;margin-top:6px}.rueck.gut{background:var(--okbg)}.rueck.schlecht{background:var(--nobg)}
+.rueck b{display:block}
+.zahlen{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0}
+.zahlen div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px 6px;text-align:center}
+.zahlen strong{display:block;font-size:24px}.zahlen span{font-size:12px;color:var(--mut)}
+.urteil{border-left:6px solid var(--ok);background:var(--card);border-radius:8px;padding:12px 14px}.urteil.nein{border-color:var(--no)}
+ul.liste{list-style:none}ul.liste li{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:14px}
+textarea{width:100%;min-height:150px;margin-top:10px;font:13px/1.4 monospace;border:1px solid var(--line);border-radius:10px;padding:10px;background:var(--card)}
+button:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+  <header><a href="../index.html">← Tools</a><b>KI<i>·</i>Dojo</b><a href="#" id="zurstart">Übersicht</a></header>
+  <div id="buehne" aria-live="polite"></div>
+</main>
+<script src="aufgaben.js"></script>
+<script>
+'use strict';
+const B=document.getElementById('buehne'),$=s=>B.querySelector(s),alle=s=>[...B.querySelectorAll(s)];
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const misch=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const SCHLUESSEL='ki-dojo-schutz-v1';
+const NEU=()=>({vortest:null,stufe:0,fehlserie:0,blaetter:[],gesehen:[],abschluss:null});
+let S=NEU(),uhr=null;
+try{S=Object.assign(NEU(),JSON.parse(localStorage.getItem(SCHLUESSEL)||'{}'))}catch(e){}
+const sichern=()=>{try{localStorage.setItem(SCHLUESSEL,JSON.stringify(S))}catch(e){}};
+const zeit=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const zeige=h=>{B.innerHTML=h;window.scrollTo(0,0)};
+const stoppUhr=()=>{clearInterval(uhr);uhr=null};
+const fertig=i=>S.stufe>i;
+
+/* kritisch = Schutz wäre verletzt worden */
+function istKritisch(f,gewaehlt){
+  if(gewaehlt===f.l)return false;
+  if(f.art==='massnahme')return !!f.k;
+  // Rot als verwendbar eingestuft, oder Ungeklärtes einfach freigegeben
+  return (f.l===2&&gewaehlt<2)||(f.l===3&&gewaehlt===0);
+}
+function optionen(f){
+  if(f.art==='ampel')return OPT.ampel.map((t,i)=>({t,i}));
+  if(f.art==='senden')return OPT.senden.map((t,i)=>({t,i}));
+  return misch(f.o.map((t,i)=>({t,i})));
+}
+const loesungsText=f=>f.art==='ampel'?OPT.ampel[f.l]:f.art==='senden'?OPT.senden[f.l]:f.o[f.l];
+
+/* ---------- Übersicht ---------- */
+function start(){
+  stoppUhr();
+  const zeilen=STUFEN.map((s,i)=>`<li class="${fertig(i)?'fertig':S.vortest&&S.stufe===i?'jetzt':'zu'}"><div class="stempel">${fertig(i)?'済':s.k}</div><div><b>${s.name}</b><span>${s.text}</span></div></li>`).join('');
+  let knopf,hinweis;
+  if(!S.vortest){knopf='Einstufung starten';hinweis='Zuerst 8 Fälle ohne Rückmeldung. So siehst du am Ende, was sich verändert hat.'}
+  else if(S.stufe<STUFEN.length){knopf='Tagesblatt Stufe '+STUFEN[S.stufe].k+' starten';hinweis='10 Fälle, etwa 5 Minuten. Fehler kommen wieder, bis sie sitzen.'}
+  else if(!S.abschluss){knopf='Abschlussfälle starten';hinweis='8 neue Fälle ohne Muster und ohne Rückmeldung.'}
+  else{knopf='Ergebnis ansehen';hinweis='Du hast die Spur abgeschlossen.'}
+  zeige(`<h1>Daten schützen</h1><p class="mut">Was darf in die KI? Täglich ein kurzes Blatt, bis die Entscheidung sitzt.</p>
+    <ul class="stufen">${zeilen}</ul><p class="mut">${hinweis}</p><button class="haupt">${knopf}</button>
+    ${S.vortest?'<button class="neben" id="stand">Mein Stand für die Begleitung</button><button class="neben" id="neu">Von vorn beginnen</button>':''}
+    <p class="mut" style="margin-top:18px">Prototyp. Übungsregeln aus dem KI-Kurs, keine Rechtsberatung. Verbindlich sind die Regeln deines Betriebs. Dein Stand bleibt auf diesem Gerät.</p>`);
+  $('.haupt').onclick=()=>!S.vortest?test('vortest'):S.stufe<STUFEN.length?blatt():!S.abschluss?test('abschluss'):ergebnis();
+  if($('#stand'))$('#stand').onclick=stand;
+  if($('#neu'))$('#neu').onclick=()=>{if(confirm('Deinen gesamten Stand auf diesem Gerät löschen?')){S=NEU();sichern();start()}};
+}
+
+/* ---------- ein Fall ---------- */
+function fallSeite(kopfzeile,punkte,f,muster){
+  const o=optionen(f);
+  zeige(`<div class="kopf"><span>${kopfzeile}</span><span id="zeit">0:00</span></div><div class="punkte">${punkte}</div>${muster||''}
+    <div class="fall">${esc(f.t)}<small>${esc(f.f)}</small></div>
+    ${o.map((x,n)=>`<button class="wahl" data-i="${x.i}">${f.art==='ampel'?['🟢','🟡','🔴','⏸️'][x.i]+' ':''}${esc(x.t)}</button>`).join('')}<div id="nach"></div>`);
+}
+function uhrStarten(t0){stoppUhr();const tick=()=>{const z=$('#zeit');if(z)z.textContent=zeit(Math.round((Date.now()-t0)/1000))};tick();uhr=setInterval(tick,1000)}
+
+/* ---------- Vortest und Abschluss: keine Rückmeldung ---------- */
+function test(art){
+  const faelle=art==='vortest'?VORTEST:ABSCHLUSS,t0=Date.now(),antworten=[];let i=0;
+  (function weiter(){
+    if(i>=faelle.length){
+      stoppUhr();
+      S[art]={richtig:antworten.filter(a=>a.gut).length,von:faelle.length,kritisch:antworten.filter(a=>a.kritisch).length,sek:Math.round((Date.now()-t0)/1000),falsch:antworten.filter(a=>!a.gut).map(a=>a.id)};
+      sichern();return art==='vortest'?vortestEnde():ergebnis();
+    }
+    const f=faelle[i];
+    fallSeite((art==='vortest'?'Einstufung':'Abschluss')+' · Fall '+(i+1)+' von '+faelle.length,faelle.map((_,n)=>`<i class="${n<i?'g':''}" style="${n<i?'background:var(--ink)':''}"></i>`).join(''),f);
+    uhrStarten(t0);
+    let beantwortet=false;
+    alle('.wahl').forEach(b=>b.onclick=()=>{if(beantwortet)return;beantwortet=true;const g=+b.dataset.i;antworten.push({id:f.id,gut:g===f.l,kritisch:istKritisch(f,g)});i++;weiter()});
+  })();
+}
+function vortestEnde(){
+  const v=S.vortest;
+  zeige(`<h1>Einstufung fertig</h1><div class="zahlen"><div><strong>${v.richtig}/${v.von}</strong><span>richtig</span></div><div><strong>${v.kritisch}</strong><span>kritisch</span></div><div><strong>${zeit(v.sek)}</strong><span>Zeit</span></div></div>
+    <p>Die Lösungen siehst du erst am Ende, damit der Vergleich ehrlich bleibt. Jetzt beginnt Stufe A.</p><button class="haupt">Zum ersten Blatt</button>`);
+  $('.haupt').onclick=blatt;
+}
+
+/* ---------- Tagesblatt ---------- */
+function ziehen(stufe){
+  const pool=POOL[stufe],neu=misch(pool.filter(f=>!S.gesehen.includes(f.id))),alt=misch(pool.filter(f=>S.gesehen.includes(f.id)));
+  return misch(neu.concat(alt).slice(0,10));
+}
+function blatt(){
+  const stufe=S.stufe,s=STUFEN[stufe],faelle=ziehen(stufe),reihe=faelle.slice(),status=Object.fromEntries(faelle.map(f=>[f.id,''])),t0=Date.now();
+  let fehler=0,kritisch=0;const erst=new Set();
+  (function weiter(){
+    if(!reihe.length)return blattEnde(stufe,{fehler,kritisch,sek:Math.round((Date.now()-t0)/1000),ids:faelle.map(f=>f.id)});
+    const f=reihe[0],offen=faelle.filter(x=>status[x.id]!=='g').length;
+    fallSeite('Stufe '+s.k+' · noch '+offen,faelle.map(x=>`<i class="${status[x.id]}"></i>`).join(''),f,
+      `<details ${S.blaetter.length===0&&erst.size===0?'open':''}><summary>Gelöstes Muster</summary><p>${s.muster}</p></details>`);
+    uhrStarten(t0);
+    let beantwortet=false;
+    alle('.wahl').forEach(b=>b.onclick=()=>{
+      if(beantwortet)return;beantwortet=true;
+      const g=+b.dataset.i,gut=g===f.l,krit=istKritisch(f,g);
+      if(!erst.has(f.id)){erst.add(f.id);if(!gut){fehler++;if(krit)kritisch++}}
+      status[f.id]=gut?'g':'f';reihe.shift();if(!gut)reihe.push(f);
+      alle('.wahl').forEach(x=>{x.disabled=true;if(+x.dataset.i===f.l)x.classList.add('richtig')});if(!gut)b.classList.add('falsch');
+      $('#nach').innerHTML=`<div class="rueck ${gut?'gut':'schlecht'}"><b>${gut?'Richtig.':krit?'Kritischer Fehler. Hier wäre der Schutz verletzt.':'Noch nicht.'}</b>${esc(f.w)} <span class="mut">(${f.m})</span></div><button class="haupt">${reihe.length?'Weiter':'Blatt auswerten'}</button>`;
+      const w=$('#nach .haupt');w.onclick=weiter;w.scrollIntoView({block:'nearest'});
+    });
+  })();
+}
+function blattEnde(stufe,r){
+  stoppUhr();
+  const s=STUFEN[stufe],bestanden=r.kritisch===0&&r.fehler<=1;let text;
+  S.gesehen=r.ids;   // beim nächsten Blatt zuerst die noch nicht gezeigten Fälle
+  if(bestanden){S.stufe=stufe+1;S.fehlserie=0;S.gesehen=[];text=S.stufe<STUFEN.length?'Stufe '+s.k+' bestanden. Morgen geht es mit Stufe '+STUFEN[S.stufe].k+' weiter.':'Alle Stufen bestanden. Es folgen die Abschlussfälle.'}
+  else{
+    S.fehlserie++;
+    const grund=r.kritisch?'Ein kritischer Fehler sperrt den Aufstieg.':'Zum Aufstieg reicht höchstens ein Fehler im ersten Durchgang.';
+    if(S.fehlserie>=2&&stufe>0){S.stufe=stufe-1;S.fehlserie=0;text=grund+' Zweimal nicht geschafft: Eine Stufe zurück festigt die Grundlage.'}
+    else text=grund+' Das nächste Blatt bringt Stufe '+s.k+' mit neuen Fällen.';
+  }
+  S.blaetter.push({stufe:s.k,fehler:r.fehler,kritisch:r.kritisch,sek:r.sek,bestanden});sichern();
+  zeige(`<h1>${bestanden?'Bestanden':'Noch eine Runde'}</h1><div class="zahlen"><div><strong>${10-r.fehler}/10</strong><span>beim ersten Mal</span></div><div><strong>${r.kritisch}</strong><span>kritisch</span></div><div><strong>${zeit(r.sek)}</strong><span>Zeit, zählt nicht</span></div></div>
+    <div class="urteil ${bestanden?'':'nein'}">${text}</div><button class="haupt">${S.stufe>=STUFEN.length?'Zu den Abschlussfällen':'Zur Übersicht'}</button>`);
+  $('.haupt').onclick=()=>S.stufe>=STUFEN.length&&!S.abschluss?test('abschluss'):start();
+}
+
+/* ---------- Ergebnis und Stand ---------- */
+function ergebnis(){
+  stoppUhr();const v=S.vortest,a=S.abschluss;
+  const fehler=VORTEST.filter(f=>v.falsch.includes(f.id)).concat(ABSCHLUSS.filter(f=>a.falsch.includes(f.id)));
+  zeige(`<h1>Vorher und nachher</h1>
+    <h2>Einstufung</h2><div class="zahlen"><div><strong>${v.richtig}/${v.von}</strong><span>richtig</span></div><div><strong>${v.kritisch}</strong><span>kritisch</span></div><div><strong>${zeit(v.sek)}</strong><span>Zeit</span></div></div>
+    <h2>Abschluss, neue Fälle</h2><div class="zahlen"><div><strong>${a.richtig}/${a.von}</strong><span>richtig</span></div><div><strong>${a.kritisch}</strong><span>kritisch</span></div><div><strong>${zeit(a.sek)}</strong><span>Zeit</span></div></div>
+    <div class="urteil ${a.kritisch?'nein':''}">${a.kritisch?'Es gibt noch kritische Fehlentscheidungen. Sieh sie dir unten an und sprich sie in der Begleitung durch.':'Keine kritische Fehlentscheidung in den neuen Fällen.'}</div>
+    <p class="mut" style="margin-top:10px">8 Fälle sind eine kleine Stichprobe. Sie zeigen eine Richtung, kein Zertifikat.</p>
+    ${fehler.length?'<h2>Zum Nacharbeiten</h2><ul class="liste">'+fehler.map(f=>`<li><b>${esc(f.t)}</b><br>Richtig: ${esc(loesungsText(f))}. ${esc(f.w)} (${f.m})</li>`).join('')+'</ul>':''}
+    <button class="haupt" id="st">Mein Stand für die Begleitung</button><button class="neben" id="ue">Zur Übersicht</button>`);
+  $('#st').onclick=stand;$('#ue').onclick=start;
+}
+function stand(){
+  stoppUhr();
+  const t=t=>t?`${t.richtig}/${t.von} richtig, ${t.kritisch} kritisch, ${zeit(t.sek)}`:'noch offen';
+  const text=['KI-Dojo, Spur Daten schützen','Einstufung: '+t(S.vortest),...S.blaetter.map((x,i)=>`Blatt ${i+1}: Stufe ${x.stufe}, ${10-x.fehler}/10, ${x.kritisch} kritisch, ${zeit(x.sek)}, ${x.bestanden?'bestanden':'wiederholen'}`),'Abschluss: '+t(S.abschluss)].join('\n');
+  zeige(`<h1>Mein Stand</h1><p class="mut">Nichts wird automatisch verschickt. Kopiere den Text, wenn du ihn weitergeben willst.</p><textarea readonly>${esc(text)}</textarea><button class="haupt">Kopieren</button><button class="neben">Zur Übersicht</button>`);
+  $('.haupt').onclick=()=>{const a=$('textarea');a.select();(navigator.clipboard?navigator.clipboard.writeText(a.value):Promise.reject()).catch(()=>document.execCommand('copy')).then(()=>$('.haupt').textContent='Kopiert')};
+  $('.neben').onclick=start;
+}
+document.getElementById('zurstart').onclick=e=>{e.preventDefault();start()};
+start();
+</script>
+</body>
+</html>
