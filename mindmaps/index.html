@@ -228,7 +228,7 @@ footer a{color:var(--ac)}
       <div class="face"><span class="lab">Frage</span><div class="t" id="fq"></div><span class="hint">Tippen zum Umdrehen</span></div>
       <div class="face b"><span class="lab">Antwort</span><div class="t" id="fa"></div></div>
     </div></div>
-    <div class="crow"><button class="vbtn" id="cprev" aria-label="Vorherige Karte">‹ Zurück</button><span class="cnt" id="ccnt"></span><button class="vbtn" id="cnext" aria-label="Nächste Karte">Weiter ›</button><button class="vbtn hidem" id="cshuf" aria-pressed="false">⇄ Mischen</button></div>
+    <div class="crow"><button class="vbtn" id="cprev" aria-label="Vorherige Karte">‹ Zurück</button><span class="cnt" id="ccnt"></span><button class="vbtn" id="cnext" aria-label="Nächste Karte">Weiter ›</button><button class="vbtn" id="kton" aria-pressed="false">▶ Mit Ton</button><button class="vbtn hidem" id="cshuf" aria-pressed="false">⇄ Mischen</button></div>
   </div>
   <div id="castle">
     <div id="cscene"><svg id="csvg" viewBox="0 0 1000 330" preserveAspectRatio="xMidYMid meet" aria-hidden="true"></svg></div>
@@ -252,11 +252,11 @@ $('cmm').onclick=()=>openView(cur,'mm');$('ckk').onclick=()=>openView(cur,'kk');
 const MN={mm:'mindmap',kk:'karten',cs:'schloss'};
 function setHash(){const m=M[cur];history.replaceState(null,'','#modul-'+m.nn+'/'+MN[mode])}
 function openView(i,md){cur=i;mode=md;closeChoose();$('view').classList.add('open');document.body.classList.add('lock');cidx=0;shuf=false;$('cshuf').setAttribute('aria-pressed','false');build();setHash()}
-function closeView(){stopTour();$('view').classList.remove('open');document.body.classList.remove('lock');history.replaceState(null,'',location.pathname);if(lastFocus)lastFocus.focus()}
+function closeView(){stopKarten();stopTour();$('view').classList.remove('open');document.body.classList.remove('lock');history.replaceState(null,'',location.pathname);if(lastFocus)lastFocus.focus()}
 $('vclose').onclick=closeView;
 function build(){
   const m=M[cur];$('vtitle').textContent=m.lab+': '+m.title;$('vvid').href='../index.html#m'+m.num;$('mcnt').textContent=(cur+1)+' / '+M.length;
-  stopTour();$('tmm').classList.toggle('on',mode==='mm');$('tkk').classList.toggle('on',mode==='kk');$('tcs').classList.toggle('on',mode==='cs');
+  stopKarten();stopTour();$('tmm').classList.toggle('on',mode==='mm');$('tkk').classList.toggle('on',mode==='kk');$('tcs').classList.toggle('on',mode==='cs');
   $('tmm').setAttribute('aria-selected',mode==='mm');$('tkk').setAttribute('aria-selected',mode==='kk');
   $('stage').style.display=mode==='mm'?'block':'none';$('cards').style.display=mode==='kk'?'flex':'none';$('castle').style.display=mode==='cs'?'flex':'none';
   if(mode==='mm'){const im=$('mm');$('mmload').classList.remove('off');im.style.visibility='hidden';im.onload=()=>{nw=im.naturalWidth||1920;nh=im.naturalHeight||1080;fit();im.style.visibility='';$('mmload').classList.add('off')};im.onerror=()=>{$('mmload').textContent='Mind Map konnte nicht geladen werden.'};im.alt='Mind Map '+m.lab+': '+m.title;im.src=m.svg;if(im.complete&&im.naturalWidth){nw=im.naturalWidth;nh=im.naturalHeight;fit();im.style.visibility='';$('mmload').classList.add('off')}}
@@ -278,6 +278,15 @@ function cnext(){if(cidx<order.length-1){cidx++;showCard()}else gotoModule(1)}
 function cprev(){if(cidx>0){cidx--;showCard()}else{gotoModule(-1);cidx=order.length-1;showCard()}}
 $('cnext').onclick=cnext;$('cprev').onclick=()=>{if(cidx>0){cidx--;showCard()}};
 $('cshuf').onclick=()=>{shuf=!shuf;$('cshuf').setAttribute('aria-pressed',shuf);$('cshuf').style.borderColor=shuf?'var(--ac)':'';cidx=0;build()};
+/* Karten vorlesen: Frage, Denkpause, umdrehen, Antwort, naechste Karte */
+let kl=false,kt=null;
+function stopKarten(){if(!kl)return;kl=false;clearTimeout(kt);Vorlesen.stopp();$('kton').textContent='▶ Mit Ton';$('kton').setAttribute('aria-pressed','false')}
+function leseKarte(){const k=M[cur].karten[order[cidx]];showCard();
+  Vorlesen.sprich('Frage: '+k.front,()=>{kt=setTimeout(()=>{$('flip').classList.add('back');
+    Vorlesen.sprich('Antwort: '+k.back,()=>{kt=setTimeout(()=>{if(cidx<order.length-1){cidx++;leseKarte()}else stopKarten()},1000)},stopKarten)},2000)},stopKarten)}
+$('kton').onclick=()=>{if(kl){stopKarten();return}kl=true;$('kton').textContent='⏸ Pause';$('kton').setAttribute('aria-pressed','true');leseKarte()};
+if(!Vorlesen.verfuegbar)$('kton').style.display='none';
+for(const art of ['click','keydown','touchstart'])document.addEventListener(art,e=>{if(kl&&!(e.target.closest&&e.target.closest('#kton')))stopKarten()},true);
 /* Pan/Zoom */
 let nw=1920,nh=1080,sc=1,tx=0,ty=0,fitSc=1;
 function apply(){const im=$('mm');im.style.width=nw+'px';im.style.height=nh+'px';im.style.transform='translate('+tx+'px,'+ty+'px) scale('+sc+')'}
