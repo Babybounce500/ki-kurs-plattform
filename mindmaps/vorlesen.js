@@ -73,7 +73,7 @@
       const v = stimme();
       if (v) u.voice = v;
       u.lang = v ? v.lang : 'de-DE';
-      u.rate = 0.97;
+      u.rate = global.Vorlesen.tempo;
       u.onend = () => weiter(i + 1);
       u.onerror = () => { if (meiner === lauf && fehler) fehler(); };
       aktuell = u;           // Referenz halten, sonst verliert Chrome das Ende-Ereignis
@@ -83,5 +83,5 @@
   }
 
   if (verfuegbar) { synth.getVoices(); global.addEventListener('pagehide', stopp); }
-  global.Vorlesen = { verfuegbar, stimme, saeubern, schlossTexte, sprich, stopp };
+  global.Vorlesen = { tempo: 1.5, verfuegbar, stimme, saeubern, schlossTexte, sprich, stopp };
 })(typeof window !== 'undefined' ? window : globalThis);
