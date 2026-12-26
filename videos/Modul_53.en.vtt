@@ -1,0 +1,205 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.937
+Welcome to the Node.js module for Vibe Coders.
+
+2
+00:00:03.937 --> 00:00:10.801
+Node brings JavaScript to the server, so you write frontend and backend in the same language.
+
+3
+00:00:10.801 --> 00:00:18.845
+In this module, you'll learn npm, key core modules, a server in ten lines, and clean error handling.
+
+4
+00:00:18.845 --> 00:00:23.630
+At the end: your own JSON API, ready for real projects.
+
+5
+00:00:24.833 --> 00:00:26.403
+Node in ten minutes.
+
+6
+00:00:26.403 --> 00:00:43.820
+From nodejs.org comes the installer, node -v checks the version. node script.js runs a file, console.log writes to the console. process.argv contains the call parameters, turning a script into a small tool.
+
+7
+00:00:43.820 --> 00:00:47.333
+That's all you need for the first steps.
+
+8
+00:00:48.567 --> 00:01:04.759
+npm is the heart of every Node project. npm init -y creates the package.json, your project's table of contents. npm install loads packages into node_modules and adds them to the dependency list.
+
+9
+00:01:04.759 --> 00:01:21.877
+Under scripts you store your own commands, npm run dev then starts your dev mode. node_modules never goes into Git, package-lock.json locks all exact versions so anyone can rebuild your project.
+
+10
+00:01:23.100 --> 00:01:27.133
+Same pattern as in Python, now in Node: the .env file.
+
+11
+00:01:27.133 --> 00:01:34.603
+All secrets, API keys, and passwords go there; the dotenv package loads them at startup into process.env.
+
+12
+00:01:34.603 --> 00:01:40.487
+The file goes straight into .gitignore so the key never ends up in the repository.
+
+13
+00:01:40.487 --> 00:01:46.503
+Moving the project to a server only requires adjusting the .env; the code stays the same.
+
+14
+00:01:46.503 --> 00:01:50.800
+The AI knows this pattern and can write it directly on request.
+
+15
+00:01:52.033 --> 00:02:12.742
+A real server in ten lines, no installation needed. http.createServer takes every request as a callback; you set status code and content type and send the response with res.end. listen opens a port, and in the browser your text appears at localhost port 3000.
+
+16
+00:02:12.742 --> 00:02:18.883
+Once you understand this pattern, you'll also understand what Express does internally later.
+
+17
+00:02:20.100 --> 00:02:41.852
+Read and write files with fs, preferably using the promises module so await cleanly waits for the result. path.join combines paths from building blocks and works on every operating system. __dirname is the folder of the current file, so relative paths don't shift when the script starts elsewhere.
+
+18
+00:02:41.852 --> 00:02:46.350
+These three tools solve the classic Windows-Linux path chaos.
+
+19
+00:02:47.567 --> 00:03:01.693
+Two module styles, both legal. require loads synchronously, is the old classic, and runs without any settings. import with export is the modern standard and requires the type module entry in package.json.
+
+20
+00:03:01.693 --> 00:03:06.380
+The only mistake that matters here: mixing both styles in one file.
+
+21
+00:03:06.380 --> 00:03:10.737
+Decide on one style per project and stick with it.
+
+22
+00:03:11.967 --> 00:03:19.335
+The key difference from Python: Node runs in a single thread and handles many requests simultaneously.
+
+23
+00:03:19.335 --> 00:03:21.929
+That works only because nothing is blocking.
+
+24
+00:03:21.929 --> 00:03:29.061
+Wait times for files or network run in the background; the result arrives later as a callback or as a Promise with await.
+
+25
+00:03:29.061 --> 00:03:34.897
+The rule: no long loops and no synchronous file calls in the request path.
+
+26
+00:03:36.100 --> 00:03:39.521
+The server must never crash with an error.
+
+27
+00:03:39.521 --> 00:03:55.887
+Every await gets a try and catch; on error, respond with status 500 and a short neutral message instead of ending the process. console.error writes the context to the log so you see which endpoint was affected.
+
+28
+00:03:55.887 --> 00:04:01.790
+Because unhandled exceptions stop Node completely, you catch everything at the top level.
+
+29
+00:04:03.000 --> 00:04:06.169
+Two tools keep your processes under control.
+
+30
+00:04:06.169 --> 00:04:11.875
+Nodemon runs locally and restarts on every save—no more manual restarts.
+
+31
+00:04:11.875 --> 00:04:19.418
+On the server, pm2 takes over: it keeps the app alive, restarts automatically after a crash, and writes logs.
+
+32
+00:04:19.418 --> 00:04:23.792
+With pm2 status and pm2 logs, you can see anytime what your server is doing.
+
+33
+00:04:23.792 --> 00:04:29.180
+Bridge to module fifty-four: there it's about Express, proxies, and deployment.
+
+34
+00:04:30.400 --> 00:04:32.877
+The three most common AI errors in Node.
+
+35
+00:04:32.877 --> 00:04:38.875
+First, missing await: the response stays empty because no one waited for the Promise.
+
+36
+00:04:38.875 --> 00:04:46.959
+Second, blocking calls: readFileSync in the request path freezes the entire server, even though Node must never block.
+
+37
+00:04:46.959 --> 00:04:53.869
+Third, callback chaos: deeply nested callbacks instead of async and await; you should refactor that directly.
+
+38
+00:04:53.869 --> 00:04:59.410
+Always check the Node version and use console.log in between to see where it's stuck.
+
+39
+00:05:00.633 --> 00:05:01.306
+Now you.
+
+40
+00:05:01.306 --> 00:05:06.611
+Create a project with npm init minus y and set up the .env file.
+
+41
+00:05:06.611 --> 00:05:14.980
+Build a server with two endpoints: Status simply returns ok, Data returns a JSON object from a file.
+
+42
+00:05:14.980 --> 00:05:22.827
+Finally, the error case: if the file is missing, respond with status 500 and the message goes to the log.
+
+43
+00:05:22.827 --> 00:05:26.413
+Timebox: ninety minutes for all three steps.
+
+44
+00:05:29.833 --> 00:05:38.809
+Four errors cost the most in this module. node_modules in the Git repository bloats everything; the folder belongs in gitignore.
+
+45
+00:05:38.809 --> 00:05:52.273
+Port already in use means an old process is still running; stop it and restart. Forgetting dotenv makes every key undefined; loading must happen before the first access.
+
+46
+00:05:52.273 --> 00:05:58.073
+And JSON.parse without try and catch stops the server at the first corrupt data packet.
+
+47
+00:05:59.300 --> 00:06:01.473
+Three steps for this week.
+
+48
+00:06:01.473 --> 00:06:07.702
+First: Install Node, create a project, and check the package.json into Git.
+
+49
+00:06:07.702 --> 00:06:14.873
+Second: Expand the ten-line server, a custom endpoint that serves a file as JSON.
+
+50
+00:06:14.873 --> 00:06:21.971
+Third: Add try and catch, set up the .env, and start development mode with nodemon.
+
+51
+00:06:21.971 --> 00:06:26.100
+Next special module: Express and proxies for Vibe Coders.

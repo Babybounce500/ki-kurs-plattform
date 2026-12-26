@@ -1,0 +1,397 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:09.104
+Claude, ChatGPT, Gemini, Mistral, Perplexity, Grok: The selection grows every season, and every ad promises the best model.
+
+2
+00:00:09.104 --> 00:00:23.340
+In this module, you'll learn a method that keeps comparison effort low: know profiles, read benchmarks correctly, and decide in five minutes which model fits your task.
+
+3
+00:00:24.567 --> 00:00:29.080
+Those who only use one model often pay more: either in time or money.
+
+4
+00:00:29.080 --> 00:00:35.972
+The models are more similar than ads suggest, but their focus differs significantly.
+
+5
+00:00:35.972 --> 00:00:43.047
+Since your orders should be clearly formulated anyway, a trial run in a second model only takes a few minutes.
+
+6
+00:00:44.267 --> 00:00:47.338
+The landscape is divided into four groups.
+
+7
+00:00:47.338 --> 00:00:58.052
+OpenAI and Anthropic provide strong all-rounders, Google focuses on huge context and search, Perplexity and Grok serve niches like research and real-time.
+
+8
+00:00:58.052 --> 00:01:02.215
+Llama and Mistral are open; you can run them yourself.
+
+9
+00:01:02.215 --> 00:01:06.037
+For most office tasks, two of these groups are enough.
+
+10
+00:01:07.267 --> 00:01:10.566
+Before comparing models, clarify three things.
+
+11
+00:01:10.566 --> 00:01:16.710
+What should the task achieve, which content may leave at all, and what budget do you have.
+
+12
+00:01:16.710 --> 00:01:23.049
+Those working with customer data need a company contract or a locally running model anyway.
+
+13
+00:01:23.049 --> 00:01:27.707
+Write a real test task from your daily routine, not a made-up one.
+
+14
+00:01:28.933 --> 00:01:31.922
+Don't confuse model, app, and pricing tier.
+
+15
+00:01:31.922 --> 00:01:40.142
+The model is the engine, the app is the car around it, and the pricing tier decides which engines are installed.
+
+16
+00:01:40.142 --> 00:01:46.664
+Sometimes a top model is in a cheap app, sometimes an older one in an expensive subscription.
+
+17
+00:01:46.664 --> 00:01:50.943
+Always check in the comparison which model actually responds.
+
+18
+00:01:52.167 --> 00:01:54.844
+Benchmarks are exams for models.
+
+19
+00:01:54.844 --> 00:02:01.607
+MMLU asks general knowledge, but is above 88 percent everywhere and no longer distinguishes anything.
+
+20
+00:02:01.607 --> 00:02:10.625
+SWE-bench checks real programming errors, GPQA scientific questions, the Arena lets users blindly compare two answers.
+
+21
+00:02:10.625 --> 00:02:18.587
+For your purposes, coding and agent tests count most, because that's where models differ the most.
+
+22
+00:02:19.800 --> 00:02:22.735
+Three traps await in every comparison table.
+
+23
+00:02:22.735 --> 00:02:31.668
+Saturated tests no longer distinguish, exam tasks aren't your daily routine, and every manufacturer first shows the test they win.
+
+24
+00:02:31.668 --> 00:02:37.666
+Therefore: Use tables as a guide, but decide with your own test task.
+
+25
+00:02:37.666 --> 00:02:41.750
+Always note values with a date, because tables age quickly.
+
+26
+00:02:42.967 --> 00:02:51.633
+OpenAI has the largest ecosystem: ChatGPT with memory, image and speech processing, and own agents that can operate a browser.
+
+27
+00:02:51.633 --> 00:02:55.321
+For beginners, there are the most guides and templates.
+
+28
+00:02:55.321 --> 00:02:59.747
+The catch: The strongest models are often in the more expensive pricing tiers.
+
+29
+00:02:59.747 --> 00:03:03.927
+If your team already uses ChatGPT, switching is cost-effective.
+
+30
+00:03:05.133 --> 00:03:13.305
+Claude has led benchmarks for real programming for months and is strong with long documents: contracts, manuals, minutes.
+
+31
+00:03:13.305 --> 00:03:18.472
+The style is careful and structured, good for texts that are further processed.
+
+32
+00:03:18.472 --> 00:03:22.197
+Claude Code runs in the terminal and is popular with developers.
+
+33
+00:03:22.197 --> 00:03:26.943
+Weaker is Claude with images and video; there we need other tools.
+
+34
+00:03:28.167 --> 00:03:33.605
+Gemini can read extremely long inputs and understands video better than the competition.
+
+35
+00:03:33.605 --> 00:03:38.660
+Those working in the Google area get search, Docs, and Mail directly integrated.
+
+36
+00:03:38.660 --> 00:03:46.402
+In tests, quality fluctuates more by task type than with Claude and OpenAI: sometimes brilliant, sometimes average.
+
+37
+00:03:46.402 --> 00:03:51.457
+For research with sources and video evaluation, Gemini is worth considering.
+
+38
+00:03:52.667 --> 00:04:01.200
+Perplexity is a search engine with a language model: Every answer comes with source citations, ideal for research with evidence.
+
+39
+00:04:01.200 --> 00:04:03.858
+As a writing assistant, it is weaker.
+
+40
+00:04:03.858 --> 00:04:10.363
+Grok gets its information in real-time from network X and comments on current topics.
+
+41
+00:04:10.363 --> 00:04:18.337
+For office work, both are additions, not replacements: research with Perplexity, everything else in your main model.
+
+42
+00:04:19.567 --> 00:04:24.697
+Llama and Mistral have open weights: You may run them on your own servers.
+
+43
+00:04:24.697 --> 00:04:30.008
+The performance gap to the big providers has shrunk to a few percentage points.
+
+44
+00:04:30.008 --> 00:04:34.052
+The advantage lies in data protection, because nothing leaves your house.
+
+45
+00:04:34.052 --> 00:04:38.035
+The price is effort: hardware or rental, updates and maintenance.
+
+46
+00:04:38.035 --> 00:04:41.657
+For sensitive data in companies, this is often the only way.
+
+47
+00:04:42.867 --> 00:04:50.036
+Pause briefly and plan your own comparison: one real task, two models, exactly the same prompt.
+
+48
+00:04:50.036 --> 00:04:57.205
+Then evaluate three things: Is the result usable, how long did it take, what does it cost at your volume?
+
+49
+00:04:57.205 --> 00:05:03.997
+Whoever compares this way doesn't need to interpret benchmark tables and finds their model within half an hour.
+
+50
+00:05:05.200 --> 00:05:07.827
+A model answers, an agent acts.
+
+51
+00:05:07.827 --> 00:05:16.757
+The agent breaks your task down into steps, uses tools like files, browser, or terminal, and works on it independently for longer.
+
+52
+00:05:16.757 --> 00:05:26.278
+Thus benefit and risk grow at the same time: An agent can get thirty steps right, but also thirty steps in the wrong direction.
+
+53
+00:05:26.278 --> 00:05:29.890
+Therefore, with agents: first set boundaries, then let go.
+
+54
+00:05:31.100 --> 00:05:34.368
+For programming tasks, there are four names to know.
+
+55
+00:05:34.368 --> 00:05:38.437
+Claude Code works directly in the terminal and is strongest there.
+
+56
+00:05:38.437 --> 00:05:42.321
+Codex is included in ChatGPT plans and also runs on mobile.
+
+57
+00:05:42.321 --> 00:05:45.588
+Cursor is the best-known editor with built-in AI.
+
+58
+00:05:45.588 --> 00:05:51.630
+Copilot is the most affordable team solution and can independently submit changes as a pull request.
+
+59
+00:05:52.833 --> 00:05:55.126
+The direct comparison reveals the pattern.
+
+60
+00:05:55.126 --> 00:06:00.651
+Claude Code wins terminal tests and suits developers who already work in the terminal.
+
+61
+00:06:00.651 --> 00:06:08.822
+Codex is included in the ChatGPT subscription and thus almost free for occasional users; with the same tasks, it produces usable results.
+
+62
+00:06:08.822 --> 00:06:14.053
+The choice depends on your environment, not the advertising: What do you work with daily?
+
+63
+00:06:15.267 --> 00:06:18.636
+Even without programming knowledge, you can use agents.
+
+64
+00:06:18.636 --> 00:06:24.014
+The Replit Agent builds a small web app from a description and hosts it right away.
+
+65
+00:06:24.014 --> 00:06:27.206
+Copilot helps directly in Office with formulas and texts.
+
+66
+00:06:27.206 --> 00:06:30.575
+Devin takes on complete tasks from a ticket system.
+
+67
+00:06:30.575 --> 00:06:36.427
+The rule remains the same: assign small steps, check intermediate results, never everything at once.
+
+68
+00:06:37.633 --> 00:06:41.701
+The latest stage: agents that operate the screen themselves.
+
+69
+00:06:41.701 --> 00:06:45.834
+They read pages, fill out forms, and gather data.
+
+70
+00:06:45.834 --> 00:06:51.774
+Reputable providers work in isolated sessions and ask before purchases and deletions.
+
+71
+00:06:51.774 --> 00:06:58.877
+In tests, the best software is now close to human level, but agents are slow and expensive.
+
+72
+00:06:58.877 --> 00:07:02.493
+Use them for recurring routine tasks, not for urgent ones.
+
+73
+00:07:03.700 --> 00:07:09.470
+Agents work in loops and consume noticeably more budget than a simple chat.
+
+74
+00:07:09.470 --> 00:07:17.962
+Before letting one run, define: which tools it may use, which folders it may see, when it must stop and ask.
+
+75
+00:07:17.962 --> 00:07:22.565
+Always run the first run in a test folder and read the log.
+
+76
+00:07:22.565 --> 00:07:26.390
+Only after three clean runs does the real deployment come.
+
+77
+00:07:27.600 --> 00:07:29.439
+Agents also have exams.
+
+78
+00:07:29.439 --> 00:07:41.359
+Terminal-Bench measures work in the terminal, SWE-bench checks whether an agent fixes real bugs in real projects, and OSWorld lets agents complete screen tasks from start to finish.
+
+79
+00:07:41.359 --> 00:07:45.925
+These three values say more about everyday office life than any marketing slide.
+
+80
+00:07:45.925 --> 00:07:50.490
+Pay attention to how current the test is, because the values age quickly.
+
+81
+00:07:51.700 --> 00:07:54.656
+So you make the decision in five steps.
+
+82
+00:07:54.656 --> 00:07:57.069
+First, write down the real task.
+
+83
+00:07:57.069 --> 00:08:00.086
+Then choose exactly two candidates, not six.
+
+84
+00:08:00.086 --> 00:08:06.843
+You run the same prompt with the same settings and evaluate usability, speed, and price.
+
+85
+00:08:06.843 --> 00:08:09.679
+At the end, note the decision with the date.
+
+86
+00:08:09.679 --> 00:08:13.600
+Repeat it a quarter of a year later, because the tables turn.
+
+87
+00:08:14.800 --> 00:08:21.387
+Be honest with yourself and your team: Every model sometimes invents facts, even the current market leader.
+
+88
+00:08:21.387 --> 00:08:27.481
+Benchmark winners change several times a year, and a table from yesterday is already mediocre today.
+
+89
+00:08:27.481 --> 00:08:32.652
+The responsibility for the result remains with you, no matter which model helped.
+
+90
+00:08:32.652 --> 00:08:36.900
+Whoever accepts this can compare calmly and switch at any time.
+
+91
+00:08:38.133 --> 00:08:40.846
+To wrap up, your tasks for this week.
+
+92
+00:08:40.846 --> 00:08:48.321
+First, choose a task you do regularly, such as proposal texts or meeting summaries.
+
+93
+00:08:48.321 --> 00:08:53.746
+Then test two models with the exact same prompt and evaluate results, speed, and cost.
+
+94
+00:08:53.746 --> 00:08:57.001
+Finally, put your decision in writing.
+
+95
+00:08:57.001 --> 00:09:01.763
+In three months, repeat the test and see what has changed.
+
+96
+00:09:02.967 --> 00:09:08.147
+Can you state in one sentence which task you're comparing and what you measure for usability?
+
+97
+00:09:08.147 --> 00:09:13.273
+Did you really choose only two candidates and give both the exact same prompt?
+
+98
+00:09:13.273 --> 00:09:18.398
+Is your decision documented with a date so you can repeat it in three months?
+
+99
+00:09:18.398 --> 00:09:22.697
+If any of these questions remain open, clarify them before switching, not after.

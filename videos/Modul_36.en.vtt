@@ -1,0 +1,269 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:08.712
+In the Video module, you learn the whole process: planning, generating scenes, animating, editing, voicing, and exporting to the right formats.
+
+2
+00:00:08.712 --> 00:00:16.341
+By the way, this course was created the same way: slides, voiceover, AI voice, and automatically rendered animations.
+
+3
+00:00:16.341 --> 00:00:22.420
+What matters isn't a single tool, but a repeatable workflow.
+
+4
+00:00:23.633 --> 00:00:29.868
+At Google, Gemini Omni is now the standard for video, while Veo 3.1 is still available alongside it.
+
+5
+00:00:29.868 --> 00:00:33.116
+You also use tools like Runway or Kling, for example.
+
+6
+00:00:33.116 --> 00:00:35.714
+But don't rely on one name.
+
+7
+00:00:35.714 --> 00:00:40.910
+OpenAI discontinued Sora in 2026, and model versions disappear too.
+
+8
+00:00:40.910 --> 00:00:44.807
+That's why you keep script, images, and audio as separate files.
+
+9
+00:00:44.807 --> 00:00:48.963
+Then you can switch generators without starting over.
+
+10
+00:00:50.167 --> 00:00:52.169
+The storyboard saves you money.
+
+11
+00:00:52.169 --> 00:00:55.574
+First write down what the viewer should do at the end.
+
+12
+00:00:55.574 --> 00:00:58.846
+Then one image, one sentence, and a duration per scene.
+
+13
+00:00:58.846 --> 00:01:03.385
+Let the AI make suggestions, but decide yourself what gets cut.
+
+14
+00:01:03.385 --> 00:01:07.324
+Only once the storyboard is right do you generate video material.
+
+15
+00:01:07.324 --> 00:01:11.397
+Every scene you cut beforehand doesn't have to be paid for.
+
+16
+00:01:12.600 --> 00:01:18.242
+Video is best controlled when you start with a verified still image.
+
+17
+00:01:18.242 --> 00:01:23.272
+Then describe exactly one movement, for example: The camera slowly moves closer.
+
+18
+00:01:23.272 --> 00:01:27.691
+The more that happens at once, the more likely errors are.
+
+19
+00:01:27.691 --> 00:01:31.429
+Generate short scenes and assemble them in the edit.
+
+20
+00:01:31.429 --> 00:01:35.100
+That looks calmer and lets you replace them individually.
+
+21
+00:01:36.333 --> 00:01:39.462
+Not every video needs a video generator.
+
+22
+00:01:39.462 --> 00:01:47.318
+Explanations, diagrams, and slides are better built as HTML and CSS and captured frame by frame with a script.
+
+23
+00:01:47.318 --> 00:01:49.781
+Die KI schreibt diesen Code für dich.
+
+24
+00:01:49.781 --> 00:01:57.503
+Der Vorteil: Schrift bleibt gestochen scharf, nichts wird erfunden, und eine Korrektur ist in Minuten neu gerendert.
+
+25
+00:01:58.733 --> 00:02:01.909
+Beim Schnitt nimmt dir die KI die Fleißarbeit ab.
+
+26
+00:02:01.909 --> 00:02:06.641
+Das Video wird zu Text, und was du im Text löschst, verschwindet im Film.
+
+27
+00:02:06.641 --> 00:02:11.827
+Pausen und Füllwörter lassen sich automatisch entfernen, der Ton wird gesäubert.
+
+28
+00:02:11.827 --> 00:02:14.355
+Trotzdem gilt: einmal komplett ansehen.
+
+29
+00:02:14.355 --> 00:02:20.253
+Automatische Schnitte trennen gern mitten im Gedanken oder verschlucken ein wichtiges Wort.
+
+30
+00:02:21.467 --> 00:02:25.045
+Viele sehen Videos ohne Ton, also gehören Untertitel dazu.
+
+31
+00:02:25.045 --> 00:02:30.227
+Die automatische Fassung ist gut, aber Namen, Fachwörter und Zahlen musst du prüfen.
+
+32
+00:02:30.227 --> 00:02:34.114
+Aus einem langen Video kann ein Werkzeug Kurzclips vorschlagen.
+
+33
+00:02:34.114 --> 00:02:37.815
+Nimm nur die, die auch ohne Vorgeschichte verständlich sind.
+
+34
+00:02:37.815 --> 00:02:41.517
+Und beginne mit dem stärksten Satz, nicht mit der Begrüßung.
+
+35
+00:02:42.733 --> 00:02:49.768
+KI-Stimmen klingen heute sehr natürlich und sind praktisch: Ändert sich ein Satz, vertonst du nur diese Stelle neu.
+
+36
+00:02:49.768 --> 00:02:53.316
+Teste vorher, wie Namen und Abkürzungen gesprochen werden.
+
+37
+00:02:53.316 --> 00:02:56.558
+Du kannst auch deine eigene Stimme nachbilden lassen.
+
+38
+00:02:56.558 --> 00:02:58.455
+Dann schütze diesen Zugang gut.
+
+39
+00:02:58.455 --> 00:03:02.553
+Eine fremde Stimme verwendest du nur mit ausdrücklicher Zustimmung.
+
+40
+00:03:03.767 --> 00:03:07.592
+Ein Avatar ist eine sprechende Figur, erzeugt aus deinem Skript.
+
+41
+00:03:07.592 --> 00:03:11.777
+Für Anleitungen und Schulungen in mehreren Sprachen ist das praktisch.
+
+42
+00:03:11.777 --> 00:03:17.575
+Wenn es um deine eigene Geschichte oder um Vertrauen geht, wirkt ein echtes Gesicht meist besser.
+
+43
+00:03:17.575 --> 00:03:19.847
+Und sag offen, dass es ein Avatar ist.
+
+44
+00:03:19.847 --> 00:03:22.537
+Wer sich getäuscht fühlt, kommt nicht wieder.
+
+45
+00:03:23.767 --> 00:03:28.080
+Wenn eine Figur regelmäßig auftreten soll, braucht sie ein Profil.
+
+46
+00:03:28.080 --> 00:03:29.844
+Name, role, and target audience.
+
+47
+00:03:29.844 --> 00:03:32.654
+Fixed reference images and a fixed voice.
+
+48
+00:03:32.654 --> 00:03:35.529
+Topics, tone, and things she never says.
+
+49
+00:03:35.529 --> 00:03:41.084
+And the description openly states that it's an AI character and who is behind it.
+
+50
+00:03:41.084 --> 00:03:46.377
+She claims no personal experiences and gives no fabricated recommendations.
+
+51
+00:03:47.600 --> 00:03:50.869
+Stories are short, personal, and in portrait format.
+
+52
+00:03:50.869 --> 00:03:56.181
+Keep text and face away from the edges, where the controls are.
+
+53
+00:03:56.181 --> 00:04:01.084
+Three images are often enough: a question, an answer, a next step.
+
+54
+00:04:01.084 --> 00:04:06.327
+Use polls and questions, because responses are worth more than passive viewing.
+
+55
+00:04:06.327 --> 00:04:10.890
+The AI provides ideas; you handle the responses.
+
+56
+00:04:12.100 --> 00:04:14.525
+Platforms have their own rules.
+
+57
+00:04:14.525 --> 00:04:21.734
+YouTube adds its own label for photorealistic AI content since 2026 if you don't.
+
+58
+00:04:21.734 --> 00:04:26.787
+TikTok and Meta label content too, partly based on metadata.
+
+59
+00:04:26.787 --> 00:04:29.348
+Add the label yourself during upload.
+
+60
+00:04:29.348 --> 00:04:31.638
+A label alone isn't a flaw.
+
+61
+00:04:31.638 --> 00:04:34.670
+It becomes problematic when content deceives.
+
+62
+00:04:35.900 --> 00:04:36.522
+Now you.
+
+63
+00:04:36.522 --> 00:04:39.979
+Pause and create a thirty-second clip.
+
+64
+00:04:39.979 --> 00:04:41.707
+Three scenes, one sentence each.
+
+65
+00:04:41.707 --> 00:04:47.859
+Generate the images, add movement, let the text speak, and add subtitles.
+
+66
+00:04:47.859 --> 00:04:52.214
+Then watch the clip on your phone, once without sound and once with.
+
+67
+00:04:52.214 --> 00:04:54.910
+Do you understand both times what it's about?

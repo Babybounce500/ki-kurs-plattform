@@ -1,0 +1,233 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.056
+Welcome.
+
+2
+00:00:01.056 --> 00:00:07.792
+In this module, you build an understanding of an application that answers questions about your own documents.
+
+3
+00:00:07.792 --> 00:00:12.919
+You learn what vectors are, how to manage content, and how to put it all online.
+
+4
+00:00:12.919 --> 00:00:16.019
+You can find the code in the cheat sheet at the end of the PDF.
+
+5
+00:00:16.019 --> 00:00:18.880
+It builds on the module about interfaces.
+
+6
+00:00:20.100 --> 00:00:23.616
+RAG means in German: look up first, then answer.
+
+7
+00:00:23.616 --> 00:00:27.008
+A language model doesn't know your internal documents.
+
+8
+00:00:27.008 --> 00:00:33.484
+That's why you first search for the relevant passages and send them along with the question to the model.
+
+9
+00:00:33.484 --> 00:00:37.370
+This way you get answers whose source you can control.
+
+10
+00:00:38.600 --> 00:00:40.517
+The process has four steps.
+
+11
+00:00:40.517 --> 00:00:43.623
+First, you break the documents into sections.
+
+12
+00:00:43.623 --> 00:00:46.928
+Then you translate each section into a vector.
+
+13
+00:00:46.928 --> 00:00:50.564
+When a question comes in, you search for the most similar sections.
+
+14
+00:00:50.564 --> 00:00:56.050
+And only then does the model formulate the answer, exclusively from these passages.
+
+15
+00:00:57.267 --> 00:01:02.605
+An embedding is a long series of numbers that describes the meaning of a text.
+
+16
+00:01:02.605 --> 00:01:08.197
+Vacation application and days off are close together, even though the words are different.
+
+17
+00:01:08.197 --> 00:01:12.327
+Important: Questions and documents need the same embedding model.
+
+18
+00:01:12.327 --> 00:01:15.251
+If you change it, you have to recalculate everything.
+
+19
+00:01:15.251 --> 00:01:18.047
+Not every provider has such a model.
+
+20
+00:01:19.267 --> 00:01:22.214
+Quality is decided during splitting.
+
+21
+00:01:22.214 --> 00:01:30.520
+Start with a few paragraphs per section and let adjacent sections overlap slightly so nothing gets cut off.
+
+22
+00:01:30.520 --> 00:01:34.003
+Store file, page, and date for each section.
+
+23
+00:01:34.003 --> 00:01:37.687
+Without origin, you can't show the source later.
+
+24
+00:01:38.900 --> 00:01:45.380
+A vector database stores section, vector, and origin and finds the nearest neighbors.
+
+25
+00:01:45.380 --> 00:01:49.363
+For starters, a small file on your computer is enough.
+
+26
+00:01:49.363 --> 00:01:58.340
+Online, Postgres with the pgvector extension is a common way because normal data and vectors are in the same database.
+
+27
+00:01:59.567 --> 00:02:02.835
+CRUD stands for create, read, update, and delete.
+
+28
+00:02:02.835 --> 00:02:05.123
+Almost every application consists of that.
+
+29
+00:02:05.123 --> 00:02:11.594
+With RAG there is a trap: If a document changes, the old sections and vectors must be removed.
+
+30
+00:02:11.594 --> 00:02:14.863
+Otherwise your system answers from outdated texts.
+
+31
+00:02:14.863 --> 00:02:17.347
+Deleting must really remove everything.
+
+32
+00:02:18.567 --> 00:02:21.443
+The instruction to the model is short and strict.
+
+33
+00:02:21.443 --> 00:02:27.676
+Answer only from the sections, name the source, and say openly if the answer is not there.
+
+34
+00:02:27.676 --> 00:02:32.110
+This reduces made-up answers, but does not prevent them completely.
+
+35
+00:02:32.110 --> 00:02:35.287
+That's why the source remains important for verification.
+
+36
+00:02:36.500 --> 00:02:38.951
+Don't rely on a good feeling.
+
+37
+00:02:38.951 --> 00:02:41.647
+Collect ten questions whose answers you know.
+
+38
+00:02:41.647 --> 00:02:47.346
+First check if the right section is found, and then if answer and source match.
+
+39
+00:02:47.346 --> 00:02:52.310
+If the error is already in the search, a better language model won't help either.
+
+40
+00:02:53.533 --> 00:02:55.947
+To operate it, you need four building blocks.
+
+41
+00:02:55.947 --> 00:02:58.302
+The interface is a static page.
+
+42
+00:02:58.302 --> 00:03:02.246
+The logic runs in a server function that knows your keys.
+
+43
+00:03:02.246 --> 00:03:05.013
+The data is in a hosted database.
+
+44
+00:03:05.013 --> 00:03:09.545
+And a login ensures that everyone only sees their own documents.
+
+45
+00:03:09.545 --> 00:03:12.253
+A purely static page is not enough for that.
+
+46
+00:03:13.467 --> 00:03:15.593
+So bringt man die Anwendung ins Netz.
+
+47
+00:03:15.593 --> 00:03:18.344
+Der Code liegt in einem privaten Repository.
+
+48
+00:03:18.344 --> 00:03:21.720
+Die Schlüssel trägst du beim Hoster als Variablen ein.
+
+49
+00:03:21.720 --> 00:03:26.722
+Dann verbindest du beides, sodass jede Änderung automatisch veröffentlicht wird.
+
+50
+00:03:26.722 --> 00:03:31.037
+Danach schaust du regelmäßig auf Fehlermeldungen, Kosten und Nutzung.
+
+51
+00:03:32.267 --> 00:03:35.129
+Vier Dinge gehören zu jeder echten Anwendung.
+
+52
+00:03:35.129 --> 00:03:38.310
+Permissions are checked during the search.
+
+53
+00:03:38.310 --> 00:03:42.827
+You need data processing agreements with providers and hosts.
+
+54
+00:03:42.827 --> 00:03:46.071
+Deleted data also disappears from the vectors.
+
+55
+00:03:46.071 --> 00:03:54.787
+A document can contain hidden instructions for the model, so the app must not automatically execute anything critical.
+
+56
+00:03:56.000 --> 00:04:00.096
+Your task: Take three of your own text files without personal data.
+
+57
+00:04:00.096 --> 00:04:06.663
+Create them using the code from the cheat sheet, ask ten questions, and check hits, answers, and sources.
+
+58
+00:04:06.663 --> 00:04:12.450
+Then change a file and verify that the old answer is really gone.

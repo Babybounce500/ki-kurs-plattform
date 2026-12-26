@@ -1,0 +1,309 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.125
+Welcome.
+
+2
+00:00:01.125 --> 00:00:05.215
+Your app is running, and now other people are using it.
+
+3
+00:00:05.215 --> 00:00:08.908
+From this moment on, you're responsible for their data.
+
+4
+00:00:08.908 --> 00:00:20.648
+In this module, you'll learn how to separate access, protect keys, limit attacks on the language model, and comply with key GDPR rules.
+
+5
+00:00:20.648 --> 00:00:23.220
+This module is not a substitute for legal advice.
+
+6
+00:00:24.433 --> 00:00:26.509
+Two things are often confused.
+
+7
+00:00:26.509 --> 00:00:29.073
+Authentication determines who someone is.
+
+8
+00:00:29.073 --> 00:00:33.286
+Authorization decides what that person may view and change.
+
+9
+00:00:33.286 --> 00:00:35.362
+Verification always happens on the server.
+
+10
+00:00:35.362 --> 00:00:41.772
+A hidden button protects nothing, because anyone can send the request without your interface.
+
+11
+00:00:41.772 --> 00:00:48.793
+Take the user ID from the verified session, never from a field the browser freely sends along.
+
+12
+00:00:50.000 --> 00:00:57.221
+The most common serious error is that an ID in the address is changed and suddenly someone else's data appears.
+
+13
+00:00:57.221 --> 00:01:01.711
+To prevent this, give every row an owner and filter in every query.
+
+14
+00:01:01.711 --> 00:01:09.114
+As a second layer, enable Row Level Security in the database, so even a forgotten condition doesn't expose anything.
+
+15
+00:01:09.114 --> 00:01:15.000
+Then create two test accounts and try to access one account's data with the other.
+
+16
+00:01:16.233 --> 00:01:19.252
+A key is money and data access in one.
+
+17
+00:01:19.252 --> 00:01:22.272
+It belongs in the server's environment variables.
+
+18
+00:01:22.272 --> 00:01:27.052
+Everything running in the browser can be read by anyone, even if it looks hidden.
+
+19
+00:01:27.052 --> 00:01:31.895
+Use separate keys for test and production with as few rights as possible.
+
+20
+00:01:31.895 --> 00:01:38.122
+If a key ends up in the repository, deleting it isn't enough, because it's still in the history.
+
+21
+00:01:38.122 --> 00:01:40.323
+Revoke it and generate a new one.
+
+22
+00:01:41.533 --> 00:01:44.227
+Every request to a model costs something.
+
+23
+00:01:44.227 --> 00:01:51.229
+Without limits, a single account or a loop in your code can drive up the bill.
+
+24
+00:01:51.229 --> 00:02:04.359
+So count requests per user, limit input and output length, set a budget with warning at the provider, and add a switch to shut off the function immediately.
+
+25
+00:02:04.359 --> 00:02:08.803
+Check whether the provider's budget actually blocks or just warns.
+
+26
+00:02:10.033 --> 00:02:17.652
+A language model does not reliably distinguish between your instruction and the text it is supposed to process.
+
+27
+00:02:17.652 --> 00:02:20.192
+That's exactly what prompt injection exploits.
+
+28
+00:02:20.192 --> 00:02:23.075
+Directly, the user types in the instruction.
+
+29
+00:02:23.075 --> 00:02:31.174
+Indirectly, and more treacherously, it's hidden in a document, an email, or a website that your system reads.
+
+30
+00:02:31.174 --> 00:02:38.793
+In the OWASP Top Ten list of the biggest risks for language models, it ranks number one in the 2026 edition.
+
+31
+00:02:40.000 --> 00:02:44.316
+No filter and no system prompt prevents prompt injection securely.
+
+32
+00:02:44.316 --> 00:02:48.570
+So plan so that a tricked model can do little damage.
+
+33
+00:02:48.570 --> 00:02:50.696
+Give it only the necessary tools.
+
+34
+00:02:50.696 --> 00:02:54.700
+Have sending, payment, and deletion confirmed by a human.
+
+35
+00:02:54.700 --> 00:02:59.078
+The server checks every action with the rights of the logged-in user.
+
+36
+00:02:59.078 --> 00:03:06.960
+And what the model outputs, you never insert unchecked as HTML and never execute unchecked as code or database command.
+
+37
+00:03:08.167 --> 00:03:11.145
+You quickly hit four other points on the list.
+
+38
+00:03:11.145 --> 00:03:19.853
+Confidential information can appear in responses, so nothing belongs in the instruction that the user must not see, not even keys in the system prompt.
+
+39
+00:03:19.853 --> 00:03:23.633
+You check foreign models, packages, and extensions before integration.
+
+40
+00:03:23.633 --> 00:03:27.700
+With RAG, the search filters by rights before the model gets anything.
+
+41
+00:03:27.700 --> 00:03:31.367
+And responses that matter are checked at the source.
+
+42
+00:03:32.600 --> 00:03:39.914
+As soon as a person is identifiable, the GDPR applies, even to an email address or a customer number.
+
+43
+00:03:39.914 --> 00:03:46.048
+You need a legal basis, define the purpose in advance, and process only what is necessary for it.
+
+44
+00:03:46.048 --> 00:03:52.772
+Special caution applies to the special categories under Article 9, such as health, religion, or trade union membership.
+
+45
+00:03:52.772 --> 00:03:56.370
+These data belong in no AI system without expert review.
+
+46
+00:03:57.600 --> 00:04:00.041
+A simple traffic light helps in everyday life.
+
+47
+00:04:00.041 --> 00:04:02.482
+Public content is uncritical.
+
+48
+00:04:02.482 --> 00:04:06.619
+Internal documents are only for business accounts with a contract.
+
+49
+00:04:06.619 --> 00:04:12.993
+Personal data additionally requires a legal basis and review; often omitting names is sufficient.
+
+50
+00:04:12.993 --> 00:04:16.180
+Never enter passwords or keys anywhere.
+
+51
+00:04:16.180 --> 00:04:24.589
+As of December 2026, OpenAI and Anthropic do not use API data for training by default.
+
+52
+00:04:24.589 --> 00:04:29.200
+Private chat apps have their own rules, so check the settings.
+
+53
+00:04:30.400 --> 00:04:38.976
+If a service processes personal data on your behalf, you need a data processing agreement under Article 28.
+
+54
+00:04:38.976 --> 00:04:43.069
+This applies to model providers, hosts, databases, and email services.
+
+55
+00:04:43.069 --> 00:04:48.461
+Check the list of subprocessors, the processing location, and the retention period.
+
+56
+00:04:48.461 --> 00:04:53.529
+If data is outside the EU, the transfer needs its own legal basis.
+
+57
+00:04:53.529 --> 00:05:01.650
+OpenAI and Anthropic store API requests for up to 30 days by default, with exceptions.
+
+58
+00:05:02.867 --> 00:05:10.200
+People may find out what you store about them and request deletion under certain conditions.
+
+59
+00:05:10.200 --> 00:05:13.738
+You usually have to respond within one month.
+
+60
+00:05:13.738 --> 00:05:16.890
+That's only possible if you know where the data is.
+
+61
+00:05:16.890 --> 00:05:22.230
+Think of databases, vectors, original files, logs, backups, and providers.
+
+62
+00:05:22.230 --> 00:05:25.768
+Build the deletion function from the start and test it.
+
+63
+00:05:25.768 --> 00:05:30.207
+Legal retention obligations may stand in the way of deletion.
+
+64
+00:05:31.433 --> 00:05:34.147
+Before launch, you assess the risk.
+
+65
+00:05:34.147 --> 00:05:40.147
+If it is likely high, Article 35 requires a data protection impact assessment.
+
+66
+00:05:40.147 --> 00:05:43.076
+The EU AI Act comes on top.
+
+67
+00:05:43.076 --> 00:05:52.218
+The transparency obligations under Article 50 apply since August 2026, so people should recognize they are talking to an AI.
+
+68
+00:05:52.218 --> 00:05:59.003
+And since February 2025, you should take measures to promote your team's AI competence.
+
+69
+00:06:00.233 --> 00:06:03.304
+Before real users arrive, you run three tests.
+
+70
+00:06:03.304 --> 00:06:07.941
+First, you try to access another user's data with one account.
+
+71
+00:06:07.941 --> 00:06:13.581
+Second, you place a document with a hidden instruction and observe what happens.
+
+72
+00:06:13.581 --> 00:06:19.910
+Third, you practice the emergency: locking keys, deleting data, and restoring a backup.
+
+73
+00:06:19.910 --> 00:06:23.293
+What was never practiced rarely works in an emergency.
+
+74
+00:06:24.500 --> 00:06:29.566
+Your task: Create two test accounts with fake data and try both attacks.
+
+75
+00:06:29.566 --> 00:06:35.956
+Then write a short list of what data your application stores, where it is, and how you delete it.
+
+76
+00:06:35.956 --> 00:06:40.446
+This list is the start of your record of processing activities.
+
+77
+00:06:40.446 --> 00:06:44.130
+You will find the code for rights checks and limits in the cheat sheet.

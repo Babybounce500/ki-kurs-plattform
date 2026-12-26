@@ -1,0 +1,465 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.535
+Welcome to the deep dive on Kimi Code and Qwen Code.
+
+2
+00:00:03.535 --> 00:00:07.855
+Two coding agents that work in the terminal and in VS Code.
+
+3
+00:00:07.855 --> 00:00:09.819
+We'll cover four parts:
+
+4
+00:00:09.819 --> 00:00:11.783
+Understand, Secure, Extend, and Work.
+
+5
+00:00:11.783 --> 00:00:15.710
+By the end, you'll have a checklist for a safe start.
+
+6
+00:00:16.310 --> 00:00:18.602
+Both agents follow the same workflow.
+
+7
+00:00:18.602 --> 00:00:25.477
+They understand the task, call tools, read the result, and plan the next step.
+
+8
+00:00:25.477 --> 00:00:30.518
+What they're actually allowed to do is decided by approvals, hooks, and the sandbox.
+
+9
+00:00:30.518 --> 00:00:32.810
+Instructions alone are just requests.
+
+10
+00:00:33.410 --> 00:00:34.920
+Part one:
+
+11
+00:00:34.920 --> 00:00:35.675
+Understand.
+
+12
+00:00:35.675 --> 00:00:39.450
+Installation, login, interfaces, and costs.
+
+13
+00:00:40.050 --> 00:00:42.934
+Both agents work directly in the project folder.
+
+14
+00:00:42.934 --> 00:00:50.144
+You describe the goal, the agent reads files, calls tools, and runs commands.
+
+15
+00:00:50.144 --> 00:00:54.951
+What it's allowed to do depends on your approvals and settings.
+
+16
+00:00:54.951 --> 00:01:01.200
+These include terminal, VS Code, skills, MCP, hooks, and subagents.
+
+17
+00:01:01.800 --> 00:01:04.015
+Comparison at a glance.
+
+18
+00:01:04.015 --> 00:01:08.887
+Kimi Code comes from Moonshot AI, Qwen Code from Alibaba.
+
+19
+00:01:08.887 --> 00:01:12.874
+Kimi starts with slash login, Qwen with slash auth.
+
+20
+00:01:12.874 --> 00:01:21.733
+Kimi bills via membership or a separate API, Qwen via subscription, coding plan, or standard API.
+
+21
+00:01:21.733 --> 00:01:28.820
+Kimi's special features are video input and the plugin ecosystem; Qwen's are provider freedom and agent teams.
+
+22
+00:01:29.420 --> 00:01:31.016
+Both run in the terminal.
+
+23
+00:01:31.016 --> 00:01:37.799
+For VS Code, Kimi has an official extension, Qwen has the Companion as a preview.
+
+24
+00:01:37.799 --> 00:01:42.586
+Kimi also communicates with Zed and JetBrains via the Agent Client Protocol.
+
+25
+00:01:42.586 --> 00:01:46.576
+Qwen comes with desktop, web, daemon, and SDKs.
+
+26
+00:01:46.576 --> 00:01:52.960
+And Qwen can also use local models and custom providers, while Kimi bills in the cloud.
+
+27
+00:01:53.560 --> 00:01:55.300
+Important before installation:
+
+28
+00:01:55.300 --> 00:02:01.825
+Both load a script from the network and run it with irm and iex.
+
+29
+00:02:01.825 --> 00:02:06.175
+Read the URL and content before executing it.
+
+30
+00:02:06.175 --> 00:02:11.830
+Qwen Code additionally goes via npm, for which you need Node.js 22 or newer.
+
+31
+00:02:12.430 --> 00:02:14.080
+How to start both.
+
+32
+00:02:14.080 --> 00:02:25.630
+For Kimi Code, run the installation script in PowerShell, start kimi in the project folder, and log in with slash login, via Kimi OAuth or API key.
+
+33
+00:02:25.630 --> 00:02:33.468
+For Qwen Code, start qwen and choose with slash auth your subscription, cloud, provider, or local.
+
+34
+00:02:33.468 --> 00:02:36.355
+The exact commands are on the slide.
+
+35
+00:02:36.355 --> 00:02:38.830
+Nothing was installed for this deck.
+
+36
+00:02:39.430 --> 00:02:40.757
+What does it cost?
+
+37
+00:02:40.757 --> 00:02:49.603
+Kimi offers the Plus, Pro, Max, and Ultra plans, about fifteen to one hundred ninety-nine US dollars per month, depending on billing.
+
+38
+00:02:49.603 --> 00:02:53.584
+Plus the separate API based on usage.
+
+39
+00:02:53.584 --> 00:03:00.660
+At Qwen there's the Plus or Pro subscription; we've intentionally left the price open.
+
+40
+00:03:00.660 --> 00:03:08.622
+The Coding Plan Pro costs fifty US dollars per month; the standard API depends on model and region.
+
+41
+00:03:08.622 --> 00:03:12.160
+Local models and custom providers work without a subscription.
+
+42
+00:03:12.760 --> 00:03:13.918
+Part two:
+
+43
+00:03:13.918 --> 00:03:14.498
+Secure.
+
+44
+00:03:14.498 --> 00:03:20.290
+This is where it's decided how safely you work with both agents.
+
+45
+00:03:20.890 --> 00:03:23.047
+Comparison of the protection mechanisms.
+
+46
+00:03:23.047 --> 00:03:26.283
+Both agents know hooks and subagents.
+
+47
+00:03:26.283 --> 00:03:32.755
+Kimi uses lifecycle hooks for releases, Qwen brings approval modes and sandboxing.
+
+48
+00:03:32.755 --> 00:03:42.463
+For subagents, Kimi works with coder, explore, and plan in parallel, Qwen with agent teams and isolated worktrees.
+
+49
+00:03:42.463 --> 00:03:52.710
+In VS Code, you check changes at Kimi in the native diff view, at Qwen with diff and auto-accept.
+
+50
+00:03:53.310 --> 00:03:55.428
+That's how you start safely.
+
+51
+00:03:55.428 --> 00:03:59.134
+Start in a test project with a test account.
+
+52
+00:03:59.134 --> 00:04:04.429
+Check installation scripts, plugins, and MCP servers at the source.
+
+53
+00:04:04.429 --> 00:04:08.664
+Set releases so they ask for confirmation.
+
+54
+00:04:08.664 --> 00:04:12.900
+And always read changes yourself in the diff view.
+
+55
+00:04:12.900 --> 00:04:22.960
+Avoid API keys in chats or logs, auto-accept for unchecked code, and starting with productive data.
+
+56
+00:04:23.560 --> 00:04:28.759
+Hooks are programs that the agent itself starts at fixed times.
+
+57
+00:04:28.759 --> 00:04:32.067
+Kimi offers lifecycle hooks for releases and automation.
+
+58
+00:04:32.067 --> 00:04:37.265
+Qwen knows hooks alongside MCP and LSP.
+
+59
+00:04:37.265 --> 00:04:44.354
+Which events exist and whether a hook can block is in the respective documentation.
+
+60
+00:04:44.354 --> 00:04:47.190
+Check that in your version.
+
+61
+00:04:47.790 --> 00:04:49.896
+Sessions and local data.
+
+62
+00:04:49.896 --> 00:04:55.687
+At Kimi Code, configuration, session history, and logs are stored locally in the user folder.
+
+63
+00:04:55.687 --> 00:05:05.691
+With slash sessions you continue a session, slash compact reduces the context, slash fork branches a copy.
+
+64
+00:05:05.691 --> 00:05:12.535
+Qwen Code offers sessions via terminal, desktop, web, and VS Code.
+
+65
+00:05:12.535 --> 00:05:17.800
+Where Qwen stores its data, you check in the docs.
+
+66
+00:05:18.400 --> 00:05:22.638
+Hooks, skills, and plugins run with your full rights.
+
+67
+00:05:22.638 --> 00:05:30.642
+Read every hook, skill, and MCP server in a foreign project before trusting the folder.
+
+68
+00:05:30.642 --> 00:05:33.938
+Auto-accept and auto-approve only for trusted code.
+
+69
+00:05:33.938 --> 00:05:40.530
+And check the data flow to the provider and the privacy notice before working productively.
+
+70
+00:05:41.130 --> 00:05:42.382
+Part three:
+
+71
+00:05:42.382 --> 00:05:43.008
+Expand.
+
+72
+00:05:43.008 --> 00:05:47.390
+Video, plugins, agent teams, and local models.
+
+73
+00:05:47.990 --> 00:05:51.097
+Kimi Code brings its own plugin ecosystem.
+
+74
+00:05:51.097 --> 00:05:56.423
+You can provide screen recordings or demo clips in the chat and have them analyzed.
+
+75
+00:05:56.423 --> 00:06:03.080
+You install skills and plugins from Marketplace or GitHub and let the trust level be displayed.
+
+76
+00:06:03.080 --> 00:06:08.406
+With slash MCP config you add servers in the conversation.
+
+77
+00:06:08.406 --> 00:06:12.400
+And the subagents coder, explore, and plan work in parallel.
+
+78
+00:06:13.000 --> 00:06:15.971
+Qwen Code is open and versatile.
+
+79
+00:06:15.971 --> 00:06:20.428
+Agent teams and isolated worktrees help with parallel work.
+
+80
+00:06:20.428 --> 00:06:23.399
+Skills and auto-memory automatically load project information.
+
+81
+00:06:23.399 --> 00:06:29.342
+MCP, hooks, and LSP connect tools and code navigation.
+
+82
+00:06:29.342 --> 00:06:33.798
+Browser usage, plan mode, approval modes, and sandboxing round out the package.
+
+83
+00:06:33.798 --> 00:06:37.760
+Originally, Qwen is based on Gemini CLI.
+
+84
+00:06:38.360 --> 00:06:39.743
+Expand without risk:
+
+85
+00:06:39.743 --> 00:06:54.950
+For skills, check origin and content, for MCP servers rights and credentials, for hooks the code, because it runs with your rights, and for plugins the trust level and included scripts.
+
+86
+00:06:54.950 --> 00:06:58.176
+Only connect what the task really needs.
+
+87
+00:06:58.176 --> 00:07:00.480
+Officially curated does not mean risk-free.
+
+88
+00:07:01.080 --> 00:07:03.477
+A few commands for everyday use.
+
+89
+00:07:03.477 --> 00:07:13.463
+At Kimi, you add servers with slash MCP config and authenticate them in the conversation, with slash sessions you continue a session.
+
+90
+00:07:13.463 --> 00:07:18.257
+At Qwen, you choose your account or provider with slash auth.
+
+91
+00:07:18.257 --> 00:07:23.450
+Type a slash in both agents; the menu shows what your version can do.
+
+92
+00:07:24.050 --> 00:07:25.192
+Part four:
+
+93
+00:07:25.192 --> 00:07:25.763
+Working.
+
+94
+00:07:25.763 --> 00:07:30.330
+VS Code, costs, and the safe choice.
+
+95
+00:07:30.930 --> 00:07:34.529
+In VS Code, there are two extensions.
+
+96
+00:07:34.529 --> 00:07:45.774
+The official Kimi extension is free and uses the native diff view; configuration, login, and sessions are shared with the CLI via a common environment variable.
+
+97
+00:07:45.774 --> 00:07:50.722
+The Qwen Companion is a preview with diff, auto-accept, and parallel sessions.
+
+98
+00:07:50.722 --> 00:07:55.220
+Don't open the same session simultaneously in the terminal and the editor.
+
+99
+00:07:55.820 --> 00:07:57.303
+Watch out for the quota.
+
+100
+00:07:57.303 --> 00:08:03.730
+Kimi Membership uses a shared credit pool; consumption is based on tokens.
+
+101
+00:08:03.730 --> 00:08:09.168
+With Plus Plus, there's a rolling five-hour limit; unused credits expire.
+
+102
+00:08:09.168 --> 00:08:14.605
+The Qwen Coding Plan bills actual model calls, not prompts.
+
+103
+00:08:14.605 --> 00:08:19.549
+Quotas reset every five hours, weekly, and monthly.
+
+104
+00:08:19.549 --> 00:08:26.470
+A simple task can consume five to ten calls; a complex one, thirty or more.
+
+105
+00:08:27.070 --> 00:08:29.511
+Which agent suits you?
+
+106
+00:08:29.511 --> 00:08:41.225
+Kimi Code if you use Membership or a separate API, need video input, plugins, and hooks, and work with the official VS Code extension.
+
+107
+00:08:41.225 --> 00:08:49.523
+Qwen Code if open source, multiple providers, local models, agent teams, and multiple interfaces are important to you.
+
+108
+00:08:49.523 --> 00:08:52.940
+Both are coding agents, not automatically secure automations.
+
+109
+00:08:53.540 --> 00:08:55.432
+Finally, the checklist.
+
+110
+00:08:55.432 --> 00:08:58.744
+Start only in a test project with a test account.
+
+111
+00:08:58.744 --> 00:09:02.528
+Check scripts, plugins, and servers at the source.
+
+112
+00:09:02.528 --> 00:09:07.259
+Never output API keys in chats or logs.
+
+113
+00:09:07.259 --> 00:09:11.990
+Have releases requested and use auto-accept only for trusted code.
+
+114
+00:09:11.990 --> 00:09:14.355
+Check data flow and privacy notice.
+
+115
+00:09:14.355 --> 00:09:16.721
+And verify every result yourself.
+
+116
+00:09:16.721 --> 00:09:18.140
+Thanks for listening.

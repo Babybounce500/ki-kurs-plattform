@@ -1,0 +1,585 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.362
+Welcome to the deep dive into Mistral Vibe.
+
+2
+00:00:02.362 --> 00:00:07.086
+You'll meet an agent that helps in the office and with programming.
+
+3
+00:00:07.086 --> 00:00:09.055
+We'll cover four parts:
+
+4
+00:00:09.055 --> 00:00:11.023
+Work, Code, Secure, and Expand.
+
+5
+00:00:11.023 --> 00:00:14.960
+At the end, you'll have a checklist for a secure start.
+
+6
+00:00:15.560 --> 00:00:18.898
+Mistral Vibe is an agent with two ways of working.
+
+7
+00:00:18.898 --> 00:00:23.487
+In Work, on the web and on mobile, you handle office tasks:
+
+8
+00:00:23.487 --> 00:00:26.408
+researching, drafting emails, building slides and spreadsheets.
+
+9
+00:00:26.408 --> 00:00:28.911
+In Code, Vibe works on software:
+
+10
+00:00:28.911 --> 00:00:33.501
+in the terminal, in VS Code, in the desktop app, or in cloud sessions.
+
+11
+00:00:33.501 --> 00:00:37.673
+Since September 22nd, Chat and Work are one interface.
+
+12
+00:00:37.673 --> 00:00:42.680
+With the fast or think switch, you determine how deeply Vibe works.
+
+13
+00:00:43.280 --> 00:00:44.150
+Part one:
+
+14
+00:00:44.150 --> 00:00:44.585
+Work.
+
+15
+00:00:44.585 --> 00:00:47.630
+Here you let office tasks be handled.
+
+16
+00:00:48.230 --> 00:00:50.008
+The principle is simple.
+
+17
+00:00:50.008 --> 00:00:53.119
+You describe the result you want.
+
+18
+00:00:53.119 --> 00:01:02.451
+Vibe plans the steps, uses your sources, and asks before doing something sensitive, like sending an email.
+
+19
+00:01:02.451 --> 00:01:07.340
+These include connectors, skills, projects, scheduled tasks, and Temporary Chat.
+
+20
+00:01:07.940 --> 00:01:10.536
+The documentation lists typical assignments.
+
+21
+00:01:10.536 --> 00:01:16.766
+Summarize a long contract and flag risks for renewal.
+
+22
+00:01:16.766 --> 00:01:19.362
+Draft replies to unread emails.
+
+23
+00:01:19.362 --> 00:01:22.478
+Research competitors and create a one-pager.
+
+24
+00:01:22.478 --> 00:01:29.746
+Or pull customer feedback from Notion, group it by topic, and prepare a slide deck.
+
+25
+00:01:29.746 --> 00:01:30.266
+Important:
+
+26
+00:01:30.266 --> 00:01:33.900
+Check every result before passing it on.
+
+27
+00:01:34.500 --> 00:01:36.283
+Vibe Slides creates presentations.
+
+28
+00:01:36.283 --> 00:01:38.958
+You describe topic, audience, and length.
+
+29
+00:01:38.958 --> 00:01:45.646
+Vibe builds real PowerPoint elements, including charts and tables, and takes numbers only from your sources.
+
+30
+00:01:45.646 --> 00:01:51.442
+You can use your own template, change it via chat, or refine it manually.
+
+31
+00:01:51.442 --> 00:01:57.238
+Then you present, download as PowerPoint or PDF, or share a link.
+
+32
+00:01:57.238 --> 00:02:03.480
+The feature has been in Public Preview since December 3rd, for paid plans.
+
+33
+00:02:04.080 --> 00:02:06.683
+For data, there are three tools.
+
+34
+00:02:06.683 --> 00:02:14.059
+With Tables, you analyze Excel and CSV files, have formulas fixed, or build a tracker from a prompt.
+
+35
+00:02:14.059 --> 00:02:17.964
+Check the formulas yourself in Excel before sharing.
+
+36
+00:02:17.964 --> 00:02:23.604
+The Code Interpreter is a sandbox for charts and data analysis, on paid plans.
+
+37
+00:02:23.604 --> 00:02:30.980
+And Deep Research delivers research across multiple sources with a cited report, now as a skill in Work.
+
+38
+00:02:31.580 --> 00:02:37.128
+So you don't start from scratch every time, there are several building blocks.
+
+39
+00:02:37.128 --> 00:02:40.365
+You call skills with the at sign.
+
+40
+00:02:40.365 --> 00:02:43.139
+They have replaced the former agents.
+
+41
+00:02:43.139 --> 00:02:48.225
+Knowledge replaces Memories and keeps permanent knowledge ready for your projects.
+
+42
+00:02:48.225 --> 00:02:50.537
+Projects bundle files and conversations.
+
+43
+00:02:50.537 --> 00:02:54.699
+Scheduled tasks run a prompt once or regularly.
+
+44
+00:02:54.699 --> 00:02:58.860
+And in Temporary Chat, nothing is saved in the history.
+
+45
+00:02:59.460 --> 00:03:09.212
+In your account, there are sixteen connectors, including Gmail, Outlook, Slack, Teams, Notion, Linear, Google Drive, and Stripe.
+
+46
+00:03:09.212 --> 00:03:12.462
+Only web search doesn't require login.
+
+47
+00:03:12.462 --> 00:03:13.546
+My advice:
+
+48
+00:03:13.546 --> 00:03:17.338
+Only connect what the task really needs.
+
+49
+00:03:17.338 --> 00:03:22.756
+Check the requested permissions, and let Vibe ask before write actions.
+
+50
+00:03:22.756 --> 00:03:27.090
+This especially applies to mailbox, drives, and payment data.
+
+51
+00:03:27.690 --> 00:03:28.588
+Part two:
+
+52
+00:03:28.588 --> 00:03:29.037
+Code.
+
+53
+00:03:29.037 --> 00:03:31.730
+Vibe in terminal and editor.
+
+54
+00:03:32.330 --> 00:03:33.845
+Installation is quick.
+
+55
+00:03:33.845 --> 00:03:37.633
+On Mac and Linux, use Mistral's installation script.
+
+56
+00:03:37.633 --> 00:03:41.799
+On all platforms, including Windows, install with uv.
+
+57
+00:03:41.799 --> 00:03:47.102
+You need Python 3.12 or newer; uv downloads it if needed.
+
+58
+00:03:47.102 --> 00:03:50.511
+With vibe --version you check the version.
+
+59
+00:03:50.511 --> 00:03:54.299
+With vibe you start in the project folder and log in.
+
+60
+00:03:54.299 --> 00:03:56.950
+Vibe also runs offline with local models.
+
+61
+00:03:57.550 --> 00:03:59.913
+Three characters are enough for everyday use.
+
+62
+00:03:59.913 --> 00:04:04.245
+With the @ sign you attach a file or image.
+
+63
+00:04:04.245 --> 00:04:09.758
+With an exclamation mark you run a shell command directly, and Vibe sees the output.
+
+64
+00:04:09.758 --> 00:04:13.302
+With the slash you call commands and skills.
+
+65
+00:04:13.302 --> 00:04:17.634
+There are around forty, for example model, compact, and context.
+
+66
+00:04:17.634 --> 00:04:22.360
+With Shift and Tab you switch the release policy, with Escape you interrupt.
+
+67
+00:04:22.960 --> 00:04:25.616
+Sessions are continued with vibe continue.
+
+68
+00:04:25.616 --> 00:04:27.892
+With resume you open the list.
+
+69
+00:04:27.892 --> 00:04:30.927
+Slash rewind rewinds, slash branch branches off.
+
+70
+00:04:30.927 --> 00:04:38.515
+With slash goal you set a goal, and Vibe works round by round until it's done or blocked.
+
+71
+00:04:38.515 --> 00:04:41.550
+With slash loop you schedule a recurring task.
+
+72
+00:04:41.550 --> 00:04:47.620
+And with --worktree you work in a separate Git worktree, so your main state stays clean.
+
+73
+00:04:48.220 --> 00:04:49.292
+Part three:
+
+74
+00:04:49.292 --> 00:04:49.827
+Securing.
+
+75
+00:04:49.827 --> 00:04:54.650
+This decides how securely you work with Vibe.
+
+76
+00:04:55.250 --> 00:04:57.637
+First, the most important warning.
+
+77
+00:04:57.637 --> 00:05:03.008
+In September there was a high-severity security alert:
+
+78
+00:05:03.008 --> 00:05:07.185
+six vulnerabilities in shell command checking.
+
+79
+00:05:07.185 --> 00:05:10.765
+Prepared commands could run without asking.
+
+80
+00:05:10.765 --> 00:05:16.733
+Fixed as of version 2.25.4.
+
+81
+00:05:16.733 --> 00:05:19.120
+So check your version.
+
+82
+00:05:19.120 --> 00:05:22.700
+Automatic approval modes intentionally bypass the check.
+
+83
+00:05:23.300 --> 00:05:25.357
+Vibe knows four policies.
+
+84
+00:05:25.357 --> 00:05:30.498
+Ask asks for every tool and suits foreign code.
+
+85
+00:05:30.498 --> 00:05:32.554
+Accept-edits is the default:
+
+86
+00:05:32.554 --> 00:05:37.696
+File changes go through without asking, the shell asks.
+
+87
+00:05:37.696 --> 00:05:43.351
+Smart-approve classifies and only asks for risky ones, but is no sandbox.
+
+88
+00:05:43.351 --> 00:05:47.979
+Auto-approve never asks and belongs only in throwaway environments.
+
+89
+00:05:47.979 --> 00:05:53.120
+You switch with Shift and Tab or in the configuration.
+
+90
+00:05:53.720 --> 00:05:58.936
+Finer control per tool is in the configuration file.
+
+91
+00:05:58.936 --> 00:06:04.152
+Every tool can always be allowed, asked about, or forbidden.
+
+92
+00:06:04.152 --> 00:06:08.208
+For the shell, you create lists:
+
+93
+00:06:08.208 --> 00:06:17.481
+With allowlist extra you add allowed commands, with denylist you block, for example, rm minus rf.
+
+94
+00:06:17.481 --> 00:06:23.856
+With outside workdir equal deny, Vibe rejects everything outside the working directory.
+
+95
+00:06:23.856 --> 00:06:27.333
+Files like dot env always ask.
+
+96
+00:06:27.333 --> 00:06:31.390
+Project configuration is loaded by Vibe only in trusted folders.
+
+97
+00:06:31.990 --> 00:06:35.017
+Five basic rules from the documentation.
+
+98
+00:06:35.017 --> 00:06:36.833
+Start with ask.
+
+99
+00:06:36.833 --> 00:06:39.254
+Commit before risky runs.
+
+100
+00:06:39.254 --> 00:06:44.702
+Never use auto-approve on machines with SSH keys or cloud access.
+
+101
+00:06:44.702 --> 00:06:51.966
+Check the dot vibe folder of a foreign project before trusting it.
+
+102
+00:06:51.966 --> 00:06:56.203
+And set MCP and connectors to ask.
+
+103
+00:06:56.203 --> 00:07:00.440
+Revoke access you no longer need.
+
+104
+00:07:01.040 --> 00:07:02.550
+Part four:
+
+105
+00:07:02.550 --> 00:07:03.305
+Extend.
+
+106
+00:07:03.305 --> 00:07:07.080
+Skills, Hooks, MCP and Plugins.
+
+107
+00:07:07.680 --> 00:07:12.980
+A skill is a folder with a file named SKILL dot md.
+
+108
+00:07:12.980 --> 00:07:17.838
+At the top are name and description, below are the instructions in plain text.
+
+109
+00:07:17.838 --> 00:07:21.371
+Your skill becomes a slash command, here slash code-review.
+
+110
+00:07:21.371 --> 00:07:25.345
+You can place it in the user folder or in the project.
+
+111
+00:07:25.345 --> 00:07:25.787
+Important:
+
+112
+00:07:25.787 --> 00:07:29.762
+The allowed tools field is only read, not enforced.
+
+113
+00:07:29.762 --> 00:07:31.970
+You limit rights at the agent.
+
+114
+00:07:32.570 --> 00:07:37.242
+With Hooks you run your own commands before or after actions.
+
+115
+00:07:37.242 --> 00:07:41.065
+There are nine events, from tool call to session end.
+
+116
+00:07:41.065 --> 00:07:46.587
+The Hook here runs before every shell tool and reads the input as JSON.
+
+117
+00:07:46.587 --> 00:07:50.410
+If it responds with decision deny, the call is rejected.
+
+118
+00:07:50.410 --> 00:07:55.932
+Unlike Claude Code, it is therefore not an exit code that blocks, but the JSON response.
+
+119
+00:07:55.932 --> 00:07:59.330
+Read Hooks of foreign projects before allowing them.
+
+120
+00:07:59.930 --> 00:08:02.891
+MCP connects Vibe with external services.
+
+121
+00:08:02.891 --> 00:08:07.333
+With vibe mcp add you add a server:
+
+122
+00:08:07.333 --> 00:08:14.736
+either via web address with OAuth, with an API key from an environment variable, or as a local process.
+
+123
+00:08:14.736 --> 00:08:20.164
+In the session, slash connectors shows you all servers and connectors.
+
+124
+00:08:20.164 --> 00:08:24.112
+Connectors are maintained by Mistral, MCP servers you set up yourself.
+
+125
+00:08:24.112 --> 00:08:26.580
+Every tool gets its own rights.
+
+126
+00:08:27.180 --> 00:08:32.492
+A plugin bundles Skills, MCP servers, Hooks and Subagents in one folder.
+
+127
+00:08:32.492 --> 00:08:36.355
+The format is experimental and can change.
+
+128
+00:08:36.355 --> 00:08:42.149
+If you come from Claude Code, slash vibe colon import helps you.
+
+129
+00:08:42.149 --> 00:08:46.495
+The command takes over instructions, Skills, Hooks, MCP and rights.
+
+130
+00:08:46.495 --> 00:08:50.358
+Hooks in Claude Code format do not run in Vibe.
+
+131
+00:08:50.358 --> 00:08:52.290
+Always check the result.
+
+132
+00:08:52.890 --> 00:08:54.364
+A short comparison.
+
+133
+00:08:54.364 --> 00:08:58.786
+Vibe configures in a TOML file, Claude Code in JSON.
+
+134
+00:08:58.786 --> 00:09:05.664
+Project instructions are at Vibe in AGENTS dot md, at Claude in CLAUDE dot md.
+
+135
+00:09:05.664 --> 00:09:08.612
+Skills have the same basic format in both.
+
+136
+00:09:08.612 --> 00:09:14.016
+Hooks blockieren bei Vibe per JSON, bei Claude per Exit-Code zwei.
+
+137
+00:09:14.016 --> 00:09:17.947
+Einen Plan-Agent musst du bei Vibe selbst anlegen.
+
+138
+00:09:17.947 --> 00:09:22.860
+Prüfe diese Zeilen vor einer Veröffentlichung gegen die aktuelle Doku.
+
+139
+00:09:23.460 --> 00:09:25.378
+Zum Schluss die Checkliste.
+
+140
+00:09:25.378 --> 00:09:29.692
+Prüfe die Version, mindestens zwei Punkt fünfundzwanzig Punkt vier.
+
+141
+00:09:29.692 --> 00:09:32.089
+Setze die Richtlinie auf ask.
+
+142
+00:09:32.089 --> 00:09:34.486
+Melde nur gebrauchte Connectoren an.
+
+143
+00:09:34.486 --> 00:09:37.842
+Lege eine Sperrliste für gefährliche Befehle an.
+
+144
+00:09:37.842 --> 00:09:41.197
+Vertraue fremden Ordnern erst nach einer Prüfung.
+
+145
+00:09:41.197 --> 00:09:45.512
+Und kontrolliere Folien und Tabellen aus Work immer selbst.
+
+146
+00:09:45.512 --> 00:09:46.950
+Danke fürs Zuhören.

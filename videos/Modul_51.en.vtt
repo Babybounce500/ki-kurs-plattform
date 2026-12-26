@@ -1,0 +1,265 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.681
+Welcome to the JavaScript and TypeScript special module.
+
+2
+00:00:03.681 --> 00:00:08.056
+JavaScript is your frontend language; it runs in every browser.
+
+3
+00:00:08.056 --> 00:00:13.768
+TypeScript is the same language, extended with types that catch errors before the page runs.
+
+4
+00:00:13.768 --> 00:00:24.280
+In this module, you'll get to know both sides: solidly understand JavaScript, use TypeScript strategically, and treat AI as a writing aid, not a substitute for your understanding.
+
+5
+00:00:25.500 --> 00:00:27.391
+JavaScript in ten minutes.
+
+6
+00:00:27.391 --> 00:00:33.763
+Declare variables with let and const; use const whenever the value doesn't change.
+
+7
+00:00:33.763 --> 00:00:40.415
+Write functions classically with function or as arrow functions; both are equivalent.
+
+8
+00:00:40.415 --> 00:00:50.639
+For data, work with arrays and objects: map transforms a list, filter sieves it out, and dot notation retrieves a field from an object.
+
+9
+00:00:50.639 --> 00:00:53.440
+That's all you need to get started.
+
+10
+00:00:54.667 --> 00:00:57.441
+The browser is your runtime environment.
+
+11
+00:00:57.441 --> 00:01:04.838
+Via the DOM, you access elements: querySelector finds them, textContent and classList modify them.
+
+12
+00:01:04.838 --> 00:01:13.872
+With addEventListener, you respond to clicks and inputs. fetch retrieves data from an API and waits with await for the response.
+
+13
+00:01:13.872 --> 00:01:21.697
+And get used to F12: Console and Network tab show you every error immediately, not just in the customer conversation.
+
+14
+00:01:22.900 --> 00:01:26.527
+You'll encounter four writing styles in every modern codebase.
+
+15
+00:01:26.527 --> 00:01:32.000
+Arrow functions are the shorthand for small functions, such as in map and filter.
+
+16
+00:01:32.000 --> 00:01:39.978
+Template strings replace plus-sign chains: backtick, dollar, curly brace, and the variable is in the text.
+
+17
+00:01:39.978 --> 00:01:44.264
+Destructuring retrieves multiple fields at once from an object.
+
+18
+00:01:44.264 --> 00:01:48.946
+And the spread operator copies lists without changing the original.
+
+19
+00:01:48.946 --> 00:01:53.100
+The AI writes this automatically; now you read it fluently.
+
+20
+00:01:54.333 --> 00:01:59.650
+The most important knot in the JavaScript head: async and await. fetch takes time.
+
+21
+00:01:59.650 --> 00:02:04.216
+Without await, you only get a promise back, not the data.
+
+22
+00:02:04.216 --> 00:02:10.419
+With await, exactly this line waits for the response while the rest of the page keeps running.
+
+23
+00:02:10.419 --> 00:02:20.983
+And think of the error case: Every network request can fail. try and catch catch that and show a message instead of the function dying silently.
+
+24
+00:02:22.200 --> 00:02:26.591
+TypeScript is not a second language, but JavaScript plus types.
+
+25
+00:02:26.591 --> 00:02:34.389
+You describe which fields an object has and what type they are, and the compiler checks every usage against it.
+
+26
+00:02:34.389 --> 00:02:41.467
+An invented field or a number where text is expected shows up during build, not only with the customer.
+
+27
+00:02:41.467 --> 00:02:45.137
+As a bonus, the editor autocompletes all fields itself.
+
+28
+00:02:45.137 --> 00:02:48.610
+In the end, everything is compiled to normal JavaScript.
+
+29
+00:02:49.833 --> 00:02:52.781
+The most valuable use of types: API responses.
+
+30
+00:02:52.781 --> 00:02:59.819
+You define an interface describing what the endpoint delivers, which fields, which types, what is optional.
+
+31
+00:02:59.819 --> 00:03:05.594
+Once defined, the compiler checks every usage, and the editor autocompletes the fields.
+
+32
+00:03:05.594 --> 00:03:12.993
+If you don't know a new API yet, type the response as unknown first and check the fields before using them.
+
+33
+00:03:14.200 --> 00:03:16.169
+TypeScript doesn't have to be a rebuild.
+
+34
+00:03:16.169 --> 00:03:27.430
+With JSDoc, you write types as comments: an asterisk block above the variable is enough, and the editor checks them, entirely without a build step and without a single new file extension.
+
+35
+00:03:27.430 --> 00:03:37.830
+For small projects, this is the gentle start: first secure the hottest spots with types, and only when the project grows does switching to real TypeScript pay off.
+
+36
+00:03:39.033 --> 00:03:48.651
+Honestly weighed: For small tools and scripts under a few hundred lines, JavaScript is completely sufficient; TypeScript costs more time than it finds errors.
+
+37
+00:03:48.651 --> 00:03:57.839
+TypeScript pays off as soon as multiple people work on the code, as soon as API responses are involved, and for anything meant to live longer than a week.
+
+38
+00:03:57.839 --> 00:04:02.923
+The rule of thumb: The longer the code should live, the more types pay off.
+
+39
+00:04:04.133 --> 00:04:07.171
+Three tools belong in every JavaScript project.
+
+40
+00:04:07.171 --> 00:04:12.830
+Vite starts the development server with one command and reloads the page while you type.
+
+41
+00:04:12.830 --> 00:04:18.072
+ESLint reads your code and finds real errors and pitfalls before they show up.
+
+42
+00:04:18.072 --> 00:04:22.778
+Prettier formats everything consistently, so no one argues about indentation.
+
+43
+00:04:22.778 --> 00:04:27.483
+Set up all three once, and every future AI session will stick to them.
+
+44
+00:04:28.700 --> 00:04:31.906
+The three most common AI mistakes in JavaScript land.
+
+45
+00:04:31.906 --> 00:04:35.439
+First: Accessing fields that don't exist right now.
+
+46
+00:04:35.439 --> 00:04:40.477
+Optional chaining with the question mark saves you when an object is empty.
+
+47
+00:04:40.477 --> 00:04:42.309
+Second: forgotten awaits.
+
+48
+00:04:42.309 --> 00:04:48.524
+The code keeps running, but the data isn't there yet, and you're looking in the wrong place.
+
+49
+00:04:48.524 --> 00:04:51.795
+Third: dead code from multiple correction rounds.
+
+50
+00:04:51.795 --> 00:04:55.590
+After every AI edit, delete duplicates and read the diff.
+
+51
+00:04:56.800 --> 00:04:59.657
+Now you: Build a small feature twice.
+
+52
+00:04:59.657 --> 00:05:03.844
+Read in a form, filter a list, show the result.
+
+53
+00:05:03.844 --> 00:05:09.292
+First in plain JavaScript, then in TypeScript with an interface for your data.
+
+54
+00:05:09.292 --> 00:05:11.352
+Give yourself a 45-minute timebox each.
+
+55
+00:05:11.352 --> 00:05:17.200
+Then honestly compare: Where did the compiler slow you down, where did it help?
+
+56
+00:05:17.200 --> 00:05:20.190
+This experience is worth more than any slide.
+
+57
+00:05:23.600 --> 00:05:26.795
+Four mistakes cost the most in this module.
+
+58
+00:05:26.795 --> 00:05:30.824
+Variables without const that change unexpectedly somewhere.
+
+59
+00:05:30.824 --> 00:05:36.034
+Network calls without catch, whose errors disappear before you see them.
+
+60
+00:05:36.034 --> 00:05:41.938
+Types postponed for later, because adding them later is twice the work.
+
+61
+00:05:41.938 --> 00:05:49.370
+And no Git: Before a feature grows, save a state so you can always go back one step.
+
+62
+00:05:50.600 --> 00:05:52.696
+Three steps for this week.
+
+63
+00:05:52.696 --> 00:05:59.193
+First: Take an existing JavaScript script and upgrade it with Vite, ESLint, and Prettier.
+
+64
+00:05:59.193 --> 00:06:07.227
+Second: Write an interface for an API response you use regularly and run the compiler over it.
+
+65
+00:06:07.227 --> 00:06:12.746
+Third: Initialize Git and check in the first state before moving on.
+
+66
+00:06:12.746 --> 00:06:15.890
+Next special module: Python for Vibe Coders.

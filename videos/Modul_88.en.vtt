@@ -1,0 +1,597 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:02.950
+Welcome to the deep dive on AI and language.
+
+2
+00:00:02.950 --> 00:00:05.057
+We'll cover four parts:
+
+3
+00:00:05.057 --> 00:00:08.849
+Basics, translation, reading and understanding, and practice and limits.
+
+4
+00:00:08.849 --> 00:00:18.120
+You'll learn how well AI masters which languages, how to verify translations safely, and what to watch for regarding privacy and pronunciation.
+
+5
+00:00:18.720 --> 00:00:21.380
+Mastering language means four things.
+
+6
+00:00:21.380 --> 00:00:21.912
+Understanding:
+
+7
+00:00:21.912 --> 00:00:25.103
+reading, summarizing, recognizing tone and intent.
+
+8
+00:00:25.103 --> 00:00:25.635
+Translating:
+
+9
+00:00:25.635 --> 00:00:30.423
+transferring content, style, and terminology into another language.
+
+10
+00:00:30.423 --> 00:00:30.955
+Generating:
+
+11
+00:00:30.955 --> 00:00:34.147
+writing new texts in multiple languages.
+
+12
+00:00:34.147 --> 00:00:36.275
+And speaking and listening:
+
+13
+00:00:36.275 --> 00:00:38.402
+transcribing, reading aloud, live translation.
+
+14
+00:00:38.402 --> 00:00:43.190
+Each of these skills varies in quality across languages.
+
+15
+00:00:43.790 --> 00:00:45.108
+Part one:
+
+16
+00:00:45.108 --> 00:00:45.767
+Basics.
+
+17
+00:00:45.767 --> 00:00:50.380
+How multilingualism arises and where it ends.
+
+18
+00:00:50.980 --> 00:00:56.649
+A language model doesn't learn languages from a dictionary, but from massive amounts of text.
+
+19
+00:00:56.649 --> 00:00:59.956
+Where lots of text exists, it's strong.
+
+20
+00:00:59.956 --> 00:01:02.791
+Where little exists, it becomes uncertain.
+
+21
+00:01:02.791 --> 00:01:04.681
+Four terms will help you:
+
+22
+00:01:04.681 --> 00:01:10.350
+training data, tokens, knowledge transfer between languages, and English as a bridge.
+
+23
+00:01:10.950 --> 00:01:12.352
+What do studies show?
+
+24
+00:01:12.352 --> 00:01:25.899
+In a test with Latvian and the small African language Giriama, a top model scored around ninety-two percent in English, just under eighty-nine percent in Latvian, and around seventy percent in Giriama.
+
+25
+00:01:25.899 --> 00:01:32.907
+Another, harder test shows over seventy percent in English, but around forty percent in Swahili.
+
+26
+00:01:32.907 --> 00:01:33.374
+Important:
+
+27
+00:01:33.374 --> 00:01:38.980
+How large the gap is depends on language, test, and model.
+
+28
+00:01:39.580 --> 00:01:41.531
+Why is English ahead?
+
+29
+00:01:41.531 --> 00:01:45.921
+First, there is far more English text online.
+
+30
+00:01:45.921 --> 00:01:49.823
+Second, most tests are created first in English.
+
+31
+00:01:49.823 --> 00:01:56.651
+And third, researchers say models often process foreign inputs internally via English-like representations.
+
+32
+00:01:56.651 --> 00:02:03.480
+That's why errors in smaller languages often look like errors from an English translation.
+
+33
+00:02:04.080 --> 00:02:06.774
+An underestimated topic is the token tax.
+
+34
+00:02:06.774 --> 00:02:11.714
+The same task requires more tokens in many languages than in English.
+
+35
+00:02:11.714 --> 00:02:18.899
+Among the twenty largest languages online, it's one-and-a-half to five times as much according to a study.
+
+36
+00:02:18.899 --> 00:02:24.737
+Across over two hundred languages, the factor rises to up to seventeen times for one model.
+
+37
+00:02:24.737 --> 00:02:30.126
+More tokens mean higher costs, longer wait times, and less space in the context window.
+
+38
+00:02:30.126 --> 00:02:32.820
+The values vary depending on the tokenizer.
+
+39
+00:02:33.420 --> 00:02:34.758
+Part two:
+
+40
+00:02:34.758 --> 00:02:35.427
+Translation.
+
+41
+00:02:35.427 --> 00:02:38.102
+AI, DeepL, or human:
+
+42
+00:02:38.102 --> 00:02:39.440
+when to use what.
+
+43
+00:02:40.040 --> 00:02:43.612
+Who translates better, AI, DeepL, or a human?
+
+44
+00:02:43.612 --> 00:02:44.505
+Studies show:
+
+45
+00:02:44.505 --> 00:02:47.631
+The best systems are often close together.
+
+46
+00:02:47.631 --> 00:02:52.989
+When comparing entire documents, professionals rated most text passages as equally good.
+
+47
+00:02:52.989 --> 00:02:59.687
+In a competition, for English after German, even a system ranked ahead of the human reference.
+
+48
+00:02:59.687 --> 00:03:02.366
+Read manufacturer tests with caution.
+
+49
+00:03:02.366 --> 00:03:03.259
+My rule of thumb:
+
+50
+00:03:03.259 --> 00:03:05.939
+For drafts, AI or DeepL is enough.
+
+51
+00:03:05.939 --> 00:03:08.618
+For publication, you need a native speaker.
+
+52
+00:03:08.618 --> 00:03:12.190
+For contracts and authorities, you need a certified translation.
+
+53
+00:03:12.790 --> 00:03:15.295
+This is what a good prompt looks like.
+
+54
+00:03:15.295 --> 00:03:19.053
+You name the source and target language, here Spanish for Latin America.
+
+55
+00:03:19.053 --> 00:03:21.976
+You define target audience, form of address, and tone.
+
+56
+00:03:21.976 --> 00:03:28.239
+You provide a binding glossary where, for example, the word 'Skill' is not translated.
+
+57
+00:03:28.239 --> 00:03:30.744
+Numbers, names, and links remain unchanged.
+
+58
+00:03:30.744 --> 00:03:35.337
+And at the end, you have a list of uncertain passages output.
+
+59
+00:03:35.337 --> 00:03:38.260
+It shows you where to look.
+
+60
+00:03:38.860 --> 00:03:40.826
+Quality control in four steps.
+
+61
+00:03:40.826 --> 00:03:42.300
+First, back translation:
+
+62
+00:03:42.300 --> 00:03:46.722
+You have it translated back into the source language and compare.
+
+63
+00:03:46.722 --> 00:03:48.197
+That finds omissions.
+
+64
+00:03:48.197 --> 00:03:53.111
+Second, a second model as reviewer that only reports errors.
+
+65
+00:03:53.111 --> 00:03:54.585
+Third, a glossary check:
+
+66
+00:03:54.585 --> 00:03:57.042
+All mandatory terms must appear exactly.
+
+67
+00:03:57.042 --> 00:04:00.482
+And fourth, a spot check by a native speaker.
+
+68
+00:04:00.482 --> 00:04:03.430
+Only a human finds off-key tones.
+
+69
+00:04:04.030 --> 00:04:05.524
+Typical errors are:
+
+70
+00:04:05.524 --> 00:04:14.987
+Proper names, numbers and date formats, the choice between Du and Sie, technical terms, ambiguous words, omitted sentences, false friends, and gender forms.
+
+71
+00:04:14.987 --> 00:04:18.474
+With a checklist, they are quickly found.
+
+72
+00:04:18.474 --> 00:04:21.960
+Unchecked, they later end up on your website.
+
+73
+00:04:22.560 --> 00:04:25.927
+For documents, treat layout and text separately.
+
+74
+00:04:25.927 --> 00:04:29.295
+First extract text, then translate, then reset.
+
+75
+00:04:29.295 --> 00:04:31.820
+For subtitles, timecodes remain intact.
+
+76
+00:04:31.820 --> 00:04:35.608
+Translated text is often longer, so check line length.
+
+77
+00:04:35.608 --> 00:04:41.080
+Layouts also need space, as German and Spanish are often longer than English.
+
+78
+00:04:41.080 --> 00:04:45.710
+Test the finished file in the player, not just the text.
+
+79
+00:04:46.310 --> 00:04:47.759
+Part three:
+
+80
+00:04:47.759 --> 00:04:49.933
+Reading and understanding.
+
+81
+00:04:49.933 --> 00:04:54.280
+Foreign texts, tone, script, and spoken language.
+
+82
+00:04:54.880 --> 00:04:57.584
+You can have foreign-language texts summarized.
+
+83
+00:04:57.584 --> 00:05:00.738
+But read important passages in the original.
+
+84
+00:05:00.738 --> 00:05:06.597
+Ask the model to quote passages verbatim so you can compare them yourself.
+
+85
+00:05:06.597 --> 00:05:10.652
+You always check quotes and numbers at the source.
+
+86
+00:05:10.652 --> 00:05:16.060
+For contracts and official notices, AI helps with understanding but does not replace legal advice.
+
+87
+00:05:16.660 --> 00:05:18.415
+When interpreting:
+
+88
+00:05:18.415 --> 00:05:29.530
+AI usually handles main points and structure, formal texts, and common idioms solidly, especially for languages with lots of data.
+
+89
+00:05:29.530 --> 00:05:39.475
+Error-prone are irony and sarcasm, subtext and cultural references, dialect and colloquial language, as well as small and mixed languages.
+
+90
+00:05:39.475 --> 00:05:44.740
+Right here, AI seems confident but is still wrong.
+
+91
+00:05:45.340 --> 00:05:47.670
+Images can also be read:
+
+92
+00:05:47.670 --> 00:05:50.000
+Screenshots, signs, scans, and handwriting.
+
+93
+00:05:50.000 --> 00:05:56.057
+For printed text in foreign scripts like Chinese, Arabic, or Cyrillic, this works well.
+
+94
+00:05:56.057 --> 00:05:59.785
+With handwriting and old scripts, it becomes unreliable.
+
+95
+00:05:59.785 --> 00:06:03.978
+Check important numbers and names in the image itself.
+
+96
+00:06:03.978 --> 00:06:07.240
+A clean scan beats a bad photo.
+
+97
+00:06:07.840 --> 00:06:12.817
+With spoken language, accents, technical terms, and speaker changes are the weak points.
+
+98
+00:06:12.817 --> 00:06:15.306
+Provide names as a list in advance.
+
+99
+00:06:15.306 --> 00:06:21.279
+Live translation is good for everyday life and travel, but makes mistakes in technical conversations.
+
+100
+00:06:21.279 --> 00:06:26.754
+With speech output, proper names, abbreviations, and numbers are often spoken incorrectly.
+
+101
+00:06:26.754 --> 00:06:30.238
+Write out numbers and note names phonetically.
+
+102
+00:06:30.238 --> 00:06:32.727
+An example from this course:
+
+103
+00:06:32.727 --> 00:06:36.709
+The word Vibe sounds wrong depending on the voice.
+
+104
+00:06:36.709 --> 00:06:38.700
+Listening is part of quality control.
+
+105
+00:06:39.300 --> 00:06:44.209
+Multilingual generation is about localization, not literalness.
+
+106
+00:06:44.209 --> 00:06:48.135
+Examples, idioms, and humor are adapted to the country.
+
+107
+00:06:48.135 --> 00:06:53.535
+Date, currency, units, decimal separator, and salutation follow local rules.
+
+108
+00:06:53.535 --> 00:06:56.971
+And check legal notices per country.
+
+109
+00:06:56.971 --> 00:07:02.370
+A localized text should look as if it was written there.
+
+110
+00:07:02.970 --> 00:07:04.812
+Part four:
+
+111
+00:07:04.812 --> 00:07:07.575
+Practice and limits.
+
+112
+00:07:07.575 --> 00:07:12.180
+Workflow, data protection, bias, and accessibility.
+
+113
+00:07:12.780 --> 00:07:18.547
+This is what a workflow for multilingual course material looks like.
+
+114
+00:07:18.547 --> 00:07:19.268
+One:
+
+115
+00:07:19.268 --> 00:07:25.036
+Secure the German source and record the version.
+
+116
+00:07:25.036 --> 00:07:25.757
+Two:
+
+117
+00:07:25.757 --> 00:07:32.245
+Create a glossary of mandatory terms and names, with pronunciation.
+
+118
+00:07:32.245 --> 00:07:32.966
+Three:
+
+119
+00:07:32.966 --> 00:07:37.291
+Translate, with target group, salutation, and tone.
+
+120
+00:07:37.291 --> 00:07:38.012
+Four:
+
+121
+00:07:38.012 --> 00:07:42.338
+Check, via back-translation, second model, and glossary check.
+
+122
+00:07:42.338 --> 00:07:43.059
+Five:
+
+123
+00:07:43.059 --> 00:07:46.664
+A spot check by a native speaker.
+
+124
+00:07:46.664 --> 00:07:47.384
+Six:
+
+125
+00:07:47.384 --> 00:07:48.826
+The release.
+
+126
+00:07:48.826 --> 00:07:51.710
+Published only afterwards.
+
+127
+00:07:52.310 --> 00:07:53.631
+Data protection first.
+
+128
+00:07:53.631 --> 00:08:00.894
+Confidential texts, contracts, and personal data do not belong in arbitrary external services.
+
+129
+00:08:00.894 --> 00:08:09.478
+Check contract and storage beforehand, and whether inputs are used for training.
+
+130
+00:08:09.478 --> 00:08:12.780
+Or use a local model.
+
+131
+00:08:13.380 --> 00:08:30.812
+Bias arises because standard language and majority culture dominate, because the male form is often chosen as standard, because small languages have less data, and because many examples come from the English-speaking world.
+
+132
+00:08:30.812 --> 00:08:32.499
+You can counteract this.
+
+133
+00:08:32.499 --> 00:08:36.435
+Define target group and gender rule in the prompt.
+
+134
+00:08:36.435 --> 00:08:39.247
+Request examples from the target country.
+
+135
+00:08:39.247 --> 00:08:42.621
+Have a spot check performed by affected persons.
+
+136
+00:08:42.621 --> 00:08:44.870
+And mark machine translation.
+
+137
+00:08:45.470 --> 00:09:00.707
+Accessibility includes subtitles for every video, also in target languages, plain language with short sentences and familiar words, and text-to-speech with verified pronunciation.
+
+138
+00:09:00.707 --> 00:09:04.516
+AI can simplify, a human checks.
+
+139
+00:09:04.516 --> 00:09:08.960
+Good accessibility helps everyone, not just those affected.
+
+140
+00:09:09.560 --> 00:09:11.487
+Finally, the checklist.
+
+141
+00:09:11.487 --> 00:09:12.932
+Check the language pair.
+
+142
+00:09:12.932 --> 00:09:14.859
+Have a glossary ready.
+
+143
+00:09:14.859 --> 00:09:17.267
+Define target audience and form of address.
+
+144
+00:09:17.267 --> 00:09:20.639
+Use back-translation and a second model.
+
+145
+00:09:20.639 --> 00:09:22.566
+Check numbers and names.
+
+146
+00:09:22.566 --> 00:09:24.493
+Have a native speaker review it.
+
+147
+00:09:24.493 --> 00:09:25.938
+Clarify data protection.
+
+148
+00:09:25.938 --> 00:09:31.237
+And publish nothing that no human has seen in the target language.
+
+149
+00:09:31.237 --> 00:09:32.200
+Good luck.

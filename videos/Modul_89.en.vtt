@@ -1,0 +1,597 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:03.172
+Welcome to the deep dive on AI and mathematics.
+
+2
+00:00:03.172 --> 00:00:06.343
+It's about computing, natural science, and research.
+
+3
+00:00:06.343 --> 00:00:08.608
+We'll cover four parts:
+
+4
+00:00:08.608 --> 00:00:14.045
+how AI computes, how you compute reliably, natural science and practice with limits.
+
+5
+00:00:14.045 --> 00:00:17.670
+At the end is a checklist for reliable results.
+
+6
+00:00:18.270 --> 00:00:19.750
+The key message upfront:
+
+7
+00:00:19.750 --> 00:00:22.711
+A language model predicts probable text.
+
+8
+00:00:22.711 --> 00:00:27.646
+It doesn't compute; it writes calculations that look correct.
+
+9
+00:00:27.646 --> 00:00:32.581
+That changes only once the model uses a tool:
+
+10
+00:00:32.581 --> 00:00:35.048
+code, a calculator, or computer algebra.
+
+11
+00:00:35.048 --> 00:00:36.035
+Therefore:
+
+12
+00:00:36.035 --> 00:00:40.970
+AI plans, AI explains, a tool computes, and you check.
+
+13
+00:00:41.570 --> 00:00:42.637
+Part one:
+
+14
+00:00:42.637 --> 00:00:44.238
+How AI computes.
+
+15
+00:00:44.238 --> 00:00:47.440
+Strengths, weaknesses, and what studies show.
+
+16
+00:00:48.040 --> 00:00:50.525
+Why does AI fail at math?
+
+17
+00:00:50.525 --> 00:00:52.513
+First, with long numbers:
+
+18
+00:00:52.513 --> 00:00:57.484
+The more digits, the more errors, even in simple addition.
+
+19
+00:00:57.484 --> 00:00:59.472
+Second, with many steps:
+
+20
+00:00:59.472 --> 00:01:04.442
+A small early error carries through the entire calculation.
+
+21
+00:01:04.442 --> 00:01:06.927
+Third, rounding and units.
+
+22
+00:01:06.927 --> 00:01:10.407
+And fourth, word problems with hidden assumptions.
+
+23
+00:01:10.407 --> 00:01:12.892
+The result still sounds convincing.
+
+24
+00:01:12.892 --> 00:01:14.880
+That's why checking is mandatory.
+
+25
+00:01:15.480 --> 00:01:16.894
+What do studies show?
+
+26
+00:01:16.894 --> 00:01:21.606
+Accuracy in addition decreases as numbers get longer.
+
+27
+00:01:21.606 --> 00:01:28.675
+With a code tool, calculation errors drop, but reasoning errors increase—a study calls this tool-induced myopia.
+
+28
+00:01:28.675 --> 00:01:31.502
+Tools sometimes silently provide wrong results.
+
+29
+00:01:31.502 --> 00:01:39.514
+And on the FrontierMath benchmark with three hundred research problems, the best models initially solved under two percent.
+
+30
+00:01:39.514 --> 00:01:45.640
+Current top values vary by source, so check Epoch AI directly.
+
+31
+00:01:46.240 --> 00:01:47.159
+Confidence is deceptive.
+
+32
+00:01:47.159 --> 00:01:50.376
+Wrong answers sound just as convincing as right ones.
+
+33
+00:01:50.376 --> 00:01:55.430
+A long, clean calculation path is no proof that the result is correct.
+
+34
+00:01:56.030 --> 00:01:57.773
+The rule of thumb:
+
+35
+00:01:57.773 --> 00:02:00.097
+AI plans and explains.
+
+36
+00:02:00.097 --> 00:02:01.840
+A tool computes.
+
+37
+00:02:01.840 --> 00:02:04.164
+You check plausibility.
+
+38
+00:02:04.164 --> 00:02:07.649
+Four tools qualify:
+
+39
+00:02:07.649 --> 00:02:14.040
+executing code, computer algebra, a spreadsheet, and a second method for cross-checking.
+
+40
+00:02:14.640 --> 00:02:16.250
+Part two:
+
+41
+00:02:16.250 --> 00:02:17.860
+Computing reliably.
+
+42
+00:02:17.860 --> 00:02:21.080
+Tools, cross-checks, and plausibility.
+
+43
+00:02:21.680 --> 00:02:23.932
+Many assistants run Python.
+
+44
+00:02:23.932 --> 00:02:26.184
+You see code and result.
+
+45
+00:02:26.184 --> 00:02:32.038
+In a notebook like Jupyter or Colab, everything is traceable, repeatable, and savable.
+
+46
+00:02:32.038 --> 00:02:33.840
+Always read the code.
+
+47
+00:02:33.840 --> 00:02:38.794
+A tool calculates correctly, but only what's in the code.
+
+48
+00:02:38.794 --> 00:02:44.648
+Studies show that errors shift from arithmetic to logic when using tools.
+
+49
+00:02:44.648 --> 00:02:46.900
+Therefore, also check the approach.
+
+50
+00:02:47.500 --> 00:02:50.246
+For exact mathematics, there is computer algebra.
+
+51
+00:02:50.246 --> 00:02:58.942
+Wolfram offers a cloud service for MCP with API key, a connector for Claude, and a local variant with its own engine.
+
+52
+00:02:58.942 --> 00:03:03.518
+Only the requests the model makes go to Wolfram.
+
+53
+00:03:03.518 --> 00:03:07.180
+SymPy is a free Python library for symbolic mathematics:
+
+54
+00:03:07.180 --> 00:03:08.553
+Fractions, equations, derivatives.
+
+55
+00:03:08.553 --> 00:03:09.468
+The advantage:
+
+56
+00:03:09.468 --> 00:03:15.876
+One third remains one third and does not become zero point three three three.
+
+57
+00:03:15.876 --> 00:03:20.910
+Check Wolfram's prices and terms on their site beforehand.
+
+58
+00:03:21.510 --> 00:03:23.789
+A small example with SymPy.
+
+59
+00:03:23.789 --> 00:03:26.523
+You import symbols, solve, and Rational.
+
+60
+00:03:26.523 --> 00:03:33.360
+The equation x squared minus five x plus six yields the solutions two and three.
+
+61
+00:03:33.360 --> 00:03:37.462
+One third plus one sixth equals exactly one half.
+
+62
+00:03:37.462 --> 00:03:41.564
+Ask the AI to write and execute such code.
+
+63
+00:03:41.564 --> 00:03:45.210
+Then the result is calculated, not guessed.
+
+64
+00:03:45.810 --> 00:03:51.520
+You can also build your own calculator, a small HTML page with JavaScript.
+
+65
+00:03:51.520 --> 00:03:53.277
+It calculates independently.
+
+66
+00:03:53.277 --> 00:03:56.352
+Two input fields, a button, and a result field.
+
+67
+00:03:56.352 --> 00:03:59.865
+BigInt prevents rounding errors with very large integers.
+
+68
+00:03:59.865 --> 00:04:08.650
+This gives you a counter-check that does not depend on the language model, and it can be extended for fractions, percentages, or conversions.
+
+69
+00:04:09.250 --> 00:04:11.046
+Check in two ways.
+
+70
+00:04:11.046 --> 00:04:14.190
+The model calculates, a tool calculates independently.
+
+71
+00:04:14.190 --> 00:04:17.783
+If the results differ, that's an alarm.
+
+72
+00:04:17.783 --> 00:04:23.172
+A second model can serve as a checker, a spreadsheet as a third check.
+
+73
+00:04:23.172 --> 00:04:24.520
+In addition, plausibility checks:
+
+74
+00:04:24.520 --> 00:04:25.867
+Is the order of magnitude correct?
+
+75
+00:04:25.867 --> 00:04:27.214
+Are the units correct?
+
+76
+00:04:27.214 --> 00:04:31.705
+Does the calculation work with zero, one, and very large values?
+
+77
+00:04:31.705 --> 00:04:34.400
+And does the check by substitution work?
+
+78
+00:04:35.000 --> 00:04:36.970
+Part three:
+
+79
+00:04:36.970 --> 00:04:37.955
+Natural science.
+
+80
+00:04:37.955 --> 00:04:42.880
+Physics, statistics, neuroscience, and sources.
+
+81
+00:04:43.480 --> 00:04:48.574
+In physics, chemistry, and biology, dimensional analysis catches many errors.
+
+82
+00:04:48.574 --> 00:04:51.630
+Do the units match on both sides?
+
+83
+00:04:51.630 --> 00:04:56.723
+Give results with measurement uncertainty, not as a seemingly exact number.
+
+84
+00:04:56.723 --> 00:05:02.326
+Small measurement errors add up; let them be calculated and check the assumptions.
+
+85
+00:05:02.326 --> 00:05:04.364
+AI explains connections well.
+
+86
+00:05:04.364 --> 00:05:07.420
+Numbers come from tools and measurement.
+
+87
+00:05:08.020 --> 00:05:15.555
+In statistics, AI explains methods well, but often chooses the wrong test when assumptions are unclear.
+
+88
+00:05:15.555 --> 00:05:19.741
+Size and selection of the sample decide, not just the mean.
+
+89
+00:05:19.741 --> 00:05:24.765
+Always save evaluations with code and data so you can repeat them.
+
+90
+00:05:24.765 --> 00:05:26.021
+And remember:
+
+91
+00:05:26.021 --> 00:05:30.207
+A p-value is not the probability that the hypothesis is true.
+
+92
+00:05:30.207 --> 00:05:32.300
+That's the most common misinterpretation.
+
+93
+00:05:32.900 --> 00:05:41.061
+In neuroscience, AI helps summarize literature, evaluate data and imaging, and explain terms.
+
+94
+00:05:41.061 --> 00:05:45.413
+Be careful when comparing the brain and neural networks.
+
+95
+00:05:45.413 --> 00:05:48.677
+That's an analogy, not proof.
+
+96
+00:05:48.677 --> 00:05:50.853
+And in medicine:
+
+97
+00:05:50.853 --> 00:05:54.662
+no diagnoses and no therapy recommendations from AI responses.
+
+98
+00:05:54.662 --> 00:05:58.470
+That's what doctors and guidelines are for.
+
+99
+00:05:59.070 --> 00:06:02.118
+An important topic is fabricated sources.
+
+100
+00:06:02.118 --> 00:06:12.784
+An early study found that fifty-five percent of citations from GPT 3.5 were fabricated, compared to eighteen percent for GPT 4.
+
+101
+00:06:12.784 --> 00:06:18.880
+A test with thirteen models showed hallucination rates between fourteen and ninety-five percent.
+
+102
+00:06:18.880 --> 00:06:29.546
+An analysis of two and a half million papers suggests more non-existent references since the AI wave, but this is a preprint.
+
+103
+00:06:29.546 --> 00:06:33.610
+Check every source yourself, using title and DOI.
+
+104
+00:06:34.210 --> 00:06:41.056
+In research, AI is a tool for ideas, literature, code, and data.
+
+105
+00:06:41.056 --> 00:06:44.215
+The responsibility remains with the researchers.
+
+106
+00:06:44.215 --> 00:06:50.008
+Examples such as structure prediction, material search, or proof assistants should only be cited with a primary source.
+
+107
+00:06:50.008 --> 00:06:55.274
+Benchmarks like FrontierMath test research mathematics and are regularly updated.
+
+108
+00:06:55.274 --> 00:06:58.960
+Therefore, always provide numbers with a date.
+
+109
+00:06:59.560 --> 00:07:01.334
+Part four:
+
+110
+00:07:01.334 --> 00:07:03.995
+Practice and Limits.
+
+111
+00:07:03.995 --> 00:07:08.430
+Workflow, prompt patterns, limits, and checklist.
+
+112
+00:07:09.030 --> 00:07:12.432
+The workflow in six steps.
+
+113
+00:07:12.432 --> 00:07:13.113
+One:
+
+114
+00:07:13.113 --> 00:07:17.876
+Clarify the task, with goal, units, and accuracy.
+
+115
+00:07:17.876 --> 00:07:18.556
+Two:
+
+116
+00:07:18.556 --> 00:07:19.917
+State assumptions.
+
+117
+00:07:19.917 --> 00:07:20.598
+Three:
+
+118
+00:07:20.598 --> 00:07:26.041
+Let a tool calculate, via code or computer algebra.
+
+119
+00:07:26.041 --> 00:07:26.722
+Four:
+
+120
+00:07:26.722 --> 00:07:30.804
+a cross-check using a second method.
+
+121
+00:07:30.804 --> 00:07:31.485
+Five:
+
+122
+00:07:31.485 --> 00:07:34.887
+Check plausibility, order of magnitude, and units.
+
+123
+00:07:34.887 --> 00:07:35.567
+Six:
+
+124
+00:07:35.567 --> 00:07:39.650
+document, with code, data, and version.
+
+125
+00:07:40.250 --> 00:07:43.698
+Four prompt patterns are enough for everyday use.
+
+126
+00:07:43.698 --> 00:07:47.720
+Show every calculation step and the formula used.
+
+127
+00:07:47.720 --> 00:07:53.466
+Write Python code, execute it, and show code and result.
+
+128
+00:07:53.466 --> 00:07:58.063
+State all assumptions and units before calculating.
+
+129
+00:07:58.063 --> 00:07:58.638
+And:
+
+130
+00:07:58.638 --> 00:08:02.660
+Check your result using a second method.
+
+131
+00:08:03.260 --> 00:08:07.131
+These sources of error are rarely considered:
+
+132
+00:08:07.131 --> 00:08:20.678
+decimal comma vs. point, rounding, units, faulty input data, misleading diagrams, version and random seed, technical terms, and the cost of reasoning models that take longer to compute.
+
+133
+00:08:20.678 --> 00:08:22.613
+And remember:
+
+134
+00:08:22.613 --> 00:08:25.194
+Garbage in, garbage out.
+
+135
+00:08:25.194 --> 00:08:32.290
+If the input data is wrong, even the best tool won't help.
+
+136
+00:08:32.890 --> 00:08:34.860
+To the limits.
+
+137
+00:08:34.860 --> 00:08:41.429
+For medicine, dosage, statics, or electrical work, AI does not replace a specialist.
+
+138
+00:08:41.429 --> 00:08:44.056
+Always verify results independently.
+
+139
+00:08:44.056 --> 00:08:47.340
+Responsibility remains with the human.
+
+140
+00:08:47.940 --> 00:08:49.821
+Finally, the checklist.
+
+141
+00:08:49.821 --> 00:08:51.232
+A tool calculates.
+
+142
+00:08:51.232 --> 00:08:53.583
+You have read the code.
+
+143
+00:08:53.583 --> 00:08:55.934
+You have a second method.
+
+144
+00:08:55.934 --> 00:08:57.815
+Units and order of magnitude are correct.
+
+145
+00:08:57.815 --> 00:08:59.225
+Sources are verified.
+
+146
+00:08:59.225 --> 00:09:00.636
+Data is secured.
+
+147
+00:09:00.636 --> 00:09:02.987
+In case of risk, a specialist decides.
+
+148
+00:09:02.987 --> 00:09:07.690
+Trust the result only when two independent methods show the same thing.
+
+149
+00:09:07.690 --> 00:09:08.630
+Good luck.

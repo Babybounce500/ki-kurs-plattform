@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.679
+Welcome to the module on interfaces to language models.
+
+2
+00:00:03.679 --> 00:00:12.180
+You'll learn how your own program talks to a model, why the major providers are very similar, and how to protect your key.
+
+3
+00:00:12.180 --> 00:00:15.070
+The code is in the cheat sheet at the end of the PDF.
+
+4
+00:00:16.300 --> 00:00:19.153
+An API is a power outlet for programs.
+
+5
+00:00:19.153 --> 00:00:25.878
+Instead of typing in a chat window, your program sends the text to a provider address.
+
+6
+00:00:25.878 --> 00:00:31.176
+A structured dataset comes back, from which you read the answer.
+
+7
+00:00:31.176 --> 00:00:36.610
+Payment is per token, which are text pieces, separately for input and output.
+
+8
+00:00:37.833 --> 00:00:39.330
+Four steps are enough.
+
+9
+00:00:39.330 --> 00:00:43.887
+First, an account with the provider, and set a spending limit right away.
+
+10
+00:00:43.887 --> 00:00:46.200
+Second, generate a key.
+
+11
+00:00:46.200 --> 00:00:54.975
+Third, store the key in an environment variable, never directly in the code and never in a public repository.
+
+12
+00:00:54.975 --> 00:00:57.083
+Fourth, a quick test call.
+
+13
+00:00:58.300 --> 00:01:01.789
+All major providers follow the same pattern.
+
+14
+00:01:01.789 --> 00:01:11.519
+You need an address, an ID in the header, the model name with your message, and a line that extracts the text from the response.
+
+15
+00:01:11.519 --> 00:01:16.350
+Once you understand that, you can switch providers in a few minutes.
+
+16
+00:01:17.567 --> 00:01:20.510
+OpenAI and Mistral are the most similar.
+
+17
+00:01:20.510 --> 00:01:27.735
+Both understand the same format for chat messages, and the key is in the Authorization header.
+
+18
+00:01:27.735 --> 00:01:32.753
+When switching, you only change the address, the key, and the model name.
+
+19
+00:01:32.753 --> 00:01:36.767
+OpenAI additionally offers the newer Responses interface.
+
+20
+00:01:38.000 --> 00:01:40.530
+Anthropic and Google differ slightly.
+
+21
+00:01:40.530 --> 00:01:52.403
+At Anthropic, the path is messages, the key is in the x-api-key header, plus a version specification, and you must set the maximum response length.
+
+22
+00:01:52.403 --> 00:01:56.360
+At Google Gemini, the model name is directly in the address.
+
+23
+00:01:57.567 --> 00:02:01.730
+Model names and prices change often, so we won't mention any here.
+
+24
+00:02:01.730 --> 00:02:06.547
+Start with a small model and switch only if the quality isn't sufficient.
+
+25
+00:02:06.547 --> 00:02:08.094
+Limit the response length.
+
+26
+00:02:08.094 --> 00:02:11.602
+Each response shows how many tokens were used.
+
+27
+00:02:11.602 --> 00:02:14.517
+Check this before publishing anything.
+
+28
+00:02:15.733 --> 00:02:17.285
+Now the most important point.
+
+29
+00:02:17.285 --> 00:02:20.043
+Everything running in the browser can be seen by anyone.
+
+30
+00:02:20.043 --> 00:02:25.789
+If your key is in your website's code, anyone can copy it and use it at your expense.
+
+31
+00:02:25.789 --> 00:02:27.915
+This happens even on small sites.
+
+32
+00:02:27.915 --> 00:02:30.213
+That's why you need an intermediary.
+
+33
+00:02:31.433 --> 00:02:35.797
+A proxy is a small server between your site and the provider.
+
+34
+00:02:35.797 --> 00:02:37.857
+The browser only sends the question.
+
+35
+00:02:37.857 --> 00:02:43.251
+The proxy knows the key, calls the provider, and returns only the response text.
+
+36
+00:02:43.251 --> 00:02:45.553
+The key never leaves the server.
+
+37
+00:02:46.767 --> 00:02:51.525
+For the proxy, a server function is enough, such as a Cloudflare Worker.
+
+38
+00:02:51.525 --> 00:02:54.492
+Store the key there as a secret.
+
+39
+00:02:54.492 --> 00:03:01.660
+In the code, you define which domain is allowed to request, which model is used, and how long an input may be.
+
+40
+00:03:01.660 --> 00:03:05.307
+Your website then only calls this one address.
+
+41
+00:03:06.533 --> 00:03:09.535
+A proxy without rules only shifts the problem.
+
+42
+00:03:09.535 --> 00:03:14.601
+Checking the domain does not reliably keep strangers out, as it can be spoofed.
+
+43
+00:03:14.601 --> 00:03:20.417
+For real users, you need a login, a limit per person, and a spending cap.
+
+44
+00:03:20.417 --> 00:03:26.483
+Personal data should only go in once the contract and privacy policy are settled.
+
+45
+00:03:27.700 --> 00:03:32.027
+Your task: Make a first call using the code from the cheat sheet.
+
+46
+00:03:32.027 --> 00:03:35.346
+Send the same task to a second provider.
+
+47
+00:03:35.346 --> 00:03:38.547
+Compare quality, wait time, and token usage.
+
+48
+00:03:38.547 --> 00:03:43.170
+Then you'll know from experience which model fits your task.

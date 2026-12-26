@@ -1,0 +1,401 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:06.565
+Python, TypeScript, Java, Go, Rust: Not every language is equally good for coding with LLMs.
+
+2
+00:00:06.565 --> 00:00:21.020
+In this module, you'll learn which languages the AI masters best, why testing before production is mandatory, and how to turn an experiment into a real product with Git, linting, and clear structure.
+
+3
+00:00:22.233 --> 00:00:26.460
+The AI has learned what's in millions of code repositories.
+
+4
+00:00:26.460 --> 00:00:35.538
+Languages with huge codebases, many examples, and active communities it handles almost flawlessly; with exotic languages it guesses.
+
+5
+00:00:35.538 --> 00:00:43.992
+Plus: Known libraries the model knows with signatures and typical errors, unknown ones it partly invents.
+
+6
+00:00:43.992 --> 00:00:47.803
+So the language also contributes to how good your result will be.
+
+7
+00:00:49.033 --> 00:00:55.188
+The field at a glance: Python is hard to beat for AI, data, and automation.
+
+8
+00:00:55.188 --> 00:01:01.059
+TypeScript dominates the web and catches many errors with types before they occur.
+
+9
+00:01:01.059 --> 00:01:06.789
+Java and C# play their strengths in the enterprise environment when requirements demand it.
+
+10
+00:01:06.789 --> 00:01:11.458
+Go and Rust stand for compact servers, tools, and performance.
+
+11
+00:01:11.458 --> 00:01:15.773
+Behind these five groups lies almost everything you need.
+
+12
+00:01:17.000 --> 00:01:20.286
+Python is the first choice for coding with LLMs.
+
+13
+00:01:20.286 --> 00:01:31.932
+The example base is huge, the style is consistent, and standard libraries like Requests, Pandas, or FastAPI the model can use with correct signatures.
+
+14
+00:01:31.932 --> 00:01:44.220
+Whether Excel automation, API calls, or a small web service: In Python you usually get working code on the first try that you can test directly with pytest.
+
+15
+00:01:45.433 --> 00:01:47.986
+TypeScript is hard to beat on the web.
+
+16
+00:01:47.986 --> 00:02:00.489
+The type system stops incorrect usage already at the compiler, before the code even runs, and AI-generated code benefits especially from this: Typos and wrong parameters are caught immediately.
+
+17
+00:02:00.489 --> 00:02:08.213
+With React on the frontend and Node with Express on the backend, you cover everything with one language the model knows deeply.
+
+18
+00:02:09.433 --> 00:02:18.885
+Java and C# often choose you, not the other way around: The operation has a Java application or a .NET landscape, then the new code belongs to it.
+
+19
+00:02:18.885 --> 00:02:25.231
+Both languages are strongly represented in the training data, the toolchains are mature.
+
+20
+00:02:25.231 --> 00:02:29.417
+The price is boilerplate: Classes, interfaces, configuration.
+
+21
+00:02:29.417 --> 00:02:35.763
+To the result you need longer than in Python, but afterwards the code fits into the environment.
+
+22
+00:02:36.967 --> 00:02:44.575
+Go was deliberately kept small: few concepts, a consistent style, a web server and concurrency built in.
+
+23
+00:02:44.575 --> 00:02:52.956
+That's exactly what fits AI coding: The model writes compact, clear programs, and you end up with a single binary file.
+
+24
+00:02:52.956 --> 00:03:00.887
+For small proxies, command-line tools, and helper services, Go is often the shortest path from idea to running service.
+
+25
+00:03:02.100 --> 00:03:09.390
+Rust is the fastest and safest option in the field: Memory errors are prevented during compilation, without a garbage collector.
+
+26
+00:03:09.390 --> 00:03:16.736
+The example situation in the training data is good, but complex programs with nesting rarely succeed for the AI on the first try.
+
+27
+00:03:16.736 --> 00:03:18.975
+For beginners, the learning curve is steep.
+
+28
+00:03:18.975 --> 00:03:24.600
+Choose Rust if speed or security dictates the goal, otherwise stick with Python or Go.
+
+29
+00:03:25.833 --> 00:03:28.589
+In practice, you rarely choose the language freely.
+
+30
+00:03:28.589 --> 00:03:40.988
+Existing code dictates the language of the new feature, team knowledge decides who maintains the code later, and some areas have their standard: Android is Java or Kotlin, Windows tools are often C#.
+
+31
+00:03:40.988 --> 00:03:43.628
+The hype about new languages is no argument.
+
+32
+00:03:43.628 --> 00:03:46.613
+The task and the environment set the direction.
+
+33
+00:03:47.833 --> 00:03:51.871
+The rule in one sentence: The task chooses the language.
+
+34
+00:03:51.871 --> 00:04:03.617
+For office automation and data it's Python, for web interfaces TypeScript, for small services and tools Go, and in the given environment Java or C#.
+
+35
+00:04:03.617 --> 00:04:05.892
+Rust only for performance reasons.
+
+36
+00:04:05.892 --> 00:04:16.243
+Whoever knows this assignment doesn't discuss languages, but delivers results, and the AI delivers reliably in every one of these languages.
+
+37
+00:04:17.467 --> 00:04:21.158
+Code that has never been tested is a risk, not a result.
+
+38
+00:04:21.158 --> 00:04:25.280
+It ran once for you, that's no proof for next month.
+
+39
+00:04:25.280 --> 00:04:34.632
+Calculation errors and edge cases only show up without testing when a customer sees them, and an error in production costs a multiple of prevention.
+
+40
+00:04:34.632 --> 00:04:40.477
+Tests are at the same time the means to trust AI code at all: The test proves the behavior.
+
+41
+00:04:41.700 --> 00:04:46.462
+In Python the tool is called pytest, and the working method is: Test first.
+
+42
+00:04:46.462 --> 00:04:56.294
+You let the LLM write the test before the function exists: What should come out for a normal input, what for a special case, what in the error case.
+
+43
+00:04:56.294 --> 00:05:01.426
+Then you read the test yourself, because a misunderstood test tests the wrong thing.
+
+44
+00:05:01.426 --> 00:05:03.900
+If it runs green, the code is considered finished.
+
+45
+00:05:05.133 --> 00:05:09.722
+In the JavaScript and TypeScript world the tools are called Vitest and Jest.
+
+46
+00:05:09.722 --> 00:05:16.096
+Vitest is the modern standard around Vite, Jest is widely used and has the most templates.
+
+47
+00:05:16.096 --> 00:05:21.769
+The idea is the same as with pytest: write down the expectation, run the code against it.
+
+48
+00:05:21.769 --> 00:05:29.863
+To start, one test per function is enough, and the failure case—the question of what happens with invalid input—must never be missing.
+
+49
+00:05:31.067 --> 00:05:33.668
+A good test has three components.
+
+50
+00:05:33.668 --> 00:05:40.488
+First: a clear input with a clear expected result, for example, function Calculate results in 42.
+
+51
+00:05:40.488 --> 00:05:46.675
+Second: edge cases, such as empty lists, null values, special characters, or implausible values.
+
+52
+00:05:46.675 --> 00:05:51.877
+Third: the error case, what should happen if the input is invalid.
+
+53
+00:05:51.877 --> 00:05:58.627
+If these three cases are green, you know more about your code than after an hour of trial and error.
+
+54
+00:05:59.833 --> 00:06:02.582
+Test coverage is a tool, not a goal.
+
+55
+00:06:02.582 --> 00:06:08.212
+One hundred percent is nonsense: the number says nothing about quality, it only counts lines.
+
+56
+00:06:08.212 --> 00:06:15.608
+Test the critical twenty percent of the code, meaning everything that calculates, applies rules, or accesses data.
+
+57
+00:06:15.608 --> 00:06:19.142
+The surface, buttons, and layout, you test manually.
+
+58
+00:06:19.142 --> 00:06:24.313
+The motto is: Test what touches money, data, and customers, not the rest.
+
+59
+00:06:25.533 --> 00:06:34.789
+The path from works on my machine to works for customers is a path with fixed stations: first tests green, then linting clean, then rollout.
+
+60
+00:06:34.789 --> 00:06:40.453
+Separate environment: test data and playground remain separate from real customer data.
+
+61
+00:06:40.453 --> 00:06:46.531
+And roll out small: first you use it yourself, then a few colleagues, then the customers.
+
+62
+00:06:46.531 --> 00:06:50.813
+Whoever skips these stations pays later with overtime.
+
+63
+00:06:52.033 --> 00:07:01.039
+Linting is the machine boss for style: Ruff checks Python for style errors and typical errors, ESLint and Prettier do it for TypeScript and JavaScript.
+
+64
+00:07:01.039 --> 00:07:11.170
+The benefit is twofold: careless errors are caught before the first run, and the code looks the same everywhere, regardless of who or what wrote it.
+
+65
+00:07:11.170 --> 00:07:15.613
+Once set up, the check runs automatically with every save.
+
+66
+00:07:16.833 --> 00:07:21.578
+AI code review means: the diff, i.e., the changes, is the document.
+
+67
+00:07:21.578 --> 00:07:26.069
+You don't grant trust, you just read the changes against the rest.
+
+68
+00:07:26.069 --> 00:07:33.344
+Claude Code is suitable as a proofreader: have risks, unhandled edge cases, and missing checks flagged.
+
+69
+00:07:33.344 --> 00:07:38.151
+Ask follow-up questions: What happens with empty, large, or malicious inputs?
+
+70
+00:07:38.151 --> 00:07:42.073
+The decision whether the code goes in remains yours anyway.
+
+71
+00:07:43.300 --> 00:07:46.674
+You see four error types again and again in AI code.
+
+72
+00:07:46.674 --> 00:07:51.671
+Invented libraries: the model suggests package names that don't exist.
+
+73
+00:07:51.671 --> 00:07:54.980
+Old API versions: parameters are called something else by now.
+
+74
+00:07:54.980 --> 00:07:59.263
+Dead code: unused functions and empty branches remain.
+
+75
+00:07:59.263 --> 00:08:04.649
+And half-baked implementations: the special case is missing because it was missing in the example.
+
+76
+00:08:04.649 --> 00:08:09.710
+Against all four helps the same mix: tests, linting, and a real review.
+
+77
+00:08:10.933 --> 00:08:13.923
+Git is the safety net under the whole module.
+
+78
+00:08:13.923 --> 00:08:22.482
+Make a commit after every step that works: small steps, small changes, clear messages that explain why something was changed.
+
+79
+00:08:22.482 --> 00:08:26.703
+Experiments belong in a branch so that the main branch stays clean.
+
+80
+00:08:26.703 --> 00:08:31.803
+And if something goes wrong, you bring back the last good version with one command.
+
+81
+00:08:31.803 --> 00:08:35.613
+Without Git, vibe coding is a roller coaster; with Git, it's controlled.
+
+82
+00:08:36.833 --> 00:08:41.387
+An experiment becomes a product through three decisions.
+
+83
+00:08:41.387 --> 00:08:46.581
+First: a clear folder structure, code, tests, and configuration separated.
+
+84
+00:08:46.581 --> 00:08:56.400
+Second: maintain dependencies in one file, requirements.txt for Python, package.json for TypeScript, so it runs on every computer.
+
+85
+00:08:56.400 --> 00:09:02.163
+Third: secrets like API keys belong in the .env file, never in the code.
+
+86
+00:09:02.163 --> 00:09:06.503
+Thus the code is ready for the next module: the backend.
+
+87
+00:09:07.733 --> 00:09:16.949
+Now you: choose a real small task from your daily life, for example renaming files, cleaning up a table, or querying an API.
+
+88
+00:09:16.949 --> 00:09:21.294
+Choose the language according to the rule from just now: Python or TypeScript.
+
+89
+00:09:21.294 --> 00:09:27.021
+And write the two tests first: one for the normal case, one for the error case.
+
+90
+00:09:27.021 --> 00:09:33.143
+Give yourself a timebox of 45 minutes, and let the LLM write the code only after the test.
+
+91
+00:09:36.567 --> 00:09:39.065
+Four mistakes cost the most here.
+
+92
+00:09:39.065 --> 00:09:44.274
+The skipped test: 'It works' means no one knows when it breaks.
+
+93
+00:09:44.274 --> 00:09:51.340
+Secrets in code: An API key in the Git history is public and must be changed immediately.
+
+94
+00:09:51.340 --> 00:09:55.908
+No Git: One mistake can delete days of work.
+
+95
+00:09:55.908 --> 00:10:03.687
+And the skipped review: Taking over an unread diff means you're shipping code no one has ever read.
+
+96
+00:10:04.900 --> 00:10:06.771
+Three steps for this week.
+
+97
+00:10:06.771 --> 00:10:13.134
+First: Note which two languages are right for your two most common tasks, and why.
+
+98
+00:10:13.134 --> 00:10:18.061
+Second: Build a real tool, starting with the test, not the code.
+
+99
+00:10:18.061 --> 00:10:24.548
+Third: Set up Git and linting for the project and document the setup in a short note.
+
+100
+00:10:24.548 --> 00:10:28.790
+Next module: This tool gets a backend and goes online.

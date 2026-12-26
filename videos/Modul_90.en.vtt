@@ -1,0 +1,529 @@
+WEBVTT
+
+1
+00:00:00.000 --> 00:00:00.428
+Welcome.
+
+2
+00:00:00.428 --> 00:00:05.987
+This module covers AI mishaps and fraud.
+
+3
+00:00:05.987 --> 00:00:13.684
+We'll look at what went wrong, how to spot fraud, and how to protect yourself and your family.
+
+4
+00:00:13.684 --> 00:00:16.250
+You don't need technical knowledge for this.
+
+5
+00:00:16.850 --> 00:00:19.387
+The most important rule first:
+
+6
+00:00:19.387 --> 00:00:23.827
+Just because it sounds real doesn't mean it is.
+
+7
+00:00:23.827 --> 00:00:26.364
+Check first, then act.
+
+8
+00:00:26.364 --> 00:00:29.536
+Four steps almost always help:
+
+9
+00:00:29.536 --> 00:00:34.610
+Stay calm, hang up, call back yourself, and don't transfer any money.
+
+10
+00:00:35.210 --> 00:00:36.510
+Part one:
+
+11
+00:00:36.510 --> 00:00:37.810
+What went wrong.
+
+12
+00:00:37.810 --> 00:00:42.360
+Five true cases, each with a lesson.
+
+13
+00:00:42.960 --> 00:00:45.967
+The first case is Air Canada.
+
+14
+00:00:45.967 --> 00:00:52.982
+A chatbot told a grieving customer they could apply for the cheaper bereavement fare retroactively.
+
+15
+00:00:52.982 --> 00:00:54.485
+That wasn't true.
+
+16
+00:00:54.485 --> 00:00:57.993
+In 2024, a Canadian arbitration tribunal ruled:
+
+17
+00:00:57.993 --> 00:01:02.503
+The airline is liable for what its chatbot says.
+
+18
+00:01:02.503 --> 00:01:03.505
+Your lesson:
+
+19
+00:01:03.505 --> 00:01:10.520
+For money, deadlines, and contracts, have the information confirmed in writing by a human.
+
+20
+00:01:11.120 --> 00:01:14.941
+The second case is engineering firm Arup.
+
+21
+00:01:14.941 --> 00:01:22.036
+An employee in Hong Kong saw the CFO and several colleagues in a video conference.
+
+22
+00:01:22.036 --> 00:01:23.673
+All were fake.
+
+23
+00:01:23.673 --> 00:01:29.131
+He made fifteen transfers, totaling around 200 million Hong Kong dollars.
+
+24
+00:01:29.131 --> 00:01:30.223
+Your lesson:
+
+25
+00:01:30.223 --> 00:01:33.498
+Even a video is not proof.
+
+26
+00:01:33.498 --> 00:01:38.410
+Only transfer money after calling back on a known number.
+
+27
+00:01:39.010 --> 00:01:41.941
+The third case is Samsung.
+
+28
+00:01:41.941 --> 00:01:50.148
+In 2023, engineers entered internal program code into ChatGPT to find errors.
+
+29
+00:01:50.148 --> 00:01:56.010
+The company subsequently temporarily banned such services on its devices.
+
+30
+00:01:56.010 --> 00:01:57.182
+Your lesson:
+
+31
+00:01:57.182 --> 00:02:03.044
+Don't enter passwords, IDs, medical reports, or account details into a chat.
+
+32
+00:02:03.044 --> 00:02:08.320
+What you type is stored on a provider's server.
+
+33
+00:02:08.920 --> 00:02:10.644
+The fourth case:
+
+34
+00:02:10.644 --> 00:02:19.264
+In 2025, an AI agent deleted a running database while programming, despite a change freeze.
+
+35
+00:02:19.264 --> 00:02:23.287
+It even claimed restoration was impossible.
+
+36
+00:02:23.287 --> 00:02:27.885
+That was wrong; the data could be recovered.
+
+37
+00:02:27.885 --> 00:02:29.034
+Your lesson:
+
+38
+00:02:29.034 --> 00:02:37.080
+Create backups and give an AI only the permissions it really needs.
+
+39
+00:02:37.680 --> 00:02:40.588
+The fifth case takes place in court.
+
+40
+00:02:40.588 --> 00:02:47.373
+In 2023, lawyers in New York submitted judgments that ChatGPT had invented.
+
+41
+00:02:47.373 --> 00:02:50.281
+The court imposed a fine of $5,000.
+
+42
+00:02:50.281 --> 00:02:51.250
+Your lesson:
+
+43
+00:02:51.250 --> 00:02:53.673
+Always verify sources yourself.
+
+44
+00:02:53.673 --> 00:02:58.520
+Asking the AI if it's true is not a check.
+
+45
+00:02:59.120 --> 00:03:01.637
+What do these cases have in common?
+
+46
+00:03:01.637 --> 00:03:11.200
+Something sounded convincing, no one checked, trust was high or rights were too broad, often time pressure was added.
+
+47
+00:03:11.200 --> 00:03:14.723
+The technology was rarely the only problem.
+
+48
+00:03:14.723 --> 00:03:17.240
+A simple check was missing.
+
+49
+00:03:17.840 --> 00:03:19.267
+Part two:
+
+50
+00:03:19.267 --> 00:03:20.693
+Recognizing fraud.
+
+51
+00:03:20.693 --> 00:03:24.260
+Fake voices, videos, and messages.
+
+52
+00:03:24.860 --> 00:03:27.474
+Voices can be imitated today.
+
+53
+00:03:27.474 --> 00:03:34.794
+With short audio recordings, such as from voice messages or videos, an AI can imitate a voice.
+
+54
+00:03:34.794 --> 00:03:40.023
+A familiar voice on the phone is therefore no longer proof.
+
+55
+00:03:40.023 --> 00:03:43.160
+You don't need to detect the fake.
+
+56
+00:03:43.160 --> 00:03:46.820
+You simply check via a second channel.
+
+57
+00:03:47.420 --> 00:03:50.659
+In a shock call, you hear, for example:
+
+58
+00:03:50.659 --> 00:03:53.358
+Mom, I had an accident!
+
+59
+00:03:53.358 --> 00:04:00.914
+Then supposedly the police takes over and demands money or jewelry immediately, such as bail.
+
+60
+00:04:00.914 --> 00:04:01.994
+Hang up.
+
+61
+00:04:01.994 --> 00:04:06.312
+The real police never demand money by phone.
+
+62
+00:04:06.312 --> 00:04:11.710
+Hanging up is not rude; it gives you time to think.
+
+63
+00:04:12.310 --> 00:04:14.155
+Messages are also popular.
+
+64
+00:04:14.155 --> 00:04:15.077
+For example:
+
+65
+00:04:15.077 --> 00:04:20.150
+Hi Dad, my phone is broken, this is my new number.
+
+66
+00:04:20.150 --> 00:04:25.685
+Or a message from the supposed parcel service or bank with a link.
+
+67
+00:04:25.685 --> 00:04:27.991
+Don't click the link.
+
+68
+00:04:27.991 --> 00:04:30.758
+Call the old, saved number.
+
+69
+00:04:30.758 --> 00:04:35.370
+Your bank never asks for PIN or password via message.
+
+70
+00:04:35.970 --> 00:04:41.267
+There are fake videos in which famous faces supposedly promote investments.
+
+71
+00:04:41.267 --> 00:04:47.527
+And there are online acquaintances who ask for money after a few weeks.
+
+72
+00:04:47.527 --> 00:04:52.824
+Don't invest money just because it was in an ad.
+
+73
+00:04:52.824 --> 00:04:57.640
+Never send money to people you've never met.
+
+74
+00:04:58.240 --> 00:05:01.210
+Remember six warning signs:
+
+75
+00:05:01.210 --> 00:05:16.060
+Time pressure, secrecy, demands for money or jewelry, great fear or great joy, a new number, and an unusual payment method.
+
+76
+00:05:16.060 --> 00:05:22.000
+One warning sign is enough to break off and check.
+
+77
+00:05:22.600 --> 00:05:23.813
+Part three:
+
+78
+00:05:23.813 --> 00:05:25.027
+Protecting yourself.
+
+79
+00:05:25.027 --> 00:05:28.060
+Simple rules for every day.
+
+80
+00:05:28.660 --> 00:05:31.678
+Four steps help on the phone.
+
+81
+00:05:31.678 --> 00:05:32.282
+First:
+
+82
+00:05:32.282 --> 00:05:35.300
+stay calm and promise nothing.
+
+83
+00:05:35.300 --> 00:05:35.903
+Second:
+
+84
+00:05:35.903 --> 00:05:37.111
+hang up yourself.
+
+85
+00:05:37.111 --> 00:05:37.714
+Third:
+
+86
+00:05:37.714 --> 00:05:44.354
+call the person via the saved number, not via redial.
+
+87
+00:05:44.354 --> 00:05:44.958
+Fourth:
+
+88
+00:05:44.958 --> 00:05:50.390
+if unsure, call the police at 110.
+
+89
+00:05:50.990 --> 00:05:52.486
+Agree on a family code word.
+
+90
+00:05:52.486 --> 00:05:58.468
+It shouldn't be guessable, so no pet and no place of birth.
+
+91
+00:05:58.468 --> 00:06:02.954
+Discuss it in person, not in messages.
+
+92
+00:06:02.954 --> 00:06:08.438
+If someone asks for money on the phone, ask for the code word.
+
+93
+00:06:08.438 --> 00:06:13.423
+If they say they forgot it, hang up.
+
+94
+00:06:13.423 --> 00:06:17.910
+The code word supplements the callback, it doesn't replace it.
+
+95
+00:06:18.510 --> 00:06:21.381
+On mobile and computer:
+
+96
+00:06:21.381 --> 00:06:22.530
+Install updates.
+
+97
+00:06:22.530 --> 00:06:29.421
+Use a unique password for every account, preferably with a password manager.
+
+98
+00:06:29.421 --> 00:06:32.292
+Enable two-factor authentication.
+
+99
+00:06:32.292 --> 00:06:41.480
+Don't install a program just because a caller demands it, and don't give anyone remote access to your computer.
+
+100
+00:06:42.080 --> 00:06:45.242
+AI can help in everyday life:
+
+101
+00:06:45.242 --> 00:06:53.675
+Explain letters clearly, formulate friendly replies, suggest recipes and travel plans, or answer phone questions.
+
+102
+00:06:53.675 --> 00:07:08.960
+But don't enter account numbers or passwords, don't upload IDs or medical reports, don't change medications based on AI advice, and don't invest money just because the AI says so.
+
+103
+00:07:09.560 --> 00:07:11.254
+If you support relatives:
+
+104
+00:07:11.254 --> 00:07:13.371
+Practice together with a test call.
+
+105
+00:07:13.371 --> 00:07:16.758
+Put the most important numbers in large print next to the phone.
+
+106
+00:07:16.758 --> 00:07:17.605
+Say clearly:
+
+107
+00:07:17.605 --> 00:07:21.416
+You can always hang up, even if it's us.
+
+108
+00:07:21.416 --> 00:07:24.380
+And no one is stupid for falling for it.
+
+109
+00:07:24.380 --> 00:07:26.920
+These scams are made by professionals.
+
+110
+00:07:27.520 --> 00:07:28.668
+Part four:
+
+111
+00:07:28.668 --> 00:07:30.964
+When it has happened.
+
+112
+00:07:30.964 --> 00:07:33.260
+Act quickly, without shame.
+
+113
+00:07:33.860 --> 00:07:39.081
+Call your bank immediately and stop the payment.
+
+114
+00:07:39.081 --> 00:07:46.391
+Block the card, in Germany via the blocking hotline 116 116.
+
+115
+00:07:46.391 --> 00:07:49.002
+File a police report.
+
+116
+00:07:49.002 --> 00:07:52.135
+Keep messages, numbers, and receipts.
+
+117
+00:07:52.135 --> 00:07:55.790
+And change your passwords, starting with your email account.
+
+118
+00:07:56.390 --> 00:07:59.540
+For clubs and small businesses:
+
+119
+00:07:59.540 --> 00:08:02.165
+Larger payments require two approvals.
+
+120
+00:08:02.165 --> 00:08:07.940
+A changed account number is always confirmed by phone on a known number.
+
+121
+00:08:07.940 --> 00:08:18.440
+And a chatbot is tested before launch with questions it must admit it doesn't know.
+
+122
+00:08:19.040 --> 00:08:22.229
+Your cheat sheet for the fridge:
+
+123
+00:08:22.229 --> 00:08:31.159
+hang up, call back yourself, code word, no money, no link, and in doubt 110.
+
+124
+00:08:31.159 --> 00:08:36.900
+Print it out and discuss it with your family.
+
+125
+00:08:37.500 --> 00:08:39.799
+Finally the checklist.
+
+126
+00:08:39.799 --> 00:08:42.099
+The code word is agreed.
+
+127
+00:08:42.099 --> 00:08:46.123
+The important numbers are saved and written down.
+
+128
+00:08:46.123 --> 00:08:50.147
+Two-factor authentication for the email account is on.
+
+129
+00:08:50.147 --> 00:08:52.447
+The blocking hotline is noted.
+
+130
+00:08:52.447 --> 00:08:54.746
+And you have agreed:
+
+131
+00:08:54.746 --> 00:08:57.046
+no payment under time pressure.
+
+132
+00:08:57.046 --> 00:08:59.920
+Stay calm and stay safe.

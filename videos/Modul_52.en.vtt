@@ -1,0 +1,245 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.559
+Welcome to the Python for Vibe Coders special module.
+
+2
+00:00:03.559 --> 00:00:11.771
+Python is the language with the largest code volume in the training of large models, which is why LLMs write it particularly reliably.
+
+3
+00:00:11.771 --> 00:00:19.857
+In this module, you'll learn the basics in minutes, the tools for clean projects, and how to spot typical AI errors.
+
+4
+00:00:19.857 --> 00:00:24.090
+By the end, your first real script will be running, ready for everyday office use.
+
+5
+00:00:25.300 --> 00:00:26.826
+Python in ten minutes.
+
+6
+00:00:26.826 --> 00:00:32.530
+You create variables directly without a keyword; the content determines the type.
+
+7
+00:00:32.530 --> 00:00:41.817
+The two workhorses are lists in square brackets and dictionaries with key-value pairs, allowing you to model almost any office scenario.
+
+8
+00:00:41.817 --> 00:00:47.455
+You start functions with def, and instead of curly braces, indentation counts.
+
+9
+00:00:47.455 --> 00:00:51.170
+Whoever indents cleanly automatically writes clean code.
+
+10
+00:00:52.400 --> 00:00:55.086
+Two commands separate you from chaos.
+
+11
+00:00:55.086 --> 00:01:07.697
+With python -m venv .venv you create an isolated environment; every project gets its own. pip installs packages only in this environment, keeping the system clean.
+
+12
+00:01:07.697 --> 00:01:16.353
+With pip freeze you write all exact versions into requirements.txt, so anyone can rebuild your project.
+
+13
+00:01:16.353 --> 00:01:20.980
+And get into the habit of activating the environment before working.
+
+14
+00:01:22.200 --> 00:01:26.362
+One of the most important patterns of all: the .env file.
+
+15
+00:01:26.362 --> 00:01:36.123
+All secrets, API keys, and passwords belong in a file named .env, and this file goes straight into the gitignore.
+
+16
+00:01:36.123 --> 00:01:39.755
+The code reads it via the python-dotenv package.
+
+17
+00:01:39.755 --> 00:01:47.246
+This way, the key never ends up in the code, never in a screenshot, and never in the Git repository.
+
+18
+00:01:47.246 --> 00:01:52.240
+The AI knows this pattern; it will write it directly upon request.
+
+19
+00:01:53.467 --> 00:01:56.784
+Everyday office life: fetching data from an API.
+
+20
+00:01:56.784 --> 00:02:11.709
+With the requests package, this takes five lines. requests.get calls the address, the status code tells you if it worked, and response.json turns the response into a dictionary you can work with directly.
+
+21
+00:02:11.709 --> 00:02:16.757
+The most important parameter beginners forget: timeout equals ten.
+
+22
+00:02:16.757 --> 00:02:20.867
+Without it, your script waits forever if an API hangs.
+
+23
+00:02:22.067 --> 00:02:36.217
+For everyday office use, Python with pandas is a powerhouse. pd.read_excel loads your table as an object, filtering is a single expression, and to_excel writes the result as a new file.
+
+24
+00:02:36.217 --> 00:02:43.481
+If you need more detail—individual cells, formats, multiple sheets—openpyxl comes into play.
+
+25
+00:02:43.481 --> 00:02:50.897
+The AI knows both libraries inside out; just describe what goes in and what should come out.
+
+26
+00:02:52.100 --> 00:02:56.313
+Python errors are good news: the traceback tells you everything.
+
+27
+00:02:56.313 --> 00:02:58.084
+Read it from bottom to top.
+
+28
+00:02:58.084 --> 00:03:02.175
+The last line names the error type and message; that's the diagnosis.
+
+29
+00:03:02.175 --> 00:03:08.037
+The lines above show the path through your files; the lowest line of your own code is the crime scene.
+
+30
+00:03:08.037 --> 00:03:15.670
+If you're stuck: paste the traceback and code together into the chat; the AI almost always finds the spot on the first try.
+
+31
+00:03:16.900 --> 00:03:20.724
+A look at pytest, the standard testing tool for Python.
+
+32
+00:03:20.724 --> 00:03:33.879
+A test has three parts: set up data, call the function, and use assert to check the result against the expectation. pytest in the project folder starts all tests at once and lists every file with its status.
+
+33
+00:03:33.879 --> 00:03:41.980
+The trick when working with AI: have the test written first, read only the expectation, and only then create the code.
+
+34
+00:03:41.980 --> 00:03:47.100
+When the test is green, you know the function does exactly what was promised.
+
+35
+00:03:48.333 --> 00:03:56.777
+A script becomes a tool when it gets three things. argparse turns it into a tool with parameters instead of guessing positions.
+
+36
+00:03:56.777 --> 00:04:01.289
+A main function with small helpers below makes the code readable.
+
+37
+00:04:01.289 --> 00:04:10.828
+And logging replaces print eventually: with timestamps and optionally into a file, so you can track what the tool did in operation.
+
+38
+00:04:10.828 --> 00:04:14.953
+The honest limit: from about two hundred lines, the refactor is worth it.
+
+39
+00:04:16.167 --> 00:04:19.712
+An outlook, because Python is also a backend language.
+
+40
+00:04:19.712 --> 00:04:33.072
+FastAPI builds a real server endpoint in seven lines, checks incoming data via types with Pydantic, and provides a ready-made API documentation in the browser under slash docs for testing without a frontend.
+
+41
+00:04:33.072 --> 00:04:40.037
+If you want to run your own APIs later, this is the bridge to Module 50, where we build and deploy servers.
+
+42
+00:04:41.267 --> 00:04:43.892
+The three most common AI errors in Python.
+
+43
+00:04:43.892 --> 00:04:51.770
+First, invented packages: pip complains immediately if a package doesn't exist; ask in the chat instead of guessing.
+
+44
+00:04:51.770 --> 00:05:00.500
+Second, outdated syntax: the AI likes to mix writing styles from different Python versions, so compare the output with the documentation.
+
+45
+00:05:00.500 --> 00:05:09.297
+Third, path chaos: absolute paths with backslashes only work on your computer. pathlib with relative paths is the solution.
+
+46
+00:05:10.500 --> 00:05:11.118
+Your turn.
+
+47
+00:05:11.118 --> 00:05:17.777
+Pick a problem from your daily life: rename files, analyze an Excel sheet, query an API.
+
+48
+00:05:17.777 --> 00:05:19.700
+First build the bare script.
+
+49
+00:05:19.700 --> 00:05:24.849
+Then upgrade: virtual environment, requirements.txt, .env for secrets.
+
+50
+00:05:24.849 --> 00:05:31.715
+Finally turn it into a tool with argparse and write a pytest test for the core function.
+
+51
+00:05:31.715 --> 00:05:35.010
+Timebox: ninety minutes for all three steps.
+
+52
+00:05:38.433 --> 00:05:41.329
+Four errors cost the most in this module.
+
+53
+00:05:41.329 --> 00:05:46.806
+Without a virtual environment, it works at first, until the next project breaks the packages.
+
+54
+00:05:46.806 --> 00:05:50.961
+Without a timeout, the script hangs forever at the first network outage.
+
+55
+00:05:50.961 --> 00:05:54.549
+Secrets in the code eventually end up in the Git history.
+
+56
+00:05:54.549 --> 00:06:00.403
+Without requirements.txt, you can't rebuild your own project in three weeks.
+
+57
+00:06:01.633 --> 00:06:03.664
+Three steps for this week.
+
+58
+00:06:03.664 --> 00:06:10.434
+First: Install Python and create your first virtual environment—that's the two-minute exercise.
+
+59
+00:06:10.434 --> 00:06:18.422
+Second: Build a recurring office script, for example read an Excel sheet, evaluate it, and write the result.
+
+60
+00:06:18.422 --> 00:06:23.499
+Third: Add requirements.txt and .env and commit the state to Git.
+
+61
+00:06:23.499 --> 00:06:26.613
+Next special module: Node.js for Vibe Coders.

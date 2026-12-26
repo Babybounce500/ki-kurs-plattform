@@ -1,0 +1,353 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:03.798
+Welcome to the Creative Writing with AI special module.
+
+2
+00:00:03.798 --> 00:00:10.659
+Whether it's an e-book, novel, novella, non-fiction book, guide, tutorial, or application: AI writes along with everything.
+
+3
+00:00:10.659 --> 00:00:17.978
+The crux isn't the single sentence the AI handles well, but the long, coherent work.
+
+4
+00:00:17.978 --> 00:00:33.400
+My workflow, which we'll go through in this module: First the outline for the entire work, then write chapter by chapter, a review after each chapter, and then the next chapter is appended to the same file, as TXT or code.
+
+5
+00:00:33.400 --> 00:00:46.600
+You'll learn how to keep characters and world consistent, how non-fiction books and guides are structured, how text becomes a real e-book, and which mistakes AI typically makes when writing.
+
+6
+00:00:47.833 --> 00:00:49.454
+Never start without an outline.
+
+7
+00:00:49.454 --> 00:00:57.621
+A long work without a framework becomes inconsistent, because the AI forgets on page thirty what it promised on page two.
+
+8
+00:00:57.621 --> 00:01:11.557
+The outline belongs before the first draft, and it contains five things: target audience, core promise, chapter headings, and for each chapter three to five bullet points on what happens or what is conveyed.
+
+9
+00:01:11.557 --> 00:01:15.317
+Important is the attitude: The outline is your yardstick.
+
+10
+00:01:15.317 --> 00:01:19.530
+Each chapter will later be measured against it, not your gut feeling.
+
+11
+00:01:19.530 --> 00:01:28.540
+If a chapter deviates from the outline, you decide: either adapt the chapter or change the outline and document it consciously.
+
+12
+00:01:28.540 --> 00:01:34.373
+With a clean outline, you get significantly better chapter drafts from the AI right away.
+
+13
+00:01:35.600 --> 00:01:37.788
+Our workflow has four steps.
+
+14
+00:01:37.788 --> 00:01:44.683
+Step one, the outline: Let the AI write the complete framework, but don't adopt it unchecked.
+
+15
+00:01:44.683 --> 00:01:48.793
+You rearrange chapters, delete, sharpen the wording.
+
+16
+00:01:48.793 --> 00:01:55.157
+Step two, write chapter: Exactly one chapter per assignment, never the entire work at once.
+
+17
+00:01:55.157 --> 00:02:01.323
+The assignment includes the excerpt from the outline and a look back at what has happened so far.
+
+18
+00:02:01.323 --> 00:02:11.400
+Step three, the review: Read through each chapter immediately, checking tone, logic, length, and red threads, and enforce corrections before continuing.
+
+19
+00:02:11.400 --> 00:02:20.350
+Step four, append: The next chapter is appended to the bottom of the same file, as TXT or code block, and the cycle starts over.
+
+20
+00:02:21.567 --> 00:02:27.872
+The review is your quality filter, and it belongs in the workflow, not at the end of the project.
+
+21
+00:02:27.872 --> 00:02:35.952
+You check four things: Is the tone right, do logic and plot follow, does the chapter live up to the outline, and does the length fit?
+
+22
+00:02:35.952 --> 00:02:46.658
+For the next chapter assignment, you provide a short version of the previous chapters, not the whole text: The recap keeps the AI on track and saves context.
+
+23
+00:02:46.658 --> 00:02:51.848
+Important consequence: Chapters that aren't right, you have rewritten immediately.
+
+24
+00:02:51.848 --> 00:02:56.446
+Cosmetic retouching of a broken chapter almost always makes it worse.
+
+25
+00:02:56.446 --> 00:03:03.737
+And keep the steps small: Better to append fifteen hundred clean words than five thousand uncontrolled ones.
+
+26
+00:03:04.967 --> 00:03:09.332
+For novels and novellas, consistency decides quality.
+
+27
+00:03:09.332 --> 00:03:12.994
+That's why you build two files next to the outline.
+
+28
+00:03:12.994 --> 00:03:24.331
+First the character bible: Main characters with goals, language, secrets, and relationships, recorded once and given as an excerpt in every chapter assignment.
+
+29
+00:03:24.331 --> 00:03:31.020
+Second the world rules: Places, time, and whether there is magic or technology, what applies and what doesn't.
+
+30
+00:03:31.020 --> 00:03:35.879
+Without these rules, the AI enthusiastically invents contradictory worlds.
+
+31
+00:03:35.879 --> 00:03:46.582
+For tension, you specify three things per chapter: What should happen, what remains open, and how the cliffhanger ends that leads to the next chapter.
+
+32
+00:03:46.582 --> 00:03:52.497
+This way the story remains yours: The AI formulates, you decide where it leads.
+
+33
+00:03:53.700 --> 00:03:57.797
+Non-fiction books, guides, and tutorials have their own blueprints.
+
+34
+00:03:57.797 --> 00:04:05.034
+The non-fiction chapter follows the formula: Problem, misconception, solution, example, concrete action for the reader.
+
+35
+00:04:05.034 --> 00:04:15.685
+Guides need numbered steps, one sentence per step, and the AI must mention prerequisites and typical sources of error, otherwise beginners stumble.
+
+36
+00:04:15.685 --> 00:04:24.902
+For tutorials: First show the finished result, then the steps, because learners need the goal in sight before they start.
+
+37
+00:04:24.902 --> 00:04:31.251
+And everywhere applies the same iron rule: Every claim needs an example or a number.
+
+38
+00:04:31.251 --> 00:04:38.693
+Have the AI enforce examples in every assignment, and delete in the review every statement that remains unsubstantiated.
+
+39
+00:04:38.693 --> 00:04:42.790
+This way your non-fiction book sounds like experience instead of filler.
+
+40
+00:04:44.000 --> 00:04:49.425
+Over a hundred pages, your biggest problem isn't writing, but memory.
+
+41
+00:04:49.425 --> 00:04:57.653
+The AI has no real long-term memory for your manuscript: Your outline, your character bible, and your recap are its memory.
+
+42
+00:04:57.653 --> 00:05:01.433
+That's why they belong as fixed blocks in every chapter assignment.
+
+43
+00:05:01.433 --> 00:05:08.747
+Second, the style anchor: Provide a sample chapter or a brief style description, i.e., sentence length, tone, perspective.
+
+44
+00:05:08.747 --> 00:05:12.221
+Otherwise the style drifts into the generic after five chapters.
+
+45
+00:05:12.221 --> 00:05:17.402
+Third, the threads list: Keep a list of all open questions and subplots.
+
+46
+00:05:17.402 --> 00:05:22.461
+Every new chapter must continue at least one thread or deliberately drop it.
+
+47
+00:05:22.461 --> 00:05:28.130
+These three tools cost you minutes per chapter and save your work's consistency.
+
+48
+00:05:31.533 --> 00:05:36.711
+Applications and resumes are creative writing with strict truth obligations.
+
+49
+00:05:36.711 --> 00:05:40.163
+Principle one: The AI shapes, you provide the content.
+
+50
+00:05:40.163 --> 00:05:44.446
+Invented stations surface at the latest during the interview.
+
+51
+00:05:44.446 --> 00:05:47.067
+Principle two: Tailor per position.
+
+52
+00:05:47.067 --> 00:05:54.993
+Have the job ad requirements extracted, emphasize matching achievements, and adopt the company's terminology.
+
+53
+00:05:54.993 --> 00:06:03.239
+Principle three, structure: Profile at the top, then stations with impact instead of a duty list, cover letter max one page.
+
+54
+00:06:03.239 --> 00:06:05.221
+Principle four: Double-check.
+
+55
+00:06:05.221 --> 00:06:12.061
+Cut AI fluff like 'passionate team player' and write concretely: numbers, projects, results.
+
+56
+00:06:12.061 --> 00:06:15.129
+A resume that sounds like AI gets rejected.
+
+57
+00:06:15.129 --> 00:06:19.923
+One that sounds like you and is cleanly written attracts invitations.
+
+58
+00:06:21.133 --> 00:06:24.459
+From text to e-book is craft, not an AI task.
+
+59
+00:06:24.459 --> 00:06:32.089
+Write the content as TXT or Markdown, then export to EPUB and PDF with a converter or layout tool.
+
+60
+00:06:32.089 --> 00:06:37.632
+Previously missing are the frames: title and subtitle, blurb, dedication, about the author.
+
+61
+00:06:37.632 --> 00:06:44.545
+Have the AI provide variants for this and choose one—that makes them much better than individual pieces.
+
+62
+00:06:44.545 --> 00:06:52.697
+At the end comes a dedicated editing pass with a narrow brief: Check only spelling and grammar, don't rewrite anything.
+
+63
+00:06:52.697 --> 00:06:57.327
+Otherwise, the AI will rewrite during fine-tuning what you painstakingly stabilized.
+
+64
+00:06:57.327 --> 00:07:01.761
+And finally the reader test: A stranger reads the first chapter.
+
+65
+00:07:01.761 --> 00:07:03.913
+Do they understand it, do they stay engaged?
+
+66
+00:07:05.133 --> 00:07:08.310
+Three prompt strategies carry long-form writing.
+
+67
+00:07:08.310 --> 00:07:18.245
+First the role prompt: You are a ghostwriter in the style of—and then comes a concrete style guideline, for example factual, short, with examples.
+
+68
+00:07:18.245 --> 00:07:21.151
+Vague wishes like 'write well' don't work.
+
+69
+00:07:21.151 --> 00:07:29.937
+Second the context capsule: Fixed blocks that go into every chapter assignment, i.e., outline excerpt, character excerpt, and recap.
+
+70
+00:07:29.937 --> 00:07:37.439
+You don't copy them anew each time, but keep them in a file and update them after every review.
+
+71
+00:07:37.439 --> 00:07:45.143
+Third variants for key scenes: Request two or three versions and select the best, don't mix.
+
+72
+00:07:45.143 --> 00:07:48.320
+Mixtures inherit the weaknesses of both drafts.
+
+73
+00:07:48.320 --> 00:07:53.253
+And the Rule of One applies here too: One chapter, one statement, one reader.
+
+74
+00:07:54.467 --> 00:07:57.698
+Three typical AI mistakes in creative writing.
+
+75
+00:07:57.698 --> 00:08:04.873
+First contradictions: Eye color changes, timeline breaks, supporting character suddenly has a different name.
+
+76
+00:08:04.873 --> 00:08:09.527
+Countermeasures are the consistency list and the recap in every assignment.
+
+77
+00:08:09.527 --> 00:08:14.568
+Second style drift: After five chapters everything sounds the same and generic.
+
+78
+00:08:14.568 --> 00:08:19.157
+Renew the style anchor and provide a sample chapter if it drifts.
+
+79
+00:08:19.157 --> 00:08:24.134
+Third clichés: A tingling of anticipation, time seemed to stand still.
+
+80
+00:08:24.134 --> 00:08:28.013
+Maintain your own cliché list and forbid them in the assignment.
+
+81
+00:08:28.013 --> 00:08:38.807
+Plus three drill rules: Set chapter lengths, the review belongs in the workflow and not after it, and for bad outliers rather have it rewritten than retouched.
+
+82
+00:08:42.233 --> 00:08:42.797
+Now you.
+
+83
+00:08:42.797 --> 00:08:51.999
+Step one: Choose a real project, either a mini e-book with five chapters, a short story, or updating your resume.
+
+84
+00:08:51.999 --> 00:08:59.448
+Step two: Have the AI write the outline and revise it yourself, chapter order, bullet points, target audience.
+
+85
+00:08:59.448 --> 00:09:08.212
+Then write chapter one with your context blocks: Outline excerpt, for novels the character bible, for non-fiction the chapter formula.
+
+86
+00:09:08.212 --> 00:09:15.786
+Step three: Review against the outline, correction assignment to the AI, and then chapter two is appended to the same file.
+
+87
+00:09:15.786 --> 00:09:19.354
+Timebox: ninety minutes for outline plus first chapter.
+
+88
+00:09:19.354 --> 00:09:26.553
+For this week: Build your context capsule once completely and use it for every further text you write.

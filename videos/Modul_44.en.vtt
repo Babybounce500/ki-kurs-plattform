@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.076
+Welcome.
+
+2
+00:00:01.076 --> 00:00:13.481
+This module covers four skills that can save a lot of time in everyday life: evaluating meetings, conducting thorough research, letting AI run programs, and running models on your own computer.
+
+3
+00:00:13.481 --> 00:00:16.060
+For each point, you will also learn the limits.
+
+4
+00:00:17.267 --> 00:00:22.730
+Before every recording, ask all participants and start only after their consent.
+
+5
+00:00:22.730 --> 00:00:26.455
+Use an approved tool and not a private account.
+
+6
+00:00:26.455 --> 00:00:31.236
+Define who may see the transcript and when the recording will be deleted.
+
+7
+00:00:31.236 --> 00:00:34.527
+For employees, the works council may also have a say.
+
+8
+00:00:35.733 --> 00:00:39.137
+Do not ask the model for a mere summary.
+
+9
+00:00:39.137 --> 00:00:45.092
+Request three lists: decisions, tasks with person and deadline, open questions.
+
+10
+00:00:45.092 --> 00:00:51.119
+What was not said should be marked as unknown by the model instead of being guessed.
+
+11
+00:00:51.119 --> 00:00:56.153
+Before sending, someone who was present checks names, numbers, and dates.
+
+12
+00:00:57.367 --> 00:01:04.834
+Tell the model who the translation is for, what tone it should have, and which terms are fixed.
+
+13
+00:01:04.834 --> 00:01:08.894
+Check numbers, names, and negations specifically.
+
+14
+00:01:08.894 --> 00:01:15.057
+Contracts and other binding texts are reviewed by a person with language and subject-matter expertise.
+
+15
+00:01:16.267 --> 00:01:21.796
+Deep Research searches in multiple steps and writes a report with references.
+
+16
+00:01:21.796 --> 00:01:32.655
+Good results require a clear assignment: Which question, which time period, which sources count, and what should be explicitly marked as uncertain.
+
+17
+00:01:32.655 --> 00:01:35.587
+The report is a draft, not an expert opinion.
+
+18
+00:01:36.800 --> 00:01:39.394
+A reference is not yet proof.
+
+19
+00:01:39.394 --> 00:01:42.555
+Open the source and look for the statement.
+
+20
+00:01:42.555 --> 00:01:49.446
+Prefer the original, i.e., law, authority, or manufacturer documentation, over blogs.
+
+21
+00:01:49.446 --> 00:01:51.067
+Pay attention to the date.
+
+22
+00:01:51.067 --> 00:01:58.930
+Everything that depends on money, law, or health, you substantiate with a second independent source.
+
+23
+00:02:00.133 --> 00:02:02.868
+Some agents operate programs like a human.
+
+24
+00:02:02.868 --> 00:02:05.379
+They read the screen, click, and type.
+
+25
+00:02:05.379 --> 00:02:12.187
+This helps with recurring tasks that have no interface, such as transferring data to a portal.
+
+26
+00:02:12.187 --> 00:02:16.093
+If there is an interface, it is usually faster and more reliable.
+
+27
+00:02:17.300 --> 00:02:21.913
+Give the agent its own browser profile without your private logins.
+
+28
+00:02:21.913 --> 00:02:23.692
+Observe the first runs.
+
+29
+00:02:23.692 --> 00:02:27.053
+Before sending, paying, and deleting, it asks you.
+
+30
+00:02:27.053 --> 00:02:32.061
+Websites can contain hidden instructions that redirect the agent.
+
+31
+00:02:32.061 --> 00:02:37.860
+And note the terms of use of the sites, as not all allow automation.
+
+32
+00:02:39.067 --> 00:02:45.702
+With tools like Ollama, an open model runs on your computer, so inputs never leave it.
+
+33
+00:02:45.702 --> 00:02:49.780
+The model size depends on RAM and graphics card.
+
+34
+00:02:49.780 --> 00:02:53.006
+Small models are weaker than large services.
+
+35
+00:02:53.006 --> 00:02:58.607
+Read the license and watch for model names with a cloud suffix, as these do not run locally.
+
+36
+00:02:59.833 --> 00:03:02.266
+Decide based on data and difficulty.
+
+37
+00:03:02.266 --> 00:03:09.441
+Confidential and simple tasks fit a local model well, while demanding ones fit a service with a contract.
+
+38
+00:03:09.441 --> 00:03:11.751
+Test both with the same test cases.
+
+39
+00:03:11.751 --> 00:03:20.203
+Local does not automatically mean secure: device, access, and network must be protected, and the model server must not be open to the internet.
+
+40
+00:03:21.433 --> 00:03:23.306
+Three questions for everyday use.
+
+41
+00:03:23.306 --> 00:03:25.804
+Were these data allowed in the tool?
+
+42
+00:03:25.804 --> 00:03:28.371
+Was the key statement verified?
+
+43
+00:03:28.371 --> 00:03:32.602
+And did a human agree before anything leaves the house?
+
+44
+00:03:32.602 --> 00:03:35.793
+If you answer any of them with no, stop.
+
+45
+00:03:39.200 --> 00:03:44.155
+Write a short fictional conversation and have the three lists created from it.
+
+46
+00:03:44.155 --> 00:03:47.600
+Ask a research question and check three sources yourself.
+
+47
+00:03:47.600 --> 00:03:52.857
+If your computer can handle it, give the same task to a local model and compare.
+
+48
+00:03:52.857 --> 00:03:54.670
+Note where each was better.

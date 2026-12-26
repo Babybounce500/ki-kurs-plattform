@@ -1,0 +1,193 @@
+WEBVTT
+
+1
+00:00:00.400 --> 00:00:01.151
+Welcome.
+
+2
+00:00:01.151 --> 00:00:06.680
+This module is about AI that speaks and writes directly to your customers.
+
+3
+00:00:06.680 --> 00:00:14.940
+Next, you'll learn how to become discoverable in AI responses and how to check if your solution is good enough and affordable.
+
+4
+00:00:16.167 --> 00:00:18.505
+A phone assistant has four steps.
+
+5
+00:00:18.505 --> 00:00:28.280
+It converts speech to text, a model identifies the concern, an interface checks, for example, the calendar, and the response is output as voice.
+
+6
+00:00:28.280 --> 00:00:30.498
+The short wait time is crucial.
+
+7
+00:00:30.498 --> 00:00:33.617
+Just a few seconds of silence feels like a hang-up.
+
+8
+00:00:34.833 --> 00:00:38.759
+Start with a narrow task, such as scheduling appointments.
+
+9
+00:00:38.759 --> 00:00:47.761
+The assistant asks only what's necessary, checks available times directly in the calendar, repeats date and time, and sends a confirmation.
+
+10
+00:00:47.761 --> 00:00:55.003
+If it doesn't understand something or someone wants a human, it forwards them or takes a callback request.
+
+11
+00:00:56.233 --> 00:00:59.028
+State right at the beginning that an AI is speaking.
+
+12
+00:00:59.028 --> 00:01:05.697
+Secretly recording conversations is a criminal offense, so obtain consent before every recording.
+
+13
+00:01:05.697 --> 00:01:09.635
+And outbound marketing calls require prior consent.
+
+14
+00:01:09.635 --> 00:01:16.113
+Only start with health data or other sensitive information after professional review.
+
+15
+00:01:17.333 --> 00:01:19.777
+A good chatbot doesn't make anything up.
+
+16
+00:01:19.777 --> 00:01:25.958
+It answers from your own verified documents, as shown in the RAG module.
+
+17
+00:01:25.958 --> 00:01:30.989
+If it finds nothing, it says so and offers the way to a human.
+
+18
+00:01:30.989 --> 00:01:38.823
+Prices, deadlines, and promises come from a maintained source, because you can be liable for incorrect information.
+
+19
+00:01:40.033 --> 00:01:45.053
+For automatic replies, use WhatsApp's official business platform.
+
+20
+00:01:45.053 --> 00:01:47.533
+You need the recipients' consent.
+
+21
+00:01:47.533 --> 00:01:55.818
+You may reply freely within twenty-four hours of the customer's last message; after that, only with approved templates.
+
+22
+00:01:55.818 --> 00:02:04.043
+The rules restrict general AI assistants, so keep your bot limited to your offering and check the current terms.
+
+23
+00:02:05.267 --> 00:02:08.824
+More and more people ask an AI instead of a search engine.
+
+24
+00:02:08.824 --> 00:02:15.154
+To appear there, your pages must be accessible to search services and clearly structured.
+
+25
+00:02:15.154 --> 00:02:21.545
+Answer your customers' real questions in dedicated sections, with numbers and experiences only you have.
+
+26
+00:02:21.545 --> 00:02:24.077
+No one can guarantee a placement.
+
+27
+00:02:25.300 --> 00:02:26.219
+Measure it yourself.
+
+28
+00:02:26.219 --> 00:02:31.062
+Collect ten questions customers ask and test them in several AI services.
+
+29
+00:02:31.062 --> 00:02:36.149
+Note whether you are mentioned, which sources appear, and whether the information is correct.
+
+30
+00:02:36.149 --> 00:02:40.624
+Close the gaps on your page and repeat the test every month.
+
+31
+00:02:40.624 --> 00:02:43.750
+The responses vary, so the trend matters.
+
+32
+00:02:44.967 --> 00:02:48.365
+Only a fixed test shows whether your assistant is good.
+
+33
+00:02:48.365 --> 00:02:55.673
+Collect twenty to fifty cases with expected answers, including rude, unclear, and off-topic ones.
+
+34
+00:02:55.673 --> 00:02:58.622
+Evaluate every response using the same criteria.
+
+35
+00:02:58.622 --> 00:03:03.367
+Only change the prompt or model after repeating the same test.
+
+36
+00:03:04.567 --> 00:03:07.271
+Test the same sentence with several models.
+
+37
+00:03:07.271 --> 00:03:10.604
+Take the cheapest one that meets your requirements.
+
+38
+00:03:10.604 --> 00:03:18.716
+Don't just calculate the price per token, but the cost per successfully resolved case, including voice output and phone minutes.
+
+39
+00:03:18.716 --> 00:03:21.987
+Measure wait time and set a budget with a warning.
+
+40
+00:03:23.200 --> 00:03:24.864
+Three questions before launch.
+
+41
+00:03:24.864 --> 00:03:27.935
+Does everyone know they are talking to an AI?
+
+42
+00:03:27.935 --> 00:03:30.366
+Can they reach a human at any time?
+
+43
+00:03:30.366 --> 00:03:33.757
+And does your assistant pass the difficult test cases?
+
+44
+00:03:33.757 --> 00:03:39.260
+Start small and regularly check samples, with as little personal data as possible.
+
+45
+00:03:40.467 --> 00:03:44.447
+Choose a narrow case, for example opening hours and appointments.
+
+46
+00:03:44.447 --> 00:03:49.423
+Write twenty test questions with expected answers and use them to test two models.
+
+47
+00:03:49.423 --> 00:03:51.600
+Use only fictional customer data.
+
+48
+00:03:51.600 --> 00:03:54.337
+You can find the template in the cheat sheet.
